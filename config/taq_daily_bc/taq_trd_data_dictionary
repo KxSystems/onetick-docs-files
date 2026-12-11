@@ -1,0 +1,15 @@
+TIMESTAMP "t.Timestamp" 0
+EXCHANGE "t.Exchange" 1
+TICKER "t.Symbol" 2
+COND "t.Sale_Condition" 3
+SIZE "t.Trade_Volume" 4
+PRICE "t.Trade_Price" 5
+STOP_STOCK "t.Trade_Stop_Stock_Indicator" 6
+CORR "t.Trade_Correction_Indicator" 7
+SEQ_NUM "t.Trade_Sequence_Number" 8
+TRADE_ID "t.Trade_ID" 9
+SOURCE "t.Source_Of_Trade" 10
+TRF "t.Trade_Reporting_Facility" 11
+PARTICIPANT_TIME "t.Participant_Timestamp" 12
+TRF_TIME "t.Trade_Reporting_Facility_Timestamp" 13
+TTE "t.Trade_Through_Exempt_Indicator" 14

@@ -1,0 +1,24 @@
+
+
+#for debugging
+#include _img
+
+####
+#****************************************************************************************************************
+#* Quote Price Message Handling
+
+type[i] QTE = ( and  ( and ( value_eq ReceivedMessageType 1 ) ( or ( exists BestAskPrice ) ( exists BestBidPrice ) ) ) ( temp  tmp_QUOTE_TIME ) )
+field  EXCH_TIME            nsectime      = ( temp tmp_QUOTE_TIME )
+#field  MARKET_TIME	        nsectime      = ( get MarketTimeL1 )
+#field  QH_SERVER_TIME      nsectime      = ( get ServerTimeL1 )
+field  BID_PRICE            double     1  = ( temp tmp_BID_PRICE )
+field  BID_SIZE             long       2  = ( temp tmp_BID_SIZE )
+field  ASK_PRICE            double     3  = ( temp tmp_ASK_PRICE )
+field  ASK_SIZE             long       4  = ( temp tmp_ASK_SIZE )
+
+field BID_ORDER_COUNT       int        2 = ( temp tmp_BID_ORDER_COUNT )
+field ASK_ORDER_COUNT       int        2 = ( temp tmp_ASK_ORDER_COUNT )
+
+field  QUOTE_TYPE           int        2 = ( get QuotationContentMask )
+field OMDSEQ                int          = ( msecusecs )
+

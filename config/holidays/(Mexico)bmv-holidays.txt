@@ -1,0 +1,29 @@
+#https://www.tradinghours.com/markets/bmv#holidays-2024
+20240101	# New Year's Day
+20240205	# Constitution Day
+20240318	# Presidents' Day
+20240501	# Labor Day 
+20240916	# Independence Day 
+20241118	# Revolution Day
+20241225	# Christmas
+
+
+#https://www.tradinghours.com/markets/bmv#holidays-2024
+20250101	# New Year's Day
+20250203	# Constitution Day
+20250317	# Presidents' Day
+20250501	# Labor Day
+20250916	# Independence Day
+20251117	# Revolution Day
+20251225	# Christmas
+
+#https://www.tradinghours.com/markets/bmv#holidays-2024
+20260101	# New Year's Day
+20260202	# Constitution Day (observed)
+20260316	# Presidents' Day (observed)
+20260402	# Maundy Thursday
+20260403	# Good Friday
+20260501	# Labor Day
+20260916	# Independence Day
+20261116	# Revolution Day (observed)
+20261225	# Christmas

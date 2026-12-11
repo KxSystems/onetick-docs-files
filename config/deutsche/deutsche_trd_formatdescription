@@ -1,0 +1,10 @@
+symbol_index=5
+time_index=2,3
+config=deutsche_trd_normalization
+delimiter=;
+ignore_first_line=0
+# 2010-09-17 17:36:16;07
+time_format_spec=%Y-%m-%d %H:%M:%S %q
+timezone=Europe/Berlin
+stop_on_new_date=0
+#use_missing_time_lines=1

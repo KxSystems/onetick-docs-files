@@ -1,0 +1,1 @@
+#type[i] INSERT = ( printif ( exists 250 ) "Insert tick for symbol: " ( symbol ) )

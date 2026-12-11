@@ -1,0 +1,123 @@
+# 
+# Notes:
+# - For many of 1 byte values in spec, value 255 implies null. In OneTick 
+#   byte value is signed so it will show as -1. Instead use short to 
+#   accommodate null value (255)
+#
+
+include _1.ncfg
+
+#----------Including administrative messages ----------
+#include _administrative.ncfg
+#include _session_layer.ncfg
+
+# 
+# TODO: arrange tick types in order of occurrence for efficiency
+#
+
+# Messages from Client to CME Globex
+
+#----------NewOrderSingle Tick Type----------
+type NEW_ORDER = ( eq ( temp tmp_MsgType ) D )
+include _new_order.ncfg
+
+#----------OrderCancelReplaceRequest Tick Type----------
+type ORDER_CANCEL_REPLACE_REQUEST = ( eq ( temp tmp_MsgType ) G )
+include _order_cancel_replace_request.ncfg
+
+#----------OrderCancelRequest Tick Type----------
+type ORDER_CANCEL_REQUEST = ( eq ( temp tmp_MsgType ) F )
+include _order_cancel_request.ncfg
+
+#----------MassQuote Tick Type----------
+type MASS_QUOTE = ( and ( eq ( temp tmp_MsgType ) i ) 
+                    ( or ( eq ( get ReceivedMessageType ) 4 ) ( and ( not ( exists NoQuoteEntries ) ) ( eq ( get ReceivedMessageType ) 0 ) ) ) 
+                  )
+include _mass_quote.ncfg
+
+#----------QuoteCancel Tick Type----------
+## We create tick of this type whenever MsgType is Z and it is repeating group (ReceivedMessageType=4)
+## I.e. each entry from repeating group willcreate a ticks, with values from header
+## Values, which come from another repeating groups will have their default values (0 for integer, NaN for double, empty string for strings)
+## 
+type QUOTE_CANCEL = ( and ( eq ( temp tmp_MsgType ) Z ) ( eq ( get ReceivedMessageType ) 4 ) )
+include _quote_cancel.ncfg
+
+#----------OrderStatusRequest Tick Type----------
+type ORDER_STATUS_REQUEST = ( eq ( temp tmp_MsgType ) H )
+include _order_status_request.ncfg
+
+#----------OrderMassStatusRequest Tick Type----------
+type ORDER_MASS_STATUS_REQUEST = ( eq ( temp tmp_MsgType ) AF )
+include _order_mass_status_request.ncfg
+
+#----------OrderMassActionRequest Tick Type----------
+type ORDER_MASS_ACTION_REQUEST = ( eq ( temp tmp_MsgType ) CA )
+include _order_mass_action_request.ncfg
+
+#----------NewOrderCross Tick Type----------
+type NEW_ORDER_CROSS = ( and ( eq ( temp tmp_MsgType ) s ) ( eq ( get ReceivedMessageType ) 4 ) ( eq ( get GroupDepthInMessage ) 1 ) )
+include _new_order_cross.ncfg
+
+#----------QuoteRequest Tick Type----------
+type QUOTE_REQUEST = ( eq ( temp tmp_MsgType ) R )
+include _quote_request.ncfg
+
+#----------SecurityDefinitionRequest Tick Type----------
+type SECURITY_DEFINITION_REQUEST = ( and ( eq ( temp tmp_MsgType ) c ) ( eq ( get ReceivedMessageType ) 4 ) ( eq ( get GroupDepthInMessage ) 1 ) )
+include _security_definition_request.ncfg
+
+#
+# Messages from CME Globex to Client
+#
+
+#----------ExecutionReport Tick Type----------
+# TODO: normalize repeating groups
+## We create tick of this type whenever MsgType is 8 and 
+## it is repeating group (ReceivedMessageType=4) or there are no repeatinggroups at all. (I assume here that when group is missing, group indicator is also missing)
+## I.e. each entry from repeating group will create a ticks, with values from header
+## Values, which come from another repeating groups will have their default values (0 for integer, NaN for double, empty string for strings)
+## 
+type EXECUTION_REPORT = ( and ( eq ( temp tmp_MsgType ) 8 ) 
+                        ( or ( eq ( get ReceivedMessageType ) 4 ) ( and ( not ( exists NoFills NoLegs NoOrderEvents ) ) ( eq ( get ReceivedMessageType ) 0 ) ) ) 
+                        )
+include _execution_report.ncfg
+
+#----------OrderCancelReject Tick Type----------
+type ORDER_CANCEL_REJECT = ( eq ( temp tmp_MsgType ) 9 )
+include _order_cancel_reject.ncfg
+
+#----------MassQuoteAck545 Tick Type----------
+# TODO: 35=b, 297=0,5
+type MASS_QUOTE_ACK = ( and ( eq ( temp tmp_MsgType ) b ) 
+                      ( or ( eq ( temp tmp_QuoteStatus ) 0 ) ( eq ( temp tmp_QuoteStatus ) 5 ) )
+                      ( or ( eq ( get ReceivedMessageType ) 4 ) ( and ( not ( exists NoQuoteEntries ) ) ( eq ( get ReceivedMessageType ) 0 ) ) ) 
+                      )
+# TODO: normalize repeating groups
+include _mass_quote_acknowledgment.ncfg
+
+#----------QuoteCancelAck563 Tick Type----------
+# TODO: 35=b, 297=1,3,4,100
+## We create tick of this type whenever MsgType is b, QuoteStatus=1,3,4,100 and 
+## it is repeating group (ReceivedMessageType=4) or there are no repeatinggroups at all.
+## I.e. each entry from repeating group will create a ticks, with values from header
+## Values, which come from another repeating groups will have their default values (0 for integer, NaN for double, empty string for strings)
+## 
+type QUOTE_CANCEL_ACK = ( and ( eq ( temp tmp_MsgType ) b ) 
+                        ( or ( eq ( temp tmp_QuoteStatus ) 1 ) ( eq ( temp tmp_QuoteStatus ) 3 ) ( eq ( temp tmp_QuoteStatus ) 4 ) ( eq ( temp tmp_QuoteStatus ) 100 ) ) 
+                        ( or ( eq ( get ReceivedMessageType ) 4 ) ( and ( not ( exists NoQuoteEntries NoQuoteSets ) ) ( eq ( get ReceivedMessageType ) 0 ) ) ) 
+                        )
+include _quote_cancel_acknowledgment.ncfg
+
+#----------QuoteAcknowledgment Tick Type----------
+type QUOTE_ACK = ( and ( eq ( temp tmp_MsgType ) b ) ( eq ( get ReceivedMessageType ) 4 ) ( eq ( get GroupDepthInMessage ) 2 ) )
+include _quote_acknowledgment.ncfg
+
+#----------OrderMassActionReport Tick Type----------
+type ORDER_MASS_ACTION_REPORT = ( eq ( temp tmp_MsgType ) BZ )
+include _order_mass_action_report.ncfg
+
+#----------SecurityDefinition Tick Type----------
+type SECURITY_DEFINITION = ( and ( eq ( temp tmp_MsgType ) d ) ( eq ( get ReceivedMessageType ) 4 ) ( eq ( get GroupDepthInMessage ) 1 ) )
+include _security_definition.ncfg
+

@@ -1,0 +1,23 @@
+<MisConfig>
+	
+	<Directory>
+		<Remote>True</Remote>
+		<Login>login</Login>
+		<Password>password</Password>
+		<Domain>Spryware</Domain>
+	</Directory>
+	
+	<Client>
+		<RemoteType>Socket</RemoteType>
+	</Client>
+	
+	<Socket>
+		<TableSocket>mis04.spryware.com:80</TableSocket>
+	</Socket>
+	
+	<MisGiver>
+		<AutoClose>Yes</AutoClose>
+		<Daemon>No</Daemon>
+	</MisGiver>
+	
+</MisConfig>

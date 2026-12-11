@@ -1,0 +1,145 @@
+nameOverride: ""
+fullnameOverride: ""
+
+commonAnnotations: {}
+commonLabels: {}
+
+image:
+  #registry: 596723724731.dkr.ecr.us-west-1.amazonaws.com
+  repository: server
+  #pullPolicy: IfNotPresent
+  # Overrides the image tag whose default is 'latest_stable'
+  #release: rel_d80c8c54
+  #pullSecrets: []
+
+
+# command: 
+#   - tick_server.exe
+# args:
+#   - "-port"
+#   - "40001"
+command: 
+  - /bin/bash
+args:
+  - "-c"
+  - "tick_server.exe -port 40001 -license_server_flag "
+#add ability to rollour stateful set after upgrade of helm
+
+diagnosticMode:
+  enabled: false
+  appendToCommand: false #TODO implement
+  command:
+    - sleep
+  args:
+    - "infinity"
+
+volumes:
+  - name: config
+    configMap:
+      name: "{{.omd.fullname}}"
+volumeMounts:
+  - mountPath: /home/omd/client_data/config
+    name: config
+    readOnly: true
+
+
+# resources:
+#   limits:
+#     cpu: 100m
+#     memory: 128Mi
+#   requests:
+#     cpu: 100m
+#     memory: 128Mi
+
+#podLabels: {}
+#podAnnotations: {}
+
+#nodeSelector: {}
+
+#tolerations: []
+
+affinity:
+  podAntiAffinity:
+    requiredDuringSchedulingIgnoredDuringExecution:
+    - labelSelector:
+        matchExpressions:
+        - key: app.kubernetes.io/name
+          operator: In
+          values:
+          - "{{ .omd.name }}"
+        - key: app.kubernetes.io/instance
+          operator: In
+          values:
+          - "{{ .Release.Name }}"
+      topologyKey: kubernetes.io/hostname #can be changed to zone or region
+
+#podSecurityContext: {}
+  # fsGroup: 2000
+
+#containerSecurityContext: {}
+  # capabilities:
+  #   drop:
+  #   - ALL
+  # readOnlyRootFilesystem: true
+  # runAsNonRoot: true
+  # runAsUser: 1000
+
+replicaCount: "{{ add 1 0 }}"
+
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 100
+  targetCPU: 80
+  # targetMemory: 80
+
+
+# extraContainerPorts:
+#   - name: http-port
+#     containerPort: 80
+#     protocol: TCP
+
+service:
+  type: ClusterIP
+  port: 40001
+  annotations: {}
+
+env: 
+  - name: USE_GRANT_LICENSE_MODE
+    value: "0"
+  - name: ONE_TICK_CONFIG
+    value: $(OMD_KUBE_VOLUME_CONFIG)/one_tick_config.txt
+
+
+extraObjects:
+- apiVersion: v1
+  kind: ConfigMap
+  metadata:
+    name: "{{.omd.fullname}}"
+  data:
+    one_tick_config.txt: |
+      ONE_TICK_CONFIG.ALLOW_ENV_VARS=TRUE
+      OMD_ROOT="/home/omd"
+      DB_LOCATOR.DEFAULT = "${OMD_ROOT}/client_data/config/locator.default"
+      SERVER_LOGGING_LEVEL = "3"
+      #SERVER_LOG_DIR = "${OMD_ROOT}/client_data/logs"
+      LICENSE_REPOSITORY_DIR = "${OMD_KUBE_LICENSE_DIR}"
+      DEBUG_LEVEL=3
+      HIDDEN.AMAZON_S3.LOG_PREFIX="${OMD_ROOT}/client_data/logs/s3"
+
+    locator.default: |
+      <VERSION_INFO VERSION="2"/>
+      <DATABASES>
+      </DATABASES>
+
+
+serviceAccount:
+  create: true
+  # The name of the service account to use.
+  # If not set and create is true, a name is generated using the fullname template
+  # name: "ff"
+  # Annotations to add to the service account
+  #annotations: {}
+
+#tests:
+#  deletePodsAfterTests: true #TODO add ,hook-failed hook delteion policy in this case user can not run tests with --logs arg

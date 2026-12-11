@@ -1,0 +1,95 @@
+{{- define "omd.sdmpTemplate"}}
+spec:
+  {{- with .Values.ttlSecondsAfterFinished }} 
+  ttlSecondsAfterFinished: {{ include "omd.tpl" (dict "val" . "vars" $) }}
+  {{- end }}
+  {{- with .Values.backoffLimit }} 
+  backoffLimit: {{ include "omd.tpl" (dict "val" . "vars" $) }}
+  {{- end }}
+   
+  template:
+    metadata:
+      {{- with .Values.podAnnotations }} 
+      annotations:
+        {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 8 }}
+      {{- end }}
+      labels:
+        {{- with .Values.podLabels}}
+        {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 8 }}
+        {{- end }}
+    spec:
+      serviceAccountName: {{ include "omd.serviceAccountName" . }}
+      {{- include "omd.podParams" $ | nindent 6}}
+
+      containers:
+        {{- with .Values.extraContainers }}
+          {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 10 }}
+        {{- end }} 
+        {{ include "omd.variableMerger" (dict "key" $.Values.sdmpPod "globals" $ "func" "omd.memloaderStatefulSetContainerTemplate" "omdContainerName" "sdmp"   ) | nindent 8 }}
+
+      volumes:
+        - name: omd-metadata-cm
+          configMap:
+            name: "{{ include "omd.fullname" $ }}-cm"
+      {{- with .Values.volumes }}
+        {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 8 }}
+      {{- end }}
+
+
+
+{{- end }}
+
+{{- define "omd.sdmpCronjobTemplate" }}
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: {{ include "omd.fullname" . }}-sdmp
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "omd.labels" . | nindent 4 }}      
+  annotations:
+    {{- include "omd.annotations" . | nindent 4 }} 
+
+spec:
+  {{- with (.Values.sdmpPod).schedule }}
+  schedule: {{ include "omd.tpl" (dict "val" . "vars" $) | quote }}
+  {{- end }}  
+  {{- with (.Values.sdmpPod).timeZone }}
+  timeZone: {{ include "omd.tpl" (dict "val" . "vars" $)  }}
+  {{- end }}  
+  {{- with (.Values.sdmpPod).concurrencyPolicy  }}
+  concurrencyPolicy:
+    {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 4 }}
+  {{- end }}  
+  {{- with (.Values.sdmpPod).startingDeadlineSeconds   }}
+  startingDeadlineSeconds :
+    {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 4 }}
+  {{- end }}
+  jobTemplate:
+    {{- include "omd.sdmpTemplate" $ | nindent 4 }}
+{{ end }}
+
+
+
+{{- define "omd.sdmpJobTemplate" }}
+apiVersion: batch/v1
+kind: Job #first job to submit first data into DIST_DB_INFO
+metadata:
+  name: {{ include "omd.fullname" . }}-sdmp
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "omd.labels" . | nindent 4 }}      
+  annotations:
+    {{- include "omd.annotations" . | nindent 4 }} 
+
+{{- include "omd.sdmpTemplate" $  }}
+{{ end }}
+
+{{ if and (not .Values.omdGenerateTemplateForCli) (.Values.sdmpPod).schedule }}
+
+{{ include "omd.variableMerger" (dict "key" $.Values.sdmpPod "globals" $ "func" "omd.sdmpCronjobTemplate" ) }}
+---
+{{ include "omd.variableMerger" (dict "key" $.Values.sdmpPod "globals" $ "func" "omd.sdmpJobTemplate" ) }}
+---
+
+{{ end }}

@@ -1,0 +1,44 @@
+#FID1709=686
+# AUS_CONS_RIC
+# Australian Consolidated RIC 
+
+
+date 0 99999999
+
+#___________ QUOTE ______________________________        
+temp wAskPrice        double      = ( get 25 )  # F64                
+temp wAskSize         long        = ( get 31 )  # F64   
+temp wBidPrice        double      = ( get 22 )  # F64
+temp wBidSize         long        = ( get 30 )  # F64
+temp wBID_MMID1       string      = ( get 293 )
+temp wASK_MMID1	      string	  = ( get 296 )
+
+type[i] QTE = ( nonzero 25 31 22 30 )
+field BID_PRICE       double     2 = ( temp wBidPrice  )
+field ASK_PRICE       double     1 = ( temp wAskPrice  )
+field BID_SIZE        long       4 = ( temp wBidSize   )
+field ASK_SIZE        long       3 = ( temp wAskSize   )
+field ASK_MMID	      string[8]  5 = ( temp wASK_MMID1 )
+field BID_MMID	      string[8]  5 = ( temp wBID_MMID1 )
+field exch_time timeoffset         = ( timeoffset ( getone 1025 379 ) )
+include bits/_omdseq
+
+
+type[i] TRD = ( nonzero 6 178 )
+
+field price          double      1 = ( get 6 )
+field size           int         2 = ( get 178 )
+# field seqnum       int           = ( get 1021 )
+field trade_id       string[24]  3 = ( get 3900 )           #Unique trade identification
+field cond_code      string[6]   4 = ( get 1003 )
+field TRADE_EXCH     string[3]   5 = ( get 4374 )           #Trade Reporting Facility SubMarket Center for IRG Trades - US Equities
+field deleted_time   msectime       = ( const 0 )
+field tick_status    int          = ( const 0 )
+field sale_cond      string[4]   4  = ( get 4756 )           #Native sale condition of Last trade.
+field exch_time      timeoffset    = ( timeoffset ( getone 379 18 ) )
+
+
+
+
+include bits/_omdseq
+include bits/_acc_volume

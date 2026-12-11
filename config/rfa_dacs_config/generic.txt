@@ -1,0 +1,13 @@
+
+date 0 99999999
+
+type[s] PERM = ( const 1 )
+
+timestamp = ( const 1262304000000 )
+
+field PERM_DATA       string[30]  = ( get -12000 )
+field PERM_DATA_LEN   int         = ( get -12001 )
+field SERVICE_NAME    string[30]  = ( get -12002 )
+field DELETED_TIME    msectime    = ( const 0 )
+field TICK_STATUS     int         = ( const 0 )
+

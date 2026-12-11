@@ -1,0 +1,116 @@
+
+date 0 99999999
+
+temp  message   string  = ( get 0 )
+temp  type_code string  = ( substr ( temp message ) 0 1 )
+temp  data_year    int  = ( substr ( temp message ) 1 2 )
+temp  IS_POST_2004 int  = ( cmp ge ( temp data_year ) 4 )
+
+# We need the following to avoid load-time warnings due to different message structure for NAMEs
+temp	ASK_PRICE		double	= ( if ( eq ( temp type_code ) N ) 9 ( substr ( temp message ) 28 7 ) )
+temp	ASK_SIZE		int		  = ( if ( eq ( temp type_code ) N ) 9 ( substr ( temp message ) 38 3 ) )
+temp	BID_PRICE		double	= ( if ( eq ( temp type_code ) N ) 9 ( substr ( temp message ) 21 7 ) )
+temp	BID_SIZE		int		  = ( if ( eq ( temp type_code ) N ) 9 ( substr ( temp message ) 35 3 ) )
+
+temp t_CANCELLATION  string = ( if ( neq ( temp type_code ) T ) 9 ( substr ( temp message ) 59 1 ) ) 
+temp t_CANCELLED     string = ( if ( neq ( temp type_code ) T ) 9 ( substr ( temp message ) 60 1 ) ) 
+temp t_CORRECTION    string = ( if ( neq ( temp type_code ) T ) 9 ( substr ( temp message ) 67 1 ) ) 
+
+
+# *** Pre 2004 QTE *************************************************************
+type QTE = ( and ( eq ( temp type_code ) Q ) ( not ( temp IS_POST_2004 ) ) )
+
+symbol = ( trim ( substr ( temp message ) 7 8 ) )
+
+field ASK_PRICE			double  = ( / ( temp ASK_PRICE ) 1000 )
+field ASK_SIZE			int		  = ( temp ASK_SIZE )
+field BID_PRICE			double	= ( / ( temp BID_PRICE ) 1000 )
+field BID_SIZE			int		  = ( temp BID_SIZE )
+field ODD_LOT_BID string[1] = ( substr ( temp message ) 41 1 )
+field ODD_LOT_ASK string[1] = ( substr ( temp message ) 42 1 )
+field PRE_OPEN    string[1] = ( substr ( temp message ) 43 1 )
+field HALTED      int = ( trim ( substr ( temp message ) 44 1 ) )
+# *** Post 2004 QTE ************************************************************
+type QTE = ( and ( eq ( temp type_code ) Q ) ( temp IS_POST_2004 ) )
+
+symbol = ( trim ( substr ( temp message ) 7 8 ) )
+
+field ASK_PRICE			double  = ( / ( temp ASK_PRICE ) 1000 )
+field ASK_SIZE			int		  = ( temp ASK_SIZE )
+field BID_PRICE			double	= ( / ( temp BID_PRICE ) 1000 )
+field BID_SIZE			int		  = ( temp BID_SIZE )
+
+# *** Pre 2004 TRD *************************************************************
+type TRD = ( and ( eq ( temp type_code ) T ) ( not ( temp IS_POST_2004 ) ) )
+
+symbol = ( trim ( substr ( temp message ) 7 8 ) )
+
+field PRICE		      double	1	= ( strcat ( substr ( temp message ) 21 4 ) "." ( substr ( temp message ) 25 3 ) )
+field SIZE		      int       = ( substr ( temp message ) 28 9 )
+field EXCH_TIME			msectime	= ( time ( strcat ( substr ( temp message ) 1 6 ) ( substr ( temp message ) 37 6 ) ) "%y%m%d%H%M%S" EST5EDT )
+field SELLER		    int		    = ( substr ( temp message ) 43 3 )
+field BUYER		      int	      = ( substr ( temp message ) 46 3 )
+
+field ODD_LOT		    string[1] 1 = ( substr ( temp message ) 53 1 ) 
+field SALES_DELAYED string[1]   = ( substr ( temp message ) 54 1 ) 
+field DELAYED_DELIVERY string[1] = ( substr ( temp message ) 55 1 ) 
+field CASH		      string[1] = ( substr ( temp message ) 56 1 ) 
+field CERTIFICATE   string[1] = ( substr ( temp message ) 57 1 ) 
+field NON_NET	      string[1] = ( substr ( temp message ) 58 1 ) 
+field CANCELLATION  string[1] = ( temp t_CANCELLATION )
+field CANCELLED	    string[1] = ( temp t_CANCELLED )
+field SPECIAL_TERMS	string[1] = ( substr ( temp message ) 61 1 ) 
+field DO_NOT_TENDER string[1] = ( substr ( temp message ) 62 1 ) 
+field AUTO_ALLOCATION  string[1] = ( substr ( temp message ) 63 1 ) 
+field POSIT_VWAP_TRADE string[1] = ( substr ( temp message ) 64 1 ) 
+field MONEY_MARKET   string[1] = ( substr ( temp message ) 65 1 ) 
+field OPEN_TRADE		 string[1] = ( substr ( temp message ) 66 1 ) 
+field CORRECTION     string[1] = ( temp t_CORRECTION ) 
+field MANDATORY_CASH string[1] = ( substr ( temp message ) 68 1 )
+field MSE_SELLER_PRO string[1] = ( substr ( temp message ) 69 1 )
+field MSE_BUYER_PRO  string[1] = ( substr ( temp message ) 70 1 )
+
+field DELETED_TIME   msectime 2	= ( const 0 )
+field TICK_STATUS    byte     2	= ( if ( eq ( temp t_CANCELLATION ) 1 ) 7 ( if ( eq ( temp t_CANCELLED ) 1 ) 1 ( if ( eq ( temp t_CORRECTION ) 1 ) 6 0 ) ) )
+
+# *** Post 2004 TRD ************************************************************
+type TRD = ( and ( eq ( temp type_code ) T ) ( temp IS_POST_2004 ) )
+
+symbol = ( trim ( substr ( temp message ) 7 8 ) )
+
+field PRICE		      double	1	= ( strcat ( substr ( temp message ) 21 4 ) "." ( substr ( temp message ) 25 3 ) )
+field SIZE		      int       = ( substr ( temp message ) 28 9 )
+field EXCH_TIME			msectime	= ( time ( strcat ( substr ( temp message ) 1 6 ) ( substr ( temp message ) 37 6 ) ) "%y%m%d%H%M%S" EST5EDT )
+field SELLER		    int		    = ( substr ( temp message ) 43 3 )
+field BUYER		      int	      = ( substr ( temp message ) 46 3 )
+
+field ODD_LOT		    string[1] 1 = ( substr ( temp message ) 53 1 ) 
+field DELAYED_DELIVERY string[1] = ( substr ( temp message ) 55 1 ) 
+field CASH		      string[1] = ( substr ( temp message ) 56 1 ) 
+field NON_NET	      string[1] = ( substr ( temp message ) 58 1 ) 
+field CANCELLATION  string[1] = ( temp t_CANCELLATION )
+field CANCELLED	    string[1] = ( temp t_CANCELLED )
+field SPECIAL_TERMS	string[1] = ( substr ( temp message ) 61 1 ) 
+field POSIT_TRADE		string[1] = ( substr ( temp message ) 64 1 ) 
+field OPEN_TRADE		string[1] = ( substr ( temp message ) 66 1 ) 
+field CORRECTION    string[1] = ( temp t_CORRECTION ) 
+
+field DELETED_TIME   msectime 2	= ( const 0 )
+field TICK_STATUS    byte     2	= ( if ( eq ( temp t_CANCELLATION ) 1 ) 7 ( if ( eq ( temp t_CANCELLED ) 1 ) 1 ( if ( eq ( temp t_CORRECTION ) 1 ) 6 0 ) ) )
+
+#****************************************************************
+type NAME = ( eq ( temp type_code ) N )
+
+symbol = ( trim ( substr ( temp message ) 7 8 ) )
+
+field CLEARING_NAME   string[20] = ( substr ( temp message ) 21 20 )
+field CUSIP           string[9] = ( substr ( temp message ) 41 9 )
+field IMO             string[1] = ( substr ( temp message ) 51 1 )
+
+#****************************************************************
+type ERR = ( const 1 )
+
+symbol = ( trim ( substr ( temp message ) 7 8 ) )
+
+field message string[80] = ( temp message )
+

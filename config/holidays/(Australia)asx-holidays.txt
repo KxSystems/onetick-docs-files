@@ -1,0 +1,38 @@
+#https://www.tradinghours.com/markets/asx#holidays-2024  
+20240101	# New Year's Day
+20240126	# Australia Day
+20240329	# Good Friday
+20240401	# Easter
+20240425	# Anzac Day
+20240610	# King's Birthday 
+20241224	# Christmas*
+20241225	# Christmas
+20241226	# Boxing Day
+20241231	# New Year's Day*
+#* Market is open at 10:00am - 2:10pm
+
+
+#https://www.tradinghours.com/markets/asx#holidays-2024  
+20250101	# New Year's Day
+20250127	# Australia Day (observed)
+20250418	# Good Friday
+20250421	# Easter
+20250425	# Anzac Day
+20250609	# King's Birthday
+#20251224	# Christmas* (observed)
+20251225	# Christmas
+20251226	# Boxing Day
+#20251231	# New Year's Day* (observed)
+#* Market is open at 10:00am - 2:00pm
+
+#https://www.tradinghours.com/markets/asx#holidays-2024
+20260101	# New Year's Day
+20260126	# Australia Day
+20260403	# Good Friday
+20260406	# Easter
+20260608	# King's Birthday
+#20261224	# Christmas* (observed)
+20261225	# Christmas
+20261228	# Boxing Day (observed)
+#20261231	# New Year's Day* (observed)
+#* Market is open at 10:00am - 2:00pm

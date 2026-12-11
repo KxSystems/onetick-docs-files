@@ -1,0 +1,49 @@
+#Minneapolis Grain Exchange
+# http://www.mgex.com/
+# products: futures and options 
+# - National Corn Indes (NCI)
+# - National Soybean Index (NSI)
+# - Hard Red Spring Wheat (MW)
+# - Hard Red Spring Wheat Index (HRSI)
+# - Hard Red Winter Wheat Index (HRWI)
+# - Soft Red Winter Wheat Index (SRWI)
+
+
+date 0 99999999
+
+#----------------CLS---------------------
+temp wClosingPrice     double      = ( frac 70 )
+
+
+#___________ QUOTE ______________________________        
+temp wAskPrice        double      = ( frac 25 )  # F64                
+temp wAskSize         int         = ( get 31 )  # F64   
+temp wBidPrice        double      = ( frac 22 )  # F64
+temp wBidSize         int         = ( get 30 )  # F64
+ 
+type[i] QTE = ( exists 25 31 22 30 )
+
+field BID_PRICE       double     1 = ( temp wBidPrice  )
+field ASK_PRICE       double     2 = ( temp wAskPrice  )
+field BID_SIZE        int        3 = ( temp wBidSize   )
+field ASK_SIZE        int        4 = ( temp wAskSize   )
+field exch_time timeoffset = ( timeoffset ( get 379 ) )
+include bits/_omdseq
+
+type TRD = ( nonzero 6 )
+
+field price double 1 = ( frac 6 )
+field size int 2 = ( get 178 )
+# field price_type  int = ( get 270 )
+field deleted_time msectime 3 = ( const 0 )
+field tick_status int 3 = ( const 0 )
+field exch_time timeoffset = ( timeoffset ( getone 379 18 5 ) )
+field seqnum int = ( get 1021 )
+include bits/_omdseq 
+
+
+type CLS = ( exists 288 )
+
+field closing_price double 1 = ( temp wClosingPrice )
+field closing_date int 1 = ( date ( get 288 ) )
+include bits/_omdseq

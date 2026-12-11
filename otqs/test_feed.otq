@@ -1,0 +1,25 @@
+
+[TEST_FEED__IBM]
+COMMENT = 
+CPU_NUMBER = 1
+PROCESS_DBS_CONCURENTLY = 0
+QUERY =  PASSTHROUGH
+QUERY_ALIAS = TEST_FEED__IBM
+QUERY_BATCH_SIZE = 0
+QUERY_ENTRY_FLAG =  1
+SECURITY = TEST_FEED::IBM 0
+SHOW_TEMPLATE = 
+TICK_TYPE = EXMP
+TYPE = CHAIN
+
+[_meta]
+app_version = OneTick Display Release: 1.6.0 Build timestamp : May-12-2011  19:02:43
+ApplyTimesDaily = 0
+end = 20150305230000000
+end_expression = GET_TIME_USEC()/1000+20000
+file_version = 1.0
+RunningQuery = 1
+start = 20100305000000000
+start_expression = NOW()
+SYMBOL_DATE = 
+TZ = GMT

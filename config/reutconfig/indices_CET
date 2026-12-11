@@ -1,0 +1,29 @@
+#indices _CET
+date 0 99999999
+
+temp t_exch_time      long 	  = ( const nul )
+
+ type TRD = ( nonzero 6 )
+ 
+ field price double 					1 = ( frac 6 )
+ include bits/_num_trades
+ field exch_time msectime = ( if ( exists  379  )  ( offset_time_tz  t_exch_time ::CET-1CEST::CET ( get 379  ) )  (  wombat_time ( getone 18 5 )   )  )
+ include bits/_omdseq
+
+
+ type IND = ( nonzero 996 997 998 )
+
+#indicative price, volume, and value for indices
+
+ field INDC_PRICE double  1 = ( get 996 )
+ field INDC_VOLUME double 1 = ( get 997 )
+ field INDC_VALUE double  1   = ( get 998 )
+ include bits/_omdseq
+
+
+#*************************************************************************** TESTING
+#type[i] ERROR = ( printif ( const 1 ) "UNHANDLED TICK TYPE: \n" ( symbol ) "\n exchange=" ( temp ex ) "\n" ( msgtext ) )
+#********************************************
+#type ERR = ( const 1 )
+#field MESSAGE			string[256] 0 = ( msgtext )
+

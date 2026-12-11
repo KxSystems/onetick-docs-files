@@ -1,0 +1,5 @@
+#*********************************** Index Values *******8*********************************************
+type IDX = ( and ( value_eq ReceivedMessageType const 1 ) ( exists TradePrice ) )
+
+field  EXCH_TIME                    nsectime      = ( get MarketTimeL1 )
+field  PRICE                        double      1 = ( get TradePrice )

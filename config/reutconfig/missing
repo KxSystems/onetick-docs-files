@@ -1,0 +1,4 @@
+date 0 99999999
+
+type IGNORE = ( const 0 )
+ 

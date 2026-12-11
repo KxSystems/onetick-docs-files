@@ -1,0 +1,32 @@
+excel_fake_cep.otq converted to TXT
+
+[passthrough]
+COMMENT = 
+CPU_NUMBER = 1
+NODE_2 = PASSTHROUGH
+NODE_2_NESTED_INPUT =  IN
+NODE_2_NESTED_OUTPUT =  OUT
+NODE_2_TICK_TYPE = EXMP
+NODE_2_X = 300
+NODE_2_Y = 170
+QUERY_BATCH_SIZE = 0
+ROOT = FIRST_TICK(BUCKET_INTERVAL=1)
+ROOT_SOURCE =  NODE_2
+ROOT_X = 302
+ROOT_Y = 482
+SECURITY = TEST_FEED::IBM 0
+SHOW_TEMPLATE = 
+TYPE = GRAPH
+
+[_meta]
+app_version = OneTick Display Build tag:  1.7.0 Build timestamp : 20120228160338
+ApplyTimesDaily = 0
+COMMENT = CEP queries using test_feed adapter
+end = 20210305230000000
+end_expression = GET_TIME_USEC()/1000+40000
+file_version = 1.0
+RunningQuery = 1
+start = 20100305-00000002
+start_expression = GET_TIME_USEC()/1000+10000
+SYMBOL_DATE = 
+TZ = GMT-5

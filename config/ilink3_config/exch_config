@@ -1,0 +1,7 @@
+version 1
+
+date 0 99999999
+field_dictionary ilink3_fids.dat
+
+exch_def ( const generic )
+

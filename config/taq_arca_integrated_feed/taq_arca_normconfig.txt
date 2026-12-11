@@ -1,0 +1,15 @@
+date 0 99999999
+
+include _taq_arca_tmp
+
+include _taq_arca_qte
+
+include _taq_arca_imb
+
+include _taq_arca_exec
+
+include _taq_arca_trd
+
+include _taq_arca_prl
+
+include _taq_arca_session

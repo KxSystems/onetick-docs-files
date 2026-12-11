@@ -1,0 +1,681 @@
+---
+
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: "{{ .Values.fullname }}-cm"
+  namespace: {{ .Values.namespace }}  
+  labels:
+    helm.sh/chart: cluster-memory-loader-0.1.0
+    app.kubernetes.io/name: cluster-memory-loader
+    app.kubernetes.io/instance: {{ .Values.fullname }}
+    app.kubernetes.io/managed-by: Helm      
+  annotations:
+     
+data:
+  start_mem_loader.bash: |
+    #!/bin/bash
+    POD_HOSTANME=`hostname`
+    MEM_LOADER_ID=${POD_HOSTANME##*-}
+    export OMD_FILE_WITH_MEMDB_DISK_NUMBER=/var/run/onetick.com/metadata-cm/disk_number_$MEM_LOADER_ID.txt
+    local_license_getter.exe && native_memory_loader.exe -dbname TEST -run_as_part_of_cml -recovery_state_file_dir $OMD_KUBE_VOLUME_SHARED_DISK/rec_dir
+    sleep 1h
+
+    
+---
+
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  labels:
+    app.kubernetes.io/instance: {{ .Values.fullname }}
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: cluster-memory-loader
+    helm.sh/chart: cluster-memory-loader-0.1.0
+  name: {{ .Values.fullname }}-shared
+spec:
+  accessModes:
+  - ReadWriteMany
+  capacity:
+    storage: '{{ .Values.sharedDiskCapacity }}'
+  nfs:
+    path: '{{ .Values.sharedDiskRootPath }}'
+    readOnly: false
+    server: '{{ .Values.sharedDiskAddress }}'
+  persistentVolumeReclaimPolicy: Delete
+---
+
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  labels:
+    app.kubernetes.io/instance: {{ .Values.fullname }}
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: cluster-memory-loader
+    helm.sh/chart: cluster-memory-loader-0.1.0
+  name: {{ .Values.fullname }}-shared
+spec:
+  accessModes:
+  - ReadWriteMany
+  resources:
+    requests:
+      storage: '{{ .Values.sharedDiskCapacity }}'
+  storageClassName: ""
+  volumeName: {{ .Values.fullname }}-shared
+---
+
+kind: RoleBinding
+apiVersion: rbac.authorization.k8s.io/v1
+metadata:
+  name: {{ .Values.fullname }}
+  namespace: {{ .Values.namespace }}  
+  labels:
+    helm.sh/chart: cluster-memory-loader-0.1.0
+    app.kubernetes.io/name: cluster-memory-loader
+    app.kubernetes.io/instance: {{ .Values.fullname }}
+    app.kubernetes.io/managed-by: Helm
+  annotations:
+     
+subjects:
+- kind: ServiceAccount
+  name: {{ .Values.fullname }}
+  namespace: {{ .Values.namespace }}  
+roleRef:
+  kind: Role
+  name: {{ .Values.fullname }}
+  apiGroup: rbac.authorization.k8s.io
+
+---
+
+
+
+
+
+
+kind: Role
+apiVersion: rbac.authorization.k8s.io/v1
+metadata:
+  name: {{ .Values.fullname }}
+  namespace: {{ .Values.namespace }}  
+  labels:
+    helm.sh/chart: cluster-memory-loader-0.1.0
+    app.kubernetes.io/name: cluster-memory-loader
+    app.kubernetes.io/instance: {{ .Values.fullname }}
+    app.kubernetes.io/managed-by: Helm
+  annotations:
+     
+rules:
+- apiGroups: [""]
+  resources: ["namespaces"]
+  resourceNames: [{{ .Values.namespace }}  ] 
+  verbs: ["get"]
+- apiGroups: [""]
+  resources: ["resourcequotas","pods","services","persistentvolumeclaims"]
+  verbs: ["get","watch","list"]
+- apiGroups: [""]
+  resources: ["configmaps"]
+  verbs: ["get","watch","list","patch"]
+- apiGroups: ["apps"]
+  resources: ["statefulsets"]
+  verbs: ["get","watch","list","patch"]
+---
+
+
+
+
+
+
+
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ .Values.fullname }}
+  namespace: {{ .Values.namespace }}  
+  labels:
+    helm.sh/chart: cluster-memory-loader-0.1.0
+    app.kubernetes.io/name: cluster-memory-loader
+    app.kubernetes.io/instance: {{ .Values.fullname }}
+    app.kubernetes.io/managed-by: Helm
+  annotations:
+    
+
+---
+
+
+
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Values.fullname }}
+  namespace: {{ .Values.namespace }}  
+  labels:
+    helm.sh/chart: cluster-memory-loader-0.1.0
+    app.kubernetes.io/name: cluster-memory-loader
+    app.kubernetes.io/instance: {{ .Values.fullname }}
+    app.kubernetes.io/managed-by: Helm
+  annotations:
+     
+spec:
+  type: NodePort
+  externalTrafficPolicy: Local
+  ports:
+    - port: 40001
+      targetPort: tick-server
+      protocol: TCP
+      nodePort: {{ .Values.nodePort }}
+      name: tick-server
+  selector:
+    app.kubernetes.io/name: cluster-memory-loader
+    app.kubernetes.io/instance: {{ .Values.fullname }}
+    
+--- #we need deep copy to avoid from infinite recursion
+
+
+
+
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ .Values.fullname }}-primary
+  namespace: {{ .Values.namespace }}     
+  labels:
+    helm.sh/chart: cluster-memory-loader-0.1.0
+    app.kubernetes.io/name: cluster-memory-loader
+    app.kubernetes.io/instance: {{ .Values.fullname }}
+    app.kubernetes.io/managed-by: Helm      
+  annotations:
+    
+    onetick.com/onetick-client-action: autoscale 
+spec:
+  serviceName: {{ .Values.fullname }}
+  #replicas: 0 # should not specified because after upgrade all pods will be deleted
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: cluster-memory-loader
+      app.kubernetes.io/instance: {{ .Values.fullname }}
+      
+      onetick.com/ft-name: primary
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: cluster-memory-loader
+        app.kubernetes.io/instance: {{ .Values.fullname }}
+        
+        onetick.com/ft-name: primary
+    spec:
+      serviceAccountName: {{ .Values.fullname }}
+       
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: '{{ if .Values.primaryZone}}topology.kubernetes.io/zone{{else}}kubernetes.io/os{{end}}'
+                operator: In
+                values:
+                - {{ if .Values.primaryZone }}{{.Values.primaryZone}}{{else}}linux{{end}}
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchExpressions:
+              - key: app.kubernetes.io/name
+                operator: In
+                values:
+                - 'cluster-memory-loader'
+              - key: app.kubernetes.io/instance
+                operator: In
+                values:
+                - '{{ .Values.fullname }}'
+            topologyKey: kubernetes.io/hostname
+      #serviceAccountName: {{ .Values.fullname }}
+
+      containers: 
+        
+        
+         #TODO change and use as general template for all containers of all helm packages
+        - name: memory-loader
+          
+          image: "{{ .Values.registry }}/{{ .Values.repository }}:{{ .Values.release }}"
+          env:
+            - name: USE_GRANT_LICENSE_MODE
+              value: "1" 
+            - name: OMD_KUBE_VOLUME_SHARED_DISK 
+              value: "/home/omd/shared_disk"
+            - name: ONE_TICK_CONFIG
+              value: $(OMD_KUBE_VOLUME_SHARED_DISK)/{{ .Values.sharedDiskConfigDir }}/one_tick_config.txt
+            - name: OMD_KUBE_LICENSE_SERVER
+              value: '{{ .Values.licenseServers }}'
+            
+            - name: OMD_KUBE_PERSISTENT_VOLUME_A
+              value: /var/run/onetick.com/persistent_volume_a
+            - name: OMD_KUBE_PERSISTENT_VOLUME_B
+              value: /var/run/onetick.com/persistent_volume_b
+          envFrom:
+          command:
+            - /bin/bash
+          args:
+            - -c
+            - cp /var/run/onetick.com/metadata-cm/start_mem_loader.bash /home/omd/start_mem_loader.bash
+              && chmod +x /home/omd/start_mem_loader.bash && /home/omd/start_mem_loader.bash
+          volumeMounts:
+            - mountPath: /home/omd/shared_disk
+              name: shared-disk
+            
+            - mountPath: /var/run/onetick.com/metadata-cm #TODO change dir path
+              name: omd-metadata-cm
+            
+            - mountPath: /var/run/onetick.com/persistent_volume_a 
+              name: a-pvc
+            
+            - mountPath: /var/run/onetick.com/persistent_volume_b 
+              name: b-pvc
+            
+            
+            
+            {{- with .Values.hostMountPath }}
+            - mountPath: {{.}}
+              name: omd-host-path
+            {{- end }}
+            
+          #TODO add           
+          # lifecycle:
+          #   preStop:
+          #     exec:
+          #       command: ["/bin/sh","-c","tickdb_query.exe -otq_file deregister_pod.otq"]
+        
+          ports:
+          #startupProbe: TODO
+          # livenessProbe:
+          #   httpGet:
+          #     path: /
+          #     port: http
+          # readinessProbe:
+          #   httpGet:
+          #     path: /
+          #     port: http #we need deep copy to avoid from infinite recursion
+        
+        
+         #TODO change and use as general template for all containers of all helm packages
+        - name: tick-server
+          
+          image: "{{ .Values.registry }}/{{ .Values.repository }}:{{ .Values.release }}"
+          env:
+            - name: USE_GRANT_LICENSE_MODE
+              value: "1" 
+            - name: OMD_KUBE_VOLUME_SHARED_DISK 
+              value: "/home/omd/shared_disk"
+            - name: ONE_TICK_CONFIG
+              value: $(OMD_KUBE_VOLUME_SHARED_DISK)/{{ .Values.sharedDiskConfigDir }}/one_tick_config.txt
+            - name: OMD_KUBE_LICENSE_SERVER
+              value: '{{ .Values.licenseServers }}'
+            
+            - name: OMD_KUBE_PERSISTENT_VOLUME_A
+              value: /var/run/onetick.com/persistent_volume_a
+            - name: OMD_KUBE_PERSISTENT_VOLUME_B
+              value: /var/run/onetick.com/persistent_volume_b
+          envFrom:
+          command:
+            - /bin/sh
+          args:
+            - -c
+            - local_license_getter.exe -features COLL,LOAD && tick_server.exe -port 40001 -context
+              SERVER
+          volumeMounts:
+            - mountPath: /home/omd/shared_disk
+              name: shared-disk
+            
+            - mountPath: /var/run/onetick.com/metadata-cm #TODO change dir path
+              name: omd-metadata-cm
+            
+            - mountPath: /var/run/onetick.com/persistent_volume_a 
+              name: a-pvc
+            
+            - mountPath: /var/run/onetick.com/persistent_volume_b 
+              name: b-pvc
+            
+            
+            
+            {{- with .Values.hostMountPath }}
+            - mountPath: {{.}}
+              name: omd-host-path
+            {{- end }}
+            
+          #TODO add           
+          # lifecycle:
+          #   preStop:
+          #     exec:
+          #       command: ["/bin/sh","-c","tickdb_query.exe -otq_file deregister_pod.otq"]
+        
+          ports:
+            - name: tick-server
+              containerPort: 40001
+              protocol: TCP
+          #startupProbe: TODO
+          # livenessProbe:
+          #   httpGet:
+          #     path: /
+          #     port: http
+          # readinessProbe:
+          #   httpGet:
+          #     path: /
+          #     port: http #we need deep copy to avoid from infinite recursion
+
+      volumes:
+        - name: omd-metadata-cm
+          configMap:
+            name: "{{ .Values.fullname }}-cm"
+        - name: shared-disk
+          persistentVolumeClaim:
+            claimName: '{{ .Values.fullname }}-shared'
+      
+        {{- with .Values.hostPath }}
+        - name: omd-host-path
+          hostPath:
+            path: {{.}}
+            type: DirectoryOrCreate
+        {{- end }}
+      
+  volumeClaimTemplates:
+  - metadata:
+      annotations:
+        onetick.com/onetick-client-action: autoscale
+        onetick.com/volume-type: resizable
+      labels:
+        app.kubernetes.io/instance: {{ .Values.fullname }}
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: cluster-memory-loader
+        helm.sh/chart: cluster-memory-loader-0.1.0
+      name: a-pvc
+    spec:
+      accessModes:
+      - ReadWriteOnce
+      resources:
+        requests:
+          storage: {{ .Values.persistentStorageSize }}
+      storageClassName: {{ .Values.fullname }}
+  - metadata:
+      annotations:
+        onetick.com/onetick-client-action: autoscale
+        onetick.com/volume-type: resizable
+      labels:
+        app.kubernetes.io/instance: {{ .Values.fullname }}
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: cluster-memory-loader
+        helm.sh/chart: cluster-memory-loader-0.1.0
+      name: b-pvc
+    spec:
+      accessModes:
+      - ReadWriteOnce
+      resources:
+        requests:
+          storage: {{ .Values.persistentStorageSize }}
+      storageClassName: {{ .Values.fullname }}
+
+--- #we need deep copy to avoid from infinite recursion
+
+
+
+
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ .Values.fullname }}-backup
+  namespace: {{ .Values.namespace }}     
+  labels:
+    helm.sh/chart: cluster-memory-loader-0.1.0
+    app.kubernetes.io/name: cluster-memory-loader
+    app.kubernetes.io/instance: {{ .Values.fullname }}
+    app.kubernetes.io/managed-by: Helm      
+  annotations:
+    
+    onetick.com/onetick-client-action: {{if .Values.backupZone }} autoscale{{ else }} skip  {{ end}} 
+spec:
+  serviceName: {{ .Values.fullname }}
+  #replicas: 0 # should not specified because after upgrade all pods will be deleted
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: cluster-memory-loader
+      app.kubernetes.io/instance: {{ .Values.fullname }}
+      
+      onetick.com/ft-name: backup
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: cluster-memory-loader
+        app.kubernetes.io/instance: {{ .Values.fullname }}
+        
+        onetick.com/ft-name: backup
+    spec:
+      serviceAccountName: {{ .Values.fullname }}
+       
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: '{{ if .Values.backupZone}}topology.kubernetes.io/zone{{else}}kubernetes.io/os{{end}}'
+                operator: In
+                values:
+                - {{ if .Values.backupZone }}{{.Values.backupZone}}{{else}}linux{{end}}
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchExpressions:
+              - key: app.kubernetes.io/name
+                operator: In
+                values:
+                - 'cluster-memory-loader'
+              - key: app.kubernetes.io/instance
+                operator: In
+                values:
+                - '{{ .Values.fullname }}'
+            topologyKey: kubernetes.io/hostname
+      #serviceAccountName: {{ .Values.fullname }}
+
+      containers: 
+        
+        
+         #TODO change and use as general template for all containers of all helm packages
+        - name: memory-loader
+          
+          image: "{{ .Values.registry }}/{{ .Values.repository }}:{{ .Values.release }}"
+          env:
+            - name: USE_GRANT_LICENSE_MODE
+              value: "1" 
+            - name: OMD_KUBE_VOLUME_SHARED_DISK 
+              value: "/home/omd/shared_disk"
+            - name: ONE_TICK_CONFIG
+              value: $(OMD_KUBE_VOLUME_SHARED_DISK)/{{ .Values.sharedDiskConfigDir }}/one_tick_config.txt
+            - name: OMD_KUBE_LICENSE_SERVER
+              value: '{{ .Values.licenseServers }}'
+            
+            - name: OMD_KUBE_PERSISTENT_VOLUME_A
+              value: /var/run/onetick.com/persistent_volume_a
+            - name: OMD_KUBE_PERSISTENT_VOLUME_B
+              value: /var/run/onetick.com/persistent_volume_b
+          envFrom:
+          command:
+            - /bin/bash
+          args:
+            - -c
+            - cp /var/run/onetick.com/metadata-cm/start_mem_loader.bash /home/omd/start_mem_loader.bash
+              && chmod +x /home/omd/start_mem_loader.bash && /home/omd/start_mem_loader.bash
+          volumeMounts:
+            - mountPath: /home/omd/shared_disk
+              name: shared-disk
+            
+            - mountPath: /var/run/onetick.com/metadata-cm #TODO change dir path
+              name: omd-metadata-cm
+            
+            - mountPath: /var/run/onetick.com/persistent_volume_a 
+              name: a-pvc
+            
+            - mountPath: /var/run/onetick.com/persistent_volume_b 
+              name: b-pvc
+            
+            
+            
+            {{- with .Values.hostMountPath }}
+            - mountPath: {{.}}
+              name: omd-host-path
+            {{- end }}
+            
+          #TODO add           
+          # lifecycle:
+          #   preStop:
+          #     exec:
+          #       command: ["/bin/sh","-c","tickdb_query.exe -otq_file deregister_pod.otq"]
+        
+          ports:
+          #startupProbe: TODO
+          # livenessProbe:
+          #   httpGet:
+          #     path: /
+          #     port: http
+          # readinessProbe:
+          #   httpGet:
+          #     path: /
+          #     port: http #we need deep copy to avoid from infinite recursion
+        
+        
+         #TODO change and use as general template for all containers of all helm packages
+        - name: tick-server
+          
+          image: "{{ .Values.registry }}/{{ .Values.repository }}:{{ .Values.release }}"
+          env:
+            - name: USE_GRANT_LICENSE_MODE
+              value: "1" 
+            - name: OMD_KUBE_VOLUME_SHARED_DISK 
+              value: "/home/omd/shared_disk"
+            - name: ONE_TICK_CONFIG
+              value: $(OMD_KUBE_VOLUME_SHARED_DISK)/{{ .Values.sharedDiskConfigDir }}/one_tick_config.txt
+            - name: OMD_KUBE_LICENSE_SERVER
+              value: '{{ .Values.licenseServers }}'
+            
+            - name: OMD_KUBE_PERSISTENT_VOLUME_A
+              value: /var/run/onetick.com/persistent_volume_a
+            - name: OMD_KUBE_PERSISTENT_VOLUME_B
+              value: /var/run/onetick.com/persistent_volume_b
+          envFrom:
+          command:
+            - /bin/sh
+          args:
+            - -c
+            - local_license_getter.exe -features COLL,LOAD && tick_server.exe -port 40001 -context
+              SERVER
+          volumeMounts:
+            - mountPath: /home/omd/shared_disk
+              name: shared-disk
+            
+            - mountPath: /var/run/onetick.com/metadata-cm #TODO change dir path
+              name: omd-metadata-cm
+            
+            - mountPath: /var/run/onetick.com/persistent_volume_a 
+              name: a-pvc
+            
+            - mountPath: /var/run/onetick.com/persistent_volume_b 
+              name: b-pvc
+            
+            
+            
+            {{- with .Values.hostMountPath }}
+            - mountPath: {{.}}
+              name: omd-host-path
+            {{- end }}
+            
+          #TODO add           
+          # lifecycle:
+          #   preStop:
+          #     exec:
+          #       command: ["/bin/sh","-c","tickdb_query.exe -otq_file deregister_pod.otq"]
+        
+          ports:
+            - name: tick-server
+              containerPort: 40001
+              protocol: TCP
+          #startupProbe: TODO
+          # livenessProbe:
+          #   httpGet:
+          #     path: /
+          #     port: http
+          # readinessProbe:
+          #   httpGet:
+          #     path: /
+          #     port: http #we need deep copy to avoid from infinite recursion
+
+      volumes:
+        - name: omd-metadata-cm
+          configMap:
+            name: "{{ .Values.fullname }}-cm"
+        - name: shared-disk
+          persistentVolumeClaim:
+            claimName: '{{ .Values.fullname }}-shared'
+      
+        {{- with .Values.hostPath }}
+        - name: omd-host-path
+          hostPath:
+            path: {{.}}
+            type: DirectoryOrCreate
+        {{- end }}
+      
+  volumeClaimTemplates:
+  - metadata:
+      annotations:
+        onetick.com/onetick-client-action: {{if .Values.backupZone }} autoscale{{ else }} skip  {{ end}}
+        onetick.com/volume-type: resizable
+      labels:
+        app.kubernetes.io/instance: {{ .Values.fullname }}
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: cluster-memory-loader
+        helm.sh/chart: cluster-memory-loader-0.1.0
+      name: a-pvc
+    spec:
+      accessModes:
+      - ReadWriteOnce
+      resources:
+        requests:
+          storage: {{ .Values.persistentStorageSize }}
+      storageClassName: {{ .Values.fullname }}
+  - metadata:
+      annotations:
+        onetick.com/onetick-client-action: {{if .Values.backupZone }} autoscale{{ else }} skip  {{ end}}
+        onetick.com/volume-type: resizable
+      labels:
+        app.kubernetes.io/instance: {{ .Values.fullname }}
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: cluster-memory-loader
+        helm.sh/chart: cluster-memory-loader-0.1.0
+      name: b-pvc
+    spec:
+      accessModes:
+      - ReadWriteOnce
+      resources:
+        requests:
+          storage: {{ .Values.persistentStorageSize }}
+      storageClassName: {{ .Values.fullname }}
+
+--- #we need deep copy to avoid from infinite recursion
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  namespace: {{ .Values.namespace }}
+  name: {{ .Values.fullname }}
+  labels:
+    helm.sh/chart: cluster-memory-loader-0.1.0
+    app.kubernetes.io/name: cluster-memory-loader
+    app.kubernetes.io/instance: {{ .Values.fullname }}
+    app.kubernetes.io/managed-by: Helm      
+  annotations:
+    
+    onetick.com/volume-type: resizable 
+provisioner: {{ .Values.persistentStorageType }}
+volumeBindingMode: WaitForFirstConsumer #TODO make as param with default values
+allowVolumeExpansion: true #TODO make as param with default values 
+reclaimPolicy: Delete
+
+#we do not need to have topology params for SC because kubernetes will use pod scheduling constraints for volume too
+#https://docs.vmware.com/en/VMware-vSphere-Container-Storage-Plug-in/3.0/vmware-vsphere-csp-getting-started/GUID-EF6898A5-BB97-4C00-9241-B79D1F8E7132.html
+---
+---

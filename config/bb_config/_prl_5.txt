@@ -1,0 +1,57 @@
+date 0 99999999
+
+# BOOK dif for 5 level. RBL
+
+#***************************** Common PRL data for RBL
+include _rbl_common
+#****************************
+
+custom type PRL = ( and ( exists MarketDepth.ByLevel.Ask.Price.Message MarketDepth.ByLevel.Bid.Price.Message ) ( eq ( temp tmp_BOOK_TYPE ) "MBL-RBL" ) )
+
+feature book_diff
+
+set levels 5
+set per_level_fields 'PRICE' double 'SIZE' int 'NUM_PARTICIPANTS' int
+
+set pregenerate = ( temp tmp_PRE_GENERATE )
+set generate = ( temp tmp_GENERATE )
+
+set bid NUM_PARTICIPANTS 1  = ( if ( value_eq MarketDepth.ByLevel.Bid.Position 1 ) ( get MarketDepth.ByLevel.Bid.NumberOfOrders ) nul )
+set bid SIZE             1  = ( if ( value_eq MarketDepth.ByLevel.Bid.Position 1 ) ( get MarketDepth.ByLevel.Bid.Size ) nul )
+set bid PRICE            1  = ( if ( value_eq MarketDepth.ByLevel.Bid.Position 1 ) ( get MarketDepth.ByLevel.Bid.Price ) nul )
+set ask PRICE            1  = ( if ( value_eq MarketDepth.ByLevel.Ask.Position 1 ) ( get MarketDepth.ByLevel.Ask.Price ) nul )
+set ask SIZE             1  = ( if ( value_eq MarketDepth.ByLevel.Ask.Position 1 ) ( get MarketDepth.ByLevel.Ask.Size ) nul )
+set ask NUM_PARTICIPANTS 1  = ( if ( value_eq MarketDepth.ByLevel.Ask.Position 1 ) ( get MarketDepth.ByLevel.Ask.NumberOfOrders ) nul )
+
+set bid NUM_PARTICIPANTS 2  = ( if ( value_eq MarketDepth.ByLevel.Bid.Position 2 ) ( get MarketDepth.ByLevel.Bid.NumberOfOrders ) nul )
+set bid SIZE             2  = ( if ( value_eq MarketDepth.ByLevel.Bid.Position 2 ) ( get MarketDepth.ByLevel.Bid.Size ) nul )
+set bid PRICE            2  = ( if ( value_eq MarketDepth.ByLevel.Bid.Position 2 ) ( get MarketDepth.ByLevel.Bid.Price ) nul )
+set ask PRICE            2  = ( if ( value_eq MarketDepth.ByLevel.Ask.Position 2 ) ( get MarketDepth.ByLevel.Ask.Price ) nul )
+set ask SIZE             2  = ( if ( value_eq MarketDepth.ByLevel.Ask.Position 2 ) ( get MarketDepth.ByLevel.Ask.Size ) nul )
+set ask NUM_PARTICIPANTS 2  = ( if ( value_eq MarketDepth.ByLevel.Ask.Position 2 ) ( get MarketDepth.ByLevel.Ask.NumberOfOrders ) nul )
+
+set bid NUM_PARTICIPANTS 3  = ( if ( value_eq MarketDepth.ByLevel.Bid.Position 3 ) ( get MarketDepth.ByLevel.Bid.NumberOfOrders ) nul )
+set bid SIZE             3  = ( if ( value_eq MarketDepth.ByLevel.Bid.Position 3 ) ( get MarketDepth.ByLevel.Bid.Size ) nul )
+set bid PRICE            3  = ( if ( value_eq MarketDepth.ByLevel.Bid.Position 3 ) ( get MarketDepth.ByLevel.Bid.Price ) nul )
+set ask PRICE            3  = ( if ( value_eq MarketDepth.ByLevel.Ask.Position 3 ) ( get MarketDepth.ByLevel.Ask.Price ) nul )
+set ask SIZE             3  = ( if ( value_eq MarketDepth.ByLevel.Ask.Position 3 ) ( get MarketDepth.ByLevel.Ask.Size ) nul )
+set ask NUM_PARTICIPANTS 3  = ( if ( value_eq MarketDepth.ByLevel.Ask.Position 3 ) ( get MarketDepth.ByLevel.Ask.NumberOfOrders ) nul )
+
+set bid NUM_PARTICIPANTS 4  = ( if ( value_eq MarketDepth.ByLevel.Bid.Position 4 ) ( get MarketDepth.ByLevel.Bid.NumberOfOrders ) nul )
+set bid SIZE             4  = ( if ( value_eq MarketDepth.ByLevel.Bid.Position 4 ) ( get MarketDepth.ByLevel.Bid.Size ) nul )
+set bid PRICE            4  = ( if ( value_eq MarketDepth.ByLevel.Bid.Position 4 ) ( get MarketDepth.ByLevel.Bid.Price ) nul )
+set ask PRICE            4  = ( if ( value_eq MarketDepth.ByLevel.Ask.Position 4 ) ( get MarketDepth.ByLevel.Ask.Price ) nul )
+set ask SIZE             4  = ( if ( value_eq MarketDepth.ByLevel.Ask.Position 4 ) ( get MarketDepth.ByLevel.Ask.Size ) nul )
+set ask NUM_PARTICIPANTS 4  = ( if ( value_eq MarketDepth.ByLevel.Ask.Position 4 ) ( get MarketDepth.ByLevel.Ask.NumberOfOrders ) nul )
+
+set bid NUM_PARTICIPANTS 5  = ( if ( value_eq MarketDepth.ByLevel.Bid.Position 5 ) ( get MarketDepth.ByLevel.Bid.NumberOfOrders ) nul )
+set bid SIZE             5  = ( if ( value_eq MarketDepth.ByLevel.Bid.Position 5 ) ( get MarketDepth.ByLevel.Bid.Size ) nul )
+set bid PRICE            5  = ( if ( value_eq MarketDepth.ByLevel.Bid.Position 5 ) ( get MarketDepth.ByLevel.Bid.Price ) nul )
+set ask PRICE            5  = ( if ( value_eq MarketDepth.ByLevel.Ask.Position 5 ) ( get MarketDepth.ByLevel.Ask.Price ) nul )
+set ask SIZE             5  = ( if ( value_eq MarketDepth.ByLevel.Ask.Position 5 ) ( get MarketDepth.ByLevel.Ask.Size ) nul )
+set ask NUM_PARTICIPANTS 5  = ( if ( value_eq MarketDepth.ByLevel.Ask.Position 5 ) ( get MarketDepth.ByLevel.Ask.NumberOfOrders ) nul )
+
+end
+
+# Includes field definitions.
+include _rbl_common_end

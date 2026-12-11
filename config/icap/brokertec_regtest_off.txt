@@ -1,0 +1,9 @@
+# This is the output_format_file for brokertec regtest 
+# Used in text_reporter.exe
+# print out 'A1' as integers because that's how they appear in the input file. Will not work if the file contains fractional prices
+
+label_name=full_query_p
+output_file=temp_report_brokertec.tmp
+separator=|
+TICK_TYPE=ALL_QUERIES
+A1=%d

@@ -1,0 +1,45 @@
+#https://www.tradinghours.com/markets/twse
+20240101	# Republic Day
+20240206	# Market Holiday
+20240207	# Market Holiday
+20240208	# Chinese New Year
+20240209	# Chinese New Year
+20240212	# Chinese New Year
+20240213	# Chinese New Year
+20240214	# Chinese New Year
+20240228	# Peace Day
+20240404	# Children's Day
+20240405	# Qingming Festival
+20240501	# Labour Day 
+20240610	# Dragon Boat Festival
+20240917	# Mid-Autumn Festival 
+20241010	# National Day 
+
+#https://www.tradinghours.com/markets/twse
+20250101	# Republic Day
+20250128	# Chinese New Year
+20250129	# Chinese New Year
+20250130	# Chinese New Year
+20250131	# Chinese New Year
+20250228	# Peace Day
+20250404	# Children's Day
+20250501	# Labor Day 
+20251006	# Mid-Autumn Festival 
+20251010	# National Day
+
+
+#https://www.tradinghours.com/markets/twse
+20260101	# Republic Day
+20260216	# Chinese New Year
+20260217	# Chinese New Year
+20260218	# Chinese New Year
+20260219	# Chinese New Year
+20260220	# Chinese New Year (observed)
+20260227	# Peace Day (observed)
+20260403	# Children's Day
+20260501	# Labor Day
+20260619	# Dragon Boat Festival
+20260925	# Mid-Autumn Festival
+20260928	# Teacher's Day
+20261009	# National Day (observed)
+20261225	# Constitution Day

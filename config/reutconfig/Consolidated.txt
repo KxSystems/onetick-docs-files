@@ -1,0 +1,257 @@
+#
+# Consolidated exchanges 
+#    559        "NAQ"   Nasdaq Stock Exchange Consolidated Capital Market
+#    560        "NMQ"   NASDAQ Stock Market Exchange Consolidated Large Cap
+#    646        "NSQ"   Consolidated Issue Listed on Nasdaq Global Select
+
+date 0 20161024
+
+#___________ QUOTE ______________________________        
+temp wAskPrice        double      = ( get 25 )  # F64                
+temp wAskSize         int         = ( get 31 )  # F64   
+temp wBidPrice        double      = ( get 22 )  # F64
+temp wBidSize         int         = ( get 30 )  # F64
+temp wShortSale string = ( get 1044 )
+#----------------CLS---------------------
+temp wClosingPrice     double      = ( get 70 )
+
+
+type QTE = ( nonzero 25 31 22 30 )
+
+field BID_PRICE       double     2 = ( temp wBidPrice  )
+field ASK_PRICE       double     1 = ( temp wAskPrice  )
+field BID_SIZE        int        4 = ( temp wBidSize   )
+field ASK_SIZE        int        3 = ( temp wAskSize   )
+field BID_MMID        string[4]  4 =  ( get 293 )
+field ASK_MMID        string[4]  3 =  ( get 296 ) 
+field price_code int 5  = ( get 118 )
+field short_sale string[1] = ( temp wShortSale )
+field exch_time  msectime = ( if ( exists 3855  )  ( wombat_time ( token ( get 3855 ) 0 . ) )  ( wombat_time ( getone 1025 1067 379 5 ) ) )
+include bits/_omdseq
+
+
+type[i] TRD = ( nonzero 6 376 372 )
+
+
+field price double 1 = ( getone 6 376 372 )
+field size int = ( getone 178 377 373 )
+field uptick int 1 = ( get 14 )
+field cts_qual int 1 = ( get 40 )
+field trade_exch int 2 = ( getone 44 1018 )
+field price_code_2 int 2 = ( get 131 )
+field seqnum int 0 = ( get 1021 )
+field irg_price_type int 2 = ( getone 378 374 )
+field sub_market_id string[1] 2 = ( get 1042 )
+field corr_seqnum int 2 = ( get 1023 )
+field act_flag string[1] 2 = ( get 975 )
+field deleted_time msectime 2 = ( const 0 )
+field tick_status int 2 = ( const 0 )
+field exch_time msectime = ( if ( exists 3853 3854 3856  )  ( wombat_time ( token ( getone 3853 3854 3856 ) 0 . ) )  ( wombat_time ( getone 1067 379 375 ) ) )
+include bits/_acc_volume
+insert = ( exists 376 )
+cancel = ( value_eq 374 40 20 139 382 246 249 1005 1006 2369 919 149 799 11879 1119 7979 )
+matchmethod findseqnum seqnum corr_seqnum
+
+include bits/_omdseq
+
+type CLS = ( exists 288 70 )
+
+field closing_date int = ( date ( get 288 ) )
+field closing_price double = ( temp wClosingPrice )
+include bits/_omdseq
+
+
+date 20161024 99999999
+# DN087964
+
+#___________ QUOTE ______________________________        
+temp wAskPrice        double      = ( get 25 )  # F64                
+temp wAskSize         int         = ( get 31 )  # F64   
+temp wBidPrice        double      = ( get 22 )  # F64
+temp wBidSize         int         = ( get 30 )  # F64
+temp wShortSale string = ( get 1044 )
+#----------------CLS---------------------
+temp wClosingPrice     double   = 	( if ( not ( is_image ) ) ( get 3372 ) nul )
+temp wClosingDate		int		=	( if ( or ( is_image ) ( value_eq 8927 13 ) ) nul ( if  ( regex_matches \d{4}\-\d{2}\-\d{2} ( get 6762 ) ) ( date ( get 6762 ) "%Y-%m-%d" ) ( date ( get 6762 ) ) ) )
+temp wRecordType		int  	=	( get 259 )
+after aClosingPrice		double 	= 	( temp wClosingPrice )
+after aClosingDate		int		=	( temp wClosingDate )
+
+type[i] LULD = ( nonzero 75 76 )
+ 
+field upp_trd_limit  double 1 = ( get 75 )
+field low_trd_limit  double 1 = ( get 76 )
+field exch_time_ms  msectime = ( wombat_time ( token ( get 9060 ) 0 . ) )
+include bits/_omdseq
+
+type QTE = ( nonzero 25 31 22 30 )
+
+field BID_PRICE       double     2 = ( temp wBidPrice  )
+field ASK_PRICE       double     1 = ( temp wAskPrice  )
+field BID_SIZE        int        4 = ( temp wBidSize   )
+field ASK_SIZE        int        3 = ( temp wAskSize   )
+field BID_EXCH		  int		 4 =  ( get 3298 )
+field ASK_EXCH		  int		 3 =  ( get 3297 )
+field BID_MMID        string[4]  4 =  ( get 293 )
+field ASK_MMID        string[4]  3 =  ( get 296 ) 
+field price_code int 5  = ( get 118 )
+field short_sale string[1] = ( temp wShortSale )
+field exch_time  msectime = ( if ( exists 3855  )  ( wombat_time ( token ( get 3855 ) 0 . ) )  ( wombat_time ( getone 1025 1067 379 5 ) ) )
+include bits/_omdseq
+
+
+type CLS = ( and ( eq ( temp wRecordType ) 97 ) ( nonzero 6762 3372 ) ( not ( cmp eq ( temp wClosingPrice ) ( temp aClosingPrice ) ) ) ( not ( cmp eq ( temp wClosingDate ) ( temp aClosingDate ) ) ) )
+
+field closing_date int = ( if  ( regex_matches \d{4}\-\d{2}\-\d{2} ( get 6762 ) ) ( date ( get 6762 ) "%Y-%m-%d" ) ( date ( get 6762 ) ) )
+field closing_price double = ( get 3372 )
+field trade_exch int 2 = ( getone 44 1018 )
+field sub_market_id string[1] 2 = ( getone 1042 1043 )
+#include bits/_omdseq
+
+type[i] CLS = ( and ( nonzero 6762 3372 ) ( nonzero 44 ) ( nonzero 178 ) )
+
+field closing_date int = ( if  ( regex_matches \d{4}\-\d{2}\-\d{2} ( get 6762 ) ) ( date ( get 6762 ) "%Y-%m-%d" ) ( date ( get 6762 ) ) )
+field closing_price double = ( get 3372 )
+field trade_exch int 2 = ( getone 44 1018 )
+field sub_market_id string[1] 2 = ( getone 1042 1043 )
+#include bits/_omdseq
+
+
+type TRD = ( and ( nonzero 6587 ) ( not ( exists 376 ) ) ( exists 374 378 ) )
+
+field price double 1 = ( getone 372 6583  )
+field size int = ( getone 373 6584 )
+field uptick int 1 = ( get 14 )
+field cts_qual int 1 = ( get 40 )
+field trade_exch int 2 = ( getone 44 1018 )
+field price_code_2 int 2 = ( get 131 )
+field seqnum int 0 = ( get 1021 )
+field irg_price_type int 2 = ( getone 374 378 )
+field sub_market_id string[1] 2 = ( getone 1042 1043 )
+field trade_id string[24] = ( getone 3900 5520 )
+#field act_flag string[1] 2 = ( get 975 )
+field SALE_COND string[4] 3 = ( getone 4756 4757 )
+
+
+field deleted_time msectime 2 = ( const 0 )
+field tick_status int 2 = ( const 0 )
+field exch_time msectime = ( if ( exists 3853 3854 3856  )  ( wombat_time ( token ( getone 3853 3854 3856 ) 0 . ) )  ( wombat_time ( getone 1067 379 375 ) ) )
+field corr_sub_market_id string[1] 2 = ( get 8410 )
+field corr_trade_id string[24] = ( get 6587 )
+field corr_trade_exch int 2 = ( get 8992 )
+
+include bits/_acc_volume
+include bits/_omdseq
+
+
+#cancel = ( value_eq 374 40 20 139 326 382 246 249 1005 1006 2369 919 149 779 799 11879 1119 7979 537 512 21511 8129 22037 588 21663 )
+cancel = ( exists 6587 )
+matchmethod multi_field_compare trade_id corr_trade_id trade_exch corr_trade_exch sub_market_id corr_sub_market_id
+
+type[i] TRD = ( and ( nonzero 6 372 ) ( not ( exists 6587 ) ) ( nonzero 178 373 ) )
+
+field price double 1 = ( getone 6 372 )
+field size int = ( getone 178 373 )
+field uptick int 1 = ( get 14 )
+field cts_qual int 1 = ( get 40 )
+field trade_exch int 2 = ( getone 44 1018 )
+field price_code_2 int 2 = ( get 131 )
+field seqnum int 0 = ( get 1021 )
+field irg_price_type int 2 = ( getone 378 374 )
+field sub_market_id string[1] 2 = ( getone 1042 1043 )
+field trade_id string[24] = ( getone 3900 5520 )
+#field act_flag string[1] 2 = ( get 975 )
+field SALE_COND string[4] 3 = ( getone 4756 4757 )
+
+
+ 
+field deleted_time msectime 2 = ( const 0 )
+field tick_status int 2 = ( const 0 )
+field exch_time msectime = ( if ( exists 3853 3854 3856  )  ( wombat_time ( token ( getone 3853 3854 3856 ) 0 . ) )  ( wombat_time ( getone 1067 379 375 ) ) )
+field corr_sub_market_id string[1] 2 = ( get 8410 )
+field corr_trade_id string[24] = ( get 6587 )
+field corr_trade_exch int 2 = ( get 8992 )
+
+include bits/_acc_volume
+include bits/_omdseq
+
+
+type TRD = ( and ( nonzero 6587 ) ( nonzero 376 ) )	#regular
+
+field price double 1 = ( get 376  )
+field size int = ( get 377 )
+field uptick int 1 = ( get 14 )
+field cts_qual int 1 = ( get 40 )
+field trade_exch int 2 = ( get 1018 )
+field price_code_2 int 2 = ( get 131 )
+field seqnum int 0 = ( get 1021 )
+field irg_price_type int 2 = ( getone 378 374 )
+field sub_market_id string[1] 2 = ( get 1043 )
+field trade_id string[24] = ( get 5520 )
+#field act_flag string[1] 2 = ( get 975 )
+field SALE_COND string[4] 3 = ( getone 4756 4757 )
+
+
+field deleted_time msectime 2 = ( const 0 )
+field tick_status int 2 = ( const 0 )
+field exch_time msectime = ( if ( exists 3853 3854 3856  )  ( wombat_time ( token ( getone 3853 3854 3856 ) 0 . ) )  ( wombat_time ( getone 1067 379 375 ) ) )
+field corr_sub_market_id string[1] 2 = ( get 3890 )
+field corr_trade_id string[24] = ( get 6587 )
+field corr_trade_exch int 2 = ( get 8980 )
+
+include bits/_acc_volume
+include bits/_omdseq
+
+insert = ( exists 376 )
+
+matchmethod multi_field_compare trade_id corr_trade_id trade_exch corr_trade_exch sub_market_id corr_sub_market_id
+
+
+type TRD = ( nonzero 3880 3881 )   # Previous day trades
+
+field price double 1 = ( get 3880  )
+field size int = ( get 3881 )
+field uptick int 1 = ( const 0 )
+field cts_qual int 1 = ( const 0 )
+field trade_exch int 2 = ( const 0 )
+field price_code_2 int 2 = ( const 0 )
+field seqnum int 0 = ( get 6843 )
+field irg_price_type int 2 = ( const 0 )
+field sub_market_id string[1] 2 = ( get 8412 )
+field trade_id string[24] = ( get 8644 )
+#field act_flag string[1] 2 = ( get 975 )
+field SALE_COND string[4] 3 = ( get 8551 )
+
+
+field deleted_time msectime 2 = ( const 0 )
+field tick_status int 2 = ( const 0 )
+field  exch_time nsectime = ( if  ( regex_matches \d{4}\-\d{2}\-\d{2} ( get 3882 ) ) 
+                                  ( nsectime ( strcat ( get 3882 ) ( const " " ) ( get 14213 ) ) "%Y-%m-%d %H:%M:%S.%q" GMT ) 
+								  ( if ( exists 14213 ) ( nsectime ( strcat ( get 3882 ) ( const " " ) ( get 14213 ) ) "%d %b %Y %H:%M:%S:%q" GMT ) 
+								                        ( nsectime ( strcat ( get 3882 ) ( const " 00:00:00:000" ) ) "%d %b %Y %H:%M:%S:%q" GMT ) ) )
+field corr_sub_market_id string[1] 2 = ( get 8411 )
+field corr_trade_id string[24] = ( get 6587 )
+field corr_trade_exch int 2 = ( const 0 )
+
+include bits/_acc_volume
+include bits/_omdseq
+
+ 
+insertion_time = ( if  ( regex_matches \d{4}\-\d{2}\-\d{2} ( get 3882 ) ) 
+                       ( time ( strcat ( get 3882 ) ( const " " ) ( get 14213 ) ) "%Y-%m-%d %H:%M:%S.%q" GMT ) 
+					   ( if ( exists 14213 ) ( time ( strcat ( get 3882 ) ( const " " ) ( get 14213 ) ) "%d %b %Y %H:%M:%S:%q" GMT ) 
+					                         ( time ( strcat ( get 3882 ) ( const " 00:00:00:000" ) ) "%d %b %Y %H:%M:%S:%q" GMT ) ) )
+insert_at_specific_time = ( nonzero 3882 14213 ) 
+cancel = ( const 0 ) # This cancellation was implemented to match with cancelled tick schema.
+matchmethod multi_field_compare trade_id corr_trade_id trade_exch corr_trade_exch sub_market_id corr_sub_market_id
+
+type MKT = ( exists 8927 3852 8647 )
+
+field trade_period string[3] = ( get 8927 )
+field period_code  string[4] = ( get 3852 )
+field period_code_2  string[24] = ( get 8647 )
+field trd_status     int        = ( get 6614 )
+field halt_reason    int        = ( get 6615 )
+field halt_start_time   msectime   = ( wombat_time ( get 14257 ) )
+field halt_resume_time msectime = ( wombat_time ( get 14250 ) )
+field price_code     int        = ( get 118 )

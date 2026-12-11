@@ -1,0 +1,39 @@
+
+date 0 99999999
+
+temp bidPrice double = ( if ( value_eq 7 B ) ( strsub ( get 5 ) , . ) nul )
+temp askPrice double = ( if ( value_eq 7 A ) ( strsub ( get 5 ) , . ) nul )
+temp bidSize  int    = ( if ( value_eq 7 B ) ( get 6 ) nul )
+temp askSize  int    = ( if ( value_eq 7 A ) ( get 6 ) nul )
+
+# Frankfurt format has bids and asks in a single message, which is not covered in this config.
+type[i] WARN = ( printif ( cmp gt ( field_count ) 8 ) "Message with a different format has arrived:\n" ( msgtext ) )
+# Ignore messages in Frankfurt format (should have 9 fields)
+type IGNORE = ( cmp gt ( field_count ) 8 )
+
+#*******************************************************************************
+# This is the Xetra format, where bids and asks are sent in different messages.
+# WKN;ISIN;INSTRUMENT_NAME;TIMESTAMP;HSEC;PRICE;UNITS;BID_ASK_FLAG
+# KC0100;DE000KC01000;KLOECKNER + CO SE NA;27.09.2010 09:06:47;11;16,395;5561;A
+# 784714;DE0007847147;TIPP24 SE NA O.N.;27.09.2010 09:06:47;11;27,05;97;B
+type QTE = ( value_eq 7 A B )
+
+field BID_PRICE       double       = ( temp bidPrice )        # size is a double??
+field BID_SIZE        int          = ( temp bidSize )
+field ASK_PRICE       double       = ( temp askPrice )
+field ASK_SIZE        int          = ( temp askSize )
+field WKN             string[6]  1 = ( get 0 )
+field INSTRUMENT_NAME string[50] 1 = ( get 2 )
+
+#*******************************************************************************
+type IND = ( value_eq 7 I )
+
+field PRICE           double       = ( strsub ( get 5 ) , . )
+field SIZE            double       = ( strsub ( get 6 ) , . )
+field WKN             string[6]  1 = ( get 0 )
+field INSTRUMENT_NAME string[50] 1 = ( get 2 )
+
+#*******************************************************************************
+type ERR = ( const 1 )
+
+field message   string[120] 0 = ( msgtext )

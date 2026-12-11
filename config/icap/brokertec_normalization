@@ -1,0 +1,106 @@
+
+date 0 99999999
+
+temp IS_CURR_TRADE   int = ( value_eq 1 TRADE )
+
+temp trade_cnt  int = ( + ( temp trade_cnt ) ( if ( temp IS_CURR_TRADE ) 1 0 ) )
+
+temp IS_FIRST_TRADE  int = ( and ( temp IS_CURR_TRADE ) ( mod ( temp trade_cnt ) 2 ) )
+temp IS_SECOND_TRADE int = ( and ( temp IS_CURR_TRADE ) ( temp IS_PREV_TRADE ) ( not ( temp IS_FIRST_TRADE ) ) )
+
+# This is used for inserting zero OB tick
+after cnt int = ( + ( temp cnt ) 1 )
+
+# Data stream includes two sequential trade messages - one for bid side, and one for ask side. 
+# We will keep the data from the first message in temps and submit them with the second message for the same trade.
+after prev_PRICE		       double	= ( if ( temp IS_CURR_TRADE ) ( get 4 ) 0 )
+after prev_SIZE		         int    = ( if ( temp IS_CURR_TRADE ) ( get 5 ) 0 )
+after prev_DEAL_SOURCE     int    = ( if ( temp IS_CURR_TRADE ) ( get 6 ) 0 )
+after prev_AGGRESSIVE      int    = ( if ( temp IS_CURR_TRADE ) ( get 7 ) 0 )
+after prev_BOOK_ORDER      int    = ( if ( temp IS_CURR_TRADE ) ( if ( value_eq 8 B ) 0 1 ) 0 )
+after prev_ORDER_ID        string = ( if ( temp IS_CURR_TRADE ) ( get 9 ) 0 )
+after prev_INSTRUMENT_NAME string = ( if ( temp IS_CURR_TRADE ) ( get 2 ) 0 )
+after prev_TRADE_TIME       string = ( if ( temp IS_CURR_TRADE ) ( get 0 ) 0 )
+
+
+# This is used to make sure that the previous message was a trade when submitting TRD tick with both side info
+after	IS_PREV_TRADE		int		= ( temp IS_CURR_TRADE )
+
+#*******************************************************************************
+# Ignore the first trade (data are saved to be submitted with the other side trade
+type IGNORE = ( temp IS_FIRST_TRADE )
+
+#*******************************************************************************
+# Insert a zero tick for OB (this should happen only once per load)
+type[i] OB = ( eq ( temp cnt ) 0 )
+
+field PRICE          double    1 = ( const 0 )
+field SIZE           int         = ( const 0 )
+field BUY_SELL_FLAG  int       2 = ( const 0 )
+field RECORD_TYPE    string[1] 2 = ( const Z )
+
+field QUANTITY        int          = ( const 0 )
+field TOTAL_VOLUME    int          = ( const 0 )
+field DISPLAY_SIZE    int          = ( const 0 )
+field OB_POSITION     int        1 = ( const 0 )
+field CHANGE_REASON   int          = ( const 0 )
+field ORDER_ID        string[16] 0 = ( const 0 )
+field INSTRUMENT_NAME string[10] 1 = ( const "" )
+field OB_COMMAND      string[6]  1 = ( const "" )
+
+field DELETED_TIME   msectime 2 = ( const 0 )
+field TICK_STATUS    int      2 = ( const 0 )
+
+#*******************************************************************************
+type OB = ( value_eq 1 OB_CHANGE )
+
+field PRICE          double    1 = ( get 9 )
+field SIZE           int         = ( get 5 )
+field BUY_SELL_FLAG  int       2 = ( if ( value_eq 11 B ) 0 1 )
+field RECORD_TYPE    string[1] 2 = ( const R )
+
+field QUANTITY        int          = ( get 10 )
+field TOTAL_VOLUME    int          = ( get 12 )
+field DISPLAY_SIZE    int          = ( get 13 )
+field OB_POSITION     int        1 = ( get 4 )
+field CHANGE_REASON   int          = ( get 7 )
+field ORDER_ID        string[16] 0 = ( get 8 )
+field INSTRUMENT_NAME string[10] 1 = ( get 2 )
+field OB_COMMAND      string[6]  1 = ( get 6 )
+
+field DELETED_TIME   msectime 2 = ( const 0 )
+field TICK_STATUS    int      2 = ( const 0 )
+
+#*******************************************************************************
+# We'll submit only the second trade message, along with the data from first trade message
+# In TRADE_TIME, we'll keep the timestamp from the first trade tick (99.9% of the time they are the same)
+type TRD = ( temp IS_SECOND_TRADE )
+
+field PRICE		              double		 1 = ( get 4 )
+field SIZE		              int          = ( get 5 )
+field DEAL_SOURCE           int        1 = ( get 6 )
+field AGGRESSIVE_ORDER_ID   string[16] 0 = ( if ( value_eq 7 1 ) ( get 9 ) ( temp prev_ORDER_ID ) )
+field AGGRESSIVE_BOOK_ORDER int        1 = ( if ( value_eq 7 1 ) ( if ( value_eq 8 B ) 0 1 ) ( temp prev_BOOK_ORDER ) )
+field PASSIVE_ORDER_ID      string[16] 0 = ( if ( value_eq 7 0 ) ( get 9 ) ( temp prev_ORDER_ID ) )
+field PASSIVE_BOOK_ORDER    int        1 = ( if ( value_eq 7 0 ) ( if ( value_eq 8 B ) 0 1 ) ( temp prev_BOOK_ORDER ) )
+field INSTRUMENT_NAME       string[10] 1 = ( get 2 )
+field IS_SECOND_AGGRESSIVE  int        1 = ( get 7 )      # This flag is to identify if the second message in the stream is aggressive
+field TRADE_TIME            string[21]   = ( temp prev_TRADE_TIME )
+
+#*******************************************************************************
+type WORKUP = ( value_eq 1 WORKUP )
+
+field PRICE		              double	   1 = ( get 4 )
+field WORKUP_STATE		      int        1 = ( get 5 )
+field WORKUP_REASON         int        1 = ( get 6 )
+field AGGRESSIVE_ORDER_ID   string[16] 0 = ( get 7 )
+field AGGRESSIVE_BOOK_ORDER int        1 = ( if ( value_eq 8 1 ) 0 ( if ( value_eq 8 2 ) 1 -1 ) )
+field PASSIVE_ORDER_ID      string[16] 0 = ( get 9 )
+field PASSIVE_BOOK_ORDER    int        1 = ( if ( value_eq 10 1 ) 0 ( if ( value_eq 10 2 ) 1 -1 ) )
+field INSTRUMENT_NAME       string[10] 1 = ( get 2 )
+
+#*******************************************************************************
+type ERR = ( const 1 )
+
+field MESSAGE_TYPE    string[9]    = ( get 1 )
+field INSTRUMENT_NAME string[10]   = ( get 2 )

@@ -1,0 +1,20 @@
+# EXCHANGE;DATE;TIMESTAMP;HSEC;WKN;ISIN;INSTRUMENT_NAME;PRICE;PRICE_TYPE;RATE_PRICE_TYPE;TRADED_UNITS
+# EDE;2010-09-17;2010-09-17 13:33:05;89;A1C1H1;IE00B5VG7J94;CS ETF(IE)ON CSI 300;84,58;;Continuous Trading Trade;130
+
+date 0 99999999
+
+#*******************************************************************************
+type TRD = ( const 1 )
+
+field PRICE           double       = ( strsub ( get 7 ) , . )
+field SIZE            int          = ( strsub ( get 10 ) , . )
+field EXCHANGE        string[3]  1 = ( get 0 )
+field WKN             string[6]  1 = ( get 4 )
+field INSTRUMENT_NAME string[50] 1 = ( get 6 )
+field PRICE_TYPE      string[4]  2 = ( get 8 )
+field RATE_PRICE_TYPE string[30] 2 = ( get 9 )
+
+#*******************************************************************************
+type ERR = ( const 1 )
+
+field message   string[120] 0 = ( msgtext )

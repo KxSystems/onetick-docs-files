@@ -1,0 +1,50 @@
+#Fields for TAQ specification v2.2a
+TIMESTAMP "n.Timestamp" 0
+EXCHANGE "n.Exchange" 1
+TICKER "n.Symbol" 2
+BID_PRICE "n.Bid_Price" 3
+BID_SIZE "n.Bid_Size" 4
+ASK_PRICE "n.Offer_Price" 5
+ASK_SIZE "n.Offer_Size" 6
+QUOTE_CONDITION "n.Quote_Condition" 7
+SEQUENCE_NUMBER "n.Sequence_Number" 8
+NATIONAL_BBO_IND "n.National_BBO_Ind" 9
+FINRA_BBO_IND "n.FINRA_BBO_Indicator" 10
+FINRA_ADF_MPID_IND "n.FINRA_ADF_MPID_Indicator" 11
+QUOTE_CANCEL_CORRECTION "n.Quote_Cancel_Correction" 12
+SOURCE_OF_QUOTE "n.Source_Of_Quote" 13
+NBBO_QUOTE_CONDITION "n.NBBO_Quote_Condition" 14
+BEST_BID_EXCHANGE "n.Best_Bid_Exchange" 15
+BEST_BID_PRICE "n.Best_Bid_Price" 16
+BEST_BID_SIZE "n.Best_Bid_Size" 17
+BEST_BID_MARKET_MAKER "n.Best_Bid_Market_Maker" 18
+BEST_ASK_EXCHANGE "n.Best_Offer_Exchange" 19
+BEST_ASK_PRICE "n.Best_Offer_Price" 20
+BEST_ASK_SIZE "n.Best_Offer_Size" 21
+BEST_ASK_MARKET_MAKER "n.Best_Offer_Market_Maker" 22
+LULD_INDICATOR "n.LULD_Indicator" 23
+LULD_NBBO_INDICATOR "n.LULD_NBBO_Indicator" 24
+SIP_MSG_IDENTIFIER "n.SIP_Generated_Message_Identifier" 25
+PARTICIPANT_TIMESTAMP "n.Participant_Timestamp" 26
+FINRA_ADF_TIMESMP "n.FINRA_ADF_Timestamp" 27
+
+
+#Fields for TAQ specification v3.0
+BEST_BID_QUOTE_CONDITION "n.Best_Bid_Quote_Condition_v3.0" 14
+BEST_OFFER_QUOTE_CONDITION "n.Best_Offer_Quote_Condition_v3.0" 19
+BEST_ASK_EXCHANGE "n.Best_Offer_Exchange_v3.0" 20
+BEST_ASK_PRICE "n.Best_Offer_Price_v3.0" 21
+BEST_ASK_SIZE "n.Best_Offer_Size_v3.0" 22
+BEST_ASK_MARKET_MAKER "n.Best_Offer_Market_Maker_v3.0" 23
+LULD_INDICATOR "n.LULD_Indicator_v3.0" 24
+LULD_NBBO_INDICATOR "n.LULD_NBBO_Indicator_v3.0" 25
+SIP_MSG_IDENTIFIER "n.SIP_Generated_Message_Identifier_v3.0" 26
+PARTICIPANT_TIMESTAMP "n.Participant_Timestamp_v3.0" 27
+FINRA_ADF_TIMESMP "n.FINRA_ADF_Timestamp_v3.0" 28
+SECURITY_STATUS_IND "n.SECURITY_STATUS_IND" 29
+
+
+
+
+
+

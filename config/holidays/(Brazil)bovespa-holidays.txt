@@ -1,0 +1,45 @@
+#https://www.tradinghours.com/markets/bovespa#holidays-2024
+20240101	# New Year's Day
+20240212	# Carnival
+20240213	# Carnival
+20240214	# Ash Wednesday*
+20240329	# Good Friday
+20240530	# Corpus Christi Day 
+20241115	# Republic Day
+20241224	# Christmas
+20241225	# Christmas
+20241231	# New Year's Day
+#* Market is open at 1:00pm - 4:55pm
+
+
+#https://www.tradinghours.com/markets/bovespa#holidays-2024
+20250101	# New Year's Day
+20250303	# Carnival
+20250304	# Carnival
+#20250305	# Ash Wednesday*
+20250418	# Good Friday
+20250421	# Tiradentes Day
+20250501	# Labor Day
+20250619	# Corpus Christi Day
+20251120	# Black Awareness Day
+20251224	# Christmas (observed)
+20251225	# Christmas
+20251231	# New Year's Day (observed)
+#* Market is open at 1:00pm - 4:55pm
+
+#https://www.tradinghours.com/markets/bovespa#holidays-2024
+20260101	# New Year's Day
+20260216	# Carnival
+20260217	# Carnival
+#20260218	# Ash Wednesday*
+20260403	# Good Friday
+20260421	# Tiradentes Day
+20260604	# Corpus Christi Day
+20260709	# Revolution Day
+20260907	# Independence Day
+20261012	# Our Lady of Aparecida Day
+20261102	# All Souls' Day
+20261224	# Christmas (observed)
+20261225	# Christmas
+20261231	# New Year's Day (observed)
+#* Market is open at 1:00pm - 4:55pm

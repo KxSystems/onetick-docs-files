@@ -1,0 +1,521 @@
+#https://www.nyse.com/markets/hours-calendars
+20260101			# New Year's Day
+20260119			# Martin Luther King, Jr. Day
+20260216			# Washington's Birthday
+20260403			# Good Friday
+20260525			# Memorial Day
+20260619			# Juneteenth National Independence Day
+20260703			# Independence Day
+20260907			# Labor Day
+20261126			# Thanksgiving Day
+#20261127			# Thanksgiving Day*
+#20261224			# Christmas Day**
+20261225			# Christmas Day
+# NYSE American Equities, NYSE Arca Equities, NYSE Chicago, and NYSE National late trading sessions will close at 5:00 pm.
+# All times are Eastern Time.
+# *Each market will close early at 1:00 p.m. (1:15 p.m. for eligible options) on Friday, November 27, 2026 (the day after Thanksgiving).
+# NYSE American Equities, NYSE Arca Equities, NYSE Chicago, and NYSE National late trading sessions will close at 5:00 pm.
+# All times are Eastern Time.
+# **Each market will close early at 1:00 p.m. (1:15 p.m. for eligible options) on Thursday, December 24, 2026.
+# NYSE American Equities, NYSE Arca Equities, NYSE Chicago, and NYSE National late trading sessions will close at 5:00 pm.
+# All times are Eastern Time.
+
+#https://www.nyse.com/markets/hours-calendars
+20250101			# New Year's Day
+20250120			# Martin Luther King, Jr. Day
+20250217			# Washington's Birthday
+20250418			# Good Friday
+20250526			# Memorial Day
+20250619			# Juneteenth National Independence Day
+20250704			# Independence Day*
+20250901			# Labor Day
+20251127			# Thanksgiving Day**
+20251225			# Christmas Day***
+# *Each market will close early at 1:00 p.m. (1:15 p.m. for eligible options) on Thursday, July 3, 2025.
+# NYSE American Equities, NYSE Arca Equities, NYSE Chicago, and NYSE National late trading sessions will close at 5:00 pm.
+# All times are Eastern Time.
+# **Each market will close early at 1:00 p.m. (1:15 p.m. for eligible options) on Friday, November 28, 2025 (the day after Thanksgiving). 
+# NYSE American Equities, NYSE Arca Equities, NYSE Chicago, and NYSE National late trading sessions will close at 5:00 pm. All times are Eastern Time.
+# ***Each market will close early at 1:00 p.m. (1:15 p.m. for eligible options) on Wednesday, December 24, 2025. 
+# NYSE American Equities, NYSE Arca Equities, NYSE Chicago, and NYSE National late trading sessions will close at 5:00 pm. All times are Eastern Time.
+
+
+#https://www.nyse.com/markets/hours-calendars
+20240101			# New Year's Day
+20240115			# Martin Luther King, Jr. Day
+20240219			# Washington's Birthday
+20240329			# Good Friday
+20240527			# Memorial Day	
+20240619			# Juneteenth National Independence Day 
+20240704			# Independence Day*
+20240902			# Labor Day
+20241128			# Thanksgiving Day**
+20241225			# Christmas Day*** 
+# *Each market will close early at 1:00 p.m. (1:15 p.m. for eligible options) on Wednesday, July 3, 2024.
+# Crossing Session orders will be accepted beginning at 1:00 p.m. for continuous executions until 1:30 p.m. on these dates,
+# and NYSE American Equities, NYSE Arca Equities, NYSE Chicago, and NYSE National late trading sessions will close at 5:00 pm.
+# All times are Eastern Time.
+# **Each market will close early at 1:00 p.m. (1:15 p.m. for eligible options) on Friday, November 29, 2024 (the day after Thanksgiving). 
+# Crossing Session orders will be accepted beginning at 1:00 p.m. for continuous executions until 1:30 p.m. on these dates, 
+# and NYSE American Equities, NYSE Arca Equities, NYSE Chicago, and NYSE National late trading sessions will close at 5:00 pm. All times are Eastern Time.
+# ***Each market will close early at 1:00 p.m. (1:15 p.m. for eligible options) on Tuesday, December 24, 2024. 
+# Crossing Session orders will be accepted beginning at 1:00 p.m. for continuous executions until 1:30 p.m. on these dates, 
+# and NYSE American Equities, NYSE Arca Equities, NYSE Chicago, and NYSE National late trading sessions will close at 5:00 pm. All times are Eastern Time.
+
+#https://www.nyse.com/markets/hours-calendars
+20230102			# New Year's Holiday (observed)
+20230116			# Martin Luther King, Jr. Day
+20230220			# Washington's Birthday
+20230407			# Good Friday
+20230529			# Memorial Day
+20230619			# Juneteenth National Independence Day
+20230704			# Independence Day**
+20230904			# Labor Day
+20231123			# Thanksgiving Day***
+20231225			# Christmas Day
+# **Each market will close early at 1:00 p.m. (1:15 p.m. for eligible options) on Monday, July 3, 2023.
+# Crossing Session orders will be accepted beginning at 1:00 p.m. for continuous executions until 1:30 p.m. on these dates,
+# and NYSE American Equities, NYSE Arca Equities, NYSE Chicago, and NYSE National late trading sessions will close at 5:00 pm.
+# All times are Eastern Time.
+# ***Each market will close early at 1:00 p.m. (1:15 p.m. for eligible options) on Friday, November 25, 2022, Friday, November 24, 2023 (the day after Thanksgiving). 
+# Crossing Session orders will be accepted beginning at 1:00 p.m. for continuous executions until 1:30 p.m. on these dates, 
+# and NYSE American Equities, NYSE Arca Equities, NYSE Chicago, and NYSE National late trading sessions will close at 5:00 pm. All times are Eastern Time.
+
+#https://www.nyse.com/markets/hours-calendars
+20220117			# Martin Luther King, Jr. Day
+20220221			# Washington's Birthday
+20220415			# Good Friday
+20220530			# Memorial Day
+20220620			# Juneteenth National Independence Day (Juneteenth holiday observed)
+20220704			# Independence Day
+20220905			# Labor Day
+20221124			# Thanksgiving Day*
+20221226			# Christmas Day (Christmas holiday observed)
+# *Each market will close early at 1:00 p.m. (1:15 p.m. for eligible options) on Friday, November 25, 2022 (the day after Thanksgiving).
+# Crossing Session orders will be accepted beginning at 1:00 p.m. for continuous executions until 1:30 p.m. on these dates,
+# and NYSE American Equities, NYSE Arca Equities, NYSE Chicago, and NYSE National late trading sessions will close at 5:00 pm.
+# All times are Eastern Time.
+
+#https://www.nyse.com/markets/hours-calendars
+20210101			# New Years Day
+20210118			# Martin Luther King, Jr. Day
+20210215			# Washington's Birthday
+20210402			# Good Friday
+20210531			# Memorial Day
+20210705			# Independence Day (July 4 holiday observed)
+20210906			# Labor Day
+20211125			# Thanksgiving Day*
+20211224			# Christmas Day (Christmas holiday observed)
+# *Each market will close early at 1:00 p.m. (1:15 p.m. for eligible options) on Friday, November 26, 2021 (the day after Thanksgiving).
+# Crossing Session orders will be accepted beginning at 1:00 p.m. for continuous executions until 1:30 p.m. on these dates,
+# and NYSE American Equities, NYSE Arca Equities, NYSE Chicago, and NYSE National late trading sessions will close at 5:00 pm.
+# All times are Eastern Time.
+
+#https://www.nyse.com/markets/hours-calendars
+20200101			# New Years Day						 
+20200120			# Martin Luther King, Jr. Day			 
+20200217			# Washington's Birthday		 
+20200410			# Good Friday	 
+20200525			# Memorial Day
+20200703			# Independence Day
+20200907			# Labor Day	 
+20201126			# Thanksgiving Day
+20201225			# Christmas
+
+#https://www.nyse.com/markets/hours-calendars
+20190101			# New Years Day				 
+20190121			# Martin Luther King, Jr. Day		 
+20190218			# Washington's Birthday					 
+20190419			# Good Friday					 
+20190527			# Memorial Day
+20190704			# Independence Day
+20190902			# Labor Day		 
+20191128			# Thanksgiving Day
+20191225			# Christmas
+
+#https://www.nyse.com/markets/hours-calendars
+20180101			# New Years Day		 
+20180115			# Martin Luther King, Jr. Day
+20180219			# Washington's Birthday
+20180330			# Good Friday 
+20180528			# Memorial Day
+20180704			# Independence Day
+20180903			# Labor Day
+20181122			# Thanksgiving Day
+20181205			# Federal Holiday to honor and commemorate the life of the 41st President of the United States
+20181225			# Christmas
+
+#https://www.nyse.com/markets/hours-calendars
+20170102			# New Years Day
+20170116			# Martin Luther King, Jr. Day
+20170220			# Washington's Birthday
+20170414			# Good Friday
+20170529			# Memorial Day
+20170704			# Independence Day
+20170904			# Labor Day
+20171123			# Thanksgiving Day
+20171225			# Christmas
+
+#https://www.nyse.com/markets/hours-calendars
+20160101			# New Year's Day January 1
+20160118			# Martin Luther King, Jr. Day January 18
+20160215			# Washinton's Birthday February 15
+20160325			# Good Friday March 25
+20160530			# Memorial Day May 30
+20160704			# Independence Day July 4
+20160905			# Labour Day September 5
+20161124			# Thanksgiving Day November 24
+20161226			# Christmas December 25 (Observed December 26)
+
+#http://www1.nyse.com/press/1387194753915.html
+20150101			# New Year's Day January 1
+20150119			# Martin Luther King, Jr. Day January 19
+20150216			# Washington's Birthday/Presidents' Day* February 16*
+20150403			# Good Friday April 3
+20150525			# Memorial Day May 25
+20150703			# Independence Day July 4(Observed July 3)
+20150907			# Labor Day September 7
+20151126			# Thanksgiving Day November 26
+20151225			# Christmas December 25
+
+#http://corporate.nyx.com/en/holidays-and-hours/nyse
+20140101			# New Year's Day January 1
+20140120			# Martin Luther King, Jr. Day January 20
+20140217			# Washington's Birthday/Presidents' Day* February 17*
+20140418			# Good Friday April 18
+20140526			# Memorial Day May 26
+20140704			# Independence Day July 4
+20140901			# Labor Day September 1
+20141127			# Thanksgiving Day November 27
+20141225			# Christmas December 25
+
+#http://corporate.nyx.com/en/holidays-and-hours/nyse
+20130101			# New Year's Day January 1
+20130121			# Martin Luther King, Jr. Day January 21
+20130218			# Washington's Birthday/Presidents' Day* February 18*
+20130329			# Good Friday March 29
+20130527			# Memorial Day May 27
+20130704			# Independence Day July 4
+20130902			# Labor Day September 2
+20131128			# Thanksgiving Day November 28
+20131225			# Christmas December 25
+
+#http://corporate.nyx.com/en/holidays-and-hours/nyse
+20120102			# New Year's Day January 2
+20120116			# Martin Luther King, Jr. Day January 16
+20120220			# Washington's Birthday/Presidents' Day* February 20*
+20120406			# Good Friday April 6
+20120528			# Memorial Day May 28
+20120704			# Independence Day July 4
+20120903			# Labor Day September 3
+20121029			# Markets closed because of Hurricane Sandy
+20121030			# Markets closed because of Hurricane Sandy
+20121122			# Thanksgiving Day November 22
+20121225			# Christmas December 25 
+
+#http://www.nyse.com/about/newsevents/1176373643795.html
+20110117			# Martin Luther King, Jr. Day January 17
+20110221			# Washington's Birthday/Presidents' Day* February 21*
+20110422			# Good Friday April 22
+20110530			# Memorial Day May 30
+20110704			# Independence Day July 4
+20110905			# Labor Day September 5
+20111124			# Thanksgiving Day November 24
+20111226			# Christmas December 26 (observed)
+
+20100101			# New Year's Day January 1
+20100118			# Martin Luther King, Jr. Day January 18
+20100215			# Washington's Birthday/Presidents' Day* February 15*
+20100402			# Good Friday April 02
+20100531			# Memorial Day May 31
+20100705			# Independence Day July 5 (observed)
+20100906			# Labor Day September 6
+20101125			# Thanksgiving Day** November 25**
+20101224			# Christmas** December 24 (observed)**
+
+20090101			# New Year's Day January 1
+20090119			# Martin Luther King, Jr. Day January 19
+20090216			# Washington's Birthday/Presidents' Day* February 16*
+20090410			# Good Friday April 10
+20090525			# Memorial Day May 25
+20090703			# Independence Day July 3 (observed)
+20090907			# Labor Day September 7
+20091126			# Thanksgiving Day** November 26**
+20091225			# Christmas** December 25**
+
+20080101			# New Year's Day January 1
+20080121			# Martin Luther King, Jr. Day January 21
+20080218			# Washington's Birthday/Presidents' Day* February 18*
+20080321			# Good Friday March 21
+20080526			# Memorial Day May 26
+20080704			# Independence Day July 4
+20080901			# Labor Day September 1
+20081127			# Thanksgiving Day November 27
+20081225			# Christmas December 25
+
+20070101              # NewYearsDay
+20070102              # DayOfMourning-GeraldFord
+20070115              # MartinLutherKingDay
+20070219              # WashingtonsBirthday
+20070406              # GoodFriday
+20070528              # MemorialDay
+20070704              # IndependenceDay
+20070903              # LaborDay
+20071122              # Thanksgiving
+20071225              # Christmas
+
+20060102              # NewYearsDay (observed)
+20060116              # MartinLutherKingDay
+20060220              # WashingtonsBirthday
+20060414              # GoodFriday
+20060529              # MemorialDay
+20060704              # IndependenceDay
+20060904              # LaborDay
+20061123              # Thanksgiving
+20061225              # Christmas
+
+20050117              # MartinLutherKingDay
+20050221              # WashingtonsBirthday
+20050325              # GoodFriday
+20050530              # MemorialDay
+20050704              # IndependenceDay
+20050905              # LaborDay
+20051124              # Thanksgiving
+20051226              # Christmas (observed)
+
+20040101              # NewYearsDay
+20040119              # MartinLutherKingDay
+20040216              # WashingtonsBirthday
+20040409              # GoodFriday
+20040531              # MemorialDay
+20040611              # PresidentialFuneral-RonaldReagan
+20040705              # IndependenceDay (observed)
+20040906              # LaborDay
+20041125              # Thanksgiving
+20041224              # Christmas (observed)
+
+20030101              # NewYearsDay
+20030120              # MartinLutherKingDay
+20030217              # WashingtonsBirthday
+20030418              # GoodFriday
+20030526              # MemorialDay
+20030704              # IndependenceDay
+20030901              # LaborDay
+20031127              # Thanksgiving
+20031225              # Christmas
+
+20020101              # NewYearsDay
+20020121              # MartinLutherKingDay
+20020218              # WashingtonsBirthday
+20020329              # GoodFriday
+20020527              # MemorialDay
+20020704              # IndependenceDay
+20020902              # LaborDay
+20021128              # Thanksgiving
+20021225              # Christmas
+
+20010101              # NewYearsDay
+20010115              # MartinLutherKingDay
+20010219              # WashingtonsBirthday
+20010413              # GoodFriday
+20010528              # MemorialDay
+20010704              # IndependenceDay
+20010903              # LaborDay
+20010911              # WorldTradeCenterEvent
+20010912              # WorldTradeCenterEvent
+20010913              # WorldTradeCenterEvent
+20010914              # WorldTradeCenterEvent
+20011122              # Thanksgiving
+20011225              # Christmas
+
+20000117              # MartinLutherKingDay
+20000221              # WashingtonsBirthday
+20000421              # GoodFriday
+20000529              # MemorialDay
+20000704              # IndependenceDay
+20000904              # LaborDay
+20001123              # Thanksgiving
+20001225              # Christmas
+
+19990101              # NewYearsDay
+19990118              # MartinLutherKingDay
+19990215              # WashingtonsBirthday
+19990402              # GoodFriday
+19990531              # MemorialDay
+19990705              # IndependenceDay (observed)
+19990906              # LaborDay
+19991125              # Thanksgiving
+19991224              # Christmas (observed)
+
+19980101              # NewYearsDay
+19980119              # MartinLutherKingDay
+19980216              # WashingtonsBirthday
+19980410              # GoodFriday
+19980525              # MemorialDay
+19980703              # IndependenceDay (observed)
+19980907              # LaborDay
+19981126              # Thanksgiving
+19981225              # Christmas
+
+19970101              # NewYearsDay
+19970217              # WashingtonsBirthday
+19970328              # GoodFriday
+19970526              # MemorialDay
+19970704              # IndependenceDay
+19970901              # LaborDay
+19971127              # Thanksgiving
+19971225              # Christmas
+
+19960101              # NewYearsDay
+19960219              # WashingtonsBirthday
+19960405              # GoodFriday
+19960527              # MemorialDay
+19960704              # IndependenceDay
+19960902              # LaborDay
+19961128              # Thanksgiving
+19961225              # Christmas
+
+19950102              # NewYearsDay (observed)
+19950220              # WashingtonsBirthday
+19950414              # GoodFriday
+19950529              # MemorialDay
+19950704              # IndependenceDay
+19950904              # LaborDay
+19951123              # Thanksgiving
+19951225              # Christmas
+
+19940221              # WashingtonsBirthday
+19940401              # GoodFriday
+19940427              # PresidentialFuneral-RichardNixon
+19940530              # MemorialDay
+19940704              # IndependenceDay
+19940905              # LaborDay
+19941124              # Thanksgiving
+19941226              # Christmas (observed)
+
+19930101              # NewYearsDay
+19930215              # WashingtonsBirthday
+19930409              # GoodFriday
+19930531              # MemorialDay
+19930705              # IndependenceDay (observed)
+19930906              # LaborDay
+19931125              # Thanksgiving
+19931224              # Christmas (observed)
+
+19920101              # NewYearsDay
+19920217              # WashingtonsBirthday
+19920417              # GoodFriday
+19920525              # MemorialDay
+19920703              # IndependenceDay (observed)
+19920907              # LaborDay
+19921126              # Thanksgiving
+19921225              # Christmas
+
+19910101              # NewYearsDay
+19910218              # WashingtonsBirthday
+19910329              # GoodFriday
+19910527              # MemorialDay
+19910704              # IndependenceDay
+19910902              # LaborDay
+19911128              # Thanksgiving
+19911225              # Christmas
+
+19900101              # NewYearsDay
+19900219              # WashingtonsBirthday
+19900413              # GoodFriday
+19900528              # MemorialDay
+19900704              # IndependenceDay
+19900903              # LaborDay
+19901122              # Thanksgiving
+19901225              # Christmas
+
+19890102              # NewYearsDay (observed)
+19890220              # WashingtonsBirthday
+19890324              # GoodFriday
+19890529              # MemorialDay
+19890704              # IndependenceDay
+19890904              # LaborDay
+19891123              # Thanksgiving
+19891225              # Christmas
+
+19880101              # NewYearsDay
+19880215              # WashingtonsBirthday
+19880401              # GoodFriday
+19880530              # MemorialDay
+19880704              # IndependenceDay
+19880905              # LaborDay
+19881124              # Thanksgiving
+19881226              # Christmas (observed)
+
+19870101              # NewYearsDay
+19870216              # WashingtonsBirthday
+19870417              # GoodFriday
+19870525              # MemorialDay
+19870703              # IndependenceDay (observed)
+19870907              # LaborDay
+19871126              # Thanksgiving
+19871225              # Christmas
+
+19860101              # NewYearsDay
+19860217              # WashingtonsBirthday
+19860328              # GoodFriday
+19860526              # MemorialDay
+19860704              # IndependenceDay
+19860901              # LaborDay
+19861127              # Thanksgiving
+19861225              # Christmas
+
+19850101              # NewYearsDay
+19850218              # WashingtonsBirthday
+19850405              # GoodFriday
+19850527              # MemorialDay
+19850704              # IndependenceDay
+19850902              # LaborDay
+19850927              # Weather-HurricaneGloria
+19851128              # Thanksgiving
+19851225              # Christmas
+
+19840102              # NewYearsDay (observed)
+19840220              # WashingtonsBirthday
+19840420              # GoodFriday
+19840528              # MemorialDay
+19840704              # IndependenceDay
+19840903              # LaborDay
+19841122              # Thanksgiving
+19841225              # Christmas
+
+19830221              # WashingtonsBirthday
+19830401              # GoodFriday
+19830530              # MemorialDay
+19830704              # IndependenceDay
+19830905              # LaborDay
+19831124              # Thanksgiving
+19831226              # Christmas (observed)
+
+19820101              # NewYearsDay
+19820215              # WashingtonsBirthday
+19820409              # GoodFriday
+19820531              # MemorialDay
+19820705              # IndependenceDay (observed)
+19820906              # LaborDay
+19821125              # Thanksgiving
+19821224              # Christmas (observed)
+
+19810101              # NewYearsDay
+19810216              # WashingtonsBirthday
+19810417              # GoodFriday
+19810525              # MemorialDay
+19810703              # IndependenceDay (observed)
+19810907              # LaborDay
+19811126              # Thanksgiving
+19811225              # Christmas
+
+19800101              # NewYearsDay
+19800218              # WashingtonsBirthday
+19800404              # GoodFriday
+19800526              # MemorialDay
+19800704              # IndependenceDay
+19800901              # LaborDay
+19801104              # ElectionDay
+19801127              # Thanksgiving
+19801225              # Christmas

@@ -1,0 +1,99 @@
+
+#TRD and BUST messages (BUSTs for CANCEL)
+type TRD = ( value_eq Msg_Type 220 221 )
+
+#field 		Msg_Type                  			int            		5			= 	( get Msg_Type                                )
+field 		CHANNEL_SEQUENCENUMBER    			int            		0			= 	( get SequenceNumber                           ) 
+#field 		SourceTime                			string[20]     		0			= 	( get SourceTime                              )
+#msg_timestamp returns msectime
+#field 		SOURCETIME                			msectime        		0			= 	( msg_timestamp                                 ) 
+#field 		SYMBOL                    			string[20]     		5			= 	( get Symbol                                  )
+field 		SYMBOLSEQNUM              			int            		0			= 	( get SymbolSeqNum                             ) 
+field 		TRADEID                   			int            		0			= 	( get TradeID                                  ) 
+field 		PRICE                     			double         		 			= 	( get Price                                    ) 
+field 		SIZE                      			int            		 			= 	( get Volume                                   ) 
+field 		TRADECOND1                			string[1]      		1			= 	( get TradeCond1                               ) 
+field 		TRADECOND2                			string[1]      		1			= 	( get TradeCond2                               ) 
+field 		TRADECOND3                			string[1]      		1			= 	( get TradeCond3                               ) 
+field 		TRADECOND4                			string[1]      		1			= 	( get TradeCond4                               ) 
+field 		TRADE_THROUGH_EXEMPT      			string[1]      		1			= 	( get Trade_Through_Exempt                     ) 
+field 		LIQUIDITYINDICATORFLAG    			int            		1			= 	( get LiquidityIndicatorFlag                   ) 
+field 		ARCA_ASK_PRICE            			double         		 			= 	( get Ask_Price                                ) 
+field 		ARCA_BID_PRICE            			double         		 			= 	( get Bid_Price                                ) 
+field 		ARCA_ASK_SIZE             			int            		 			= 	( get Ask_Volume                               ) 
+field 		ARCA_BID_SIZE             			int            		 			= 	( get Bid_Volume                               ) 
+#TRANSACTION_ID is not available for NYSE ARCA                                                                             
+field 		TRANSACTION_ID            			int            		5			= 	( get Transaction_ID                           ) 
+                                                                                                                           
+#As of 17 Apr 2014 these fields are reserved as a future   enhancement for NYSE Arca.                                      
+field 		TICK                      			int            		5			= 	( get Tick                                     ) 
+field 		SELLER_DAYS               			int            		5			= 	( get Seller_Days                              ) 
+field 		STOP_STOCK_INDICATOR      			int            		5			= 	( get Stop_Stock_Indicator                     ) 
+
+#Please enable this field to store TRADEID for corrections messages corrections
+#field     CORRECTION_TRADEID                       int                      = ( const nul                       ) 
+
+cancel = ( value_eq Msg_Type 221 ) 
+matchmethod findseqnum TRADEID TRADEID
+field 		DELETED_TIME              			nsectime       		2			= 	( const 0 )
+field 		TICK_STATUS               			int            		2			=	( const 0 )
+
+
+
+#dbg for BUST messages (applying as CANCELATIONs for Trades above),if you need this, you have to add [i] modifier to the type statement above
+#
+#type[i] BUST = ( value_eq Msg_Type 221 )
+#
+##field     Msg_Type                      int                       = ( get Msg_Type                      )
+#field     CHANNEL_SEQUENCENUMBER                int                       = ( get SequenceNumber                )
+##field     SourceTime                  string[20]                = ( get SourceTime                    ) 
+#field     SOURCETIME                    msectime                  = ( msg_timestamp                      )
+#field     SYMBOL                        string[20]                = ( get Symbol                        ) 
+#field     SYMBOLSEQNUM                  int                      = ( get SymbolSeqNum                  ) 
+#field     OriginalTradeID                       int                      = ( get OriginalTradeID                       ) 
+
+
+#DBG, logging correction messages
+#type[i] DBG = ( and ( value_eq Msg_Type 222 ) ( printif ( const 1 ) "Found a CORRECTION!" "\nCurrent input line: " ( current_input_line ) "\nMessage text: " ( msgtext ) ) )
+
+
+#CORRECTIONS
+type TRD = ( value_eq Msg_Type 222 )
+
+#field 		Msg_Type                  			int            		5			= 	( get Msg_Type                                 )
+field 		CHANNEL_SEQUENCENUMBER    			int            		0			= 	( get SequenceNumber                           ) 
+#field 		SourceTime                			string[20]     		0			= 	( get SourceTime                               )
+#msg_tomestamp returns msectime
+#field 		SOURCETIME                			msectime        		0			= 	( msg_timestamp                                 ) 
+#field 		SYMBOL                    			string[20]     		5			= 	( get Symbol                                   )
+field 		SYMBOLSEQNUM              			int            		0			= 	( get SymbolSeqNum                             ) 
+field 		TRADEID                   			int            		0			= 	( get TradeID                                  ) 
+field 		PRICE                     			double         		 			= 	( get CORRECTION_Price                         ) 
+field 		SIZE                      			int            		 			= 	( get CORRECTION_Volume                        ) 
+field 		TRADECOND1                			string[1]      		1			= 	( get CORRECTION_TradeCond1                    ) 
+field 		TRADECOND2                			string[1]      		1			= 	( get CORRECTION_TradeCond2                    ) 
+field 		TRADECOND3                			string[1]      		1			= 	( get CORRECTION_TradeCond3                    ) 
+field 		TRADECOND4                			string[1]      		1			= 	( get CORRECTION_TradeCond4                    ) 
+field 		TRADE_THROUGH_EXEMPT      			string[1]      		1			= 	( get CORRECTION_Trade_Through_Exempt          ) 
+field 		LIQUIDITYINDICATORFLAG    			int            		1			= 	( const nul                                    ) 
+field 		ARCA_ASK_PRICE            			double         		 			= 	( const nul                                    ) 
+field 		ARCA_BID_PRICE            			double         		 			= 	( const nul                                    ) 
+field 		ARCA_ASK_SIZE             			int            		 			= 	( const nul                                    ) 
+field 		ARCA_BID_SIZE             			int            		 			= 	( const nul                                    ) 
+#TRANSACTION_ID is not available for NYSE ARCA                                                                                    
+field 		TRANSACTION_ID            			int            		5			= 	( get CORRECTION_Transaction_ID                ) 
+                                                           
+#As of 17 Apr 2014 these fields are reserved as a future   enhancement for NYSE Arca. 
+field 		TICK                      			int            		5			= 	( get CORRECTION_Tick                          ) 
+field 		SELLER_DAYS               			int            		5			= 	( get CORRECTION_Seller_Days                   ) 
+field 		STOP_STOCK_INDICATOR      			int            		5			= 	( get CORRECTION_Stop_Stock_Indicator          ) 
+
+#Please enable this field to store TRADEID for corrections messages corrections
+#field     CORRECTION_TRADEID                       int                      =  ( get CORRECTION_TradeID                       ) 
+
+insert = ( const 1 ) 
+matchmethod findseqnum TRADEID TRADEID
+correctmethod copy_existing_fields 
+
+field 		DELETED_TIME              			nsectime       		2			= 	( const 0 )
+field 		TICK_STATUS               			int            		2			= 	( const 0 )

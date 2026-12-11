@@ -1,0 +1,29 @@
+temp tmp_OLD_CURR_POS      int    = ( temp tmp_CURR_POS )
+temp tmp_CURR_POS          int    = ( getone MarketDepth.ByLevel.Ask.Position MarketDepth.ByLevel.Bid.Position )
+temp tmp_BOOK_TYPE         string = ( get MarketDepth.BookType )
+
+temp tmp_MD_RBL_TIME_B     long   = ( temp tmp_MD_RBL_TIME )
+temp tmp_MD_RBL_TIME       long   = ( get MarketDepth.ByLevel.Time )
+
+temp tmp_MD_BL_WINDOW_SIZE int    = ( get MarketDepth.ByLevel.WindowSize )
+
+# For _trd
+temp tmp_TRD_PRICE_VALUE   double = ( getone Trade.Price Trade.Discount Trade.Spread Trade.Yield )
+temp tmp_EXISTS_TRD        int    = ( exists Trade.Price.Message Trade.Spread.Message Trade.Discount.Message Trade.Yield.Message )
+
+# Post Generate if current level update is equal to window size (max depth).
+temp tmp_GENERATE          int    = ( and ( cmp eq ( temp tmp_CURR_POS ) ( temp tmp_MD_BL_WINDOW_SIZE ) ) ( not ( value_eq MD.Bloomberg.Sequence 0 ) ) )
+
+# Reset 'before' position.
+temp tmp_BEF_POS           int    = ( if ( temp tmp_GENERATE ) 0 ( temp tmp_OLD_CURR_POS ) )
+
+# Pre Generate if current level update is less or equal to before level update.
+temp tmp_PRE_GENERATE      int    = ( and ( cmp le ( temp tmp_CURR_POS ) ( temp tmp_BEF_POS ) ) ( not ( value_eq MD.Bloomberg.Sequence 0 ) ) )
+
+temp tmp_MD_TIME           long   = ( if ( temp tmp_PRE_GENERATE ) ( temp tmp_MD_RBL_TIME_B ) ( temp tmp_MD_RBL_TIME ) )
+
+#****************************************** Qoutes, this should be included after 'temp' vars and before other 'temp'
+include _mod_qte
+#****************************************** Trades
+include _trd
+#****************************************** PRL

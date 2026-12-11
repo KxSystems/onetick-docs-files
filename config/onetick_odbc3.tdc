@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='utf-8' ?>
+    <connection-customization class='genericodbc' enabled='true' version='8.2'>
+      <vendor name='OneTick' />
+      <driver name='OneTick ODBC Driver' />
+      <customizations>
+        <customization name='CAP_CREATE_TEMP_TABLES' value='no' />
+        <customization name='CAP_QUERY_BOOLEXPR_TO_INTEXPR' value='yes' />
+        <customization name='CAP_QUERY_GROUP_BY_ALIAS' value='yes' />
+        <customization name='CAP_QUERY_GROUP_BY_DEGREE' value='yes' />
+	<customization name='CAP_QUERY_HAVING_REQUIRES_GROUP_BY' value='no' />
+	<customization name='CAP_QUERY_HAVING_UNSUPPORTED' value='no' />
+        <customization name='CAP_QUERY_JOIN_ACROSS_SCHEMAS' value='no' />
+        <customization name='CAP_QUERY_JOIN_REQUIRES_SCOPE' value='no' />
+        <customization name='CAP_QUERY_NULL_REQUIRES_CAST' value='no' />
+        <customization name='CAP_QUERY_SORT_BY_DEGREE' value='yes' />
+        <customization name='CAP_QUERY_SUBQUERIES' value='yes' />
+        <customization name='CAP_QUERY_SUBQUERIES_WITH_TOP' value='no' />
+        <customization name='CAP_QUERY_SUBQUERY_QUERY_CONTEXT' value='no' />
+        <customization name='CAP_QUERY_TOPSTYLE_LIMIT' value='yes' />
+        <customization name='CAP_QUERY_TOPSTYLE_ROWNUM' value='no' />
+        <customization name='CAP_QUERY_TOPSTYLE_TOP' value='no' />
+        <customization name='CAP_QUERY_TOP_N' value='yes' />
+        <customization name='CAP_SELECT_INTO' value='no' />
+        <customization name='CAP_SELECT_TOP_INTO' value='no' />
+        <customization name='CAP_SKIP_CONNECT_VALIDATION' value='yes' />
+        <customization name='CAP_SUPPRESS_DISCOVERY_QUERIES' value='yes' />			
+	<customization name='SQL_AGGREGATE_FUNCTIONS' value='127' />
+        <customization name='SQL_CATALOG_NAME_SEPARATOR' value='.' />
+        <customization name='SQL_CATALOG_TERM' value='CATALOG' />
+        <customization name='SQL_CATALOG_USAGE' value='31' />
+        <customization name='SQL_COLUMN_ALIAS' value='Y' />
+        <customization name='SQL_CONVERT_FUNCTIONS' value='0' />
+        <customization name='SQL_DATETIME_LITERALS' value='7' />
+        <customization name='SQL_DBMS_NAME' value='OneTick' />
+        <customization name='SQL_DBMS_VER' value='01.12.0000' />
+        <customization name='SQL_DRIVER_ODBC_VER' value='03.00' />
+        <customization name='SQL_DRIVER_VER' value='02.00.0000' />
+        <customization name='SQL_IDENTIFIER_QUOTE_CHAR' value='&quot;' />
+        <customization name='SQL_NUMERIC_FUNCTIONS' value='14417903' />
+        <customization name='SQL_ODBC_VER' value='03.80.0000' />
+        <customization name='SQL_OJ_CAPABILITIES' value='0' />
+        <customization name='SQL_QUOTED_IDENTIFIER_CASE' value='3' />
+        <customization name='SQL_SCHEMA_TERM' value='SCHEMA' />
+        <customization name='SQL_SCHEMA_USAGE' value='3' />
+        <customization name='SQL_SPECIAL_CHARACTERS' value='' />
+	<customization name='SQL_SQL92_DATETIME_FUNCTIONS' value='4' />	
+	<customization name='SQL_SQL92_NUMERIC_VALUE_FUNCTIONS' value='23' />
+	<customization name='SQL_SQL92_PREDICATES' value='5636' />
+        <customization name='SQL_SQL92_RELATIONAL_JOIN_OPERATORS' value='0' />
+	<customization name='SQL_SQL92_STRING_FUNCTIONS' value='238' />
+        <customization name='SQL_SQL92_VALUE_EXPRESSIONS' value='0' />
+	<customization name='SQL_STRING_FUNCTIONS' value='7896136' />
+        <customization name='SQL_SYSTEM_FUNCTIONS' value='0' />
+        <customization name='SQL_TABLE_TERM' value='TABLE' />
+        <customization name='SQL_TIMEDATE_ADD_INTERVALS' value='511' />
+        <customization name='SQL_TIMEDATE_DIFF_INTERVALS' value='511' />
+        <customization name='SQL_TIMEDATE_FUNCTIONS' value='655359' />
+      </customizations>
+    </connection-customization>
+

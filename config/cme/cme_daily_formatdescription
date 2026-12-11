@@ -1,0 +1,12 @@
+#symbol_index=0
+time_index=0
+config=cme_daily_normalization
+delimiter=|
+ignore_first_line=0
+#time format here is using %. which means "any character". The whole line is treated as one field.
+#this is time format using file date
+#time_format_spec=%Y%m%d%H%M%S%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.
+#this is time format using trade date
+time_format_spec=%.%.%.%.%.%.%.%.%H%M%S%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%y%m%d
+timezone=CST6CDT
+stop_on_new_date=0

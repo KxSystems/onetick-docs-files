@@ -1,0 +1,16 @@
+timestamp                                 = ( temp tmp_MD_TIME )
+
+field    RECORD_TYPE         string[1]  4 = ( const R )
+field    UPDATE_COMMAND      string[1]  4 = ( switch ( get MarketDepth.TableCommand ) ( const R ) 3 ( const Z ) 12 ( const Z ) 5 ( if ( exists MarketDepth.ByLevel.Ask.Price.Message ) ( const A ) ( const B ) ) )
+
+field[k] PRICE               double     2 = ( const 0 )
+field    SIZE                int        3 = ( const 0 )
+field    NUM_PARTICIPANTS    int        4 = ( const 0 )
+
+field    BUY_SELL_FLAG       int        4 = ( const 0 )
+field    DELETED_TIME        msectime   5 = ( const 0 )
+field    TICK_STATUS         int        5 = ( const 0 )
+
+
+#This update is part of a multi tick update. When this value is set to a non 0 value the Market Depth update should be considered to not be complete yet as additional messages are expected.
+#field    MULTY_TICK_UPDATE   int        7 = ( get MarketDepth.MultiTickUpdate )

@@ -1,0 +1,70 @@
+<?xml version='1.0' encoding='utf-8' ?>
+    <connection-customization class='genericodbc' enabled='true' version='7.10'>
+      <vendor name='OneTick' />
+      <driver name='OneTick ODBC Driver' />
+      <customizations>
+        <customization name='CAP_CREATE_TEMP_TABLES' value='no' />
+        <customization name='CAP_QUERY_BOOLEXPR_TO_INTEXPR' value='yes' />
+        <customization name='CAP_QUERY_GROUP_BY_ALIAS' value='yes' />
+        <customization name='CAP_QUERY_GROUP_BY_DEGREE' value='yes' />
+	<customization name='CAP_QUERY_SORT_BY_DEGREE' value='yes' />
+	<customization name='CAP_QUERY_HAVING_REQUIRES_GROUP_BY' value='no' />
+        <customization name='CAP_QUERY_JOIN_ACROSS_SCHEMAS' value='no' />
+        <customization name='CAP_QUERY_JOIN_REQUIRES_SCOPE' value='no' />
+        <customization name='CAP_QUERY_SUBQUERIES' value='no' />
+        <customization name='CAP_QUERY_SUBQUERIES_WITH_TOP' value='no' />
+        <customization name='CAP_QUERY_TOPSTYLE_LIMIT' value='no' />
+        <customization name='CAP_QUERY_TOPSTYLE_ROWNUM' value='no' />
+        <customization name='CAP_QUERY_TOPSTYLE_TOP' value='no' />
+        <customization name='CAP_QUERY_TOP_N' value='no' />
+        <customization name='CAP_SELECT_INTO' value='no' />
+        <customization name='CAP_SELECT_TOP_INTO' value='no' />
+        <customization name='CAP_SKIP_CONNECT_VALIDATION' value='yes' />
+        <customization name='CAP_SUPPRESS_DISCOVERY_QUERIES' value='yes' />
+				
+	<customization name='SQL_AGGREGATE_FUNCTIONS' value='127' />
+        <customization name='SQL_CATALOG_NAME_SEPARATOR' value='.' />
+        <customization name='SQL_CATALOG_TERM' value='CATALOG' />
+        <customization name='SQL_CATALOG_USAGE' value='31' />
+        <customization name='SQL_COLUMN_ALIAS' value='Y' />
+        <customization name='SQL_CONVERT_BIGINT' value='245760' />
+        <customization name='SQL_CONVERT_BINARY' value='1024' />
+        <customization name='SQL_CONVERT_BIT' value='4096' />
+        <customization name='SQL_CONVERT_CHAR' value='229377' />
+        <customization name='SQL_CONVERT_DATE' value='32768' />
+        <customization name='SQL_CONVERT_DECIMAL' value='4' />
+        <customization name='SQL_CONVERT_DOUBLE' value='128' />
+        <customization name='SQL_CONVERT_FLOAT' value='32' />
+        <customization name='SQL_CONVERT_FUNCTIONS' value='1' />
+        <customization name='SQL_CONVERT_INTEGER' value='229384' />
+        <customization name='SQL_CONVERT_NUMERIC' value='2' />
+        <customization name='SQL_CONVERT_REAL' value='64' />
+        <customization name='SQL_CONVERT_SMALLINT' value='16' />
+        <customization name='SQL_CONVERT_TIME' value='65536' />
+        <customization name='SQL_CONVERT_TIMESTAMP' value='131072' />
+        <customization name='SQL_CONVERT_TINYINT' value='8192' />
+        <customization name='SQL_CONVERT_VARBINARY' value='2048' />
+        <customization name='SQL_CONVERT_VARCHAR' value='256' />
+	<customization name='SQL_DATETIME_LITERALS' value='8192' />
+	<customization name='SQL_DBMS_NAME' value='OneTick' />
+        <customization name='SQL_DBMS_VER' value='01.03.0000' />
+        <customization name='SQL_DRIVER_ODBC_VER' value='02.01' />
+        <customization name='SQL_DRIVER_VER' value='01.00.0000' />
+        <customization name='SQL_IDENTIFIER_QUOTE_CHAR' value='&quot;' />
+        <customization name='SQL_NUMERIC_FUNCTIONS' value='0' />
+        <customization name='SQL_ODBC_VER' value='03.80.0000' />
+        <customization name='SQL_OJ_CAPABILITIES' value='97' />
+        <customization name='SQL_QUOTED_IDENTIFIER_CASE' value='3' />
+        <customization name='SQL_SCHEMA_TERM' value='SCHEMA' />
+        <customization name='SQL_SCHEMA_USAGE' value='31' />
+        <customization name='SQL_SPECIAL_CHARACTERS' value='' />
+        <customization name='SQL_STRING_FUNCTIONS' value='0' />
+        <customization name='SQL_SYSTEM_FUNCTIONS' value='0' />
+        <customization name='SQL_TABLE_TERM' value='TABLE' />
+        <customization name='SQL_TIMEDATE_ADD_INTERVALS' value='511' />
+        <customization name='SQL_TIMEDATE_DIFF_INTERVALS' value='511' />
+        <customization name='SQL_TIMEDATE_FUNCTIONS' value='548865' />
+	<customization name='SQL_SQL92_DATETIME_FUNCTIONS' value='131072' />				
+      </customizations>
+    </connection-customization>
+

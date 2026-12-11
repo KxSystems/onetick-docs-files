@@ -1,0 +1,8 @@
+date 0 99999999
+
+#
+# Fid 1709 = 1370, denoting MRN (Machine Readable News)
+#
+
+include _NewsAnalytics
+

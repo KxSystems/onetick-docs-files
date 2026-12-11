@@ -1,0 +1,8 @@
+# This is the output_format_file for directEdge regtest 
+# Used in text_reporter.exe
+
+label_name=all_data
+TICK_TYPE=SCRATCH_DATA
+output_file=temp_report_de_scratch.tmp
+separator=
+#PRICE=%1G

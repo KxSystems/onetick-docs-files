@@ -1,0 +1,118 @@
+#
+# "VTX"   Virt-X, exch 496
+
+date 0 20110523
+
+#-----------------------CLS----------------
+temp wClosingPrice     double      = ( get 70 )
+#-----------------------QTE----------------
+ 
+temp wAskPrice        double      = ( get 25 )  # F64                
+temp wAskSize         int         = ( get 31 )  # F64   
+temp wBidPrice        double      = ( get 22 )  # F64
+temp wBidSize         int         = ( get 30 )  # F64
+ 
+type QTE = ( exists 25 22 30 31 )
+
+field BID_PRICE       double     1 = ( temp wBidPrice  )
+field ASK_PRICE       double     2 = ( temp wAskPrice  )
+field BID_SIZE        int        3 = ( temp wBidSize   )
+field ASK_SIZE        int        4 = ( temp wAskSize   )
+field exch_time timeoffset = ( timeoffset ( getone 1025 5 1067 379  ) )
+include bits/_omdseq
+
+type[i] TRD = ( nonzero 6 376 372 )
+
+
+field price double 1 = ( getone 6 376 372 )
+field size int = ( getone 178 377 373 )
+field uptick int 1 = ( get 14 )
+field cts_qual int 1 = ( get 40 )
+field trade_exch int 2 = ( getone 44 1018 )
+field price_code_2 int 2 = ( get 131 )
+field seqnum int 0 = ( get 1021 )
+field irg_price_type int 3 = ( getone 378 374 )
+field corr_seqnum int 3 = ( get 1023 )
+field deleted_time msectime 3 = ( const 0 )
+field tick_status int 3 = ( const 0 )
+field act_flag string[1] 3 = ( get 975 )
+field exch_time timeoffset = ( timeoffset ( get 1067 ) )
+insert = ( exists 376 )
+cancel = ( value_eq 374 40 20 139 382 )
+matchmethod findseqnum seqnum corr_seqnum
+
+include bits/_omdseq
+
+include _prl_nummkr_10_newbookdiff
+
+type CLS = ( exists 288 )
+
+field closing_date int = ( date ( get 288 ) )
+field closing_price double = ( temp wClosingPrice )
+include bits/_omdseq
+
+
+date 20110523 99999999
+#DN056058, DN036077
+
+#-----------------------CLS----------------
+temp wClosing_date int = ( if ( nonzero 1051 ) ( date ( get 1051 ) ) nul )
+temp t_exch_time long = ( const nul )
+#-----------------------QTE----------------
+ 
+temp wAskPrice        double      = ( if ( not ( is_image ) ) ( get 25 ) nul )  # F64                
+temp wAskSize         int         = ( if ( not ( is_image ) ) ( get 31 ) nul )  # F64   
+temp wBidPrice        double      = ( if ( not ( is_image ) ) ( get 22 ) nul )  # F64
+temp wBidSize         int         = ( if ( not ( is_image ) ) ( get 30 ) nul )  # F64
+#-----------------TRD----------------
+#temp wLastTime string = ( if ( exists 3854 3853 3856 1067 ) ( wombat_time ( getone 3854 3853 3856 ) ::CET-1CEST::CET ) ( wombat_time ( getone 5 18 ) ) )
+temp wLastTime string = ( if ( exists 1067 ) ( wombat_time ( getone 379 1067 ) ::CET-1CEST::CET ) ( wombat_time ( getone 5 18 ) ) ) 
+type QTE = ( nonzero 25 22 30 31 )
+
+field BID_PRICE       double     1 = ( temp wBidPrice  )
+field ASK_PRICE       double     2 = ( temp wAskPrice  )
+field BID_SIZE        int        3 = ( temp wBidSize   )
+field ASK_SIZE        int        4 = ( temp wAskSize   )
+field exch_time msectime = ( if ( exists 3855 )  ( wombat_time ( token ( get 3855 ) 0 . ) )  ( wombat_time ( getone 1025 5 1067 379 ) ) )
+include bits/_omdseq
+
+type[i] TRD = ( nonzero 6 376 372 )
+
+
+field price double 1 = ( getone 6 376 372 )
+field size int = ( getone 178 377 373 )
+field uptick int 1 = ( get 14 )
+field cts_qual int 1 = ( get 40 )
+field trade_exch int 2 = ( getone 44 1018 )
+field price_code_2 int 2 = ( get 131 )
+field irg_price_type int 3 = ( getone 378 374 )
+field deleted_time msectime 3 = ( const 0 )
+field tick_status int 3 = ( const 0 )
+field act_flag string[1] 3 = ( get 975 )
+field exch_time  msectime = ( if ( exists 3854 3853 3856 )  ( wombat_time ( token ( getone 3854 3853 3856 ) 0 . ) )  ( if ( exists 379 1067 ) ( if ( nonzero 379 1067 ) ( wombat_time ( getone 379 1067 ) ::CET-1CEST::CET ) ( wombat_time ( temp wLastTime ) ) ) ( wombat_time ( getone 5 18 ) ) ) )
+
+
+#Newly added
+field TRADE_ID string[20] = ( getone 1665 1666 3900 5520 )
+field CORR_TRADE_ID string[20] = ( getone 1667 6587 )
+
+insert = ( exists 376 )
+cancel = ( value_eq 374 7 8 9 10 )
+matchmethod multi_field_compare TRADE_ID CORR_TRADE_ID 1
+
+include bits/_omdseq
+
+include _prl_nummkr_10_newbookdiff
+
+type CLS = ( nonzero 3372 )
+
+field close_date int = ( temp wClosing_date )
+field closing_price double = ( get 3372 )
+include bits/_omdseq
+
+type MKT = ( exists 8927 8647 )
+
+field trade_period string[3] = ( get 8927 )
+field STATUS_REASON int =  ( get 3264 )
+field PRICE_CODE int = ( get 118 )
+field period_code_2  string[24] = ( get 8647 )

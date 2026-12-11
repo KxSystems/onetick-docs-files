@@ -1,0 +1,5 @@
+Get the application status by running this command:
+kubectl get -n {{ .Release.Namespace }} {{ if and ( .Capabilities.APIVersions.Has "batch/v1/CronJob" ) (.Values.cronjob).schedule }}cronjob{{- else }}job{{- end }}/{{ include "omd.fullname" . }} -w
+
+Get Logs of application if they redirected to stderr:
+kubectl logs -n {{ .Release.Namespace }} {{ if and ( .Capabilities.APIVersions.Has "batch/v1/CronJob" ) (.Values.cronjob).schedule }}cronjob{{- else }}job{{- end }}/{{ include "omd.fullname" . }} -f

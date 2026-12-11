@@ -1,0 +1,136 @@
+#
+# FID1709=513
+#
+
+date 0 20151221
+#___________ QUOTE ______________________________  
+temp wAskPrice        double      = ( frac 25 ) # F64                
+temp wAskSize         int         = ( get 31 )  # F64   
+temp wBidPrice        double      = ( frac 22 ) # F64
+temp wBidSize         int         = ( get 30 )  # F64
+temp wQTETime string = ( if ( and ( exists 3855 ) ( not ( is_image ) ) ) ( token ( get 3855 ) 0 . )  
+							( if ( not ( is_image ) ) 
+							           ( if ( and ( exists 1025 ) ( not ( value_eq 1025 "  :  :  " ) ) )   ( get 1025 ) 
+                                           ( if ( and ( exists 1067 ) ( not ( value_eq 1067 "  :  :  " ) ) ) ( get 1067 ) 
+								             ( if ( and ( exists 379 ) ( not ( value_eq 379 "  :  :  " ) ) ) ( get  379 ) 
+								               ( if ( and ( exists 5 ) ( not ( value_eq 5 "  :  " ) ) )     ( get    5 )
+											   nul 
+										) 
+								  ) ) )
+							      nul 
+							) )
+
+#----------------CLS---------------------
+temp wClosingPrice     double      = ( frac 70 )
+#----------------TRD---------------------
+temp wTradePrice	double     = ( frac 6 )
+
+type[i] QTE = ( nonzero 25 31 22 30 )
+
+field BID_PRICE       double     1 = ( temp wBidPrice  )
+field ASK_PRICE       double     2 = ( temp wAskPrice  )
+field BID_SIZE        int        3 = ( temp wBidSize   )
+field ASK_SIZE        int        4 = ( temp wAskSize   )
+include bits/_omdseq
+field exch_time msectime = ( wombat_time ( temp wQTETime ) )
+
+type[i] TRD = ( nonzero 6 178 )
+
+field price double 1 = ( temp wTradePrice )
+field size int = ( get 178 )
+include bits/_omdseq
+include bits/_acc_volume
+include bits/_num_trades
+field act_flag string[1] 2 = ( get 975 )
+field deleted_time msectime 2 = ( const 0 )
+field tick_status int 2 = ( const 0 )
+field exch_time  msectime = ( if ( exists 3853 3854 3856  )  ( wombat_time ( token ( getone 3853 3854 3856 ) 0 . ) )  ( wombat_time ( getone 1067 379 375 18 5 ) ) )
+
+type CLS = ( nonzero 288 70 )
+
+field closing_date int = ( date ( get 288 ) )
+field closing_price double = ( temp wClosingPrice )
+include bits/_omdseq
+
+date 20151221 99999999
+#DN084042
+
+#temp tmp_time long = ( const nul )
+temp tmp_time_qt string = ( getone 14265 3855 )
+temp tmp_time_trd string = ( getone 14251 14266 3854 )
+#___________ QUOTE ______________________________        
+temp wAskPrice        double      = ( get 25 )  # F64                
+temp wAskSize         int         = ( get 31 )  # F64   
+temp wBidPrice        double      = ( get 22 )  # F64
+temp wBidSize         int         = ( get 30 )  # F64
+
+type LULD =   ( nonzero 75 76 )
+ 
+field UPLIMIT double = ( get 75 )
+field LOLIMIT double = ( get 76 )
+field exch_time_ms  msectime = ( wombat_time ( get 4148 ) )
+
+type QTE = ( nonzero 22 25 30 31 )
+
+include bits/_omdseq
+field BID_PRICE       double     1 = ( temp wBidPrice  )
+field ASK_PRICE       double     2 = ( temp wAskPrice  )
+field BID_SIZE        int        3 = ( temp wBidSize   )
+field ASK_SIZE        int        4 = ( temp wAskSize   )
+#field exch_time_ms msectime = ( wombat_time ( token ( get 3855 ) 0 . ) )
+#field exch_time nsectime = ( if  ( neq ( get 14265 ) "" )
+#                       ( longint_plus
+#                      ( longint_mult ( offset_time_tz tmp_time "GMT" (  substr ( get 14265 ) 0 8 ) ) 1000000 )
+#                      ( longint_plus ( longint_mult ( substr ( get 14265 ) 9 3 ) 1000000 ) ( longint_plus ( longint_mult ( substr ( get 14265 ) 13 3 ) 1000 ) ( substr ( get 14265 ) 17 3 ) ) )                 
+#					   ) 
+#					    0 )
+field exch_time nsectime = ( nsectime ( strcat ( substr ( temp tmp_time_qt ) 0 12 ) ( substr ( temp tmp_time_qt ) 13 3 ) ( substr ( temp tmp_time_qt ) 17 3 ) ) "%&%H:%M:%S:%J" GMT )					   
+					   
+type TRD = ( nonzero 6 372 )
+
+# The insert price (376) comes before irg_price (372). If insert price exists
+# then this is a correction and the insert price signifies the new price
+# (whereas the irg_price 372 holds in that case the corrected price, which we don't need
+# anyway because the corr_seqnum shows which tick is to be corrected). Same
+# for size.
+
+field price double 1 = ( getone 6 372 )
+field size int 2 = ( getone 178 373 )
+
+include bits/_omdseq
+include bits/_net_chg
+field uptick int 1 = ( get 14 )
+include bits/_acc_volume
+include bits/_pct_chg
+include bits/_num_trades
+field trade_id string[24] = ( getone 3900 5520 8667 )
+field irg_price_type int 2 = ( get 374 )
+
+field deleted_time msectime 2 = ( const 0 )
+field tick_status int 2 = ( const 0 )
+#field exch_time_ms msectime = ( if ( exists 3853 3854 )  ( wombat_time ( token ( getone 3853 3854 ) 0 . ) )  ( wombat_time ( getone 18 375 ) ) )
+#field exch_time nsectime = ( if  ( neq ( getone 14251 14266 ) "" )
+#                       ( longint_plus
+#                       ( longint_mult ( offset_time_tz tmp_time "GMT" (  substr ( getone 14251 14266 ) 0 8 ) ) 1000000 )
+#                       ( longint_plus ( longint_mult ( substr ( getone 14251 14266 ) 9 3 ) 1000000 ) ( longint_plus ( longint_mult ( substr ( getone 14251 14266 ) 13 3 ) 1000 ) ( substr ( getone 14251 14266 ) 17 3 ) ) )                 
+#					   ) 
+#					    0 )
+#field exch_time nsectime = ( nsectime ( strcat ( substr ( temp tmp_time_trd ) 0 12 ) ( substr ( temp tmp_time_trd ) 13 3 ) ( substr ( temp tmp_time_trd ) 17 3 ) ) "%&%H:%M:%S:%J" GMT )
+field exch_time nsectime = ( if ( nonzero  14251 14266 ) ( nsectime ( strcat ( substr ( trim ( temp tmp_time_trd ) ) 0 12 ) ( substr ( trim ( temp tmp_time_trd ) ) 13 3 ) ( substr ( trim ( temp tmp_time_trd ) ) 17 3 ) ) "%&%H:%M:%S:%J" GMT )
+                                 ( nsectime ( get 3854 ) "%&%+" GMT ) )
+
+
+type MKT = ( exists 8927 3852 8647 )
+
+field trade_period string[3] = ( get 8927 )
+field period_code  string[4] = ( get 3852 )
+field STATUS_REASON int =  ( get 118 )
+field period_code_2  string[24] = ( get 8647 )
+
+type CLS = ( nonzero 6762 3372 )
+
+field closing_date int = ( date ( get 6762 ) )
+field closing_price double = ( get 3372 )
+include bits/_omdseq
+
+#type[i] ERROR = ( printif ( const 1 ) "UNHANDLED TICK TYPE: \n" ( msgtext ) )

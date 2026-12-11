@@ -1,0 +1,15 @@
+######################################################################################
+# Some of fields may get invalid ( have '?' value) during a time when collector runs, 
+# Thus, the shall be handled specifically.
+
+# AUCTIONS
+type[i] IND = ( and ( value_eq ReceivedMessageType 1 ) 
+                    ( exists LastAuctionVolume ) 
+                    ( neq ( get LastAuctionVolume ) ? ) 
+                    ( exists LastAuctionPrice ) 
+                    ( neq ( get LastAuctionPrice ) ? ) 
+               )
+
+field IA_PRICE double 1 = ( get LastAuctionPrice )
+field IA_SIZE  double 1 = ( get LastAuctionVolume )
+field OMDSEQ   int      = ( msecusecs )

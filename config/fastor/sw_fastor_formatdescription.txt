@@ -1,0 +1,8 @@
+symbol_index=2
+time_index=5,6
+config=sw_fastor_normalization
+delimiter=,
+ignore_first_line=1
+time_format_spec=%Y%m%d %H:%M:%S.%q
+timezone=EST5EDT
+stop_on_new_date=0

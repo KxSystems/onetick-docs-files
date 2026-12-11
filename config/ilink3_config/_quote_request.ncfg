@@ -1,0 +1,22 @@
+
+field SeqNum                int         = ( get SeqNum )
+field QuoteReqID            long        = ( temp tmp_QuoteReqID )
+field NoRelatedSym          int         = ( temp tmp_NoRelatedSym )
+field ManualOrderIndicator  string[12]  = ( temp tmp_ManualOrderIndicator )
+field CustOrderHandlingInst string[20]  = ( temp tmp_CustOrderHandlingInst )
+
+field Symbol                string[12]  = ( get Symbol )
+field OrderQty              double      = ( get OrderQty )
+field Side                  string[5]   = ( switch ( get Side ) ( get Side ) 
+    1 BUY
+    2 SELL
+ )
+field TransactTime          msectime    = ( temp tmp_TransactTime )
+field SecurityType          string[7]   = ( switch ( get SecurityType ) ( get SecurityType ) 
+    FUT FUTURE
+    OPT OPTION
+ )
+field QuoteType             string[12]  = ( switch ( get QuoteType ) ( get QuoteType ) 
+    1 TRADABLE
+ )
+

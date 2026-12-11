@@ -1,0 +1,10 @@
+{{- define "omd.memloaderExtraObjectsTemplate" }}
+{{- range .Values.extraObjects }}
+
+{{ merge ((include "omd.tpl" (dict "val" . "vars" $)) | fromYaml) (include "omd.commonParameters" $ | fromYaml) | toYaml }}
+---
+{{- end }}
+
+{{- end}}
+
+{{- include "copyForFtResources" (dict "keyToBeFiltered" "extraObjects" "globals" $ "templateName" "omd.memloaderExtraObjectsTemplate") }}

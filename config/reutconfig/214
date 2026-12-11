@@ -1,0 +1,147 @@
+
+date 0 99999999
+#--------------------RECORD TYPE----------------
+#temp wRecordType	int	= ( get 259 )
+# The above line was replaced with the 2 lines below to use the record_type delivered by the snapshot (to avoid changing it in the middle of the day))
+temp wRecordType	int	= ( if ( not ( temp get_rec_type ) ) ( get 259 ) nul )
+temp get_rec_type       int     = ( const 1 )
+# The above line was replaced with the 2 lines below to use the bond_type delivered by the snapshot (to avoid changing it in the middle of the day))
+temp wRecordDetails	int	= ( if ( not ( temp get_bond_type ) ) ( get 104 ) nul )
+temp get_bond_type      int     = ( const 1 )
+temp wRecord_209_0	int	= ( and ( eq ( temp wRecordType ) ( const 209 ) ) ( eq ( temp wRecordDetails ) ( const 0 ) ) )
+temp wRecord_241_0	int	= ( and ( eq ( temp wRecordType ) ( const 241 ) ) ( eq ( temp wRecordDetails ) ( const 0 ) ) )
+temp wRecord_33_2	int	= ( and ( eq ( temp wRecordType ) ( const 33 ) ) ( eq ( temp wRecordDetails ) ( const 2 ) ) )
+temp wRecord_bonds	int	= ( or ( eq ( temp wRecordType ) ( const 33 ) ) ( eq ( temp wRecordType ) ( const 81 ) ) )
+temp wRecord_49_0	int	= ( and ( eq ( temp wRecordType ) ( const 49 ) ) ( eq ( temp wRecordDetails ) ( const 2 ) ) )
+temp wRecord_81_214	int	= ( and ( eq ( temp wRecordType ) ( const 81 ) ) ( eq ( temp wRecordDetails ) ( const 2 ) ) )
+
+
+#___________ QUOTE ______________________________        
+temp wAskPrice        double      = ( frac 25 )  # F64                
+temp wAskSize         int         = ( get 31 )  # F64   
+temp wBidPrice        double      = ( frac 22 )  # F64
+temp wBidSize         int         = ( get 30 )  # F64
+temp wBidSprd		  double	  = ( if ( not ( is_image ) ) ( get 3303 ) nul )
+temp wAskSprd		  double	  = ( if ( not ( is_image ) ) ( get 3296 ) nul )
+temp wBnchmrkSprd	  double	  = ( if ( not ( is_image ) ) ( get 3304 ) nul )
+temp wdate	      string	  = ( get 875 )
+#----------------CLS---------------------
+temp wClosingPrice     double      = ( getone 3372 70 )
+
+
+# -------209-0---------------
+# currency FID(259)=209 FID(104)=0 bid=FID393,ask=FID275
+
+type QTE = ( and ( temp wRecord_209_0 ) ( exists 270 280 275 393 ) )
+
+field bid_price		double     1 = ( get 393 )
+field ask_price		double     2 = ( get 275 )
+field bid_spread	  double	  1 = ( if ( cmp eq ( temp wBidSprd ) 0 ) ( nan ) ( temp wBidSprd ) )
+field ask_spread	  double	  2 = ( if ( cmp eq ( temp wAskSprd ) 0 ) ( nan ) ( temp wAskSprd ) )
+field benchmark_spread	  double		= ( if ( cmp eq ( temp wBnchmrkSprd ) 0 ) ( nan ) ( temp wBnchmrkSprd ) )
+field update_date int	3 = ( date ( get 875 ) )
+field exch_time timeoffset = ( timeoffset ( get 1010 ) )
+include bits/_omdseq
+
+type DIS = ( temp wRecord_209_0 )
+
+# -----241-0-----------------------
+# swaps FID(259)=241 FID(104)=0 bid=ask=FID393
+ 
+type QTE = ( and ( temp wRecord_241_0 ) ( nonzero 393 ) )
+
+field bid_price       double      1 = ( get 393  )
+field ask_price       double      2 = ( get 393  )
+field bid_spread	  double	  1 = ( if ( cmp eq ( temp wBidSprd ) 0 ) ( nan ) ( temp wBidSprd ) )
+field ask_spread	  double	  2 = ( if ( cmp eq ( temp wAskSprd ) 0 ) ( nan ) ( temp wAskSprd ) )
+field benchmark_spread	  double		= ( if ( cmp eq ( temp wBnchmrkSprd ) 0 ) ( nan ) ( temp wBnchmrkSprd ) )
+field update_date int 3	= ( date ( get 875 ) )
+field exch_time timeoffset = ( timeoffset ( get 1010 ) )
+include bits/_omdseq
+
+# -----bonds-----------------------
+# cash instrument,TSY FID(259)=33 FID(104)=2 bid=FID393 ask=FID275
+# bonds Fid 259=33,81
+ 
+type QTE = ( and ( temp wRecord_bonds ) ( exists 270 280 275 393 ) ( exists 1010 ) )
+
+field bid_price       double      1 = ( frac 393  )
+field ask_price       double      2 = ( frac 275  )
+field bid_spread	  double	  1 = ( if ( cmp eq ( temp wBidSprd ) 0 ) ( nan ) ( temp wBidSprd ) )
+field ask_spread	  double	  2 = ( if ( cmp eq ( temp wAskSprd ) 0 ) ( nan ) ( temp wAskSprd ) )
+field benchmark_spread	  double		= ( if ( cmp eq ( temp wBnchmrkSprd ) 0 ) ( nan ) ( temp wBnchmrkSprd ) )
+field update_date int 3	= ( date ( temp wdate ) )
+field exch_time msectime = ( wombat_time ( get 1010 ) )
+include bits/_omdseq
+
+type CLS = ( and ( temp wRecord_bonds ) ( nonzero 288 ) )
+
+field closing_date int = ( date ( get 288 ) )
+field closing_price double = ( temp wClosingPrice )
+include bits/_omdseq
+
+
+type IGNORE = ( and ( temp wRecord_bonds ) ( exists 25 22 ) )
+
+type DIS = ( temp wRecord_bonds )
+
+
+# -----241-0-----------------------
+# fixing(libor) FID(259)=241 FID(104)=0 bid=ask=FID6
+ 
+type QTE = ( and ( temp wRecord_241_0 ) ( nonzero  6 18 ) )
+
+field bid_price       double      1 = ( frac  6 )
+field ask_price       double      2 = ( frac  6 )
+field bid_spread	  double	  1 = ( if ( cmp eq ( temp wBidSprd ) 0 ) ( nan ) ( temp wBidSprd ) )
+field ask_spread	  double	  2 = ( if ( cmp eq ( temp wAskSprd ) 0 ) ( nan ) ( temp wAskSprd ) )
+field benchmark_spread	  double		= ( if ( cmp eq ( temp wBnchmrkSprd ) 0 ) ( nan ) ( temp wBnchmrkSprd ) )
+field update_date int 3	= ( date ( get 16 ) )
+field exch_time timeoffset = ( timeoffset ( get 18 ) )
+include bits/_omdseq
+
+type DIS = ( temp wRecord_241_0 )
+
+type QTE = ( or ( and ( temp wRecord_49_0 ) ( nonzero 393 275 ) ) ( and ( temp wRecord_81_214 ) ( nonzero 393 275 ) ) )
+
+field bid_price       double      1 = ( get 393 )
+field ask_price       double      2 = ( get 275  )
+field bid_spread	  double	  1 = ( if ( cmp eq ( temp wBidSprd ) 0 ) ( nan ) ( temp wBidSprd ) )
+field ask_spread	  double	  2 = ( if ( cmp eq ( temp wAskSprd ) 0 ) ( nan ) ( temp wAskSprd ) )
+field benchmark_spread	  double		= ( if ( cmp eq ( temp wBnchmrkSprd ) 0 ) ( nan ) ( temp wBnchmrkSprd ) )
+field update_date 	int 3	= ( date ( get 875 ) )
+field exch_time timeoffset = ( timeoffset ( get 1010 ) )
+
+#type DIS = ( temp wRecord_49_0 ) 
+#type DIS = ( temp wRecord_81_214 )
+
+type QTE = ( exists 25 31 22 30 )
+
+field BID_PRICE       double     1 = ( temp wBidPrice  )
+field ASK_PRICE       double     2 = ( temp wAskPrice  )
+field BID_SIZE        int        3 = ( temp wBidSize   )
+field ASK_SIZE        int        4 = ( temp wAskSize   )
+field bid_spread	  double	 1 = ( if ( cmp eq ( temp wBidSprd ) 0 ) ( nan ) ( temp wBidSprd ) )
+field ask_spread	  double	 2 = ( if ( cmp eq ( temp wAskSprd ) 0 ) ( nan ) ( temp wAskSprd ) )
+field benchmark_spread	  double   = ( if ( cmp eq ( temp wBnchmrkSprd ) 0 ) ( nan ) ( temp wBnchmrkSprd ) )
+field exch_time timeoffset = ( timeoffset ( getone 1025 1067 379 5 ) )
+include bits/_omdseq
+
+
+
+type TRD = ( nonzero 6 178 )
+
+field price double 1 = ( frac 6 )
+field size int = ( get 178 )
+field deleted_time msectime 2 = ( const 0 )
+field tick_status int 2 = ( const 0 )
+field exch_time timeoffset = ( timeoffset ( getone 1067 379 5 ) )
+include bits/_omdseq
+
+type CLS = ( nonzero 288 )
+
+field closing_date int = ( date ( get 288 ) )
+field closing_price double = ( temp wClosingPrice )
+include bits/_omdseq
+
+

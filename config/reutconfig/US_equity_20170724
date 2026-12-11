@@ -1,0 +1,82 @@
+#  Fid1709=1	2	3	5	7	13	39	40	42	43	271	551	552	556	561	562	566	644	648	649	655	777	782	783	953	954	955	956	957	958	977	978	979	1383	1384	1385	1386
+
+
+date 20170724 99999999
+
+# This not only fills a daily tick, but also prevents
+# other ticks from interpreting the reset message,
+# which would result in 0 prices.
+temp wShortSale string = ( get 1044 )
+temp wFirst string = ( get 114 )
+temp wFrac int = ( if ( strlike %.% ( temp wFirst ) ) 0 1 )
+temp wBNC double = ( if ( temp wFrac ) nul ( get 114 ) )
+temp wLuldInd int	= ( get 3132 )
+
+#---------------------------------------------------------------------------------------------
+ 
+type LULD =   ( nonzero  999 998 75 76 )
+ 
+field UPLIMIT double = ( getone 75 998 )
+field LOLIMIT double = ( getone 76 999 )
+field LULD_IND int = ( temp wLuldInd )
+field exch_time_ms  msectime = ( wombat_time ( get 9060 ) )
+
+
+type QTE = ( nonzero 22 25 30 31 )
+
+field bid_price double 1 = ( get 22 )
+field ask_price double 1 = ( get 25 )
+field bid_size int = ( get 30 )
+field ask_size int = ( get 31 )
+field bid_net_change double 2 = ( temp wBNC )
+field num_bids int 0 = ( get 211 )
+field price_code int 2 = ( getone 118 3264 )
+field bid_cond string[1] = ( get 6579 )
+field ask_cond string[1] = ( get 6580 )
+field nBBO_indicator int = ( get 12783 )
+field short_sale string[1] = ( temp wShortSale )
+field QTE_IND string[1] = ( trim ( get 1000 ) ) # comes with quotes ; has A,D, H values
+field QTE_IND_1 int = ( get 8937 ) # Indicator of the changes is status of trade limits and its effects on the trading status of posted quotes, provides additional details.
+field ORIGIN string[1] = ( getone 1041 8406 )
+
+field exch_time msectime = ( if ( exists 3855 )  ( wombat_time ( token ( get 3855 ) 0 . ) )  ( wombat_time ( get 1025 ) ) )
+include bits/_omdseq
+
+type CLS = ( if ( exists 6 ) ( regex_matches M ( get 4756 ) ) ( exists 3372 6762 ) )
+#type CLS =  ( or ( value_eq 40 214 ) ( nonzero 6762 3372 ) )
+
+field closing_date int = ( date ( get 6762 ) )
+field closing_price double = ( get 3372 )
+include bits/_omdseq
+
+type TRD = ( nonzero 6 372 )
+
+field price double 1 = ( getone 6 372 )
+field size int = ( getone 178 373 )
+include bits/_net_chg
+field uptick int 1 = ( get 14 )
+include bits/_acc_volume
+include bits/_pct_chg
+include bits/_num_trades
+field cts_qual int 1 = ( get 40 ) # Changes with trades; values 11, 254, 99, 26, 2
+field seqnum int 0 = ( get 1021 )
+field trade_id string[24] = ( getone 3900 5520 )
+field irg_price_type int 2 = ( get 374 )
+field price_code_2 int 2 = ( get 131 ) #comes with trades; values 142, 59, 120, 147
+field TRD_STATUS int = ( get 6614 ) # always empty in the samples
+
+
+field deleted_time msectime 2 = ( const 0 )
+field tick_status int 2 = ( const 0 )
+field exch_time msectime = ( if ( exists 3854 3853 3856 )  ( wombat_time ( token ( getone 3854 3853 3856 ) 0 . ) )  ( wombat_time ( getone 1067 379 375 ) ) )
+field short_sale string[1] = ( temp wShortSale )
+include bits/_omdseq
+
+
+type MKT = ( exists 8927 3852 8647 )
+
+field trade_period string[3] = ( get 8927 )
+field period_code  string[4] = ( get 3852 )
+field STATUS int = ( get 40 )
+field STATUS_REASON int =  ( getone 118 3264 )
+field period_code_2  string[24] = ( get 8647 )

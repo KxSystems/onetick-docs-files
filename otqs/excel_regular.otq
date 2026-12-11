@@ -1,0 +1,23 @@
+
+[Query]
+COMMENT = 
+CPU_NUMBER = 1
+QUERY =  PASSTHROUGH , FIRST_TICK(BUCKET_INTERVAL=7200)
+QUERY_ALIAS = Query
+QUERY_BATCH_SIZE = 0
+QUERY_ENTRY_FLAG =  1 1
+SECURITY = DEMO_L1::A 0
+SECURITY = DEMO_L1::AA 0
+SHOW_TEMPLATE = 
+TICK_TYPE = TRD
+TYPE = CHAIN
+
+[_meta]
+app_version = OneTick Display Build tag:  1.8.0 Build timestamp : 20130228130646
+ApplyTimesDaily = 0
+end = UT1070323200.0.0
+file_version = 1.0
+RunningQuery = 0
+start = UT1070258400.0.0
+SYMBOL_DATE = 
+TZ = 

@@ -1,0 +1,41 @@
+#https://www.tradinghours.com/markets/gpw
+20240101	# New Year's Day
+20240329	# Good Friday
+20240401	# Easter
+20240501	# Labour Day
+20240503	# Constitution Day
+20240530	# Corpus Christi Day
+20240815	# Assumption Day
+20241101	# All Saints' Day
+20241111	# Independence Day
+20241224	# Christmas (observed)
+20241225	# Christmas
+20241226	# Boxing Day
+20241231	# New Year's Day (observed)
+
+
+#https://www.tradinghours.com/markets/gpw
+20250101	# New Year's Day
+20250106	# Epiphany
+20250418	# Good Friday
+20250421	# Easter
+20250501	# Labor Day
+20250619	# Corpus Christi Day
+20250815	# Assumption Day
+20251111	# Independence Day
+20251224	# Christmas
+20251225	# Christmas
+20251226	# Boxing Day
+20251231	# New Year's Day (observed)
+
+#https://www.tradinghours.com/markets/gpw
+20260101	# New Year's Day
+20260106	# Epiphany
+20260403	# Good Friday
+20260406	# Easter
+20260501	# Labor Day
+20260604	# Corpus Christi Day
+20261111	# Independence Day
+20261224	# Christmas
+20261225	# Christmas
+20261231	# New Year's Day (observed)

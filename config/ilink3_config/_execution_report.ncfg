@@ -1,0 +1,156 @@
+
+#----------Required fields for this message/group----------
+# https://www.cmegroup.com/confluence/display/EPICSANDBOX/iLink+3+Execution+Report+-+New+Order
+# https://www.cmegroup.com/confluence/display/EPICSANDBOX/iLink+3+Execution+Report+-+Modify
+# https://www.cmegroup.com/confluence/display/EPICSANDBOX/iLink+3+Execution+Report+-+Cancel
+# https://www.cmegroup.com/confluence/display/EPICSANDBOX/iLink+3+Execution+Report+-+Status
+# https://www.cmegroup.com/confluence/display/EPICSANDBOX/iLink+3+Execution+Report+-+Trade+Outright
+# ...
+#
+
+field SeqNum                int         = ( temp tmp_SeqNum )   
+field UUID                  long        = ( temp tmp_UUID )
+field ExecID                string[40]  = ( temp tmp_ExecID )
+field SenderID              string[20]  = ( temp tmp_SenderID )
+field ClOrdID               string[20]  = ( temp tmp_ClOrdID )
+field PartyDetailsListReqID long        = ( temp tmp_PartyDetailsListReqID )
+# LastPx - From ExecutionReportTradeOutright - Price of this (last) fill.
+field LastPx                double      = ( temp tmp_LastPx )
+field OrderID               long        = ( temp tmp_OrderID )
+field Price                 double      = ( temp tmp_Price )
+field StopPx                double      = ( temp tmp_StopPx )
+field TransactTime          nsectime    = ( temp tmp_TransactTime )
+field SendingTimeEpoch      nsectime    = ( temp tmp_SendingTimeEpoch )
+field OrderRequestID        long        = ( temp tmp_OrderRequestID )
+# SecExecID - From ExecutionReportTradeOutright 
+field SecExecID             long        = ( temp tmp_SecExecID )
+field CrossID               long        = ( temp tmp_CrossID )
+field HostCrossID           long        = ( temp tmp_HostCrossID )
+field Location              string[5]   = ( temp tmp_Location )
+field SecurityID            int         = ( temp tmp_SecurityID )
+field SecurityName          string[20]  = ( temp tmp_SecurityName )
+field OrderQty              uint        = ( temp tmp_OrderQty )
+# LastQty - ExecutionReportTradeOutright - Quantity bought/sold on this (last) fill.
+field LastQty               uint        = ( temp tmp_LastQty )
+# CumQty - ExecutionReportTradeOutright - Total quantity filled.
+field CumQty                uint        = ( temp tmp_CumQty )
+field MinQty                uint        = ( temp tmp_MinQty )
+field DisplayQty            uint        = ( temp tmp_DisplayQty )
+# MDTradeEntryID, SideTradeID,TradeLinkID - ExecutionReportTradeOutright
+field MDTradeEntryID        uint        = ( temp tmp_MDTradeEntryID )
+field SideTradeID           uint        = ( temp tmp_SideTradeID )
+field TradeLinkID           uint        = ( temp tmp_TradeLinkID )
+field LeavesQty             uint        = ( temp tmp_LeavesQty )
+# TradeDate - ExecutionReportTradeOutright
+# Can use analytics.AS_YYYYMMDDHHMMSS(datenumber*86400, "GMT)/1000000 to get YYYYMMDD
+field TradeDate             int         = ( temp tmp_TradeDate )
+field ExpireDate            int         = ( temp tmp_ExpireDate )
+field DelayDuration         int         = ( temp tmp_DelayDuration )
+field OrdStatus             string[1]   = ( temp tmp_OrdStatus ) 
+field OrdStatus_str         string[16]  = ( switch ( temp tmp_OrdStatus ) ( temp tmp_OrdStatus ) 
+    0 NEW
+    1 PARTIAL_FILL
+    2 COMPLETE_FILL
+    4 CANCEL
+    5 MODIFY
+    8 REJECTED
+    C ORDER_ELIM
+    H TRADE_CANCEL
+    G TRADE_CORRECT
+ )
+field ExecType              string[16]  = ( switch ( temp tmp_ExecType ) ( temp tmp_ExecType ) 
+    0 NEW_ORDER_ACK
+    4 CANCEL_ACK
+    5 MODIFY_ACK
+ )
+field OrdType               short       = ( temp tmp_OrdType )
+field OrdType_str           string[20]  = ( switch ( temp tmp_OrdType ) ( temp tmp_OrdType ) 
+    1 MARKET
+    2 LIMIT
+    3 STOP
+    4 STOP_LIMIT
+    K MARKET_LIMIT
+ )
+field Side                  string[5]   = ( switch ( temp tmp_Side ) ( temp tmp_Side ) 
+    1 BUY
+    2 SELL
+ )
+field TimeInForce           short       = ( temp tmp_TimeInForce )
+field TimeInForce_str       string[3]   =  ( switch ( temp tmp_TimeInForce ) ( temp tmp_TimeInForce ) 
+    0 DAY
+    1 GTC
+    3 FAK
+    4 FOK
+    6 GTD
+    99 GFS
+ )
+field ManualOrderIndicator  string[12]  = ( temp tmp_ManualOrderIndicator ) 
+field PossRetransFlag       short       = ( temp tmp_PossRetransFlag ) 
+field AggressorIndicator    short       = ( temp tmp_AggressorIndicator )
+field SplitMsg              short       = ( temp tmp_SplitMsg ) 
+field CrossType             short       = ( temp tmp_CrossType )
+field ExecInst              short       = ( temp tmp_ExecInst )
+field ExecutionMode         string[1]   = ( temp tmp_ExecutionMode )
+field LiquidityFlag         short       = ( temp tmp_LiquidityFlag )
+field ManagedOrder          short       = ( temp tmp_ManagedOrder )
+field ShortSaleType         short       = ( temp tmp_ShortSaleType )
+# Ownership - ExecutionReportTradeOutright
+field Ownership             short       = ( temp tmp_Ownership )
+field DelayToTime           long        = ( temp tmp_DelayToTime )
+# Not present in production ilinkbinary.xml
+#field DiscretionPrice      double      = ( get DiscretionPrice )
+#field TradeType            short       = ( get TradeType )
+#field ExecRestatementReason short      = ( get ExecRestatementReason )
+# Not present in production ilinkbinary.xml
+#field SettlementDate       int         = ( get SettlementDate )
+#field MaturityDate         int         = ( get MaturityDate )
+#field CalculatedCcyLastQty double      = ( get CalculatedCcyLastQty )
+#field GrossTradeAmt        double      = ( get GrossTradeAmt )
+#field BenchmarkPrice       double      = ( get BenchmarkPrice )
+
+#NoFills group
+field FillPx                double      = ( get FillPx )
+field FillQty               long        = ( get FillQty )
+field FillExecID            string[2]   = ( get FillExecID )
+field FillYieldType         short       = ( get FillYieldType )
+#NoLegs group
+field LegExecID             long        = ( get LegExecID )
+field LegLastPx             double      = ( get LegLastPx )
+field LegSecurityID         long        = ( get LegSecurityID )
+field LegTradeID            long        = ( get LegTradeID )
+field LegLastQty            long        = ( get LegLastQty )
+field LegSide               int         = ( get LegSide )
+#NoOrderEvents group
+field OrderEventPx          double      = ( get OrderEventPx )
+field OrderEventText        string[5]   = ( get OrderEventText )
+field OrderEventExecID      long        = ( get OrderEventExecID )
+field OrderEventQty         long        = ( get OrderEventQty )
+field OrderEventType        int         = ( get OrderEventType )
+field OrderEventReason      short       = ( get OrderEventReason )
+
+
+#Groups
+#<group name="NoFills" id="1362" description="Specifies the number of fill reasons included in this Execution Report" blockLength="15" dimensionType="groupSize">
+#    <field name="FillPx" id="1364" type="PRICE9" description="Price of this fill reason or allocation. Required if NoFills(1362) &gt; 0. Same as LastPx(31)" offset="0" semanticType="Price"/>
+#    <field name="FillQty" id="1365" type="uInt32" description="Quantity bought/sold for this fill reason" offset="8" semanticType="int"/>
+#    <field name="FillExecID" id="1363" type="String2" description="Used as an identifier for each fill reason or allocation reported in single Execution Report. Required if NoFills(1362) &gt; 0. Append FillExecID with ExecID to derive unique identifier for each fill reason or allocation" offset="12" semanticType="String"/>
+#    <field name="FillYieldType" id="1622" type="uInt8" description="Enumeration of the Fill Reason field using Integer. This identifies the type of match algorithm" offset="14" semanticType="int"/>
+#</group>
+#<group name="NoLegs" id="555" description="Number of Leg executions; Will currently be set to 0 and in future will contain the leg fills for the spread when spread leg fills are consolidated with the spread fill as a single message" blockLength="29" dimensionType="groupSize">
+#    <field name="LegExecID" id="1893" type="uInt64" description="The ExecID (17) value corresponding to a trade leg." offset="0" semanticType="int"/>
+#    <field name="LegLastPx" id="637" type="PRICE9" description="Execution price assigned to a leg of a multileg instrument" offset="8" semanticType="Price"/>
+#    <field name="LegSecurityID" id="602" type="Int32" description="Multileg instrument's individual security's SecurityID" offset="16" semanticType="int"/>
+#    <field name="LegTradeID" id="1894" type="uInt32" description="The TradeID value corresponding to a trade leg" offset="20" semanticType="int"/>
+#    <field name="LegLastQty" id="1418" type="uInt32" description="Fill quantity for the leg instrument" offset="24" semanticType="int"/>
+#    <field name="LegSide" id="624" type="SideReq" description="The side of this individual leg of a multileg security" offset="28" semanticType="int"/>
+#</group>
+#<group name="NoOrderEvents" id="1795" description="Number of fills which comprise fill quantity" blockLength="23" dimensionType="groupSize">
+#    <field name="OrderEventPx" id="1799" type="PRICE9" description="Refers to the fill price; same as LastPx (Tag 31) " offset="0" semanticType="Price"/>
+#    <field name="OrderEventText" id="1802" type="String5" description="Will not be present for BrokerTec US; Will be populated with the firm ID of the opposite order for BrokerTec EU bilateral trades" offset="8" semanticType="String"/>
+#    <field name="OrderEventExecID" id="1797" type="uInt32" description="This is a unique ID which ties together a specific fill between two orders; It will be unique per instrument per day" offset="13" semanticType="int"/>
+#    <field name="OrderEventQty" id="1800" type="uInt32" description="Refers to the specific fill quantity between this order and the opposite order " offset="17" semanticType="int"/>
+#    <field name="OrderEventType" id="1796" type="OrderEventType" description="The type of event affecting an order" offset="21" semanticType="int"/>
+#    <field name="OrderEventReason" id="1798" type="uInt8" description="Action that caused the event to ocurr. 100=Binary Trade Reporting" offset="22" semanticType="int"/>
+#</group>
+
+

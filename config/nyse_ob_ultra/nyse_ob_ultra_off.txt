@@ -1,0 +1,32 @@
+# This is the output_format_file for NYSE OB Ultra sanity check reporting 
+# Used in text_reporter.exe
+
+label_name=ERR_type_ticks
+output_file=temp_report2.tmp
+order=TICK_TYPE|SYMBOL_NAME|VALUE
+separator=\t
+TICK_TYPE=ERR_type_ticks
+
+label_name=OB_zero_prices
+output_file=temp_report3.tmp
+order=TICK_TYPE|SYMBOL_NAME|VALUE
+separator=\t
+TICK_TYPE=zero_order_prices
+
+label_name=OB_crossing
+output_file=temp_report4.tmp
+order=TICK_TYPE|SYMBOL_NAME|VALUE
+separator=\t
+TICK_TYPE=book_crossing
+
+label_name=negative_OB_size
+output_file=temp_report5.tmp
+order=TICK_TYPE|SYMBOL_NAME|VALUE
+separator=\t
+TICK_TYPE=negative_level_size
+
+label_name=missing_ticks
+output_file=temp_report6.tmp
+order=TICK_TYPE|SYMBOL_NAME|VALUE
+separator=\t
+TICK_TYPE=missing_ticks

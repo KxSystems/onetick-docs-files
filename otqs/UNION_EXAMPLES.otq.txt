@@ -1,0 +1,48 @@
+UNION_EXAMPLES.otq converted to TXT
+
+[merge_trades_and_quotes]
+COMMENT = 
+CPU_NUMBER = 1
+SHOW_TEMPLATE = 
+QUERY_BATCH_SIZE = 0
+PROCESS_DBS_CONCURENTLY = 0
+SECURITY = DEMO_L1::AAPL 0
+TICK_TYPE = TRD+QTE
+TYPE = CHAIN
+QUERY = MERGE
+QUERY_ALIAS = merge_trades_and_quotes
+QUERY_ENTRY_FLAG = 1
+
+[COALESCE_EXAMPLE]
+COMMENT = In this example - data from  DEMO_L1 and FULL_DEMO_L1 are equivalent, so all the ticks in the output stream are from the first source listed in PRIORITY_ORDER.
+CPU_NUMBER = 1
+SHOW_TEMPLATE = 
+QUERY_BATCH_SIZE = 0
+PROCESS_DBS_CONCURENTLY = 0
+TYPE = GRAPH
+ROOT = COALESCE(PRIORITY_ORDER="Stream2, Stream1")
+ROOT_X = 1080
+ROOT_Y = 742
+ROOT_SOURCE = NODE_3 NODE_1
+NODE_3 = PASSTHROUGH
+NODE_3_NAME = Stream1
+NODE_3_TICK_TYPE = TRD
+NODE_3_BIND_SECURITY = DEMO_L1::AA 0
+NODE_3_X = 800
+NODE_3_Y = 422
+NODE_1 = PASSTHROUGH
+NODE_1_NAME = Stream2
+NODE_1_TICK_TYPE = TRD
+NODE_1_BIND_SECURITY = FULL_DEMO_L1::AA 0
+NODE_1_X = 1360
+NODE_1_Y = 438
+
+[_meta]
+TZ = America/New_York
+start = 20031201093000000
+end = 20031201160000000
+ApplyTimesDaily = 0
+RunningQuery = 0
+SYMBOL_DATE = 
+app_version = OneTick Display Release: 1.5.0 Build timestamp : Aug-5-2010  12:01:21
+file_version = 1.0

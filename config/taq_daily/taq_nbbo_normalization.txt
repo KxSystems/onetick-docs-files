@@ -1,0 +1,84 @@
+#------- Normalization for specification v2.2a -----------
+date 20161003 20171106
+include _file_date
+
+type NBBO = (  exists n.Timestamp )
+
+field EXCHANGE string[1] 5 = ( get n.Exchange )
+field BID_PRICE  double 3 = ( get n.Bid_Price )
+field BID_SIZE long 2 = ( get n.Bid_Size )
+field ASK_PRICE  double 3 = ( get n.Offer_Price )
+field ASK_SIZE  long 2 = ( get n.Offer_Size )
+field COND string[1] 5 = ( get n.Quote_Condition )
+field SEQ_NUM  long 0 = ( get n.Sequence_Number )
+field NATIONAL_BBO_IND string[1] 5  = ( get n.National_BBO_Ind )
+field FINRA_BBO_IND  string[1] 5 = ( get n.FINRA_BBO_Indicator )
+field FINRA_ADF_MPID_IND  string[1] 5 = ( get n.FINRA_ADF_MPID_Indicator )
+field QUOTE_CANCEL_CORRECTION  string[1] 5 = ( get n.Quote_Cancel_Correction )
+field SOURCE_OF_QUOTE  string[1] 5 = ( get n.Source_Of_Quote )
+field NBBO_QUOTE_CONDITION  string[1] 5 = ( get n.NBBO_Quote_Condition )
+field BEST_BID_EXCHANGE  string[1] 5 = ( get n.Best_Bid_Exchange )
+field BEST_BID_PRICE  double 3 = ( get n.Best_Bid_Price )
+field BEST_BID_SIZE  long 2 = ( get n.Best_Bid_Size )
+field BEST_BID_MARKET_MAKER string[4] 5  = ( get n.Best_Bid_Market_Maker )
+field BEST_ASK_EXCHANGE string[1] 5  = ( get n.Best_Offer_Exchange )
+field BEST_ASK_PRICE double 3 = ( get n.Best_Offer_Price )
+field BEST_ASK_SIZE  long 2 = ( get n.Best_Offer_Size )
+field BEST_ASK_MARKET_MAKER string[4] 5  = ( get n.Best_Offer_Market_Maker )
+field LULD_INDICATOR  string[1] 5 = ( get n.LULD_Indicator )
+field LULD_NBBO_INDICATOR  string[1] 5 = ( get n.LULD_NBBO_Indicator )
+field SIP_MSG_IDENTIFIER  string[1] 5 = ( get n.SIP_Generated_Message_Identifier )
+field PARTICIPANT_TIME nsectime = ( if ( exists n.Participant_Timestamp ) ( nsectime ( strcat ( temp file_date ) ( get n.Participant_Timestamp ) ) "%Y%m%d%H%M%S%J" EST5EDT ) 0 )
+field FINRA_ADF_TIME nsectime = ( if ( exists n.FINRA_ADF_Timestamp ) ( nsectime ( strcat ( temp file_date ) ( get n.FINRA_ADF_Timestamp ) ) "%Y%m%d%H%M%S%J" EST5EDT ) 0 )
+
+field DELETED_TIME msectime 4 = ( const 0 )
+field TICK_STATUS       int 4 = ( const 0 )
+cancel = ( value_eq  n.Quote_Cancel_Correction "B" )
+insert = ( value_eq n.Quote_Cancel_Correction "C" )
+matchmethod findseqnum SEQ_NUM SEQ_NUM
+correctmethod copy
+
+
+#------- Normalization for specification v3.0b -----------
+date 20171106 99999999
+
+include _file_date
+
+type NBBO = (  exists n.Timestamp )
+
+field EXCHANGE string[1] 5 = ( get n.Exchange )
+field BID_PRICE  double 3 = ( get n.Bid_Price )
+field BID_SIZE long 2 = ( get n.Bid_Size )
+field ASK_PRICE  double 3 = ( get n.Offer_Price )
+field ASK_SIZE  long 2 = ( get n.Offer_Size )
+field COND string[1] 5 = ( get n.Quote_Condition )
+field SEQ_NUM  long 0 = ( get n.Sequence_Number )
+field NATIONAL_BBO_IND string[1] 5  = ( get n.National_BBO_Ind )
+field FINRA_BBO_IND  string[1] 5 = ( get n.FINRA_BBO_Indicator )
+field FINRA_ADF_MPID_IND  string[1] 5 = ( get n.FINRA_ADF_MPID_Indicator )
+field QUOTE_CANCEL_CORRECTION  string[1] 5 = ( get n.Quote_Cancel_Correction )
+field SOURCE_OF_QUOTE  string[1] 5 = ( get n.Source_Of_Quote )
+field BEST_BID_QUOTE_CONDITION  string[1] 5 = ( get n.Best_Bid_Quote_Condition_v3.0 )
+field BEST_BID_EXCHANGE  string[1] 5 = ( get n.Best_Bid_Exchange )
+field BEST_BID_PRICE  double 3 = ( get n.Best_Bid_Price )
+field BEST_BID_SIZE  long 2 = ( get n.Best_Bid_Size )
+field BEST_BID_MARKET_MAKER string[4] 5  = ( get n.Best_Bid_Market_Maker )
+field BEST_ASK_QUOTE_CONDITION string[1] 5 = ( get n.Best_Offer_Quote_Condition_v3.0 )
+field BEST_ASK_EXCHANGE string[1] 5  = ( get n.Best_Offer_Exchange_v3.0 )
+field BEST_ASK_PRICE double 3 = ( get n.Best_Offer_Price_v3.0 )
+field BEST_ASK_SIZE  long 2 = ( get n.Best_Offer_Size_v3.0 )
+field BEST_ASK_MARKET_MAKER string[4] 5  = ( get n.Best_Offer_Market_Maker_v3.0 )
+field LULD_INDICATOR  string[1] 5 = ( get n.LULD_Indicator_v3.0 )
+field LULD_NBBO_INDICATOR  string[1] 5 = ( get n.LULD_NBBO_Indicator_v3.0 )
+field SIP_MSG_IDENTIFIER  string[1] 5 = ( get n.SIP_Generated_Message_Identifier_v3.0 )
+field PARTICIPANT_TIME nsectime = ( if ( exists n.Participant_Timestamp_v3.0 ) ( nsectime ( strcat ( temp file_date ) ( get n.Participant_Timestamp_v3.0 ) ) "%Y%m%d%H%M%S%J" EST5EDT ) 0 )
+field FINRA_ADF_TIME nsectime = ( if ( exists n.FINRA_ADF_Timestamp_v3.0 ) ( nsectime ( strcat ( temp file_date ) ( get n.FINRA_ADF_Timestamp_v3.0 ) ) "%Y%m%d%H%M%S%J" EST5EDT ) 0 )
+field SECURITY_STATUS_IND string[2] = ( get n.SECURITY_STATUS_IND )
+
+field DELETED_TIME msectime 4 = ( const 0 )
+field TICK_STATUS       int 4 = ( const 0 )
+cancel = ( value_eq  n.Quote_Cancel_Correction "B" )
+insert = ( value_eq n.Quote_Cancel_Correction "C" )
+matchmethod findseqnum SEQ_NUM SEQ_NUM
+correctmethod copy
+

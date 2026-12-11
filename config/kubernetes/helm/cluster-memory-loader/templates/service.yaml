@@ -1,0 +1,58 @@
+{{- define "omd.memloaderServiceTemplate" }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "omd.serviceName" . }}{{ .omdFtSuffix }}
+  namespace: {{ include "omd.namespace" . }}  
+  labels:
+    {{- include "omd.labels" . | nindent 4 }}
+  annotations:
+  {{- with (.Values.service).annotations }}
+    {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 4 }}
+  {{- end }}
+  {{- include "omd.annotations" . | nindent 4 }} 
+spec:
+  type: {{ include "omd.serviceType" . }}
+  {{- with .Values.service.clusterIP }}
+  clusterIP: {{ include "omd.tpl" (dict "val" . "vars" $) }}
+  {{- end }}
+  {{- with .Values.service.sessionAffinity }}
+  sessionAffinity: {{ include "omd.tpl" (dict "val" . "vars" $) }}
+  {{- end }}
+  {{- with .Values.service.sessionAffinityConfig }}
+  sessionAffinityConfig: {{ include "omd.tpl" (dict "val" . "vars" $) | nindent 4 }}
+  {{- end }}
+  {{- if .Values.service.externalTrafficPolicy }}
+  externalTrafficPolicy: {{ include "omd.tpl" (dict "val" .Values.service.externalTrafficPolicy "vars" $)  }}
+  {{- else}}
+  externalTrafficPolicy: Local
+  {{- end }}
+  {{- with .Values.service.loadBalancerSourceRanges }}
+  loadBalancerSourceRanges: {{ include "omd.tpl" (dict "val" . "vars" $) | nindent 4 }}
+  {{- end }}
+  {{- with .Values.service.loadBalancerIP }}
+  loadBalancerIP: {{ include "omd.tpl" (dict "val" . "vars" $) }}
+  {{- end }}
+  ports:
+    - port: {{ include "omd.tickServicePort" .}}
+      targetPort: tick-server
+      protocol: TCP
+      {{- with .Values.service.nodePort }}
+      nodePort: {{ include "omd.tpl" (dict "val" . "vars" $) }}
+      {{- end }}
+      name: tick-server
+    {{- with .Values.service.extraPorts }}
+    {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 4 }}
+    {{- end }}
+  selector:
+    {{- include "omd.selectorLabels" (dict "suffix" "" "vars" $) | nindent 4 }}
+    {{- include "omd.ftLabels" (dict "omdFtSuffix" .omdFtName) | nindent 4}}
+---
+{{- end }}
+
+{{- define "omd.memloaderServiceTemplateMerged" }}
+{{ include "omd.variableMerger" (dict "key" $.Values.memloaderPod "globals" $ "func" "omd.memloaderServiceTemplate" ) }}
+{{- end }}
+
+{{- include "copyForFtResources" (dict "keyToBeFiltered" "service" "globals" $ "templateName" "omd.memloaderServiceTemplateMerged") }}
+

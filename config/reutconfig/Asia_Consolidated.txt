@@ -1,0 +1,49 @@
+# FID1709=919
+# CROSS-MARKET CONSOLIDATED ASIA
+# FID1709 = 1287
+# INC
+# Indian Consolidated RIC's
+
+date 0 99999999
+
+#___________ QUOTE ______________________________        
+temp wAskPrice        double      = ( get 25 )  # F64                
+temp wAskSize         int         = ( get 31 )  # F64   
+temp wBidPrice        double      = ( get 22 )  # F64
+temp wBidSize         int         = ( get 30 )  # F64
+temp wBuyer         string     =  ( get 162 )
+temp wSeller         string       =  ( get 163 )
+#temp wtimeupdate 	 string 	= ( get 5 )
+temp wExchTime string = ( if ( exists 3855  )  ( wombat_time ( token ( get 3855 ) 0 . ) )  ( wombat_time ( get 5 ) ) )
+
+
+
+type[i] QTE = ( nonzero  25 31 22 30 162 163 )
+
+field BID_PRICE       double     1 =  ( if ( cmp eq ( temp wBidPrice  ) 0 )  ( nan ) ( temp wBidPrice  )  )
+field ASK_PRICE       double     2 = ( if ( cmp eq  ( temp wAskPrice  ) 0 ) ( nan )  ( temp wAskPrice  )  )
+field BID_SIZE        int        3 = ( temp wBidSize   )
+field ASK_SIZE        int        4  = ( temp wAskSize   )
+field BUYER_ID string[4] 5 = ( temp wBuyer  )
+field seller_id string[4] 5 = ( temp wSeller   )
+#field exch_time timeoffset = ( timeoffset ( temp wtimeupdate ) )
+field exch_time msectime = ( wombat_time ( temp wExchTime ) )
+include bits/_omdseq
+
+type TRD = ( nonzero  6 178 )
+
+
+field price double 1 = ( get 6 )
+field size  int 2 = ( get 178 )
+include bits/_acc_volume
+include bits/_pct_chg
+include bits/_num_trades
+field	TRADE_EXCH  string[6] 5 = ( get 1035 )
+field deleted_time msectime 3 = ( const 0 )
+field tick_status int 3 = ( const 0 )
+#field exch_time timeoffset = ( timeoffset ( getone 379 18 ) )
+field exch_time msectime = ( if ( exists 3854 )  ( wombat_time ( token ( get 3854  ) 0 . ) )  ( wombat_time ( getone 379 18 ) ) )
+ include bits/_omdseq
+
+
+

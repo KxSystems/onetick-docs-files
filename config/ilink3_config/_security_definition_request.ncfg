@@ -1,0 +1,30 @@
+
+#
+# https://www.cmegroup.com/confluence/display/EPICSANDBOX/iLink+3+Security+Definition+Request
+#
+
+field SeqNum                int        = ( temp tmp_SeqNum )
+field PartyDetailsListReqID long       = ( temp tmp_PartyDetailsListReqID )
+field SecurityReqID         long       = ( temp tmp_SecurityReqID )
+field ManualOrderIndicator  string[12] = ( temp tmp_ManualOrderIndicator )
+field SenderID              string[20] = ( temp tmp_SenderID )
+field SecurityReqType       int        = ( temp tmp_SecurityReqType )
+field SendingTimeEpoch      nsectime   = ( temp tmp_SendingTimeEpoch )
+field SecuritySubType       string[12] = ( temp tmp_SecuritySubType )
+field Location              string[5]  = ( temp tmp_Location )
+field StartDate             int        = ( temp tmp_StartDate )
+field EndDate               int        = ( temp tmp_EndDate )
+field MaxNoOfSubstitutions  int        = ( temp tmp_MaxNoOfSubstitutions )
+field SourceRepoID          int        = ( temp tmp_SourceRepoID )
+
+field LegSecurityIDSource   int        = ( get LegSecurityIDSource )
+field LegPrice              double     = ( get LegPrice )
+field LegSecurityID         int        = ( get LegSecurityID )
+field LegSecurityName       string[20] = ( temp tmp_LegSecurityName )
+field LegOptionDelta        double     = ( get LegOptionDelta )
+field LegSide               string[4]  = ( switch ( get LegSide ) ( get LegSide ) 
+    1 BUY
+    2 SELL
+ )
+field LegRatioQty           int        = ( get LegRatioQty )
+

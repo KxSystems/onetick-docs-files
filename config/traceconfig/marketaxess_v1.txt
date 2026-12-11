@@ -1,0 +1,26 @@
+date 0 99999999
+
+type TRD = ( const 1 )
+
+field transactionid						string[15] 0		= ( get 0 )
+field issueid			  					int 1						= ( if ( value_eq 1 null ) ( const 0 ) ( get 1 ) )
+field cusip										string[9] 1			= ( get 2 )
+field ticker									string[15] 1		= ( get 3 )
+field coupon									double 1				= ( if ( value_eq 4 null ) ( nan ) ( get 4 ) )
+field maturity								string[10] 1		= ( get 5 )
+field datasource							string[4]	1			= ( get 6 )
+field price										double 2				= ( if ( value_eq 7 null ) ( nan ) ( get 7 ) )
+field yield										double 2				= ( if ( value_eq 8 null ) ( nan ) ( get 8 ) )
+field sizebucket							string[10] 3		= ( get 9 )
+field settlementdate					string[10] 2		= ( get 12 )
+field spread									double 2				= ( get 13 )
+field benchmarkissueid				int	1						= ( if ( value_eq 14 null ) ( const 0 ) ( get 14 ) )
+field benchmarkcusip					string[9] 1			= ( get 15 )
+field benchmarkticker					string[15] 1		= ( get 16 )
+field benchmarkcoupon					double	1				= ( if ( value_eq 17 null ) ( nan ) ( get 17 ) )
+field benchmarkmaturity				string[10] 1		= ( get 18 )
+field oaspread								double 2				= ( if ( value_eq 19 null ) ( nan ) ( get 19 ) )
+field parspread								double 2				= ( if ( value_eq 20 null ) ( nan ) ( get 20 ) )
+field mktspread								double 2				= ( if ( value_eq 21 null ) ( nan ) ( get 21 ) )
+field ispread									double 2				= ( if ( value_eq 22 null ) ( nan ) ( get 22 ) )
+

@@ -1,0 +1,183 @@
+
+date 0 99999999
+
+#*******************************************************************************
+# Declare some temp vars 
+
+temp PRL_cnt       int      = ( if ( value_eq 0 A F ) ( + ( temp PRL_cnt ) 1 ) nul )
+
+# ******************************************************************************
+# Need to output a warning if we get a negative size in the map
+#type[i] error = ( printif ( cmp lt ( temp old_size ) 0 ) "\nNegative Size encounterd for Order ID " ( temp curr_order_id ) " at " ( msg_timestamp ) )
+
+# ** Submit a Z tick ***********************************************************
+type[i] PRL = ( and ( eq ( temp PRL_cnt ) 1 ) ( value_eq 0 A F )  )
+
+field MESSAGE_TYPE  string[2]  1 = ( const "" )
+#field LOCALE        int          = ( const 0 )
+#field TRACK_NUM     int          = ( const 0 )
+
+field[k] PRICE         double       = ( const 0 )
+field    SIZE          int          = ( const 0 )
+field    BUY_SELL_FLAG int        1 = ( const 0 )
+field    RECORD_TYPE   string[1]  1 = ( const Z )
+field[k] ORDER_ID      long       0 = ( const 0 )
+field[k] MPID          string[4]  1 = ( const "" )
+
+field TICK_STATUS      int        2 = ( const 0 )
+field DELETED_TIME     msectime   2 = ( const 0 )
+
+# ******************************************************************************
+# Submit Begin/End blocks generated in filter for Display and Replace orders
+#OT= "OT|".$Locale."|".$TrackingNum."|".$NanoSec."|".$Symbol."|B|32|\n"
+#OT= "OT|".$Locale."|".$TrackingNum."|".$NanoSec."|".$Symbol."|E|33|\n"
+type PRL = ( value_eq 0 OT )
+
+field MESSAGE_TYPE  string[2]  1 = ( const "" )
+#field LOCALE        int          = ( const 0 )
+#field TRACK_NUM     int          = ( const 0 )
+
+field[k] PRICE         double       = ( const 0 )
+field    SIZE          int          = ( const 0 )
+field    BUY_SELL_FLAG int        1 = ( const 0 )
+field    RECORD_TYPE   string[1]  1 = ( get 5 )
+field[k] ORDER_ID      long       0 = ( const 0 )
+field[k] MPID          string[4]  1 = ( const "" )
+
+field TICK_STATUS      int        2 = ( get 6 )
+field DELETED_TIME     msectime   2 = ( const 0 )
+
+# ******************************************************************************
+#A = $MsgType."|".$Locale."|".$TrackingNum."|".$NanoSec."|".$Symbol."|".$OrderID."|".$BuySell."|".$Size."|".$Price."|NSDQ|\n"
+#F = $MsgType."|".$Locale."|".$TrackingNum."|".$NanoSec."|".$Symbol."|".$OrderID."|".$BuySell."|".$Size."|".$Price."|".$MPID."|\n" 
+#X = $MsgType."|".$Locale."|".$TrackingNum."|".$NanoSec."|".$Symbol."|".$OrderID."|".$BuySell."|".$Size."|".$Price."|".$MPID."|\n"
+#D = $MsgType."|".$Locale."|".$TrackingNum."|".$NanoSec."|".$Symbol."|".$OrderID."|".$BuySell."|0|".$Price."|".$MPID."|\n"
+#EA= "EA|".$Locale."|".$TrackingNum."|".$NanoSec."|".$Symbol."|".$OrderID."|".$BuySell."|".$NewSize."|".$Price."|".$MPID."|\n"
+#CA= "CA|".$Locale."|".$TrackingNum."|".$NanoSec."|".$Symbol."|".$OrderID."|".$BuySell."|".$NewSize."|".$OldPrice."|".$MPID."|\n"
+#UD= "UD|".$Locale."|".$TrackingNum."|".$NanoSec."|".$Symbol."|".$OrderID."|".$BuySell."|0|".$OldPrice."|".$MPID."|\n"
+#UA= "UA|".$Locale."|".$TrackingNum."|".$NanoSec."|".$Symbol."|".$NewOrderID."|".$BuySell."|".$Size."|".$Price."|".$MPID."|\n"
+type PRL = ( value_eq 0 A F D UA UD EA CA X )
+
+field MESSAGE_TYPE  string[2]  1 = ( get 0 )
+#field LOCALE        int          = ( get 1 )
+#field TRACK_NUM     int          = ( get 2 )
+
+field[k] PRICE         double       = ( get 8 )
+field    SIZE          int          = ( trim ( get 7 ) )
+field    BUY_SELL_FLAG int        1 = ( value_eq 6 S )
+field    RECORD_TYPE   string[1]  1 = ( const R )
+field[k] ORDER_ID      long       0 = ( trim ( get 5 ) )
+field[k] MPID          string[4]  1 = ( get 9 )
+
+field TICK_STATUS      int        2 = ( const 0 )
+field DELETED_TIME     msectime   2 = ( const 0 )
+
+#*******************************************************************************
+#CT= "CT|".$Locale."|".$TrackingNum."|".$NanoSec."|".$Symbol."|".$OrderID."|".$BuySell."|".$ExecSize."|".$Price."|".$MatchID."|".$Printable."|\n"
+#ET= "ET|".$Locale."|".$TrackingNum."|".$NanoSec."|".$Symbol."|".$OrderID."|".$BuySell."|".$ExecSize."|".$Price."|".$MatchID."|Y|\n"
+#P = "P|".$Locale."|".$TrackingNum."|".$NanoSec."|".$Symbol."|".$OrderID."|".$BuySell."|".$Size."|".$Price."|".$MatchID."|N|\n"
+#Q = "Q|".$Locale."|".$TrackingNum."|".$NanoSec."|".$Symbol."|||".$Size."|".$Price."|".$MatchID."|Y|".$CrossType."\n"
+#B = "B|".$Locale."|".$TrackingNum."|".$NanoSec."|".$Symbol."|||||".$MatchID."||\n"
+type TRD = ( value_eq 0 Q CT P ET B )
+
+field MESSAGE_TYPE  string[2]  1 = ( get 0 )
+#field LOCALE        int          = ( get 1 )
+field TRACK_NUM     int          = ( get 2 )
+
+field PRICE         double       = ( get 8 )
+field SIZE          long         = ( trim ( get 7 ) )
+field ORDER_ID      long       0 = ( trim ( get 5 ) )
+field BUY_SELL_FLAG int        1 = ( value_eq 6 S )
+field TRADE_ID      long       0 = ( trim ( get 9 ) )
+field PRINTABLE     string[1]  1 = ( get 10 )
+field CROSS_TYPE    string[1]  1 = ( get 11 )
+
+field TICK_STATUS   int        2 = ( const 0 )
+field DELETED_TIME  msectime   2 = ( const 0 )
+
+cancel = ( value_eq 0 B )
+matchmethod findseqnum TRADE_ID TRADE_ID
+
+#*******************************************************************************
+# $MsgType;$SendTime;$Symbol;$Market;$FinStatus;$Size;$RoundLot;$Picosec
+#R = $MsgType."|".$Locale."|".$TrackingNum."|".$NanoSec."|".$Symbol."|".$Market."|".$FinStatus."|".$Size."|".$RoundLot."|".$Class."|".$SubType."|".$Authenticity."|".$ShortSaleInd."|".$IPO."|".$LULD."|".$ETP."|".$ETPFactor."\n" 
+type SYMBOL_DIR = ( value_eq 0 R )
+
+#field MESSAGE_TYPE  string[2]  1 = ( get 0 )
+#field LOCALE        int          = ( get 1 )
+#field TRACK_NUM     int          = ( get 2 )
+field MARKET        string[1]  1 = ( get 5 )
+field FIN_STATUS    string[1]  1 = ( get 6 )
+field LOT_SIZE      int          = ( trim ( get 7 ) )
+field ROUND_LOT     string[1]  1 = ( get 8 )
+field CLASS         string[1]  1 = ( get 9 )
+field SUB_TYPE      string[2]  1 = ( get 10 )
+field AUTHENTICITY  string[1]  1 = ( get 11 )
+field SALE_IND      string[1]  1 = ( get 12 )
+field IPO           string[1]  1 = ( get 13 )
+field LULD          string[1]  1 = ( get 14 )
+field ETP           string[1]  1 = ( get 15 )
+field ETP_FACTOR    int          = ( get 16 )
+
+#*******************************************************************************
+#S = $MsgType."|".$Locale."|".$TrackingNum."|".$NanoSec."|"."SYSTEM"."|".$EventCode."||||||||||||\n"
+#Y = $MsgType."|".$Locale."|".$TrackingNum."|".$NanoSec."|".$Symbol."||".$RegSHO."||||||||||||\n"
+#H = $MsgType."|".$Locale."|".$TrackingNum."|".$NanoSec."|".$Symbol."|||".$TradingState."|".$Reason."|||||||||\n" 
+#N = $MsgType."|".$Locale."|".$TrackingNum."|".$NanoSec."|".$Symbol."|||||".$Interest."||||||||\n"
+#W = $MsgType."|".$Locale."|".$TrackingNum."|".$NanoSec."|SYSTEM||||||".$BreachedLevel."|||||||\n"  
+#V = $MsgType."|".$Locale."|".$TrackingNum."|".$NanoSec."|SYSTEM|||||||".$Level1."|".$Level2."|".$Level3."|||\n"
+#K = $MsgType."|".$Locale."|".$TrackingNum."|".$NanoSec."|".$Symbol."||||||||||".$IPOTime."|".$IPOQualifier."|".$Price."\n"
+type MKT = ( value_eq 0 H S Y N V W )
+
+field MESSAGE_TYPE  string[2]  1 = ( get 0 )
+field LOCALE        int          = ( get 1 )
+field TRACK_NUM     int          = ( get 2 )
+field EVENT_CODE    string[1]  1 = ( get 5 )
+field REG_SHO       string[1]  1 = ( get 6 )
+field TRD_STATE     string[1]  1 = ( get 7 )
+field REASON        string[4]  1 = ( get 8 )
+field INTEREST      string[1]  1 = ( get 9 )
+field BREACH_LVL    string[1]  1 = ( get 10 )
+field LVL1          double       = ( get 11 )
+field LVL2          double       = ( get 12 )
+field LVL3          double       = ( get 13 )
+field IPO_TIME      msectime     = ( wombat_time ( * ( get 14 ) 1000 ) EST5EDT )
+field IPO_QUALIF    string[1]  1 = ( get 15 )
+field IPO_PRICE     double       = ( get 16 )
+
+#*******************************************************************************
+# $MsgType;$SendTime;$Symbol;$MPID;$PrimaryMM;$MMMode;$ParticipantState;$Picosec
+#L = $MsgType."|".$Locale."|".$TrackingNum."|".$NanoSec."|".$Symbol."|".$MPID."|".$PrimaryMM."|".$MMMode."|".$ParticipantState."\n"
+type MPP = ( value_eq 0 L )
+
+#field MESSAGE_TYPE  string[2]  1 = ( get 0 )
+#field LOCALE        int          = ( get 1 )
+#field TRACK_NUM     int          = ( get 2 )
+field MPID          string[4]  1 = ( get 5 )
+field PRIMARY_MM    string[1]  1 = ( get 6 )
+field MM_MODE       string[1]  1 = ( get 7 )
+field MM_STATE      string[1]  1 = ( get 8 )
+
+#*******************************************************************************
+# $MsgType;$SendTime;$Symbol;$PairedSize;$ImbSize;$ImbDir;$FarPrice;$NearPrice;$RefPrice;$CrossType;$PriceInd;$Picosec
+# I = "I|".$Locale."|".$TrackingNum."|".$NanoSec."|".$Symbol."|".$PairedSize."|".$ImbSize."|".$ImbDir."|".$FarPrice."|".$NearPrice."|".$RefPrice."|".$CrossType."|".$PriceInd."\n"
+type IMB = ( value_eq 0 I )
+
+#field MESSAGE_TYPE  string[2]  1 = ( get 0 )
+#field LOCALE        int          = ( get 1 )
+#field TRACK_NUM     int          = ( get 2 )
+field PAIRED_SIZE   long         = ( trim ( get 5 ) )
+field IMB_SIZE      long         = ( trim ( get 6 ) )
+field IMB_DIR       string[1]  1 = ( get 7 )
+field FAR_PRICE     double       = ( get 8 )
+field NEAR_PRICE    double       = ( get 9 )
+field REF_PRICE     double       = ( get 10 )
+field CROSS_TYPE    string[1]  1 = ( get 11 )
+field PRICE_IND     string[1]  1 = ( get 12 )
+
+#*******************************************************************************
+# Nothing should get to this point, but if anything is missed or an unknown message type has arrived, then it will be captured here
+type ERR = ( const 1 )
+
+field MESSAGE_TYPE  string[2]   = ( get 0 ) 
+field FULL_MESSAGE  string[120]  = ( msgtext )

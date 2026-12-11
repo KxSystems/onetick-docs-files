@@ -1,0 +1,111 @@
+
+[generator]
+COMMENT = 
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST = 
+graph_reuse = 0
+NODE_3 = TICK_GENERATOR(BUCKET_INTERVAL=1,FIELDS="DOUBLE X=0,DOUBLE Y=0,INT Z=0")
+NODE_3_EP_PARAMETERS_FLAG = -2
+NODE_3_TICK_TYPE = TRD
+NODE_3_X = 1392
+NODE_3_Y = 310
+NODE_5 = DECLARE_STATE_VARIABLES(VARIABLES="int I = 0")
+NODE_5_EP_PARAMETERS_FLAG = -2
+NODE_5_SOURCE =  NODE_3
+NODE_5_X = 1394
+NODE_5_Y = 520
+one_to_many_symbol_mapping = 0
+QUERY_BATCH_SIZE = 0
+ROOT = PER_TICK_SCRIPT(SCRIPT="double LOCAL::x_min = 0;\
+double LOCAL::x_max = 100;\
+double LOCAL::y_min = 0;\
+double LOCAL::y_max = 100;\
+\
+double LOCAL::sign = 1;\
+double LOCAL::radius = 0.5;\
+long LOCAL::seed = 0;\
+\
+STATE::I = STATE::I + 1;\
+\
+if(MOD(STATE::I, 3) == 0)\
+{\
+	Z=0;\
+	if(FRAND(0,1,LOCAL::seed) < 0.5)\
+	{\
+		LOCAL::sign = -1;\
+	}\
+	X=2*LOCAL::radius*FRAND(0,1,LOCAL::seed)-LOCAL::radius;\
+	Y=LOCAL::sign*SQRT(LOCAL::radius*LOCAL::radius - X*X);\
+}\
+else if(MOD(STATE::I, 3) == 1)\
+{\
+	Z=2;\
+	LOCAL::radius = 10.0;\
+	if(FRAND(0,1,LOCAL::seed) < 0.5)\
+	{\
+		LOCAL::sign = -1;\
+	}\
+	X=2*LOCAL::radius*FRAND(0,1,LOCAL::seed)-LOCAL::radius;\
+	Y=LOCAL::sign*SQRT(LOCAL::radius*LOCAL::radius - X*X);\
+	X+=20;\
+	Y+=20;\
+}\
+else\
+{\
+	Z=1;\
+	LOCAL::radius = 4.0;\
+	if(FRAND(0,1,LOCAL::seed) < 0.5)\
+	{\
+		LOCAL::sign = -1;\
+	}\
+	X=2*LOCAL::radius*FRAND(0,1,LOCAL::seed)-LOCAL::radius;\
+	Y=LOCAL::sign*SQRT(LOCAL::radius*LOCAL::radius - X*X);\
+	X+=40;\
+	Y+=40;\
+}")
+ROOT_EP_PARAMETERS_FLAG = -2
+ROOT_NESTED_OUTPUT =  data
+ROOT_SOURCE =  NODE_5
+ROOT_X = 1392
+ROOT_Y = 688
+SECURITY = DEMO_L1::A 0
+SHOW_TEMPLATE = 
+TYPE = GRAPH
+
+[k_means]
+COMMENT = 
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST = 
+graph_reuse = 0
+NODE_6 = NESTED_OTQ ___ME___::generator
+NODE_6_EP_PARAMETERS_FLAG = -2
+NODE_6_MINIMIZED = 1
+NODE_6_X = 1282
+NODE_6_Y = 250
+NODE_8 = ML::DLIB_CLUSTERING_K_MEANS_WITH_RADIAL_BASIS_KERNEL(FEATURES_FIELD_NAMES="X,Y",OUTPUT_LABEL=ID,RBF_GAMMA_VALUE="0.1",MAX_DICTIONARY_SIZE=100,NUM_CLUSTERS=3)
+NODE_8_EP_PARAMETERS_FLAG = -2
+NODE_8_SOURCE =  NODE_6..ROOT
+NODE_8_SOURCE_DESCRIPTION = NODE_6..ROOT .data
+NODE_8_X = 1304
+NODE_8_Y = 506
+one_to_many_symbol_mapping = 0
+QUERY_BATCH_SIZE = 0
+ROOT = ML::REGRESSION_PERF_EVALUATOR(FIELD_NAME_OF_EXPECTED_VALUE=Z,FIELD_NAME_OF_PREDICTED_VALUE=ID)
+ROOT_EP_PARAMETERS_FLAG = -2
+ROOT_SOURCE =  NODE_8
+ROOT_X = 1302
+ROOT_Y = 784
+SECURITY = DEMO_L1::A 0
+SHOW_TEMPLATE = 
+TYPE = GRAPH
+
+[_meta]
+app_version = OneTick Display Build tag:  1.8.0 Build timestamp : 20180226163239
+ApplyTimesDaily = 0
+end = 20031201100230000
+file_version = 1.0
+RunningQuery = 0
+start = 20031201100000000
+SYMBOL_DATE = 
+TZ = EST5EDT
+USER_NAME = karenkh

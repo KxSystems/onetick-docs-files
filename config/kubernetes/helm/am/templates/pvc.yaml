@@ -1,0 +1,97 @@
+{{- range $volKey, $vol := .Values.volumes }}
+{{- $volName := printf "%s-%s" $.Release.Name ($volKey | kebabcase) }}
+{{- if $vol.nfsCsi }}
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: {{ $volName }}
+spec:
+  capacity:
+    storage: 1Mi
+  accessModes:
+    - ReadWriteMany
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ""
+  csi:
+    driver: nfs.csi.k8s.io
+    volumeHandle: {{ $volName }}
+    volumeAttributes:
+      server: {{ $vol.nfsCsi.server }}
+      share: {{ $vol.nfsCsi.share }}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ $volName }}
+  namespace: {{ $.Release.Namespace }}
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: ""
+  resources:
+    requests:
+      storage: 1Mi
+  volumeName: {{ $volName }}
+{{- else if $vol.efsCsi }}
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: {{ $volName }}
+spec:
+  capacity:
+    storage: 1Mi
+  accessModes:
+    - ReadWriteMany
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ""
+  csi:
+    driver: efs.csi.aws.com
+    volumeHandle: {{ $vol.efsCsi.volumeHandle }}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ $volName }}
+  namespace: {{ $.Release.Namespace }}
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: ""
+  resources:
+    requests:
+      storage: 1Mi
+  volumeName: {{ $volName }}
+{{- end }}
+{{- end }}
+{{- range $podKey, $pod := .Values.pods }}
+{{- range $volKey, $vol := $pod.volumes }}
+{{- if $vol.pvc }}
+{{- $volName := printf "%s-%s-%s" $.Release.Name $pod.name ($volKey | kebabcase) }}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ $volName }}
+  namespace: {{ $.Release.Namespace }}
+  {{- with $pod.labels }}
+  labels:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  {{- with $pod.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  {{- with $vol.pvc.storageClassName }}
+  storageClassName: {{ . }}
+  {{- end }}
+  accessModes:
+    {{- toYaml $vol.pvc.accessModes | nindent 4 }}
+  resources:
+    requests:
+      storage: {{ $vol.pvc.storage }}
+{{- end }}
+{{- end }}
+{{- end }}

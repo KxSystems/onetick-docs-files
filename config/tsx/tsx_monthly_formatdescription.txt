@@ -1,0 +1,9 @@
+#symbol_index=0
+time_index=0
+config=tsx_monthly_normalization
+delimiter=|
+ignore_first_line=0
+#time format here is using %. which means "any character". The whole line is treated as one field.
+time_format_spec=%.%y%m%d%.%.%.%.%.%.%.%.%H%M%S%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.%.
+timezone=EST5EDT
+stop_on_new_date=0

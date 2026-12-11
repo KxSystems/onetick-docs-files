@@ -1,0 +1,47 @@
+#FID1709=187
+#ASX
+# Australian Stock Exchange - SEATS  (ASX)
+#http://www.asx.com.au/
+
+date 0 99999999
+
+#___________ QUOTE ______________________________        
+temp wAskPrice        double      = ( get 25 )  # F64                
+temp wAskSize         long         = ( get 31 )  # F64   
+temp wBidPrice        double      = ( get 22 )  # F64
+temp wBidSize         long         = ( get 30 )  # F64
+temp wNBidMmkr	      int	  = ( get 291 )
+temp wNAskMmkr	      int	  = ( get 292 )
+
+type[i] QTE = ( nonzero 25 31 22 30 )
+field BID_PRICE       double     2 = ( temp wBidPrice  )
+field ASK_PRICE       double     1 = ( temp wAskPrice  )
+field BID_SIZE        long        4 = ( temp wBidSize   )
+field ASK_SIZE        long        3 = ( temp wAskSize   )
+field NUM_ASKMMKR	int 	5 = ( temp wNAskMmkr )
+field NUM_BIDMMKR	int 	5 = ( temp wNBidMmkr )
+field EXCH_TIME  msectime = ( if ( exists 3855 )  ( wombat_time ( token ( get 3855 ) 0 . ) )  ( wombat_time ( getone 1025 1067 379 5 ) ) )
+include bits/_omdseq
+
+
+type[i] TRD = ( nonzero 6 178 )
+
+field price double 1 = ( get 6 )
+field size int = ( get 178 )
+include bits/_omdseq
+include bits/_acc_volume
+include bits/_volxprice
+include bits/_num_trades
+field seqnum int = ( get 1021 )
+field cond_code string[6] = ( get 1003 )
+field act_flag2  string[1]	4  = ( get 976 )
+field deleted_time msectime 2 = ( const 0 )
+field tick_status int 2 = ( const 0 )
+field EXCH_TIME  msectime = ( if ( exists 3854 3853 3856 )  ( wombat_time ( token ( getone 3854 3853 3856 ) 0 . ) )  ( wombat_time ( getone 1067 379 5 18 ) ) )
+type CLS = ( nonzero 3372 60 61  )
+
+field closing_date int = ( date ( getone 3606 3580 ) )
+field closing_price double = ( get 3372 )
+field close_bid double = ( get 60 )
+field close_ask double = ( get 61 )
+include bits/_omdseq

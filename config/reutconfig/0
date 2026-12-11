@@ -1,0 +1,229 @@
+#
+# Nasdaq composite
+#
+
+date 0 99999999
+
+#--------------------RECORD TYPE----------------
+#temp wRecordType	int	= ( get 259 )
+# The above line was replaced with the 2 lines below to use the record_type delivered by the snapshot (to avoid changing it in the middle of the day))
+temp wRecordType	int	= ( if ( not ( temp get_rec_type ) ) ( get 259 ) nul )
+temp get_rec_type       int     = ( const 1 )
+# The above line was replaced with the 2 lines below to use the bond_type delivered by the snapshot (to avoid changing it in the middle of the day))
+temp wRecordDetails	int	= ( if ( not ( temp get_bond_type ) ) ( get 104 ) nul )
+temp get_bond_type          int     = ( const 1 )
+temp wRecord_241_143	int	= ( and ( eq ( temp wRecordType ) ( const 241 ) ) ( eq ( temp wRecordDetails ) ( const 143 ) ) )
+temp wRecord_209_0	int	= ( and ( eq ( temp wRecordType ) ( const 209 ) ) ( eq ( temp wRecordDetails ) ( const 0 ) ) )
+temp wRecord_33_0	        int	= ( and ( eq ( temp wRecordType ) ( const 33 ) ) ( eq ( temp wRecordDetails ) ( const 0 ) ) )
+temp wRecord_33_212	int	= ( and ( eq ( temp wRecordType ) ( const 33 ) ) ( eq ( temp wRecordDetails ) ( const 212 ) ) )
+temp wRecord_241_144	int	= ( and ( eq ( temp wRecordType ) ( const 241 ) ) ( eq ( temp wRecordDetails ) ( const 144 ) ) )
+temp wRecord_241_75	int	= ( and ( eq ( temp wRecordType ) ( const 241 ) ) ( eq ( temp wRecordDetails ) ( const 75 ) ) )
+temp wRecord_241_37	int	= ( and ( eq ( temp wRecordType ) ( const 241 ) ) ( eq ( temp wRecordDetails ) ( const 37 ) ) )
+temp wRecord_241_0	int	= ( and ( eq ( temp wRecordType ) ( const 241 ) ) ( eq ( temp wRecordDetails ) ( const 0 ) ) )
+temp wSym_NZDCHF          int     = ( symbol_eq NZDCHF=R )
+temp wBuyOrSell		        int	= ( switch ( get 270 ) 2 31 0 32 1 )
+
+#-----------------------CLS----------------
+temp wClosingPrice     double      = ( frac 70 )
+#-----------------------QTE----------------
+temp wBidPrice_996 double = ( get 996 )
+temp wAskPrice_997 double = ( get 997 )    
+temp wAskPrice        double      = ( frac 25 )  # F64                
+temp wAskSize         int         = ( get 31 )  # F64   
+temp wBidPrice        double      = ( frac 22 )  # F64
+temp wBidSize         int         = ( get 30 )  # F64
+
+#------------------NZDCHF=R----------------
+# exception for symbol NZDCHF=R - data corrupted every weekend
+
+type QTE = ( and ( temp wSym_NZDCHF ) ( exists 22 25 ) )
+
+field bid_price       double      2 = ( get 22 )
+field ask_price       double      1 = ( get 25 )
+field update_date int   3 = ( date ( get 17 ) )
+field exch_time timeoffset = ( timeoffset ( get 5 ) )
+include bits/_omdseq
+
+type DIS = ( temp wSym_NZDCHF )
+
+# -------209-0---------------
+# currency FID(259)=209 FID(104)=0 bid=FID22,ask=FID25
+
+type QTE = ( and ( temp wRecord_209_0 ) ( exists 22 25 ) )
+
+#type QTE = ( printif ( and ( temp wRecord_209_0 ) ( exists 22 25 ) ) "MSG:\n" ( msgtext ) )
+
+field bid_price       	double     	2 = ( temp wBidPrice )
+field ask_price       	double     	1 = ( temp wAskPrice )
+field update_date 	int		3 = ( date ( getone 875 17 ) )
+field contributor    	string[20]   	4 = ( get 3 )
+field official_code 	string[12] 	4 = ( get 78 )
+field exch_time 	timeoffset 	  = ( timeoffset ( getone 1010 5 ) )
+
+include bits/_omdseq
+
+type DIS = ( temp wRecord_209_0 )
+
+# -----241-144----------------
+# currency and swaps FID(259)=241 FID(104)=144 bid=FID393,ask=FID275
+
+type QTE = ( and ( temp wRecord_241_144 ) ( exists 275 393 ) )
+
+field bid_price       double       2 = ( get 393 )
+field ask_price       double       1 = ( get 275 )
+field contributor	string[20] 4 = ( get 831 )
+field contr_location	string[3]  4 = ( get 836 )
+field update_date int 3	= ( date ( get 875 ) )
+field exch_time timeoffset = ( timeoffset ( get 1010 ) )
+include bits/_omdseq
+type DIS = ( temp wRecord_241_144 )
+
+# -------33-0----------------
+# fixing(libor) FID(259)=33 FID(104)=0 bid=ask=FID6
+
+type QTE = ( and ( temp wRecord_33_0 ) ( nonzero 6  ) )
+
+field bid_price       double      2 = ( get 6 )
+field ask_price       double      1 = ( get 6 )
+field update_date int 3	= ( date ( get 16 ) )
+field exch_time timeoffset = ( timeoffset ( get 18 ) )
+include bits/_omdseq
+
+type DIS = ( temp wRecord_33_0 )
+
+# -------33-212----------------
+# GBIL0E24    FID(259)=33 FID(104)=212 bid=FID393 ask=FID275
+
+type[i] QTE = ( and ( temp wRecord_33_212 ) ( nonzero 393 275  ) )
+
+field bid_price       double      2 = ( frac 393 )
+field ask_price       double      1 = ( frac 275  )
+field CNTRB	      string[25]       = ( get 831 )
+field LOC	      string[3]          =  ( get 836 )
+field BID_YLD     double          4 =  ( frac 356 )
+field ASK_YLD    double           5 =  ( frac 970 )
+field update_date int 3	= ( date ( get 875 ) )
+field exch_time timeoffset = ( timeoffset ( get 1010 ) )
+include bits/_omdseq
+
+type DIS = ( temp wRecord_33_212 )
+
+
+# -------241-75-------------------
+# fixing(libor) FID(259)=241 FID(104)=75 bid=ask=FID393
+
+type QTE = ( and ( temp wRecord_241_75 ) ( nonzero 393 831 836 ) )
+
+field bid_price       double       2 = ( get 393 )
+field ask_price       double       1 = ( get 393 )
+field contributor	string[20] 4 = ( get 831 )
+field contr_location	string[3]  4 = ( get 836 )
+field update_date int 3	= ( date ( get 875 ) )
+field exch_time timeoffset = ( timeoffset ( get 1010 ) )
+include bits/_omdseq
+
+type DIS = ( temp wRecord_241_75 )
+
+# -------241-143-----------------
+# fixing(libor) FID(259)=241 FID(104)=143 bid=FID393 ask=275
+
+type QTE = ( and ( temp wRecord_241_143 ) ( nonzero 393 275 ) )
+
+field bid_price       double      2 = ( get 393 )
+field ask_price       double      1 = ( get 275 )
+field update_date int 3	= ( date ( get 875 ) )
+field exch_time timeoffset = ( timeoffset ( get 1010 ) )
+include bits/_omdseq
+
+type DIS = ( temp wRecord_241_143 )
+
+# ------241-37---------------------
+# fixing(libor) FID(259)=241 FID(104)=37 bid=FID393 ask=275
+
+type QTE = ( and ( temp wRecord_241_37 ) ( nonzero 393 275 ) )
+
+field bid_price       double      2 = ( get 393 )
+field ask_price       double      1 = ( get 275 )
+field update_date int 3	= ( date ( get 875 ) )
+field exch_time timeoffset = ( timeoffset ( get 1010 ) )
+include bits/_omdseq
+
+type DIS = ( temp wRecord_241_37 )
+
+# -----241-0-----------------------
+# fixing(libor) and swaps FID(259)=241 FID(104)=0 bid=ask=FID393
+ 
+type QTE = ( and ( temp wRecord_241_0 ) ( nonzero 393 ) )
+
+field bid_price       double      2 = ( get 393  )
+field ask_price       double      1 = ( get 393  )
+field update_date int 3	= ( date ( get 875 ) )
+field exch_time timeoffset = ( timeoffset ( get 1010 ) )
+include bits/_omdseq
+
+# -----241-0-----------------------
+# fixing(libor) FID(259)=241 FID(104)=0 bid=ask=FID6
+ 
+type QTE = ( and ( temp wRecord_241_0 ) ( nonzero  6 18 ) )
+
+field bid_price       double      2 = ( get  6 )
+field ask_price       double      1 = ( get  6 )
+field update_date int 3	= ( date ( get 16 ) )
+field exch_time timeoffset = ( timeoffset ( get 18 ) )
+include bits/_omdseq
+
+type DIS = ( temp wRecord_241_0 )
+
+# ---generic--------------------------
+
+type[i] QTE = ( exists 25 22 30 31 )
+
+field BID_PRICE       double     2 = ( temp wBidPrice  )
+field ASK_PRICE       double     1 = ( temp wAskPrice  )
+field BID_SIZE        int        4 = ( temp wBidSize   )
+field ASK_SIZE        int        3 = ( temp wAskSize   )
+field exch_time timeoffset = ( timeoffset ( getone 1025 5 1067 379  ) )
+include bits/_omdseq
+
+#---EBS trades with Paid (buy_or_sell=0) and Given Rates (by_or_sell=1) and EBS FX ( buy_or_sell=2)
+
+type TRD =  ( and ( or ( strlike "%=EBS" ( symbol ) ) ( strlike "%=D3" ( symbol ) ) ) ( nonzero 6 393 ) )
+
+field price double 1 = ( getone 6 393 )
+field buy_or_sell int 1 = ( temp wBuyOrSell )  
+field exch_time timeoffset = ( timeoffset ( getone 375 1010 ) )
+field deleted_time msectime 2 = ( const 0 )
+field tick_status int 2 = ( const 0 )
+include bits/_omdseq
+
+type DIS = ( or ( strlike "%=EBS" ( symbol ) ) ( strlike "%=D3" ( symbol ) ) ) 
+
+#-----------generic TRD-------------------
+
+type[i] TRD = ( nonzero 6 376 372 )
+
+field price double 1 = ( any ( frac 6 ) ( frac 376 ) ( frac 372 ) ) 
+field size int = ( getone 178 377 373 )
+field uptick int 1 = ( get 14 )
+field cts_qual int 1 = ( get 40 )
+field trade_exch int 2 = ( getone 44 1018 )
+field price_code_2 int 2 = ( get 131 )
+field seqnum int 0 = ( get 1021 )
+field irg_price_type int 2 = ( any ( frac 378 ) ( frac 374 )  ) 
+field corr_seqnum int 2 = ( get 1023 )
+field act_flag string[1] 2 = ( get 975 )
+field deleted_time msectime 2 = ( const 0 )
+field tick_status int 2 = ( const 0 )
+field exch_time timeoffset = ( timeoffset ( get 1067 ) )
+insert = ( exists 376 )
+cancel = ( value_eq 374 40 20 139 382 )
+matchmethod findseqnum seqnum corr_seqnum
+
+include bits/_omdseq
+
+type CLS = ( exists 288 )
+
+field closing_date string[11] = ( if ( eq ( get 288 ) ( const "" ) ) ( const "" ) ( date ( get 288 ) ) )
+field closing_price double = ( temp wClosingPrice )
+include bits/_omdseq
+

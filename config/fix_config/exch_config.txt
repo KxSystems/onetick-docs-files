@@ -1,0 +1,21 @@
+version 1
+
+date 0 99999999
+
+exch_def ( const generic )
+# We need to remove the last two chars from the symbol name if the 2nd from last is a dot (".")
+#symbol_override ( if ( cmp eq ( strlen ( token ( symbol ) -1 . ) ) 1 )
+#                     ( substr ( symbol ) 0 ( - ( strlen ( symbol ) ) 2 ) )
+#                     ( symbol )
+#                )
+
+# Need to remove the FID= part from the symbol name (example: 55=10_YEAR|48=10_YEAR|207=BTec)
+symbol_override ( trim ( strcat 
+                        ( token ( token ( symbol ) 0 "|" ) 1 "=" ) ( if ( cmp eq ( strlen ( token ( token ( symbol ) 1 "|" ) 1 "=" ) ) 0 ) " " "|" )
+                        ( token ( token ( symbol ) 1 "|" ) 1 "=" ) ( if ( cmp eq ( strlen ( token ( token ( symbol ) 2 "|" ) 1 "=" ) ) 0 ) " " "|" )
+                        ( token ( token ( symbol ) 2 "|" ) 1 "=" ) ( if ( cmp eq ( strlen ( token ( token ( symbol ) 3 "|" ) 1 "=" ) ) 0 ) " " "|" )
+                        ( token ( token ( symbol ) 3 "|" ) 1 "=" ) ( if ( cmp eq ( strlen ( token ( token ( symbol ) 4 "|" ) 1 "=" ) ) 0 ) " " "|" )
+                        ( token ( token ( symbol ) 4 "|" ) 1 "=" ) ( if ( cmp eq ( strlen ( token ( token ( symbol ) 5 "|" ) 1 "=" ) ) 0 ) " " "|" )
+                        ( token ( token ( symbol ) 5 "|" ) 1 "=" )
+                ) )
+

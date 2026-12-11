@@ -1,0 +1,148 @@
+
+{{- define "omd.memloaderVolumeMounts" }}
+- mountPath: /var/run/onetick.com/metadata-cm #TODO change dir path
+  name: omd-metadata-cm
+
+{{- range .Values.persistentStorage.disks }}
+{{ $new_name := print .name "-pvc" }}
+- mountPath: /var/run/onetick.com/persistent_volume_{{ .name | replace "-" "_" | lower }} 
+  name: {{ $new_name }}
+{{- end }}
+
+
+{{ if .Values.omdGenerateTemplateForCli }}
+{{`{{- with .Values.hostMountPath }}`}}
+- mountPath: {{`{{.}}`}}
+  name: omd-host-path
+{{`{{- end }}`}}
+{{ end }}
+
+{{- end}}
+
+
+
+{{- define "omd.memloaderEnvs" }}
+
+{{- range .Values.persistentStorage.disks }}
+- name: OMD_KUBE_PERSISTENT_VOLUME_{{ .name | replace "-" "_" | upper}}
+  value: /var/run/onetick.com/persistent_volume_{{ .name | replace "-" "_" | lower }} 
+{{- end }}
+
+{{- end}}
+
+
+
+{{- define "omd.pvcTemplate" -}}
+metadata:
+  name: {{ .params.name }}
+  annotations:
+  {{- with .params.annotations }}
+    {{- include "omd.tpl" (dict "val" . "vars" $.globals) | nindent 4 }}
+  {{- end }}
+    {{- include "omd.annotations" $.globals | nindent 4 }} 
+  labels:
+    {{- include "omd.labels" $.globals | nindent 4 }}      
+spec:
+  {{- with .params.accessModes }}
+  accessModes:
+    {{- include "omd.tpl" (dict "val" . "vars" $.globals) | nindent 4 }}
+  {{- end }}      
+  {{- with .params.selector }}
+  selector:
+    {{- include "omd.tpl" (dict "val" . "vars" $.globals) | nindent 4 }}
+  {{- end }}
+  {{- with .params.storageClassName }}
+  storageClassName: {{ include "omd.tpl" (dict "val" . "vars" $.globals) }}
+  {{- end }}
+  {{- with .params.volumeSize }}
+  resources:
+    requests:
+      storage: {{ include "omd.tpl" (dict "val" . "vars" $.globals) }}
+  {{- end }}
+  {{- with .params.volumeName }}
+  volumeName: {{ include "omd.tpl" (dict "val" . "vars" $.globals) }}
+  {{- end }}
+{{- end -}}
+
+
+{{- define "omd.memloaderStatefulSetTemplate" }}
+
+
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ include "omd.fullname" . }}{{ .omdFtSuffix }}
+  namespace: {{ include "omd.namespace" . }}     
+  labels:
+    {{- include "omd.labels" . | nindent 4 }}      
+  annotations:
+    {{- include "omd.annotations" . | nindent 4 }} 
+spec:
+  serviceName: {{ include "omd.serviceName" . }}{{- include "getFtSuffixName" (dict "globals" $ "key" "service") }} 
+  {{- with .Values.revisionHistoryLimit }}
+  revisionHistoryLimit: {{ include "omd.tpl" (dict "val" . "vars" $) }}
+  {{- end }}
+  #replicas: 0 # should not specified because after upgrade all pods will be deleted
+  {{- with .Values.updateStrategy }}
+  strategy: {{ include "omd.tpl" (dict "val" . "vars" $) | nindent 4 }}
+  {{- end }}
+  selector:
+    matchLabels:
+      {{- include "omd.selectorLabels" (dict "suffix" "" "vars" $) | nindent 6 }}
+      {{- include "omd.ftLabels" (dict "omdFtSuffix" .omdFtName) | nindent 6}}
+  template:
+    metadata:
+      {{- with .Values.podAnnotations }} 
+      annotations:
+        {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 8 }}
+      {{- end }}
+      labels:
+        {{- include "omd.selectorLabels" (dict "suffix" "" "vars" $) | nindent 8 }}
+        {{- include "omd.ftLabels" (dict "omdFtSuffix" .omdFtName) | nindent 8}}
+        {{- with .Values.podLabels}}
+        {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 8 }}
+        {{- end }}
+    spec:
+      serviceAccountName: {{ include "omd.serviceAccountName" . }}
+      {{- include "omd.podParams" $ | nindent 6}}
+      #serviceAccountName: {{ include "omd.serviceAccountName" . }}
+
+      containers:
+        {{- with .Values.extraContainers }}
+          {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 10 }}
+        {{- end }} 
+        {{ include "omd.variableMerger" (dict "key" $.Values.memoryLoader "globals" $ "func" "omd.memloaderStatefulSetContainerTemplate" "omdContainerName" "memory-loader"  "omdAdditionalVolumeMounts" "omd.memloaderVolumeMounts" "omdAdditionalEnvs" "omd.memloaderEnvs" ) | nindent 8 }}
+        {{ include "omd.variableMerger" (dict "key" $.Values.tickServer "globals" $ "func" "omd.memloaderStatefulSetContainerTemplate" "omdContainerName" "tick-server"  "omdAdditionalVolumeMounts" "omd.memloaderVolumeMounts" "omdAdditionalEnvs" "omd.memloaderEnvs" ) | nindent 8 }}
+
+      volumes:
+        - name: omd-metadata-cm
+          configMap:
+            name: "{{ include "omd.fullname" $ }}-cm"
+      {{- with .Values.volumes }}
+        {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 8 }}
+      {{- end }}
+      {{ if .Values.omdGenerateTemplateForCli }}
+        {{`{{- with .Values.hostPath }}`}}
+        - name: omd-host-path
+          hostPath:
+            path: {{`{{.}}`}}
+            type: DirectoryOrCreate
+        {{`{{- end }}`}}
+      {{ end }}
+  volumeClaimTemplates: 
+  {{- range .Values.persistentStorage.disks -}}
+    {{- $new_storage_class := print ( include "omd.fullname" $) (include "getFtSuffixName" (dict "globals" $ "key" "persistentStorage"))  -}}
+    {{- $new_name := print .name "-pvc" -}}
+    {{- list ( include "omd.pvcTemplate" (dict "params" ( merge (dict "name" $new_name  ) . $.Values.persistentStorage (dict "storageClassName" $new_storage_class  ))  "globals" $ ) | fromYaml  ) | toYaml | nindent 2 -}}
+  {{- end }}
+
+---
+{{- end -}}
+
+{{- define "omd.memloaderStatefulSetTemplateMerged" }}
+{{ include "omd.variableMerger" (dict "key" $.Values.memloaderPod "globals" $ "func" "omd.memloaderStatefulSetTemplate" ) }}
+{{- end }}
+
+{{- include "copyForFtResources" (dict "keyToBeFiltered" "" "globals" $ "templateName" "omd.memloaderStatefulSetTemplateMerged") }}
+
+

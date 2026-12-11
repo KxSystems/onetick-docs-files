@@ -1,0 +1,41 @@
+#https://www.tradinghours.com/markets/omxc-copenhagen
+20240101	# New Year's Day
+20240328	# Maundy Thursday
+20240329	# Good Friday
+20240401	# Easter
+20240509	# Ascension Day
+20240510	# Market Holiday
+20240520	# Pentecost
+20240605	# Constitution Day
+20241224	# Christmas
+20241225	# Christmas
+20241226	# Christmas
+20241231	# New Year's Day
+
+
+#https://www.tradinghours.com/markets/omxc-copenhagen
+20250101	# New Year's Day
+20250417	# Maundy Thursday
+20250418	# Good Friday
+20250421	# Easter
+20250529	# Ascension Day
+20250530	# Market Holiday
+20250605	# Pentecost
+20250609	# Constitution Day
+20251224	# Christmas (observed)
+20251225	# Christmas
+20251226	# Christmas (observed)
+20251231	# New Year's Day
+
+#https://www.tradinghours.com/markets/omxc-copenhagen
+20260101	# New Year's Day
+20260402	# Maundy Thursday
+20260403	# Good Friday
+20260406	# Easter
+20260514	# Ascension Day
+20260515	# Market Holiday
+20260525	# Pentecost
+20260605	# Constitution Day
+20261224	# Christmas (observed)
+20261225	# Christmas
+20261231	# New Year's Day (observed)

@@ -1,0 +1,24 @@
+tut_aggregations_examples.otq converted to TXT
+
+[mulitple_aggregations_compute]
+COMMENT = 
+CPU_NUMBER = 1
+SHOW_TEMPLATE = 
+QUERY_BATCH_SIZE = 0
+PROCESS_DBS_CONCURENTLY = 0
+SECURITY = DEMO_L1::A 0
+TICK_TYPE = TRD
+TYPE = CHAIN
+QUERY = COMPUTE(COMPUTE="NUM_TICKS, FIRST, LAST, HIGH, LOW, SUM, VWAP",BUCKET_INTERVAL=300)
+QUERY_ALIAS = mulitple_aggregations_compute
+QUERY_ENTRY_FLAG = 1
+
+[_meta]
+TZ = America/New_York
+start = 20031201093000000
+end = 20031201160000000
+ApplyTimesDaily = 0
+RunningQuery = 0
+SYMBOL_DATE = 
+app_version = OneTick Display Release: 1.5.0 Build timestamp : Aug-5-2010  12:01:21
+file_version = 1.0

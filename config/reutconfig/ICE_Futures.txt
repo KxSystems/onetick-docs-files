@@ -1,0 +1,36 @@
+# International Petroleum Exchange
+
+date 0 99999999
+
+#___________ QUOTE ______________________________        
+temp wAskPrice        double      = ( get 25 )  # F64                
+temp wAskSize         int         = ( get 31 )  # F64   
+temp wBidPrice        double      = ( get 22 )  # F64
+temp wBidSize         int         = ( get 30 )  # F64
+
+
+type[i] TRD = ( nonzero 6 178 )
+
+field price double 1 = ( getone 6  372 )
+field size int 2 = ( get 178 )
+field act_flag string[1] 3 = ( get 975 )
+field exch_time timeoffset = ( timeoffset ( getone 379 18 ) )
+include bits/_omdseq
+
+
+
+type CLS = ( exists 70 )
+
+field closing_price double = ( get 70 )
+field closing_date int = ( date ( get 288 ) )
+include bits/_omdseq
+
+
+type QTE = ( exists 25 31 22 30 )  #  wAskPrice wAskSize wBidPrice wBidSize
+
+field BID_PRICE       double     1 = ( temp wBidPrice  )
+field ASK_PRICE       double     2 = ( temp wAskPrice  )
+field BID_SIZE        int        3 = ( temp wBidSize   )
+field ASK_SIZE        int        4 = ( temp wAskSize   )
+include bits/_omdseq
+ 

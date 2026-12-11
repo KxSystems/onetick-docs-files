@@ -1,0 +1,153 @@
+nameOverride: ""
+fullnameOverride: ""
+
+commonAnnotations: {}
+commonLabels: {}
+
+licenseServers: "ls-license-server-0.ls-license-server:40001"
+#licenseServers: "3.12.12.228:20202"
+
+image:
+  #registry: 596723724731.dkr.ecr.us-west-1.amazonaws.com
+  repository: server
+  #pullPolicy: IfNotPresent
+  # Overrides the image tag whose default is 'latest_stable'
+  #release: rel_d80c8c54
+  #pullSecrets: []
+
+
+# command: 
+#   - tick_server.exe
+# args:
+#   - "-port"
+#   - "40001"
+command: 
+  - /bin/bash
+args:
+  - "-c"
+  - "mkdir -p /home/omd/client_data/license_repository_dir && local_license_getter.exe -features COLL,LOAD && tick_server.exe -port 40001"
+
+diagnosticMode:
+  enabled: false
+  appendToCommand: false #TODO implement
+  command:
+    - sleep
+  args:
+    - "infinity"
+
+volumes:
+  - name: config
+    configMap:
+      name: "{{.omd.fullname}}"
+volumeMounts:
+  - mountPath: /home/omd/client_data/config
+    name: config
+    readOnly: true
+
+resources:
+  limits:
+    cpu: 100m
+    memory: 128Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
+
+#podLabels: {}
+#podAnnotations: {}
+
+#nodeSelector: {}
+
+#tolerations: []
+
+#affinity: {}
+
+#podSecurityContext: {}
+  # fsGroup: 2000
+
+#containerSecurityContext: {}
+  # capabilities:
+  #   drop:
+  #   - ALL
+  # readOnlyRootFilesystem: true
+  # runAsNonRoot: true
+  # runAsUser: 1000
+
+replicaCount: "{{ add 1 0 }}"
+
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 100
+  targetCPU: 80
+  # targetMemory: 80
+
+
+# extraContainerPorts:
+#   - name: http-port
+#     containerPort: 80
+#     protocol: TCP
+
+service:
+  type: ClusterIP
+  port: 40001
+  annotations: {}
+
+env: 
+  - name: USE_GRANT_LICENSE_MODE
+    value: "1"
+  - name: ONE_TICK_CONFIG
+    value: $(OMD_KUBE_VOLUME_CONFIG)/one_tick_config.txt
+
+extraObjects:
+- apiVersion: v1
+  kind: ResourceQuota
+  metadata:
+    name: "{{.omd.fullname}}"
+  spec:
+    hard:
+      limits.cpu: "3"
+
+- apiVersion: v1
+  kind: ConfigMap
+  metadata:
+    name: "{{.omd.fullname}}"
+  data:
+    one_tick_config.txt: |
+      ONE_TICK_CONFIG.ALLOW_ENV_VARS=TRUE
+      OMD_ROOT="/home/omd"
+      DB_LOCATOR.DEFAULT = "${OMD_KUBE_VOLUME_CONFIG}/locator.default"
+      SERVER_LOGGING_LEVEL = "3"
+      #SERVER_LOG_DIR = "${OMD_ROOT}/client_data/logs"
+      LICENSE_REPOSITORY_DIR = "${OMD_ROOT}/client_data/license_repository_dir"
+      ONE_TICK_LICENSE_FILE = "${OMD_ROOT}/client_data/license.dat"  
+      LICENSE_TICK_SERVERS = "${OMD_KUBE_LICENSE_SERVER}"
+      LICENSE_FEATURES = "COLL,LOAD,QUERY"
+      LICENSE_TYPE = "exported"
+      SOCKET.TCP_KEEPALIVE_INTERVAL_SEC = 30
+      SOCKET.TCP_KEEPALIVE_RETRY_COUNT = 100
+      SERVER_LOG.FILE_WITH_REGEX_FOR_LINES_TO_EXCLUDE="${OMD_KUBE_VOLUME_CONFIG}/log_filter_regex.dat"
+      GRANT_MODE_LICENSE_KEY="new_key123"
+
+    log_filter_regex.dat: |
+      .*Received empty request.*
+
+    locator.default: |
+      <VERSION_INFO VERSION="2"/>
+      <DATABASES>
+        <DB ID="DEMO_L1" SYMBOLOGY="TICKER_DEMO">
+          <LOCATIONS>
+            <location access_method="file" location="${OMD_ROOT}/one_market_data/one_tick/examples/data/demo_level1" start_time="19930101000000" end_time="20101231000000" />
+          </LOCATIONS>
+        </DB>
+      </DATABASES>
+
+serviceAccount:
+  create: true
+  # The name of the service account to use.
+  # If not set and create is true, a name is generated using the fullname template
+  # name: "ff"
+  # Annotations to add to the service account
+  #annotations: {}
+
+#tests:
+#  deletePodsAfterTests: true #TODO add ,hook-failed hook delteion policy in this case user can not run tests with --logs arg

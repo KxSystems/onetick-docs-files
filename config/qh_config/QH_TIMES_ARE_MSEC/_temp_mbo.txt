@@ -1,0 +1,3 @@
+#temps for _mbo_common
+temp tmp_MBO_ENTRY_SIDE               int = ( get MBOEntrySide_AskOrBid )
+temp tmp_MBO_TIME                    long = ( get MarketTimeMBO ) 

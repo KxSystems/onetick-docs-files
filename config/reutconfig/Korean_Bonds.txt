@@ -1,0 +1,68 @@
+#
+# "KSB"   Korea Exchange - Korean SE Bonds
+#
+
+date 0 99999999
+#--------------------RECORD TYPE----------------
+temp wRecordType	int	= ( get 259 )
+temp wRecordDetails	int	= ( get 104 )
+temp wRecord_33_0	int	= ( and ( eq ( temp wRecordType ) ( const 33 ) ) ( eq ( temp wRecordDetails ) ( const 0 ) ) )
+#-----------------------CLS----------------
+temp wClosingPrice     double      = ( get 70 )
+#-----------------------QTE----------------
+ 
+temp wAskPrice        double      = ( get 25 )  # F64                
+temp wAskSize         int         = ( get 31 )  # F64   
+temp wBidPrice        double      = ( get 22 )  # F64
+temp wBidSize         int         = ( get 30 )  # F64
+# -------33-0----------------
+# fixing(libor) FID(259)=33 FID(104)=0 bid=ask=FID6
+
+type QTE = ( and ( temp wRecord_33_0 ) ( nonzero 6  ) )
+
+field bid_price       double      1 = ( get 6 )
+field ask_price       double      2 = ( get 6 )
+field update_date int 3	= ( date ( get 16 ) )
+field exch_time timeoffset = ( timeoffset ( get 18 ) )
+include bits/_omdseq
+
+type DIS = ( temp wRecord_33_0 )
+
+# ---generic--------------------------
+
+type QTE = ( exists 25 22 30 31 )
+
+field BID_PRICE       double     1 = ( temp wBidPrice  )
+field ASK_PRICE       double     2 = ( temp wAskPrice  )
+field BID_SIZE        int        3 = ( temp wBidSize   )
+field ASK_SIZE        int        4 = ( temp wAskSize   )
+field exch_time timeoffset = ( timeoffset ( getone 1025 5 1067 379  ) )
+include bits/_omdseq
+
+type[i] TRD = ( nonzero 6 376 372 )
+
+
+field price double 1 = ( getone 6 376 372 )
+field size int = ( getone 178 377 373 )
+field uptick int 1 = ( get 14 )
+field cts_qual int 1 = ( get 40 )
+field trade_exch int 2 = ( getone 44 1018 )
+field price_code_2 int 2 = ( get 131 )
+field seqnum int 0 = ( get 1021 )
+field irg_price_type int 2 = ( getone 378 374 )
+field corr_seqnum int 2 = ( get 1023 )
+field deleted_time msectime 2 = ( const 0 )
+field tick_status int 2 = ( const 0 )
+field exch_time timeoffset = ( timeoffset ( get 1067 ) )
+insert = ( exists 376 )
+cancel = ( value_eq 374 40 20 139 382 )
+matchmethod findseqnum seqnum corr_seqnum
+
+include bits/_omdseq
+
+type CLS = ( exists 288 )
+
+field closing_date int = ( date ( get 288 ) )
+field closing_price double = ( temp wClosingPrice )
+include bits/_omdseq
+

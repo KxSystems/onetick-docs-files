@@ -1,0 +1,49 @@
+syntax = "proto3";
+
+import "omd/protobuf/OneTickDataType.proto";
+import "google/protobuf/timestamp.proto";
+package test;
+
+message fx17 {
+	int32 version = 1;
+	string ID = 2;
+	int64 TIME_NATIVE = 3;
+	int64 SIZE = 5;
+	double PRICE = 6;
+	int32 BUY_SELL_FLAG = 7;
+	string RECORD_TYPE = 8;
+	int32 TICK_STATUS = 9;
+	int64 DELETED_TIME = 10;
+	string SOURCE = 11;
+	string SOURCE_NAME = 12;
+	string TENOR = 13;
+	string FLAVOR = 14;
+	int32 DEPTH_STYLE = 15;	
+	google.protobuf.Timestamp sending_time = 16;
+	MessageType message_type                     = 17;
+	google.protobuf.Timestamp timestamp = 18;
+	string symbol_name = 19;
+	
+	enum MessageType {
+		AI_EVENT                                  = 0;
+		TRADE_EXECUTION                           = 1;
+		NEW_ACCOUNT                               = 2;
+		UTC_TRADE                                 = 3;
+		UTC_OMS_TRADE_MATCH_UPDATE                = 4;
+		STOCK_RECORD_UPDATE                       = 5;
+		CASHIERING_SETTLEMENT                     = 6;
+	}
+}
+
+
+message webapp_msg {
+    oneof msg_type {
+        fx17 fx_msg = 1; 
+        omd.protobuf.DataQuality data_quality = 3; 
+	omd.protobuf.Exception exception = 4;
+    } 
+}
+
+
+
+

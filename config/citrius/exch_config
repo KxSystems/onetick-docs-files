@@ -1,0 +1,7 @@
+version 1
+
+# Use generic for all Quote Source IDs (Warning message will be logged during the load if a new exchange is added and is not included here)
+#exch_def ( if ( value_eq 10 AMOU ARCA ARCT BATS BSX BTRD CBSX CME EDGA EDGX INET LAVA NSX NYOU NYST NYSE SIAC TRAC UQDF UTDF ) ( const generic ) nul )
+
+exch_def ( const config )
+symbol_override ( substr ( symbol ) ( + ( strsearch ( symbol ) . ) 1 ) )

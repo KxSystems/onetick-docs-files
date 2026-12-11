@@ -1,0 +1,17 @@
+version 1
+
+date 0 99999999
+field_dictionary index_controller.dat
+
+exch_def ( if ( and ( not ( value_eq MarketDepth.ByLevel.WindowSize 0 ) ) ( cmp le ( get MarketDepth.ByLevel.WindowSize ) ( const 5 ) ) ) ( if ( strsearch ( get Reference.Security.Type ) Index ) prl_5_with_idx _prl_5 ) nul )
+
+exch_def ( if ( and ( not ( value_eq MarketDepth.ByLevel.WindowSize 0 ) ) ( cmp le ( get MarketDepth.ByLevel.WindowSize ) ( const 20 ) ) ) ( if ( strsearch ( get Reference.Security.Type ) Index ) prl_20_with_idx _prl_20 )  nul )
+
+exch_def ( if ( and ( not ( value_eq MarketDepth.ByLevel.WindowSize 0 ) ) ( cmp le ( get MarketDepth.ByLevel.WindowSize ) ( const 40 ) ) ) ( if ( strsearch ( get Reference.Security.Type ) Index ) prl_40_with_idx _prl_40 )  nul )
+
+exch_def ( if ( symbol_eq ADMINISTRATIVE ) admin nul )
+exch_def ( if ( symbol_eq UNKNOWN_SYMBOL ) ignore nul )
+exch_def ( if ( symbol_eq DATA_MODEL ) ignore nul )
+exch_def ( if ( symbol_eq SNAPLESS_DATA ) ignore nul )
+
+exch_def ( if ( strsearch ( get Reference.Security.Type ) Index ) generic_with_idx _generic )

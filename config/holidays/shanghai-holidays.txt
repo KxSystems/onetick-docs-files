@@ -1,0 +1,450 @@
+
+
+20071231
+
+# New Year 31 December 2007 (Monday) - 1 January 2008 (Tuesday)
+20080101 
+
+# Chinese New Year - 6 February 2008 (Wednesday) - 12 February 2008 (Tuesday)
+20080206
+20080207
+20080208
+20080211
+20080212
+    
+# Ching Ming Festival - 4 April 2008 (Friday)
+20080404
+
+# Labour Day - 1 May 2008 (Thursday) - 2 May 2008 (Friday)
+20080501
+20080502
+
+# Tuen Ng Festival - 9 June 2008 (Monday)
+20080609
+
+# Mid-Autumn Festival - 15 September 2008 (Monday)
+20080915
+
+# National Day - 29 September 2008 (Monday) - 3 October 2008 (Friday)
+20080929
+20080930
+20081001
+20081002
+20081003
+
+# New Year 01 Jan 2009 (Thursday) - 2 January 2009 (Friday)
+20090101 
+20090102 
+
+# Chinese New Year - 26 Jan 2009 (Monday) - 30 Jan 2009 (Friday)
+20090126
+20090127
+20090128
+20090129
+20090130
+    
+# Ching Ming Festival - 6 April 2008 (Monday)
+20090406
+
+# Labour Day - 1 May 2008 (Friday)
+20090501
+
+# Tuen Ng Festival - 28 May (Thursday) - 29 May 2009 (Friday)
+20090528
+20090529
+
+# Mid-Autumn Festival and
+# National Day - 01 October 2009 (Thursday) - 8 October 2008 (Thursday)
+20091001
+20091002
+20091005
+20091006
+20091007
+20091008
+
+
+#http://www.sse.com.cn/en_us/cs/about/news/en_news_20091224a.html
+
+# New Year's Day: The Exchange will close from January 1, 2010(Friday) to January 3, 2010(Sunday) and open for trading on January 4, 2010(Monday).
+20100101 
+
+#Spring Festival: The Exchange will close from February 13(Saturday), to February 19, 2010(Friday) and open for trading on February 22(Monday). It will also close on the weekends on February 20(Saturday), and February 21, 2010(Sunday).
+20100215
+20100216
+20100217
+20100218
+20100219
+
+#Tomb Sweeping Day: The Exchange will close from April 3(Saturday), to April 5 2010(Monday) and open for trading on April 6, 2010(Tuesday).
+20100405
+
+#Labor Day: The Exchange will close from May 1(Saturday) to May 3, 2010 (Monday) and open for trading on May 4(Tuesday).
+20100503
+
+#Dragon Boat Festival: The Exchange will close from June 14(Monday) to June 16, 2010 (Wednesday) and will open for trading on June 17, 2010(Thursday). It will also close on the weekends on June 12, 2010(Saturday) and June 13, 2010(Sunday).
+20100614
+20100615
+20100616
+
+#Mid-Autumn Festival: The Exchange will close from September 22(Wednesday) to September 24, 2010(Friday) and open for trading on September 27, 2010(Monday). It will also close on the weekends on September 19(Sunday) and September 25, 2010 (Saturday).
+20100922
+20100923
+20100924
+
+#National Day: The Exchange will close from October 1(Friday) to October 7, 2010 (Thursday) and open for trading on October 8, 2010(Friday). It will also close on the weekends on September 26(Sunday) and October 9, 2010(Saturday).
+20101001
+20101004
+20101005
+20101006
+20101007
+
+#http://www.gov.cn/zwgk/2010-12/10/content_1762643.htm
+
+# New Year's Day: The Exchange will close from January 1, 2011 to January 3, 2011 and open for trading on January 4, 2011(Tuesday).
+20110103 
+
+#Spring Festival: The Exchange will close from February 2(Saturday), to February 8, and open for trading on February 9(Wednesday).
+20110202
+20110203
+20110204
+20110207
+20110208
+
+#Tomb Sweeping Day: The Exchange will close from April 3 to April 5 2011 and open for trading on April 6, 2010(Wednesday).
+20110404
+20110405
+
+#Labor Day: The Exchange will close from April 30 to May 2, 2011 and open for trading on May 3(Tuesday).
+20110502
+
+#Dragon Boat Festival: The Exchange will close from June 4 to June 6, 2011 and will open for trading on June 7, 2011(Tuesday).
+20110606
+
+#Mid-Autumn Festival: The Exchange will close from September 10 to September 12, 2011 and open for trading on September 13, 2011(Tuesday).
+20110912
+
+#National Day: The Exchange will close from October 1 to October 7, 2011 and open for trading on October 10, 2011(Monday).
+20111003
+20111004
+20111005
+20111006
+20111007
+
+#http://www.gov.cn/zwgk/2010-12/10/content_1762643.htm
+
+# New Year's Day: The Exchange will close from December 31, 2011 to January 2, 2012 and open for trading on January 3, 2012(Tuesday).
+#20120101 Sunday
+20120102
+20120103 
+
+#Chinese New Year: Jan 22 - Jan 28, (Jan 21-Saturday, Jan 29-Sunday will be considered to be weekdays for work)
+#20120122 Sunday
+20120123
+20120124
+20120125
+20120126
+20120127
+#20120128 Saturday
+
+#Qing-Ming Festival: Apr2, Apr3, Apr 4 (March 30-Sat, March 31 will be considered to be weekdays for work)
+20120402
+20120403
+20120404
+
+#Labor Day: Apr 29, Apr 30, May 1 (Apr 28-Sat will be considered to be weekday for work)20110502
+#20120429 Sunday
+20120430
+20120501
+
+#Duan-Wu Festival: Jun 23, Jun 24, Jun 25.
+20120622
+#20120623 Saturday
+#20120624 Sunday
+
+#National Day: Sep 30 to Oct 7 (Sep 29-Saturday will be considered to be weekday for work).
+#20120930 Sunday
+20121001
+20121002
+20121003
+20121004
+20121005
+#20121006 Saturday
+#20121007 Sunday
+
+#http://holidaystracker.com/stock-market/shanghai-stock-exchange-sse-china-holidays-2013/
+20130101	#January 1 Tuesday New Year s Day
+20130211	#February 11 Monday Lunar New Year 2
+20130212	#February 12 Tuesday Lunar New Year 3
+20130213	#February 13 Wednesday Lunar New Year 4
+20130214	#February 14 Thursday Lunar New Year 5
+20130215	#February 15 Friday Lunar New Year 6
+20130404	#April 4 Thursday Ching Ming Festival Eve
+20130405	#April 5 Friday Ching Ming Festival
+20130501	#May 1 Wednesday Labour Day
+20130612	#June 12 Wednesday Dragon Boat Festival (Tuen Ng Day)
+20130919	#September 19 Thursday Mid-autumn Festival
+20131001	#October 1 Tuesday National Day 1
+20131002	#October 2 Wednesday National Day 2
+20131003	#October 3 Thursday National Day 3
+20131004	#October 4 Friday National Day 4
+
+#http://markets.on.nytimes.com/research/markets/holidays/holidays.asp?display=market&timeOffset=1&exchange=SHH
+
+20140101	#January 1 Wednesday New Year s Day
+20140102	#January 2 Thursday Additional New Year Holiday
+20140103	#January 3 Friday Additional New Year Holiday 2
+20140130	#January 30 Thursday Lunar New Year Eve 1
+20140131	#January 31 Friday Lunar New Year 1
+20140203	#February 3 Monday Lunar New Year 4
+20140204	#February 4 Tuesday Lunar New Year 5
+20140205	#February 5 Wednesday Lunar New Year 6
+20140206	#February 6 Thursday Lunar New Year 7
+20140207	#February 7 Friday Lunar New Year 8
+20140404	#April 4 Friday Ching Ming Festival Eve
+20140407	#April 7 Monday Ching Ming Festival Holiday
+20140501	#May 1 Thursday Labour Day 1
+20140502	#May 2 Friday Labour Day 2
+20140602	#June 2 Monday Dragon Boat Festival (Tuen Ng Day)
+20140908	#September 08 Monday Mid-autumn Festival
+20141001	#October 1 Wednesday National Day 1
+20141002	#October 2 Thursday National Day 2
+20141003	#October 3 Friday National Day 3
+20141006	#October 6 Monday National Day 6
+20141007	#October 7 Tuesday National Day 7
+
+#http://markets.on.nytimes.com/research/markets/holidays/holidays.asp?display=market&timeOffset=1&exchange=SHH
+
+20150101	#January 1 Thursday New Year s Day
+20150102	#January 2 Friday Additional New Year Holiday
+20150219	#January 19 Thursday Lunar New Year 1
+20150220	#January 20 Friday Lunar New Year 2
+20150223	#February 23 Monday Lunar New Year 5
+20150224	#February 24 Tuesday Lunar New Year 6
+20150225	#February 25 Wednesday Lunar New Year 7
+20150406	#April 6 Monday Ching Ming Festival Holiday
+20150501	#May 1 Friday Labour Day 1
+20150622	#June 22 Monday Dragon Boat Festival (Tuen Ng Day)
+20150928	#September 28 Monday Mid-autumn Festival
+20151001	#October 1 Thursday National Day 1
+20151002	#October 2 Friday National Day 2
+20151005	#October 5 Monday National Day 5
+20151006	#October 6 Tuesday National Day 6
+20151007	#October 7 Wednesday National Day 7
+
+#http://markets.on.nytimes.com/research/markets/holidays/holidays.asp?display=market&timeOffset=1&exchange=SHH
+
+20160101	# January 1 	Friday 		New Year's Day 
+20160108	# February 8 	Monday		Lunar New Year 1
+20160209	# February 9 	Tuesday 	Lunar New Year 2
+20160210	# February 10 	Wednesday	Lunar New Year 3
+20160211	# February 11 	Thursday	Lunar New Year 4
+20160212	# February 12 	Friday		Lunar New Year 5
+20160404	# April 4 		Monday		Ching Ming Festival
+20160505	# May 5 		Monday		Labour Day Holiday 2 
+20160609	# June 9 		Thursday	Dragon Boat Festival (Tuen Ng Day)
+20160610	# June 10 		Friday		Dragon Boat Festival Holiday
+20160915	# September 15	Thursday	Mid-autumn Festival
+20160916	# September 16	Friday		Mid-autumn Festival Holiday
+20161003	# October 3		Monday		National Day 3
+20161004	# October 4		Tuesday		National Day 4
+20161005	# October 5 	Wednesday	National Day 5
+20161006	# October 6		Thursday	National Day 6	
+20161007	# October 7		Friday		National Day 7	
+
+#http://markets.on.nytimes.com/research/markets/holidays/holidays.asp?display=market&timeOffset=1&exchange=SHH
+20170102	# New Year's Day OBS
+20170127	# Lunar NY Eve 1
+20170130	# Lunar New Year 3
+20170131	# Lunar New Year 4
+20170201	# Lunar New Year 8
+20170202	# Lunar New Year 5
+20170403	# Ching Ming Festival Eve
+20170404	# Ching Ming Festival
+20170501	# Labour Day 1
+20170529	# Dragon Boat Festival Holiday
+20170530	# Dragon Boat Festival (Tuen Ng Day)*
+20171002	# National Day 2
+20171003	# National Day 3
+20171004	# Mid-autumn Festival*
+20171005	# National Day 5
+20171006	# National Day 6
+
+#http://markets.on.nytimes.com/research/markets/holidays/holidays.asp?display=market&timeOffset=1&exchange=SHH
+20180101	# New Year's Day
+20180215	# Lunar NY Eve 1
+20180216	# Lunar New Year 1
+20180219	# Lunar New Year 4
+20180220	# Lunar New Year 5
+20180221	# Lunar New Year 6
+20180405	# Ching Ming Festival
+20180406	# Ching Ming Festival 
+20180430	# Labour Day Holiday
+20180501	# Labour Day 1
+20180618	# Dragon Boat Festival (Tuen Ng Day)(Date shown may vary by +/- 1 day)
+20180924	# Mid-autumn Festival (Date shown may vary by +/- 1 day)
+20181001	# National Day 1
+20181002	# National Day 2
+20181003	# National Day 3
+20181004	# National Day 4
+20181005	# National Day 5
+
+#http://markets.on.nytimes.com/research/markets/holidays/holidays.asp?display=market&timeOffset=1&exchange=SHH
+20190101	# New Year's Day
+20190204	# Lunar NY Eve 1
+20190205	# Lunar New Year 1
+20190206	# Lunar New Year 2
+20190207	# Lunar New Year 3
+20190208	# Lunar New Year 4
+20190405	# Ching Ming Festival
+20190501	# Labour Day 1
+20190607	# Dragon Boat Festival (Tuen Ng Day)(Date shown may vary by +/- 1 day)
+20190913	# Mid-autumn Festival (Date shown may vary by +/- 1 day)
+20191001	# National Day 1
+20191002	# National Day 2
+20191003	# National Day 3
+20191004	# National Day 4
+20191007	# National Day 7
+
+#http://markets.on.nytimes.com/research/markets/holidays/holidays.asp?display=market&timeOffset=1&exchange=SHH
+20200101	# New Year's Day
+20200124	# Lunar NY Eve 1
+20200127	# Lunar New Year 3
+20200128	# Lunar New Year 4
+20200129	# Lunar New Year 5
+20200130	# Lunar New Year 6
+20200406	# Ching Ming Festival Holiday
+20200501	# Labour Day 1
+20200504	# Labour Day Holiday
+20200505	# Labour Day Holiday 2
+20200625	# Dragon Boat Festival (Tuen Ng Day)(Date shown may vary by +/- 1 day)
+20200626	# Dragon Boat Festival Holiday
+20201001	# Mid-autumn Festival (Date shown may vary by +/- 1 day)
+20201002	# National Day 2
+20201005	# National Day 5
+20201006	# National Day 6
+20201007	# National Day 7
+20201008	# National Day 8
+
+#https://markets.on.nytimes.com/research/markets/holidays/holidays.asp?display=market&timeOffset=1&exchange=SHH
+20210101	# New Year's Day
+20210211	# Lunar NY Eve 1
+20210212	# Lunar New Year 1
+20210215	# Lunar New Year 4
+20210216	# Lunar New Year 5
+20210217	# Lunar New Year 6
+20210405	# Ching Ming Festival
+20210503	# Labour Day Holiday
+20210504	# Labour Day Holiday 2
+20210505	# Labour Day Holiday 3
+20210614	# Dragon Boat Festival (Tuen Ng Day)(Date shown may vary by +/- 1 day)
+20210920	# Mid-autumn Festival Holiday
+20210921	# Mid-autumn Festival (Date shown may vary by +/- 1 day)
+20211001	# National Day 1
+20211004	# National Day 4
+20211005	# National Day 5
+20211006	# National Day 6
+20211007	# National Day 7
+
+#https://www.tradinghours.com/markets/sse/holidays
+20220103	# New Year's Day (observed)
+20220131	# Chinese New Year
+20220201	# Chinese New Year
+20220202	# Chinese New Year
+20220203	# Chinese New Year
+20220204	# Chinese New Year
+20220404	# Ching Ming Festival Holiday
+20220405	# Ching Ming Festival
+20220502	# Labour Day Holiday
+20220503	# Labour Day Holiday
+20220504	# Labour Day Holiday
+20220603	# Dragon Boat Festival
+20220912	# Mid-autumn Festival Holiday
+20221003	# National Day 3
+20221004	# National Day 4
+20221005	# National Day 5
+20221006	# National Day 6
+20221007	# National Day 7
+
+#https://www.tradinghours.com/markets/sse/holidays
+20230102	# New Year's Day
+20230123	# Chinese New Year
+20230124	# Chinese New Year
+20230125	# Chinese New Year
+20230126	# Chinese New Year
+20230127	# Chinese New Year
+20230403	# Qingming Festival
+20230404	# Qingming Festival
+20230405	# Qingming Festival
+20230501	# Labour Day
+20230502	# Labour Day
+20230503	# Labour Day
+20230504	# Labour Day
+20230505	# Labour Day
+20230622	# Dragon Boat Festival
+20230623	# Dragon Boat Festival
+20230929	# Mid-Autumn Festival
+20231002	# National Day
+20231003	# National Day
+20231004	# National Day
+20231005	# National Day
+20231006	# National Day
+
+#https://www.tradinghours.com/markets/sse/holidays
+20240101	# New Year's Day
+20240212	# Chinese New Year
+20240213	# Chinese New Year
+20240214	# Chinese New Year
+20240215	# Chinese New Year
+20240216	# Chinese New Year
+20240404	# Qingming Festival
+20240405	# Qingming Festival
+20240501	# Labour Day
+20240502	# Labour Day
+20240503	# Labour Day
+20240610	# Dragon Boat Festival
+20240916	# Mid-Autumn Festival
+20240917	# Mid-Autumn Festival
+20241001	# National Day
+20241002	# National Day
+20241003	# National Day
+20241004	# National Day
+20241007	# National Day
+
+
+#https://www.tradinghours.com/markets/sse/holidays
+20250101	# New Year's Day
+20250128	# Chinese New Year
+20250129	# Chinese New Year
+20250130	# Chinese New Year
+20250131	# Chinese New Year
+20250203	# Chinese New Year
+20250404	# Qingming Festival
+20250501	# Labor Day
+20250502	# Labor Day
+20250505	# Labor Day
+20250602	# Dragon Boat Festival
+20251001	# National Day
+20251002	# National Day
+20251003	# National Day
+20251006	# National Day
+20251007	# National Day
+20251008	# Mid-Autumn Festival
+
+
+#https://www.tradinghours.com/markets/sse/holidays
+20260101	# New Year's Day
+20260216	# Chinese New Year
+20260217	# Chinese New Year
+20260218	# Chinese New Year
+20260219	# Chinese New Year
+20260220	# Chinese New Year
+20260501	# Labor Day
+20260504	# Labor Day
+20260505	# Labor Day
+20260619	# Dragon Boat Festival
+20260925	# Mid-Autumn Festival
+20261001	# National Day
+20261002	# National Day
+20261005	# National Day
+20261006	# National Day
+20261007	# National Day

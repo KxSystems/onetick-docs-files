@@ -1,0 +1,41 @@
+#FID1709=166
+
+date 0 99999999
+#___________ QUOTE ______________________________  
+temp wAskPrice        double      = ( frac 25 ) # F64                
+temp wAskSize         int         = ( get 31 )  # F64   
+temp wBidPrice        double      = ( frac 22 ) # F64
+temp wBidSize         int         = ( get 30 )  # F64
+temp wQTETime string = ( if ( exists 3855  )  ( wombat_time ( token ( getone 3855 ) 0 . ) )  ( wombat_time ( getone 1025 1067 379 5 ) ) )
+
+
+
+
+type[i] QTE = ( nonzero 25 31 22 30 )
+
+field BID_PRICE       double     1 = ( temp wBidPrice  )
+field ASK_PRICE       double     2 = ( temp wAskPrice  )
+field BID_SIZE        int        3 = ( temp wBidSize   )
+field ASK_SIZE        int        4 = ( temp wAskSize   )
+include bits/_omdseq
+field exch_time msectime = ( wombat_time ( temp wQTETime ) )
+
+type[i] TRD = ( nonzero 6 178 372 373 )
+
+field price double 1 = ( getone 6 372 )
+field size int = ( getone 178 373 )
+include bits/_omdseq
+include bits/_acc_volume
+include bits/_num_trades
+field act_flag string[1] 2 = ( get 975 )
+field deleted_time msectime 2 = ( const 0 )
+field tick_status int 2 = ( const 0 )
+field exch_time  msectime = ( if ( exists 3853 3854 3856  )  ( wombat_time ( token ( getone 3853 3854 3856 ) 0 . ) )  ( wombat_time ( getone 1067 379 375 18 5 ) ) )
+
+
+type CLS = ( nonzero 3372 )
+
+field closing_price double = ( get 3372 )
+field price_code int  = ( get 118 )
+include bits/_omdseq
+

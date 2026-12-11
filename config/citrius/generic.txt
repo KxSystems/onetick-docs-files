@@ -1,0 +1,6 @@
+
+date 0 99999999
+
+#****************************************************************************************
+type WARNING = ( printif ( const 1 ) "\nWARNING: Aggr/Top of Book flags are missing in arrived message at " ( msg_timestamp ) " for dispatching to an appropriate config; SYMBOL:" ( symbol ) " MESSAGE_TYPE:" ( get 11 ) )
+

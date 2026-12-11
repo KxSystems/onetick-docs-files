@@ -1,0 +1,159 @@
+
+# NYSE SUPERBOOK config.
+#
+# This config is similar to generic (except that it doesn't carry orderbook tick types).
+# The main difference is that ASK_PART_ID/BID_PART_ID fields are much larger, since
+# SUPERBOOK feed delivers the participant ids for all sources of the top-level quote in
+# coded colon-separated format. See Section 2 of http://www.nyxdata.com/doc/34955
+# QTE tick type also carries special fields ASK_SIZE_BY_PART/BID_SIZE_BY_PART, which carry
+# the top-level quote size for each of the participants in ASK_PART_ID/BID_PART_ID.
+
+
+date 0 99999999
+
+
+temp  wPrimExch       string      = ( get 645 )  # STRING 
+
+#___________ QUOTE ______________________________
+temp wAskPartId       string          = ( get 108 )  # STRING         
+temp wAskPrice        double    	  = ( get 109 )  # F64                
+temp wAskSize         int         	  = ( get 110 )  # F64   
+temp wBidPartId       string          = ( get 236 )  # STRING
+temp wBidPrice        double          = ( get 237 )  # F64
+temp wBidSize         int             = ( get 238 )  # F64
+temp wBidSizeBrkd 	  string	  	  = ( get 3458 )
+temp wAskSizeBrkd 	  string	      = ( get 3457 )
+
+
+temp wSize      long         = ( getone 488 301 251 )  # wTradeVolume or wIrregSize or wCorrSize 
+temp wPrice	double  = ( getone 481 300 248 ) #wTradePrice or wIrregPrice or wCorrPrice 
+
+# This was added to capture the last known values, since there is no update unless the value changes
+temp wTradeQualifier string = ( get 482 )
+temp wCorrQualifier string = ( get 249 )
+
+#_______ IMBALANCE __________________
+
+temp wTempImbBuyVolume           double = ( get 239 ) 
+temp wTempImbSellVolume          double = ( get 453 ) 
+temp wTempImbMatchVolume         double = ( get 979 )
+temp wTempImbSecurityStatusTime  long   = ( wombat_time ( get 632 ) )
+temp wTempImbIndicationPrice     double = ( get 978 )
+temp wTempClearingPrice     	   double = ( get 5003 )
+
+temp wSecStatusQual              string = ( get 1020 )
+
+#____________ IMB ___________________________
+
+# IMB if one of wBuyVolume wSellVolume wMatchVolume wIndicationPrice  set
+type[i] IMB = ( nonzero 239 453 979 978 5003 )
+
+field Imb_Buy_Volume int = ( temp wTempImbBuyVolume )
+field Imb_Sell_Volume int = ( temp wTempImbSellVolume )
+field Cross_Type         string[1] 1 = ( switch ( get 1170 ) nul 
+																							65 A 66 B 67 C 68 D 69 E 70 F 71 G 72 H 73 I 
+																							74 J 75 K 76 L 77 M 78 N 79 O 80 P 81 Q 82 R
+																							83 S 84 T 85 U 86 V 87 W 88 X 89 Y 90 Z )
+field Curr_Ref_Price     double      = ( temp wTempImbIndicationPrice ) 
+field Clearing_Price     double      = ( temp wTempClearingPrice ) 
+field Paired_Shares      int         = ( temp wTempImbMatchVolume )
+field Imb_Stat_Qual      string[10]  = ( temp wSecStatusQual )
+field Imb_Far_Price      double      = ( get 1024 )
+field Imb_Near_Price     double      = ( get 1025 )
+field Imb_Volume_Time msectime 0     = ( temp wTempImbSecurityStatusTime )
+
+#type QTE = ( exists 109 110 237 238 )  #  wAskPrice wAskSize wBidPrice wBidSize
+# new logic as per wombat 8/24/2010
+# generate if msgtype=13 or msgtype=0 and one of wAskPartId, wAskPrice, wAskSize, wBidPartId, wBidPrice, wBidSize
+# Wombat also trigger when wAskDepth/wBidDepth changed but since we don't include these fields in QTE we won't
+# trigger on those for now. Trigger is inclusive since both trade and quote updates can come in a single msgType 0 update
+type[i] QTE = ( or ( and ( value_eq 1 0 ) ( exists 108 109 110 237 238 104 108 232 236 ) ) ( value_eq 1 13 ) )
+
+field PICOS int = ( * ( msecusecs ) ( const 1000000 ) )
+field ASK_PRICE       double      1 = ( temp wAskPrice  )
+field BID_PRICE       double      2 = ( temp wBidPrice  )
+field ASK_SIZE        int         3 = ( temp wAskSize   )
+field BID_SIZE        int         4 = ( temp wBidSize   )
+field ASK_PART_ID     string[40]  5 = ( temp wAskPartId )           
+field BID_PART_ID     string[40]  5 = ( temp wBidPartId )  
+field SEQ_NUM         int         = ( get    441 )        # I32      wQuoteSeqNum
+field EXCH_TIME       msectime    = ( wombat_time ( get 442 ) )        # F64      wQuoteTime
+field COND string[2] 6 = ( get  243 )        # CHAR wCondition          
+field QUOTE_TYPE string[32] 6 = ( get  440 )        # STRING wQuoteQualifier
+field SEC_STATUS string[8] 6 = ( get  451 )        # STRING wSecurityStatus
+
+field ASK_SIZE_BY_PART	  string[40]  7 = ( temp wAskSizeBrkd )
+field BID_SIZE_BY_PART	  string[40]  8 = ( temp wBidSizeBrkd )
+
+#  field MdMsgStatus     int       1 = ( get    2 )        # U8
+#  field MamaAppMsgType  int       1 = ( get   18 )        # U8
+#  field MamaSenderId    long        = ( get   20 )        # U64
+#  field wIssueSymbol    string[8]   = ( get  305 )        # STRING
+#  field wEntitleCode    int       1 = ( get  496 )        # I32
+#  field wQuoteCount     int         = ( get 1034 )        # I32
+
+
+#___________ TRADE _______________________________
+
+
+# rules as per Wombat for trd generation: 
+# msgtype = 14 or msgtype 0 and one of wTradeTime, wTradePrice or wTradePrice exist or wTradeCount increases by 1
+# cxl/corr based on msgtype=2,3,4 (cxl/error/corr)
+#
+# new rules are
+# TRD IF
+# msgtype is 0 and one of wTradePrice, wTradeTime, wTradeVolume, wTradeCount updated
+# OR msgtype is 14,2,3,4 (trade, cancel, error, corr)
+#
+type TRD = ( or ( and ( value_eq 1 0 ) ( nonzero 481 485 488 901 ) ) ( value_eq 1 14 2 3 4 ) )
+field PICOS           int = ( * ( msecusecs ) ( const 1000000 ) )
+field PRICE           double    1  = ( temp wPrice ) # wTradePrice or wIrregPrice or wCorrPrice 
+field SIZE            long      2   = ( temp wSize ) #wTradeVolume or wIrregSize or wCorrSize
+#field TRADE_TYPE     string[40] 3 = ( getone  482 249 ) # wTradeQualifier or wCorrQualifier   
+field TRADE_TYPE      string[40] 3 = ( if ( value_eq 1 4 ) ( temp wCorrQualifier ) ( temp wTradeQualifier ) )
+field COND            string[6] 3 = ( getone  450 246 )        # CHAR wSaleCondition or CorrCondition         
+field SEQ_NUM         int         = ( getone    483 423 )          # I32    wTradeSeqNum or wOrigSeqNum 
+field EXCH_TIME       msectime = ( wombat_time  ( getone 485 302 647 ) )        # F64      wTradeTime or wIrregTime or wCorrTime
+# wOrigSeqNum or wTradeSeqNum when cxl,error,corr msgs
+field CORR_SEQ_NUM    int 4 = ( if ( value_eq 1 2 3 4 ) ( getone 423 483 ) ( const nul ) ) 
+field DELETED_TIME    msectime 4 = ( const 0 )
+field TICK_STATUS     int 4 = ( const 0 )
+
+# changes to logic 8/24/10 - do based on msgtype alone as per Wombat
+#insert = ( exists 647 ) #wCorrTime 
+insert = ( value_eq 1 4 )
+#cancel = ( exists 646 ) #wCancelTime 
+cancel = ( value_eq 1 2 3 )
+matchmethod findseqnum SEQ_NUM CORR_SEQ_NUM
+
+#field ACC_VOLUME      long        = ( get    475 )          # I64    wTotalVolume  
+#field ACC_VALUE       double      = ( get    474 )          # F64    wTotalValue
+#field Md_Seq_Num      int         = ( get     10 )          # U32    Md_Seq_Num             
+#field Src_Time        msectime    = ( wombat_time  ( get 465 ) )          # F64    wSrcTime
+#field Line_Time       msectime    = ( wombat_time ( get 1174 ) )          # F64    wLineTime
+#field Mama_Send_Time  msectime    = ( wombat_time  ( get 16 ) )          # F64    MamaSendTime 
+
+#  field wSellersSaleDays     int        = ( get  452 ) # I32                 
+#  field wHeldTradeIndicator  string[1]  = ( get  275 ) # CHAR                  
+#  field wStopStockIndicator  string[1]  = ( get  467 ) # CHAR                
+#  field wIsIrregular         int        = ( get  304 ) # BOOLEAN             
+#  field wIrregPartId         string[1]  = ( get  299 ) # STRING              
+#  field wTradeCount          int        = ( get  901 ) # I32                
+#  field wVwap                double     = ( get  494 ) # F64 
+#  field MdMsgStatus          int        = ( get    2 ) # U8    	           
+#  field MamaAppMsgType       int        = ( get   18 ) # U8                  
+#  field MamaSenderId         long       = ( get   20 ) # U64                 
+#  field wIssueSymbol         string[8]  = ( get  305 ) # STRING              
+#  field wEntitleCode         int        = ( get  496 ) # I32                 
+
+#  insert = ( value_eq XXXXX X )    
+#  cancel = ( value_eq YYYYY Y )  
+#  matchmethod findseqnum seq_num seq_num
+
+
+type IDX = ( nonzero 295 ) # wIndexValue
+
+field PRICE           double    1  = ( get 295 ) # wIndexValue  
+field SEQ_NUM         int         = ( get    292 )  # I32 wIndexSeqNum  
+field EXCH_TIME       msectime    = ( wombat_time  ( get 294 ) ) # F64      wIndexTime
+

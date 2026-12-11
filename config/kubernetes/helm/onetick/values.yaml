@@ -1,0 +1,15 @@
+controllerType: StatefulSet
+
+env: 
+  - name: USE_GRANT_LICENSE_MODE
+    value: "1"
+
+
+containers:
+  memoryLoader:
+    command: ["/bin/bash"]
+    args: ["-c", "local_license_getter.exe && native_memory_loader.exe -dbname DISTRIBUTED_LOADING_INFO -context DEFAULT"]
+  tickServer:
+    containerPort: 40001
+    command: ["/bin/sh"]
+    args: ["-c", "local_license_getter.exe && tick_server.exe -port 40001  -context DEFAULT"]

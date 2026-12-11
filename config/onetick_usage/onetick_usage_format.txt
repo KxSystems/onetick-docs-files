@@ -1,0 +1,10 @@
+symbol_index=0
+time_index=1
+config=onetick_usage_normconfig.txt
+delimiter=,
+ignore_first_line=0
+timeformat=DATE_TIME_MSEC
+timezone=GMT
+time_format_spec=%Y%m%d%H%M%S
+stop_on_new_date=0
+

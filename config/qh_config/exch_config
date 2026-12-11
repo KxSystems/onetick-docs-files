@@ -1,0 +1,80 @@
+version 1
+
+date 0 99999999
+field_dictionary qh_fids.dat
+exch_def ( switch ( get MarketIDExtractedFromInstrumentCode )   nul
+ 67  ( if_exists_property QH_TIMES_ARE_NSEC  QH_TIMES_ARE_NSEC/OMX_NORDIC            QH_TIMES_ARE_MSEC/OMX_NORDIC           ) 
+ 76  ( if_exists_property QH_TIMES_ARE_NSEC  QH_TIMES_ARE_NSEC/OMX_NORDIC            QH_TIMES_ARE_MSEC/OMX_NORDIC           ) 
+ 81  ( if_exists_property QH_TIMES_ARE_NSEC  QH_TIMES_ARE_NSEC/EURONEXT              QH_TIMES_ARE_MSEC/EURONEXT             ) 
+ 32  ( if_exists_property QH_TIMES_ARE_NSEC  QH_TIMES_ARE_NSEC/EURONEXT              QH_TIMES_ARE_MSEC/EURONEXT             ) 
+ 265 ( if_exists_property QH_TIMES_ARE_NSEC  QH_TIMES_ARE_NSEC/EURONEXT              QH_TIMES_ARE_MSEC/EURONEXT             ) 
+ 187 ( if_exists_property QH_TIMES_ARE_NSEC  QH_TIMES_ARE_NSEC/OSLO_BORS             QH_TIMES_ARE_MSEC/OSLO_BORS            ) 
+ 256 ( if_exists_property QH_TIMES_ARE_NSEC  QH_TIMES_ARE_NSEC/SWX                   QH_TIMES_ARE_MSEC/SWX                  ) 
+ 259 ( if_exists_property QH_TIMES_ARE_NSEC  QH_TIMES_ARE_NSEC/BURGUNDY_NORDIC_MTF   QH_TIMES_ARE_MSEC/BURGUNDY_NORDIC_MTF  ) 
+ 295 ( if_exists_property QH_TIMES_ARE_NSEC  QH_TIMES_ARE_NSEC/LSE                   QH_TIMES_ARE_MSEC/LSE                  ) 
+ 298 ( if_exists_property QH_TIMES_ARE_NSEC  QH_TIMES_ARE_NSEC/VIRT-X                QH_TIMES_ARE_MSEC/VIRT-X               ) 
+ 366 ( if_exists_property QH_TIMES_ARE_NSEC  QH_TIMES_ARE_NSEC/CHI-X                 QH_TIMES_ARE_MSEC/CHI-X                ) 
+ 428 ( if_exists_property QH_TIMES_ARE_NSEC  QH_TIMES_ARE_NSEC/TURQUOISE             QH_TIMES_ARE_MSEC/TURQUOISE            ) 
+ 430 ( if_exists_property QH_TIMES_ARE_NSEC  QH_TIMES_ARE_NSEC/OMX_NORDIC            QH_TIMES_ARE_MSEC/OMX_NORDIC           ) 
+ 441 ( if_exists_property QH_TIMES_ARE_NSEC  QH_TIMES_ARE_NSEC/OMX_NORDIC            QH_TIMES_ARE_MSEC/OMX_NORDIC           ) 
+ 442 ( if_exists_property QH_TIMES_ARE_NSEC  QH_TIMES_ARE_NSEC/OMX_NORDIC            QH_TIMES_ARE_MSEC/OMX_NORDIC           ) 
+ 443 ( if_exists_property QH_TIMES_ARE_NSEC  QH_TIMES_ARE_NSEC/OMX_NORDIC            QH_TIMES_ARE_MSEC/OMX_NORDIC           ) 
+ 492 ( if_exists_property QH_TIMES_ARE_NSEC  QH_TIMES_ARE_NSEC/OMX_NORDIC            QH_TIMES_ARE_MSEC/OMX_NORDIC           ) 
+ 448 ( if_exists_property QH_TIMES_ARE_NSEC  QH_TIMES_ARE_NSEC/BATS                  QH_TIMES_ARE_MSEC/BATS                 ) 
+ 89  ( if_exists_property QH_TIMES_ARE_NSEC  QH_TIMES_ARE_NSEC/XETRA                 QH_TIMES_ARE_MSEC/XETRA                ) 
+ 12  ( if_exists_property QH_TIMES_ARE_NSEC  QH_TIMES_ARE_NSEC/EUREX                 QH_TIMES_ARE_MSEC/EUREX                ) 
+ 432 ( if_exists_property QH_TIMES_ARE_NSEC  QH_TIMES_ARE_NSEC/ICE                   QH_TIMES_ARE_MSEC/ICE                  ) 
+ 507 ( if_exists_property QH_TIMES_ARE_NSEC  QH_TIMES_ARE_NSEC/ICE                   QH_TIMES_ARE_MSEC/ICE                  ) 
+ 309 ( if_exists_property QH_TIMES_ARE_NSEC  QH_TIMES_ARE_NSEC/CME                   QH_TIMES_ARE_MSEC/CME                  ) 
+ 305 ( if_exists_property QH_TIMES_ARE_NSEC  QH_TIMES_ARE_NSEC/CME                   QH_TIMES_ARE_MSEC/CME                  ) 
+ 326 ( if_exists_property QH_TIMES_ARE_NSEC  QH_TIMES_ARE_NSEC/CME                   QH_TIMES_ARE_MSEC/CME                  ) 
+ 335 ( if_exists_property QH_TIMES_ARE_NSEC  QH_TIMES_ARE_NSEC/CME                   QH_TIMES_ARE_MSEC/CME                  ) 
+ 293 ( if_exists_property QH_TIMES_ARE_NSEC  QH_TIMES_ARE_NSEC/LIFFE                 QH_TIMES_ARE_MSEC/LIFFE                ) 
+ 267 ( if_exists_property QH_TIMES_ARE_NSEC  QH_TIMES_ARE_NSEC/LIFFE                 QH_TIMES_ARE_MSEC/LIFFE                ) 
+ 78  ( if_exists_property QH_TIMES_ARE_NSEC  QH_TIMES_ARE_NSEC/LIFFE                 QH_TIMES_ARE_MSEC/LIFFE                ) 
+ 199 ( if_exists_property QH_TIMES_ARE_NSEC  QH_TIMES_ARE_NSEC/BATS_BXTR             QH_TIMES_ARE_MSEC/BATS_BXTR            ) 
+ )
+ 
+exch_def ( if_exists_property QH_TIMES_ARE_NSEC QH_TIMES_ARE_NSEC/generic QH_TIMES_ARE_MSEC/generic )
+
+#######################################
+# List of existing exchanges
+########################################
+# 187---OSLO BORS
+# 256---SWX
+# 259---BURGUNDY NORDIC MTF
+# 295---LSE
+# 298---VIRT-X
+# 366---CHI-X
+# 428---TURQUOISE
+# 430---OMX NORDIC EXCHANGE STOCKHOLM AB
+# generic	434---NYSE EURONEXT - ALTERNEXT PARIS 
+# generic	435---NYSE EURONEXT - ALTERNEXT BRUSSELS
+# generic	436---NYSE EURONEXT - ALTERNEXT AMSTERDAM
+# generic	438---NYSE EURONEXT - TRADED BUT NOT LISTED AMSTERDAM
+# 430 OMX_NORDIC XSTO
+# 441 OMX_NORDIC XFND
+# 442 OMX_NORDIC XSAT
+# 443 OMX_NORDIC FNSE
+# 492 OMX_NORDIC FNFI
+# 448---BATS EUROPE
+# generic	492---
+# generic	493---
+# 67---FUTOP  MIC=XCSE
+# 76---THE HELSINKI STOCK EXCHANGE  MIC=XHEL
+# 81---EURONEXT (MIC = XPAR)
+# 265--EURONEXT (MIC = XAMS)
+# 32---EURONEXT (MIC = XBRU)
+# 12---EUREX    (MIC = XEUR)
+# 432--ICE      (MIC = ICEU)
+# 507--ICE      (MIC = ICUS)
+# 309--CME      (MIC = XCME)
+# 293--LIFFE    (MIC = XLIF) NYSE EURONEXT LIFFE
+# 305--CME      (MIC = XCBT) market # 305 CC=US/UNITED STATES OF AMERICA/CHICAGO,DESCR=CHICAGO BOARD OF TRADE,WEB=www.cbot.com
+# 326--CME      (MIC = XCEC) market # 326 CC=US/UNITED STATES OF AMERICA/NEW YORK,DESCR=COMMODITIES EXCHANGE CENTER,WEB=www.nymex.com
+# 267--LIFFE    (MIC = XEUE) market # 267 CC=NL/THE NETHERLANDS/AMSTERDAM,DESCR=EURONEXT EQF; EQUITIES AND INDICES DERIVATIVES,WEB=
+# 78---LIFFE    (MIC = XMAT) market # 78 CC=FR/FRANCE/PARIS,DESCR=EURONEXT PARIS - MATIF,WEB=www.euronext.com
+# 335--CME      (MIC = XNYM) market # 335 CC=US/UNITED STATES OF AMERICA/NEW YORK,DESCR=NEW YORK MERCANTILE EXCHANGE,WEB=www.nymex.com
+# 89---XETRA
+# 199 BATS_BXTR (MIC= BOTC, BATS CHI-X EUROPE - OFF EXCHANGE REPORTS)
+# generic	

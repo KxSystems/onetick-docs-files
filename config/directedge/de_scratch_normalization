@@ -1,0 +1,244 @@
+
+date 0 99999999
+
+#*******************************************************************************
+# Declare some temp vars 
+temp message           string   = ( get 0 )
+temp curr_order_id     string   = ( substr ( temp message ) 10 12 )
+# Need to check if the message is good, otherwise ignore it
+temp to_ignore         int      = ( or 
+                                      ( and ( eq ( substr ( temp message ) 9 1 ) S ) ( cmp ne ( strlen ( temp message ) ) 11 ) )
+                                      ( and ( eq ( substr ( temp message ) 9 1 ) A ) ( or ( cmp ne ( strlen ( temp message ) ) 46 ) ) ( cmp ne ( strlen ( temp message ) ) 50 ) )
+                                      ( and ( eq ( substr ( temp message ) 9 1 ) E ) ( cmp ne ( strlen ( temp message ) ) 49 ) )
+                                      ( and ( eq ( substr ( temp message ) 9 1 ) X ) ( cmp ne ( strlen ( temp message ) ) 28 ) )
+                                      ( and ( eq ( substr ( temp message ) 9 1 ) P ) ( cmp ne ( strlen ( temp message ) ) 66 ) )
+                                      ( and ( eq ( substr ( temp message ) 9 1 ) B ) ( cmp ne ( strlen ( temp message ) ) 31 ) )
+                                      ( and ( eq ( substr ( temp message ) 9 1 ) H ) ( cmp ne ( strlen ( temp message ) ) 17 ) )
+                                      ( cmp lt ( strlen ( temp message ) ) 10 )
+                                  )
+
+# We "turn" ADD message into MODIFY message for those with existing Order_ID which deliver different price.
+temp curr_message_type string   = ( if ( and 
+                                        ( not ( temp to_ignore ) )
+                                        ( eq ( substr ( temp message ) 9 1 ) A )
+                                        ( not ( is_null ( global_map get price_map ( temp curr_order_id ) ) ) )
+                                        ( not ( eq ( global_map get price_map ( temp curr_order_id ) ) ( / ( trim ( substr ( temp message ) 35 10 ) ) 10000 ) ) ) 
+                                       )
+                                    M 
+                                    ( substr ( temp message ) 9 1 )
+                                  )
+
+temp cnt long = ( + ( temp cnt ) 1 )
+
+#*******************************************************************************
+# Keep the current and old values (old values will be used if M record has arrived and we need to cancel the old level)
+temp old_price    double   = ( if ( temp to_ignore ) nul ( global_map get price_map ( temp curr_order_id ) ) )
+temp old_size     int      = ( if ( temp to_ignore ) nul ( global_map get size_map ( temp curr_order_id ) ) )
+temp curr_symbol  string   = ( if ( temp to_ignore ) nul ( if ( or ( eq ( temp curr_message_type ) P ) ( eq ( temp curr_message_type ) M ) ( eq ( temp curr_message_type ) A ) ) ( trim ( substr ( temp message ) 29 6 ) ) ( global_map get symbol_map ( temp curr_order_id ) ) ) )
+temp curr_side    string   = ( if ( temp to_ignore ) nul ( if ( or ( eq ( temp curr_message_type ) P ) ( eq ( temp curr_message_type ) M ) ( eq ( temp curr_message_type ) A ) ) ( trim ( substr ( temp message ) 22 1 ) ) ( global_map get side_map ( temp curr_order_id ) ) ) )
+temp curr_price   double   = ( if ( temp to_ignore ) nul ( if ( or ( eq ( temp curr_message_type ) P ) ( eq ( temp curr_message_type ) M ) ( eq ( temp curr_message_type ) A ) ) ( / ( trim ( substr ( temp message ) 35 10 ) ) 10000 ) ( global_map get price_map ( temp curr_order_id ) ) ) )
+temp curr_size    int      = ( if ( temp to_ignore ) nul ( if ( or ( eq ( temp curr_message_type ) P ) ( eq ( temp curr_message_type ) M ) ( eq ( temp curr_message_type ) A ) ) ( trim ( substr ( temp message ) 23 6 ) ) ( if ( or ( eq ( temp curr_message_type ) X ) ( eq ( temp curr_message_type ) E ) ) ( trim ( - ( global_map get size_map ( temp curr_order_id ) ) ( substr ( temp message ) 22 6 ) ) ) nul ) ) )
+
+#*******************************************************************************
+# This is for debugging
+#type[i] timo = ( printif ( const 1 ) "feed_price=" ( / ( trim ( substr ( temp message ) 35 10 ) ) 10000 ) )
+#type[i] timo = ( printif ( and ( not ( eq ( global_map get price_map ( temp curr_order_id ) ) ( / ( trim ( substr ( temp message ) 35 10 ) ) 10000 ) ) ) ( eq ( substr ( temp message ) 9 1 ) A ) ) "2nd DIFF" )
+#type[i] B_MESSAGE = ( printif ( eq ( temp curr_message_type ) X ) "X message line: " ( current_input_line ) ( strlen ( temp message ) ) )
+
+#type[i] temp = ( printif ( const 1 ) 
+#            "_BEFORE___________ \n" ( temp curr_order_id ) "\t" ( temp curr_symbol ) "\t" ( temp curr_size ) "\t" ( temp curr_message_type ) "\n" 
+#            "\n symbol_map \t" ( global_map size symbol_map ) "\t" ( global_map get symbol_map ( temp curr_order_id ) ) 
+#            "\n price_map \t" ( global_map size price_map ) "\t" ( global_map get price_map ( temp curr_order_id ) ) 
+#            "\n side_map \t" ( global_map size side_map ) "\t" ( global_map get side_map ( temp curr_order_id ) ) 
+#            "\n size_map \t" ( global_map size size_map ) "\t" ( global_map get size_map ( temp curr_order_id ) ) 
+#            "\n " )
+
+#*******************************************************************************
+# Ignore Cancel messages with no existing order, but print a warning about it. (don't need it)
+#type IGNORE = ( printif ( and ( eq ( substr ( temp message ) 9 1 ) X ) ( is_null ( global_map get size_map ( temp curr_order_id ) ) ) ) "WARNING: A Cancel order has arrived for unknown Order ID:" ( temp curr_order_id ) " on line: " ( current_input_line ) "size: " ( global_map get size_map ( temp curr_order_id ) ) )
+# Ignore empty lines (this may not be needed)
+#type IGNORE = ( printif ( not ( exists 0 ) ) "INFO: Empty message received on line: " ( current_input_line ) ", ignoring the message" )
+
+type[i] BAD_MESSAGE = ( printif ( temp to_ignore ) "ERROR: The message on line:" ( current_input_line ) "has unrecognized length, will be ignored. (length=" ( strlen ( temp message ) ) ")" )
+type IGNORE = ( temp to_ignore )
+
+#*******************************************************************************
+# - For each order we want to keep the symbol to be used in executions and trades
+# - We'll remove it from the map when the order size becomes zero due to execution or removal from the book.
+type[i] update_map = ( and ( or ( eq ( temp curr_message_type ) A ) ( eq ( temp curr_message_type ) M ) ) ( global_map update symbol_map ( temp curr_order_id ) ( temp curr_symbol ) ) )
+type[i] update_map = ( and ( or ( eq ( temp curr_message_type ) A ) ( eq ( temp curr_message_type ) M ) ) ( global_map update price_map ( temp curr_order_id ) ( temp curr_price ) ) )
+type[i] update_map = ( and ( or ( eq ( temp curr_message_type ) A ) ( eq ( temp curr_message_type ) M ) ) ( global_map update side_map ( temp curr_order_id ) ( temp curr_side ) ) )
+type[i] update_map = ( and ( or ( eq ( temp curr_message_type ) A ) ( eq ( temp curr_message_type ) M ) ( eq ( temp curr_message_type ) X ) ( eq ( temp curr_message_type ) E ) ) ( global_map update size_map ( temp curr_order_id ) ( temp curr_size ) ) )
+
+# For trades and executions, we keep the symbol name to be used in broken trade messages
+type[i] update_map = ( and ( eq ( temp curr_message_type ) P ) ( global_map update trade_map ( trim ( substr ( temp message ) 45 21 ) ) ( temp curr_symbol ) ) )
+type[i] update_map = ( and ( eq ( temp curr_message_type ) E ) ( global_map update trade_map ( trim ( substr ( temp message ) 28 21 ) ) ( temp curr_symbol ) ) )
+
+# ******************************************************************************
+# Need to output a warning if we get a negative size in the map
+type[i] error = ( printif ( cmp lt ( temp old_size ) 0 ) "\nNegative Size encounterd for Order ID " ( temp curr_order_id ) " at " ( msg_timestamp ) )
+
+
+# ** Submit a Z tick ***********************************************************
+type[i] PRL = ( and ( not ( global_map get first_symbol_map ( temp curr_symbol ) ) ) ( or ( eq ( temp curr_message_type ) A ) ( eq ( temp curr_message_type ) X ) ( eq ( temp curr_message_type ) E ) ) )
+
+symbol = ( global_map get symbol_map ( temp curr_order_id ) )
+
+field[k] PRICE         double       = ( const 0 )
+field    SIZE          int          = ( const 0 )
+field    BUY_SELL_FLAG int        1 = ( const 0 )
+field    RECORD_TYPE   string[1]  1 = ( const Z )
+field[k] ORDER_ID      string[12] 0 = ( const "" )
+field    MESSAGE_TYPE  string[1]  1 = ( const "" )
+field    DISPLAY_IND   string[1]  1 = ( const "" )
+field    MMID          string[4]  1 = ( const "" )
+
+field TICK_STATUS      int        2 = ( const 0 )
+field DELETED_TIME     msectime   2 = ( const 0 )
+
+include _ot_seqnum_0
+
+# ******************************************************************************
+# This is to keep track of the symbols (to be used in Z tick insertion)
+type[i] update_map = ( and ( or ( eq ( temp curr_message_type ) A ) ( eq ( temp curr_message_type ) X ) ( eq ( temp curr_message_type ) E ) ) ( not ( global_map get first_symbol_map ( temp curr_symbol ) ) ) ( global_map update first_symbol_map ( temp curr_symbol ) 1 ) )
+
+# ** Submit a B tick for M records *********************************************
+type[i] PRL = ( eq ( temp curr_message_type ) M )
+
+symbol = ( global_map get symbol_map ( temp curr_order_id ) )
+
+field[k] PRICE         double       = ( const 0 )
+field    SIZE          int          = ( const 0 )
+field    BUY_SELL_FLAG int        1 = ( const 0 )
+field    RECORD_TYPE   string[1]  1 = ( const B )
+field[k] ORDER_ID      string[12] 0 = ( const "" )
+field    MESSAGE_TYPE  string[1]  1 = ( const "" )
+field    DISPLAY_IND   string[1]  1 = ( const "" )
+field    MMID          string[4]  1 = ( const "" )
+
+field TICK_STATUS      int        2 = ( const 32 )
+field DELETED_TIME     msectime   2 = ( const 0 )
+
+include _ot_seqnum_0
+
+# ******************************************************************************
+# Cancel the previous order with the same order_id, old_price, and old_size
+type[i] PRL = ( eq ( temp curr_message_type ) M )
+
+symbol = ( global_map get symbol_map ( temp curr_order_id ) )
+
+field[k] PRICE         double       = ( temp old_price )
+field    SIZE          int          = ( - ( temp old_size ) ( temp curr_size ) )     # The current size should be less or equal to the old size
+field    BUY_SELL_FLAG int        1 = ( switch ( global_map get side_map ( temp curr_order_id ) ) 9 B 0 S 1 ) 
+field    RECORD_TYPE   string[1]  1 = ( const R )
+field[k] ORDER_ID      string[12] 0 = ( substr ( temp message ) 10 12 )
+field    MESSAGE_TYPE  string[1]  1 = ( temp curr_message_type ) 
+field    DISPLAY_IND   string[1]  1 = ( substr ( temp message ) 45 1 )
+field    MMID          string[4]  1 = ( substr ( temp message ) 46 4 )
+
+field TICK_STATUS      int        2 = ( const 0 )
+field DELETED_TIME     msectime   2 = ( const 0 )
+
+include _ot_seqnum_cnt
+
+# ******************************************************************************
+type[i] PRL = ( or ( eq ( temp curr_message_type ) A ) ( eq ( temp curr_message_type ) X ) ( eq ( temp curr_message_type ) E ) ( eq ( temp curr_message_type ) M ) )
+
+symbol = ( global_map get symbol_map ( temp curr_order_id ) )
+
+field[k] PRICE         double       = ( global_map get price_map ( temp curr_order_id ) )
+field    SIZE          int          = ( global_map get size_map ( temp curr_order_id ) )
+field    BUY_SELL_FLAG int        1 = ( switch ( global_map get side_map ( temp curr_order_id ) ) 9 B 0 S 1 ) 
+field    RECORD_TYPE   string[1]  1 = ( const R )
+field[k] ORDER_ID      string[12] 0 = ( substr ( temp message ) 10 12 )
+field    MESSAGE_TYPE  string[1]  1 = ( temp curr_message_type ) 
+field    DISPLAY_IND   string[1]  1 = ( substr ( temp message ) 45 1 )
+field    MMID          string[4]  1 = ( substr ( temp message ) 46 4 )
+
+field TICK_STATUS      int        2 = ( const 0 )
+field DELETED_TIME     msectime   2 = ( const 0 )
+
+include _ot_seqnum_cnt
+
+# ** Submit an E tick for M records *********************************************
+type[i] PRL = ( eq ( temp curr_message_type ) M )
+
+symbol = ( global_map get symbol_map ( temp curr_order_id ) )
+
+field[k] PRICE         double       = ( const 0 )
+field    SIZE          int          = ( const 0 )
+field    BUY_SELL_FLAG int        1 = ( const 0 )
+field    RECORD_TYPE   string[1]  1 = ( const E )
+field[k] ORDER_ID      string[12] 0 = ( const "" )
+field    MESSAGE_TYPE  string[1]  1 = ( const "" )
+field    DISPLAY_IND   string[1]  1 = ( const "" )
+field    MMID          string[4]  1 = ( const "" )
+
+field TICK_STATUS      int        2 = ( const 33 )
+field DELETED_TIME     msectime   2 = ( const 0 )
+
+include _ot_seqnum_0
+
+#*******************************************************************************
+type[i] TRD = ( or ( eq ( temp curr_message_type ) P ) ( eq ( temp curr_message_type ) E ) ( eq ( temp curr_message_type ) B ) )
+
+symbol    = ( if ( eq ( temp curr_message_type ) B ) ( global_map get trade_map ( trim ( substr ( temp message ) 10 21 ) ) ) ( temp curr_symbol ) )
+
+field PRICE         double       = ( if ( eq ( temp curr_message_type ) P ) ( / ( trim ( substr ( temp message ) 35 10 ) ) 10000 ) ( global_map get price_map ( temp curr_order_id ) ) )
+#field PRICE         double       = ( if ( eq ( temp curr_message_type ) P ) ( / ( trim ( substr ( temp message ) 35 10 ) ) 10000 ) ( if ( eq ( temp curr_message_type ) B ) 0 ( global_map get price_map ( temp curr_order_id ) ) ) )
+field SIZE          int          = ( if ( eq ( temp curr_message_type ) P ) ( trim ( substr ( temp message ) 23 6 ) ) ( if ( eq ( temp curr_message_type ) B ) 0 ( trim ( substr ( temp message ) 22 6 ) ) ) )
+#field SIZE          int          = ( if ( eq ( temp curr_message_type ) P ) ( trim ( substr ( temp message ) 23 6 ) ) ( trim ( substr ( temp message ) 22 6 ) ) )
+field BUY_SELL_FLAG int        1 = ( if ( eq ( temp curr_message_type ) P ) ( switch ( substr ( temp message ) 22 1 ) 9 B 0 S 1 ) ( switch ( global_map get side_map ( temp curr_order_id ) ) 9 B 0 S 1 ) )
+field ORDER_ID      string[12] 0 = ( if ( eq ( temp curr_message_type ) B ) 0 ( trim ( substr ( temp message ) 10 12 ) ) )
+field TRADE_ID      string[21] 0 = ( if ( eq ( temp curr_message_type ) P ) ( trim ( substr ( temp message ) 45 21 ) ) ( if ( eq ( temp curr_message_type ) B ) ( trim ( substr ( temp message ) 10 21 ) ) ( trim ( substr ( temp message ) 28 21 ) ) ) )
+field MESSAGE_TYPE  string[1]  1 = ( temp curr_message_type ) 
+
+field TICK_STATUS   int        2 = ( const 0 )
+field DELETED_TIME  msectime   2 = ( const 0 )
+
+include _ot_seqnum_cnt
+
+cancel = ( eq ( temp curr_message_type ) B )
+matchmethod multi_field_compare TRADE_ID TRADE_ID
+
+#*******************************************************************************
+type[i] MKT = ( or ( eq ( temp curr_message_type ) S ) ( eq ( temp curr_message_type ) H ) )
+
+symbol    = ( if ( eq ( temp curr_message_type ) S ) ( const SYSTEM ) ( substr ( temp message ) 10 6 ) ) 
+
+field MESSAGE_TYPE    string[1]  1 = ( temp curr_message_type ) 
+field EVENT_CODE      string[1]  1 = ( if ( eq ( temp curr_message_type ) S ) ( substr ( temp message ) 10 1 ) "" )
+field SECURITY_STATUS string[1]  1 = ( if ( eq ( temp curr_message_type ) H ) ( substr ( temp message ) 16 1 ) "" )
+
+include _ot_seqnum_cnt
+
+#*******************************************************************************
+# Delete all maps if the level no longer exists ( map size = 0 )
+type[i] update_map = ( and ( eq ( global_map get size_map ( temp curr_order_id ) ) 0 ) ( global_map delete symbol_map ( temp curr_order_id ) ) )
+type[i] update_map = ( and ( eq ( global_map get size_map ( temp curr_order_id ) ) 0 ) ( global_map delete price_map ( temp curr_order_id ) ) )
+type[i] update_map = ( and ( eq ( global_map get size_map ( temp curr_order_id ) ) 0 ) ( global_map delete side_map ( temp curr_order_id ) ) )
+type[i] update_map = ( and ( eq ( global_map get size_map ( temp curr_order_id ) ) 0 ) ( global_map delete size_map ( temp curr_order_id ) ) )
+
+#*******************************************************************************
+# Ignore all known messages that have been captured above
+type IGNORE = ( or 
+                   ( eq ( temp curr_message_type ) S ) 
+                   ( eq ( temp curr_message_type ) H ) 
+                   ( eq ( temp curr_message_type ) A ) 
+                   ( eq ( temp curr_message_type ) X ) 
+                   ( eq ( temp curr_message_type ) E ) 
+                   ( eq ( temp curr_message_type ) M ) 
+                   ( eq ( temp curr_message_type ) P ) 
+                   ( eq ( temp curr_message_type ) B ) 
+              )
+
+#*******************************************************************************
+# Nothing should get to this point, but if anything is missed or an unknown message type has arrived, then it will be captured here
+type ERR = ( const 1 )
+
+symbol    = ( const ERROR )
+
+field MESSAGE_TYPE  string[1]    = ( temp curr_message_type ) 
+field FULL_MESSAGE  string[110]  = ( temp message )
+
+include _ot_seqnum_cnt

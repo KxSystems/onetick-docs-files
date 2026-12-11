@@ -1,0 +1,45 @@
+
+date 0 99999999
+
+temp IS_BUY_SIDE int   = ( exists 58 59 )
+temp IS_SELL_SIDE int  = ( exists 60 61 )
+
+# Note: the custom feature handles resets and refreshes as well, so all those should 
+# be captured by this tick type. Also: refreshes require that the order fields be populated as usual.
+
+custom type PRL = ( exists 60 61 58 59 416 5001 )
+
+feature ctf_orders
+
+is_reset = ( exists 416 )
+
+is_refresh = ( value_eq 24 1 )
+
+query_tag_value = ( get 5026 )
+
+is_status_message = (  exists 5001  )
+
+accumulate_book = ( const 1 )
+
+next_order = ( get 376 )
+prev_order = ( get 377 )
+
+end
+
+field[k] ORDER_ID      long        3 = ( get 308 )
+field SIZE             int           = ( if ( temp IS_BUY_SIDE ) ( get 59 ) ( if ( temp IS_SELL_SIDE ) ( get 61 ) nul ) )
+field[k] PRICE         double      3 = ( if ( temp IS_BUY_SIDE ) ( get 58 ) ( if ( temp IS_SELL_SIDE ) ( get 60 ) nul ) )
+field RECORD_TYPE      string[1]   1 = ( const R )
+field BUY_SELL_FLAG    int         1 = ( if ( temp IS_BUY_SIDE ) 0 ( if ( temp IS_SELL_SIDE ) 1 nul ) )
+
+field DELETED_TIME     msectime    2 = ( const 0 )
+field TICK_STATUS      int         2 = ( const 0 )
+
+field TOP_OF_BOOK      int         1 = ( exists 439 )
+
+
+
+#******************************************************************************
+include bits/_unhandled_tick_type
+#********************************************
+include bits/_err_tick_type

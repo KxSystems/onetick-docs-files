@@ -1,0 +1,149 @@
+version 1
+
+date 0 99999999
+
+# This is for TSX Indices only. Currently only ISPVX is included.
+# When new indices are determined, they should be added in the "if" condition 
+# in the following exch_def statement.
+exch_def ( if ( and ( symbol_eq ISPVX.374 ) ( value_eq 4 374 ) ) 374_indices nul )
+exch_def ( if ( or ( symbol_eq QUERY_RESPONSE ) ( symbol_eq .TRACER ) ) IGNORE nul )
+exch_def ( if ( symbol_eq .EXCHANGE.ADMIN ) IGNORE nul )
+exch_def ( if ( strsearch ( orig_symbol ) .922 ) IGNORE nul )
+exch_def ( switch ( get 4 ) nul
+
+#**********A f r i c a********************
+#------------919--1Cw	JSE -Equities Level 1
+
+#**********A s i a & P a c i f i c********
+#------------373--0Bu-TOKYO			Tokyo Stock Exchange - Equity and Derivatives Data Level 1
+#------------566--11v-generic			Indonesia Stock Exchange - Market Data Level 1
+#------------567--11w-generic			Philippine Stock Exchange- Equity Market Data Level 1
+#------------712--16h-generic			Hong Kong Stock Exchange - Equities Cash Market Data Level 1
+#------------713--16i-generic			Singapore Exchange Market Data - Equities Cash Market Data Level 1
+#------------728--16x-generic			Australian Stock Exchange - Equities, Bonds & Warrants Level 1
+#------------697--15y-ASX_L2			Australian Stock Exchange - Equities Level 2
+#------------836--1Ad-generic_IDX		Bursa Malaysia Regional Indices
+#------------887--1Bw-generic_IDX	    	Australian Stock Exchange (ASX) Indices
+#------------898--1Cb-generic			Shenzhen Stock Exchange - Market Data Level 1
+#------------899--1Cc-generic			Shanghai Stock Exchange - Market Data Level 1
+#------------910--1Cn-generic			Korean Market Data - Market Data Level 1
+#------------911--1Co-generic			Bombay Stock Exchange - Market Data Level 1
+#------------913--1Cq-generic			JASDAQ - Market Data Level 1
+#------------916--1Ct-generic			Taiwan Exchanges (TSEC) - Equities and Indices- Market Data Level 1
+#------------918--1Cv-New_Zeland		New Zealand Stock Exchange - Market Data Level 1
+ 373 TOKYO
+ 836 generic_IDX
+ 887 generic_IDX
+ 918 New_Zealand
+ 697 ASX_L2
+
+#**********N o r t h  A m e r i c a ******
+#------------246--07v-		OPRA-International Stock Exchange only
+#------------338--0Ar-EST5EDT	NASDAQ Market Data - Mutual Funds
+#------------339--0As-EST5EDT	NASDAQ Market Data - Unit Investment Trusts
+#------------361--0Bi-EST5EDT	NASDAQ Market Data - Other OTC Issues
+#------------363--0Bk-EST5EDT	NASDAQ OTC Bulletin Board 
+#------------372--0Bt-		Toronto Stock Exchange Level 1
+#------------374--0Bv-		TSX Venture Exchange Level 1
+#------------545--11a-		AMEX Composite Level 1
+#------------558--11n-EST5EDT	NYSE Composite Level 1
+#------------564--11t-		NASDAQ Composite Only
+#------------708--16d-		OPRA Essential Exchange
+#------------741--17e-		ETF IOPV
+
+ 246 OPRA
+ 372 Toronto_L1
+ 374 TSX_L1
+ 545 AMEX
+ 558 NYSE
+ 564 NASDAQ
+ 708 OPRA_essential
+
+#**********E u r o p e********************
+#------------208--06p-CET	SWX Europe
+#------------211--06s-CET	Xetra European Stars
+#------------216--06x-		Madrid and Regional Stock Exchange - Continuous Market Level 1
+#------------218--06z-		Chi-X Market Data Level 2 
+#------------295--09g-		BOAT Market Data, Level 1
+#------------357--0Be- 		Frankfurt Floor Trades
+#------------368--OBp-		Madrid and Regional Stock Exchange - Madrid, Barcelona, Bilbao and Valencia Markets Open Outcry
+#------------645--14e-		Prague Stock Exchange - Market Data Level 1
+#------------651--14k-CET	Luxembourg Stock Exchange -Market Data Level 1
+#------------663--14w-		OMX Nordic Exchange - Nordic Equities Level 2
+#------------705--16a-		SWX Swiss Exchange -Cash Level 1
+#------------722--16r-		SWX Swiss Exchange -Scoach Switzerland Market Data Level 1
+#------------725--16u-		OMX Nordic Exchange- Nordic Equities Data Level 1
+#------------743--17g- 		Borsa Italiana- AFF Module (electronic share market) Level 1
+#------------746--17j-GMT?EET	Tallinn, Vilnius & Riga Stock Exchanges - Level 1 Stocks, Bonds, Trusts and Indices
+#------------751--17o-GMT	Turquoise - Market Data Level 1
+#------------753------EST5EDT	Euronext Interest Rate Derivatives
+#------------754--17r-		Euronext Cash Last Price Service Data Level 1
+#------------755--17s-EST5EDT	London Stock Exchange - UK Equity Market Service
+#------------757--17u-EST5EDT	London Stock Exchange - International Equity Market Service
+#------------762--17z-		Spot Market Germany (Frankfurt/Xetra)
+#------------869--1Be-          London Metal Exchange: Market Data Level 2
+#------------904--1Ch-EET	Athens Stock Exchange - Market Data Level 1
+#------------932--1Dd-		Istanbul Stock Exchange - Stocks, Bonds & Indices
+#------------944--1Dp-CET	Warsaw Stock Exchange - Market Data Level 1
+#------------946--1Dr-		Oslo Stock Exchange - Market Data Level 1
+#------------947--1Dr-		Oslo Stock Exchange - Market Data Level 2
+#------------950--1Dv-		Budapest Stock Exchange - Best Price Level Service Level 1
+#------------962--1Eb-CET	Irish Stock Exchange on XETRA - ISE Xetra Datafeed Level 1
+#------------968--1Eh-CET	Vienna Stock Exchange -Cash Market and Structured Products Level 1
+#------------976--1Ep-  	Indices Deutsche Boerse
+ 208 VIRT-X
+ 216 MADRID_L1
+# 218 generic_L2
+# 663 NORDIC_L2
+ 705 SWX_Swiss
+ 746 NORDIC
+ 751 turquoise
+ 753 LIFFE
+ 755 LSE
+ 757 LSE
+ 762 Spot_Market_Germany
+ 869 LME_L2
+ 962 ISE_XETRA
+ 946 Oslo_L1
+ 947 Oslo_L2
+ 
+#**********M i d d l e  E a s t **********
+#------------266--08j	Tel-Aviv Stock Exchange - Full Data Service,Level 1
+ 266 Tel-Aviv
+#**********S o u t h  A m e r i c a ******
+#------------981--1Eu-	Bovespa Brazilian Markets - Bovespa Equities Level 1
+#------------982--1Ev-	Santiago Stock Exchange - Equities Market Level  1
+#------------984--1Ex-	Mexico Stock Exchange - Equities Market Level 1
+ 
+ 982 Santiago_L1
+ 984 Mexico
+ )
+ 
+exch_def ( get 4 )
+ 
+# TSX L1 Indices
+exch_map TSX_L1_indices 374_indices
+
+# CME
+exch_map north_american_commodity_exchange 684
+exch_map north_american_commodity_exchange 680
+exch_map north_american_commodity_exchange 694
+exch_map north_american_commodity_exchange 685
+exch_map north_american_commodity_exchange 698
+
+# CBOT
+exch_map north_american_commodity_exchange 693
+exch_map north_american_commodity_exchange 674
+
+#OTC Data Services on PlusFeed
+exch_map GTIS_premium_FX	687	
+exch_map GTIS_premium_FX	682
+exch_map GTIS_premium_FX	691
+exch_map GTIS_premium_FX	970
+#RTC
+exch_map RTS			257 
+exch_map turquoise_l2 312
+
+# Symbol directory
+exch_map symbol_directory	10711	
+exch_map symbol_directory	9970	

@@ -1,0 +1,78 @@
+#
+# NYSE Composite
+#
+
+date 0 99999999
+
+# This not only fills a daily tick, but also prevents
+# other ticks from interpreting the reset message,
+# which would result in 0 prices.
+#--------------------------CLS------------------
+temp wClosingPrice     double      = ( get 70 )
+temp wShortSale string = ( get 1044 )
+
+type QTE = ( nonzero 22 25 )
+
+include bits/_omdseq
+field bid_price double 1 = ( get 22 )
+field ask_price double 1 = ( get 25 )
+field bid_size int = ( get 30 )
+field ask_size int = ( get 31 )
+field price_code int 2 = ( get 118 )
+field short_sale string[1] = ( temp wShortSale )
+field exch_time msectime = ( if ( exists 3855 )  ( wombat_time ( token ( get 3855 ) 0 . ) )  ( wombat_time ( get 1025 ) ) )
+
+
+type TRD = ( nonzero 6 376 372 )
+#type TRD = ( and ( nonzero 6 376 372 ) ( printif ( value_eq 374 326 ) "Cancel tick for symbol: " ( symbol ) ) )
+
+
+# The insert price (376) comes before irg_price (372). If insert price exists
+# then this is a correction and the insert price signifies the new price
+# (whereas the irg_price 372 holds in that case the corrected price, which we don't need
+# anyway because the corr_seqnum shows which tick is to be corrected). Same
+# for size.
+
+field price double 1 = ( getone 6 376 372 )
+field size int = ( getone 178 377 373 )
+
+include bits/_omdseq
+include bits/_net_chg
+field uptick int = ( get 14 )
+include bits/_acc_volume
+include bits/_pct_chg
+field cts_qual int = ( get 40 )
+field seqnum int 0 = ( get 1021 )
+field trade_exch int = ( getone 44 1018 )
+field irg_price_type int = ( getone 378 374 )
+field sub_market_id string[1] 2 = ( get 1042 )
+
+field corr_seqnum int = ( get 1023 )
+field deleted_time msectime = ( const 0 )
+field tick_status int = ( const 0 )
+field exch_time msectime = ( if ( exists 3854 3853 3856 )  ( wombat_time ( token ( getone 3854 3853 3856 ) 0 . ) )  ( wombat_time ( getone 1067 379 375 ) ) )
+
+# We rely here on the fact that correct condition is evaluated before
+# the cancel correction for each tick (regardless of the placement of 
+# those statements here). cancel condition actually would evaluate as
+# true for corrections, but we don't want to check that it is not a
+# correction and thus rely on the order of evaluation to be more efficient.
+
+# Check only for presence of 'insert price'. We haven't seen cases where
+# this wouldn't imply the existence of irg fields too.
+insert = ( exists 376 )
+
+# Multiple value_eq values don't cause performance problems here, because value_eq
+# first checks that the field exists at all, and for normal ticks it mostly
+# doesn't.
+cancel = ( value_eq 374 40 20 139 382 326 246 245 1005 1006 249 2279 150 2777 709 2257 )
+
+
+matchmethod findseqnum seqnum corr_seqnum
+
+
+type CLS = ( exists 288 )
+
+field closing_date int = ( date ( get 288 ) )
+field closing_price double = ( temp wClosingPrice )
+include bits/_omdseq

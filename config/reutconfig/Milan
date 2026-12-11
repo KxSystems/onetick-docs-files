@@ -1,0 +1,138 @@
+#Fid1709=88
+#Milan
+#
+date 0 20130410
+
+#___________ QUOTE ______________________________        
+temp wAskPrice        double      = ( frac 25 )  # F64                
+temp wAskSize         int         = ( get 31 )  # F64   
+temp wBidPrice        double      = ( frac 22 )  # F64
+temp wBidSize         int         = ( get 30 )  # F64
+
+temp wTradePrice	double     = ( frac 6 )
+temp wTradeSize int = ( get 178 ) 
+#temp wExchTime string = ( get 1067 ) 
+temp wExchTime string = ( strsub ( get 1067 ) ":000" ".000" )
+temp t_exch_time long = ( const nul )
+
+type[i] QTE = ( exists 25 31 22 30 )
+#type[i] QTE = ( and ( exists 25 31 22 30 ) ( printif ( const 1 ) "Milan QTE" ) )
+
+field BID_PRICE       double     1 = ( temp wBidPrice  )
+field ASK_PRICE       double     2 = ( temp wAskPrice  )
+field BID_SIZE        int        3 = ( temp wBidSize   )
+field ASK_SIZE        int        4 = ( temp wAskSize   )
+
+# for Milan, TIMACT is only timestamp FID that updates per quote
+field exch_time timeoffset = ( timeoffset ( get 5 ) )
+include bits/_omdseq
+
+#____________ TRADE _____________________________
+
+type[i] TRD = ( and ( nonzero 6 ) ( nonzero 178 ) )
+#type[i] TRD = ( and ( nonzero 6 ) ( nonzero 178 ) ( printif ( const 1 ) "Milan TRD" ( symbol ) ( get 6 ) ( get 178 ) ( get 1067 ) ( temp wExchTime ) ) )
+
+field price 		double 		1 = ( temp wTradePrice )
+field size 		int 		2 = ( temp wTradeSize )
+field deleted_time 	msectime 	3 = ( const 0 )
+field tick_status 	int 		3 = ( const 0 )
+field act_flag 		string[1] 	3 = ( get 975 )
+field act_flag_1 	string[3] 	3 = ( get 118 )
+field exch_time 	msectime      	  = ( offset_time_tz  t_exch_time  ::CET-1CEST::CET ( temp wExchTime ) )
+
+include bits/_omdseq
+#
+
+
+type  MKT = ( exists 6614 3852 )
+field trd_status   string[3] = ( get 6614 )
+field halt_reason  int       = ( get 6615 )
+field trd_type     string[6] = ( get 3984 )
+field price_code   int 5     = ( get 118 )
+
+
+type[i] CLS = ( nonzero 288 70 )
+
+field closing_date int = ( date ( get 288 ) )
+field closing_price double = ( frac 70 )
+include bits/_omdseq
+
+include _prl_nummkr_10_newbookdiff
+
+
+#according to DN068596-FID Change: EXCHTIM changing to UTC for Borsa Italiana (Milan) data
+
+date 20130410 99991231
+
+
+#___________ QUOTE ______________________________        
+temp wAskPrice        double      = ( frac 25 )  # F64                
+temp wAskSize         int         = ( get 31 )  # F64   
+temp wBidPrice        double      = ( frac 22 )  # F64
+temp wBidSize         int         = ( get 30 )  # F64
+temp tmp_time_qt string = ( getone 14265 14263 )
+
+temp wTradePrice	double     = ( frac 6 )
+temp wTradeSize int = ( get 178 ) 
+#temp wExchTime string = ( get 1067 ) 
+temp wExchTime string = ( strsub ( get 1067 ) ":000" ".000" )
+temp tmp_time_trd string = ( getone 14266 3854 )
+temp t_exch_time long = ( const nul )
+
+type[i] QTE = ( exists 25 31 22 30 )
+#type[i] QTE = ( and ( exists 25 31 22 30 ) ( printif ( const 1 ) "Milan QTE" ) )
+
+field BID_PRICE       double     1 = ( temp wBidPrice  )
+field ASK_PRICE       double     2 = ( temp wAskPrice  )
+field BID_SIZE        int        3 = ( temp wBidSize   )
+field ASK_SIZE        int        4 = ( temp wAskSize   )
+
+# for Milan, TIMACT is only timestamp FID that updates per quote
+
+field exch_time nsectime = ( if ( nonzero 14265 ) 
+								( if ( regex_matches [.] ( temp tmp_time_qt ) )
+								     ( nsectime ( strcat ( substr ( trim ( temp tmp_time_qt ) ) 0 12 ) ( substr ( trim ( temp tmp_time_qt ) ) 13 3 ) ( substr ( trim ( temp tmp_time_qt ) ) 17 3 ) ) "%&%H:%M:%S.%J" GMT )
+									 ( nsectime ( strcat ( substr ( trim ( temp tmp_time_qt ) ) 0 12 ) ( substr ( trim ( temp tmp_time_qt ) ) 13 3 ) ( substr ( trim ( temp tmp_time_qt ) ) 17 3 ) ) "%&%H:%M:%S:%J" GMT )	
+								)
+								( if ( nonzero 3855 ) ( nsectime ( get 3855 ) "%&%+" GMT ) ( if ( nonzero 5 ) ( nsectime ( get 5 ) "%&%H:%M:%S:%J" GMT ) ( const nul )  )
+								)
+							)
+
+include bits/_omdseq
+
+#____________ TRADE _____________________________
+
+type[i] TRD = ( and ( nonzero 6 ) ( nonzero 178 ) )
+#type[i] TRD = ( and ( nonzero 6 ) ( nonzero 178 ) ( printif ( const 1 ) "Milan TRD" ( symbol ) ( get 6 ) ( get 178 ) ( get 1067 ) ( temp wExchTime ) ) )
+
+field price 		double 		1 = ( temp wTradePrice )
+field size 		int 		2 = ( temp wTradeSize )
+field deleted_time 	msectime 	3 = ( const 0 )
+field tick_status 	int 		3 = ( const 0 )
+field act_flag 		string[1] 	3 = ( get 975 )
+field act_flag_1 	string[3] 	3 = ( get 118 )
+#field exch_time 	msectime      	  = ( offset_time_tz  t_exch_time  ::CET-1CEST::CET ( temp wExchTime ) )
+field exch_time nsectime = ( if ( nonzero 14266 )
+								( if  ( regex_matches [.] ( temp tmp_time_trd ) )   ( nsectime ( strcat ( substr ( trim ( temp tmp_time_trd ) ) 0 12 ) ( substr ( trim ( temp tmp_time_trd ) ) 13 3 ) ( substr ( trim ( temp tmp_time_trd ) ) 17 3 ) ) "%&%H:%M:%S.%J" GMT )
+								          ( nsectime ( strcat ( substr ( trim ( temp tmp_time_trd ) ) 0 12 ) ( substr ( trim ( temp tmp_time_trd ) ) 13 3 ) ( substr ( trim ( temp tmp_time_trd ) ) 17 3 ) ) "%&%H:%M:%S:%J" GMT )
+								)
+                                 ( if ( nonzero 3854 ) ( nsectime ( get 3854 ) "%&%+" GMT ) ( nsectime ( get 1067 ) "%&%H:%M:%S:%J" GMT )  ) )
+
+include bits/_omdseq
+#
+
+
+type  MKT = ( exists 6614 3852 )
+field trd_status   string[3] = ( get 6614 )
+field halt_reason  int       = ( get 6615 )
+field trd_type     string[6] = ( get 3984 )
+field price_code   int 5     = ( get 118 )
+
+
+type[i] CLS = ( nonzero 288 70 )
+
+field closing_date int = ( date ( get 288 ) )
+field closing_price double = ( frac 70 )
+include bits/_omdseq
+
+include _prl_nummkr_10_newbookdiff

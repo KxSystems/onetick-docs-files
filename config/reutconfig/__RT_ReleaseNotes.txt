@@ -1,0 +1,167 @@
+Reutconfig Release Notes
+
+20210910: Fixed the exch_time in TRD,QTE tick types in Milan(Fid1709=88) Refinitiv config.
+20210531: Applied insert_at_specific_time to the TRD tick type of BATS_Chi_x  refinitiv normalization config.
+20210505: Added instr_phase to MKT tick type in Fid1709=62,303 Athens_Cyprus Refinitiv config.
+20210505: Added fix according to DN108199 to LME refinitiv normalization config.
+20210401: Added contributor information to NY_Close_Money_rates (1709=500) refinitiv normalization config..
+20210219: Added TRTH_MarketByOrder_L2 reutconfig and updated exch_config_20170724 definition for the new reutconfig. 
+20200910: Fixed  exch_time for different date formats in LSE(1709=64) reutconfig.
+20200910: Added CLS tick type to Milan (1709=88) reutconfig.
+20200910: Fixed the EXCH_TIME in TRD tick type for different time formats for Columbia (1709=513) reutconfig.
+20200810: Removed Reuters specific ticks from TRD ticks type of NYSE_Consolidated_20170724 reutconfig.
+20200721: Added MKT ticks for Milan,Warsaw and Xetra_L1 reutconfig.
+20200521: Added support in previous trades exch_time and insertion statement to handle different formats for date FID in Consolidated reutconfig.
+20200511: Added ORD_TONE field in TRTH_MarketByPrice_L2 reutconfig.
+20200511: Added previous day trades handling in TRD tick type and trade statuse fields in MKT tick type for catching halt status in Consolidated reutconfig.
+20200316: Added CLS tick type in "indices" reutconfig.
+20200316: Added new TRTH_MarketByPrice_L2 reutconfig and added definition line in exch_config for it.
+20200121: Added support to have a previous day trade in correct date (not in the date where these trades appear) in LSE reutconfug.
+20191226: Added ASK/Bid spread and benchmark spread fields in "214" reutconfig.
+20191129: Updated closing_date to handle empty values for the FID288 too in "0" reutconfig.
+20191129: Added support for FID259=49 and 81 types of instruments in 214 reutconfig.
+20191113: Fixed bonds support in reutconfig "214".
+20190730: Updated handling of CLS tick type with trade conditions in US_equity_20170724 reutconfig.
+20190730: Updated cancellation condition, handeled trade ticks with only cancel FIDs and added [i] to MKT tick type in  LSE (FID1709=64) reutconfig.
+20190603: Fixed trd tick type and implemented day tick type for Hong_Kong_Futures (1709=114) reutconfig.
+20190501: Updated FID1709=429 from KOFEX to Korea in exch_config_20170724 reutconfig.
+20190412: Added MKT tick type and updated exch_time in regular trades  in LSE reutconfig (FID1709=64).
+20190307: Added new reutconfig for Santiago Stock Exchange (FID1709=166) and added the echange code of Santiago in exch_config_20170724.
+20190214: Added ELIGBL_TRD flag to TRD tick type in Hong_Kong_Exchange (FID 1709=92 ) reutconfig.
+20190206: Added new FID in wCURRENCY temp variable in LSE(FID 1709=64) reutconfig.
+20190205: Added new FIDs for Currency, Exchange Code and Eligible trade indicator in LSE (FID1709=64) reutconfig.
+20190129: fixed the end date in date statement for 1709=20,21,22 (CME), 513 (Columbia), 559,56 (Consolidated), 418 (Eurex), 106,107,108,112 (Japan), 99 (LME), 68,70,133,368,373,374,375 (Nordic), 31 (NYMEX),9,19,609,1011 (Nyse_Consolidated_20170724) , 10 (Toronto), 202 (Xetra_L1), 496(Virt-X) and exch_config reutconfig
+20190129: Added support of Trade ticks coming with quotes in Bats_Traded_Europe(FID1709=764) reutconfig.
+20190129: Added MAX_DAYS_LOOK BACK for Cancellation and new off book trades to TRD tick type in LSE reutconfig.
+
+BUILD_20181216165910
+-------------------------------
+
+
+BUILD_20181023143748
+-------------------------------
+
+
+20180927: Added new config Hanoi (FID1709=622).
+20180925: Added LULD,MKT tick types and trade_id, trade_flag fields to TRD in Singapore_Securities(1709=155) reutconfig.
+20180919: Added new reutconfig for Columbia Stock Exchnage (FID1709=513). Added support for Columbia Stock Exchnage reutconfig in exch_config_00000000 and exch_config_20170724.
+
+BUILD_20180918102200
+-------------------------------
+
+reutconfig_20180911
+-------------------------------
+
+
+20180905: Added LULD tick type to GreTai (FID 1709=390) reutconfig.
+20180905: Added Japan for 1709=106,107,108,112 exchanges in reutconfig.
+
+reutconfig_20180904
+-------------------------------
+
+
+20180904: Added Osaka reutconfig to support Osaka Stock Exchange ( FID 1709=113 ).
+20180830: Added #Stockholmsborsen - cash" (FID 1709 = 70 ) to Nordic reutconfig. Removed Stockholm reutconfig.
+20180829: Added "NASDAQ OMX Baltic Equity & Fixed Income" ( FID 1709 = 375 ) exchange to Nordic reutconfig.
+20180829: Added Iceland Stock exchange ( FID 1709 = 368 ) to Nordic reutconfig. Removed Island reutconfig.
+20180829: Added LULD and MKT tick types to Korea (1709=156) reutconfig according to DN079293.
+20180828: Added Riga Stock Exchage ( FID 1709=373 ) and Vilnus Stock Exchange ( FID 1709=374 ) to Nordic reutconfig
+20180828: Renamed Helsinki_Copenhagen reutconfig to Nordic reutconfig
+
+reutconfig_20180827
+-------------------------------
+
+
+20180827: Added MKT and new fields to TRD tick type to Helsinki_Copenhagen reutconfig (FID1709=68,133) according to DN094212
+20180827: Added nsectime support to Tokyo_Osaka reutconfig ( FID1709=106 ) according to DN094181.
+20180826: Fixed "ERROR: undeclared temp field: wDate" in Tokyo_Osaka reutconfig ( FID1709=106 )
+20180824: Added MKT tick type and millisecond support, excluded "0" bid and ask prices fronm QTE tick type in NASDAQ_OTC (FID1709=221) reutconfig
+20180824: Added MKT tick type and trade_id FID in TRD tick type of Sao_Paolo (FID1709=165) reutconfig
+20180822: Added LULD tick type in Thailand (FID1709=158) reutconfig.
+20180822: Added MKT tick Type in LSE(FID1709=64) reutconfig and fixed schema matching with previous day canceled tick schema
+20180822: Added MKT tick type and milliseconds support to Virt_X (FID1709=496) reutconfig
+20180814: Added new Athens_Cyprus reutconfig for Athens (Fid1709=62) and Cyprus ( Fid1709=303) Stock Exchanges. Implemented QTE,TRD,LULD,MKT and CLS tick types.
+20180803: Added support for a new correction/cancellation in Virt_X(FID1709=496) reutconfig
+
+BUILD_20180730165711
+-------------------------------
+
+20180718: Added support EXCH_TIME field in milliseconds in Intercontinental_US(FID1709=759) reutconfig
+
+BUILD_20180621192250
+-------------------------------
+
+BUILD_20180501185759
+-------------------------------
+
+Version 1.17.0
+
+20180315: Fixed Date field in Tokyo_Osaka(1709=106,113) reutconfig.
+
+BUILD_20180313222322
+-------------------------------
+20180309: Fixed bid_price and ask_price fields for 33_2 in 214 reutconfig.
+20180222: Fixed field closing_date in Tokyo_Osaka (1709=106,1709=113) reutconfig.
+20180221: Fixed CLS tick type and field 6 in 214 reutconfig.
+
+BUILD_20180201113822
+-------------------------------
+
+
+20180129: Added 1709=1289 normalization for BATS_CHI-X reutconfig.
+20180116: Deleted additional exchange time which didn't support milliseconds from TRD tick type of NYSE_Consolidated_20170724 reutconfig.
+20180116: Implemented exch_time to milliseconds according to DN091378 in 1709=919,1287 ( Asia_Consolidated ) reutconfig
+
+BUILD_20171223023900
+-------------------------------
+
+
+20171222: Implemented new correction/cancellation in NYSE_Consolidated_20170724 (FID1709=9, 19, 609, 1011) reutconfig according to Reuter's DN090931 and DN090933
+20171222: Fixed NYSE and NASDAQ according to Reuter's DN091971 and DN088388. Added new reutconfigs: US_Equity_20170724, NYSE_Consolidated_20170724, exch_config, exch_config_00000000 and exch_config_20170724
+20171222: Added new reutconfig for support of BATS Traded Europe (FID 1709=764)
+20171220: Added support for 33_2 cash instruments, TSY (FID259=33,FID104=2) for FID4=214 reutconfig.
+
+BUILD_20171113084015
+-------------------------------
+
+
+
+BUILD_20171007230538
+-------------------------------
+
+
+
+BUILD_20170905130346
+-------------------------------
+
+
+
+BUILD_20170811122501
+-------------------------------
+
+
+
+BUILD_20170717224346
+-------------------------------
+
+
+
+BUILD_20170615211806
+-------------------------------
+
+Version 1.16.0
+
+BUILD_20170517142758
+-------------------------------
+
+
+
+
+20170515: Fixed EXCH_TIME for TRD tick type in MIFID_BBO ( FID 1709 = 791 ) reutconfig.
+20170428: Implemented new correction/cancellation in TRD tick type according to DN069141(effective date: 20130416), updated CLS tick type in LSE (FID 1709=64) reutconfig.
+
+
+BUILD_20170413232505
+-------------------------------
+
+20170323: Implemented new correction/cancellation in TRD tick type according to DN087964(effective date: 20161024), updated CLS tick type, added MKT and LULD tick types to Consolidated (FID 1709=559 560 646) reutconfig.

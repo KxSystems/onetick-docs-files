@@ -1,0 +1,127 @@
+# Stockholmsborsen - cash
+# FID1709 = 70
+# .ST
+#
+
+date 0 99999999
+
+# bid, ask, bidsize, asksize
+temp wBidPrice double = ( get 22 )
+temp wAskPrice double = ( get 25 )
+temp wBidSize int = ( get 30 )
+temp wAskSize int = ( get 31 )
+
+# all bids
+temp new_bid1 double = ( get 436 )
+temp new_bid2 double = ( get 437 )
+temp new_bid3 double = ( get 438 )
+temp new_bid4 double = ( get 439 )
+temp new_bid5 double = ( get 440 )
+
+# all asks
+temp new_ask1 double = ( get 441 )
+temp new_ask2 double = ( get 442 )
+temp new_ask3 double = ( get 443 )
+temp new_ask4 double = ( get 444 )
+temp new_ask5 double = ( get 445 )
+
+# all bids size
+
+temp new_bidsize1 int = ( get 730 )
+temp new_bidsize2 int = ( get 731 )
+temp new_bidsize3 int = ( get 732 )
+temp new_bidsize4 int = ( get 733 )
+temp new_bidsize5 int = ( get 734 )
+
+# all asks size
+
+temp new_asksize1 int = ( get 735 )
+temp new_asksize2 int = ( get 736 )
+temp new_asksize3 int = ( get 737 )
+temp new_asksize4 int = ( get 738 )
+temp new_asksize5 int = ( get 739 )
+
+######## temp fields to be used internally ###########
+
+temp bidtime1 long = ( const nul )
+temp bidtime2 long = ( const nul )
+temp bidtime3 long = ( const nul )
+temp bidtime4 long = ( const nul )
+temp bidtime5 long = ( const nul )
+
+
+temp asktime1 long = ( const nul )
+temp asktime2 long = ( const nul )
+temp asktime3 long = ( const nul )
+temp asktime4 long = ( const nul )
+temp asktime5 long = ( const nul )
+temp stamp int = ( const nul )
+
+
+# all bids
+after old_bid1 double = ( temp new_bid1 )
+after old_bid2 double = ( temp new_bid2 )
+after old_bid3 double = ( temp new_bid3 )
+after old_bid4 double = ( temp new_bid4 )
+after old_bid5 double = ( temp new_bid5 )
+
+# all asks
+after old_ask1 double = ( temp new_ask1 )
+after old_ask2 double = ( temp new_ask2 )
+after old_ask3 double = ( temp new_ask3 )
+after old_ask4 double = ( temp new_ask4 )
+after old_ask5 double = ( temp new_ask5 )
+
+# all bids size
+
+after old_bidsize1 int = ( temp new_bidsize1 )
+after old_bidsize2 int = ( temp new_bidsize2 )
+after old_bidsize3 int = ( temp new_bidsize3 )
+after old_bidsize4 int = ( temp new_bidsize4 )
+after old_bidsize5 int = ( temp new_bidsize5 )
+
+# all asks size
+
+after old_asksize1 int = ( temp new_asksize1 )
+after old_asksize2 int = ( temp new_asksize2 )
+after old_asksize3 int = ( temp new_asksize3 )
+after old_asksize4 int = ( temp new_asksize4 )
+after old_asksize5 int = ( temp new_asksize5 )
+
+
+
+
+type[i] TRD = ( nonzero 6 178 )
+
+field price double 1 = ( get 6 )
+field size int 2 = ( get 178 )
+field irg_price_type int 3 = ( get 374 )
+field buyer_id string[4] 4 = ( get 162 )
+field seller_id string[4] 4 = ( get 163 )
+field exch_time timeoffset = ( timeoffset ( get 18 ) )
+field act_flag string[1] 4 = ( get 975 )
+field seq_num int = ( get 1023 )
+field OT_COND_CODE1 string[18] 4 = ( get 2320 )
+field OT_COND_CODE2 string[3] 5 = ( get 374 )
+include bits/_omdseq
+
+type[i] QTE = ( exists 22 25 30 31 )
+
+field bid_price double 1 = ( temp wBidPrice )
+field ask_price double 1 = ( temp wAskPrice )
+field bid_size int = ( temp wBidSize )
+field ask_size int = ( temp wAskSize )
+field exch_time timeoffset = ( timeoffset ( get 5 ) )
+include bits/_omdseq
+
+type[i] CLS = ( exists 70 )
+ 
+field closing_price double = ( get 70 )
+field closing_date int = ( date ( get 288 ) )
+include bits/_omdseq
+
+type[sZ] PRL = ( const 1 )
+
+include bits/_omdseq
+
+

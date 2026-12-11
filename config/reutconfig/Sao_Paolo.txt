@@ -1,0 +1,56 @@
+
+date 0 99999999
+
+#___________ QUOTE ______________________________     
+
+temp wAskPrice        double      = ( getone 25 372 )              
+temp wAskSize         int         = ( getone 31 373 ) 
+temp wBidPrice        double      = ( getone 22 376 ) 
+temp wBidSize         int         = ( getone 30 377 )
+temp ODDLOTFLAGQTE int = ( if ( value_eq 374 248 ) 1 0 )
+temp ODDLOTFLAGTRD int = ( if ( value_eq 374 241 ) 1 0 )
+
+
+type QTE = ( or ( temp ODDLOTFLAGQTE )  ( nonzero 25 22 31 30 ) )
+
+field BID_PRICE       		double     1 = ( temp wBidPrice )
+field ASK_PRICE       		double     2 = ( temp wAskPrice )
+field BID_SIZE        		int        3 = ( temp wBidSize  )
+field ASK_SIZE        		int        4 = ( temp wAskSize  )
+field QUOTE_TYPE  		    int	   4 = ( get 374 )
+field ODD_LOT_FLAG		    int	   4 = ( temp ODDLOTFLAGQTE )
+field BIDNUMPARTS	        string[4]  4 = ( get 293 )
+field ASKNUMPARTS	        string[4]  4 = ( get 296 )
+#field EXCH_TIME_old 		    timeoffset 0 = ( timeoffset ( get 379  ) )
+field EXCH_TIME  msectime = ( if ( exists 4148 )  ( wombat_time ( token ( get 4148 ) 0 . ) )  ( wombat_time ( getone 379 5 ) ) )
+include bits/_omdseq
+
+
+type TRD = ( nonzero 6 372 )
+
+field price 			double  	1 = ( getone  372 6 ) 
+field size 			    int    		2 = ( getone 178 373 )
+field trade_type 		int 		3 = ( get 374 )
+field ODD_LOT_FLAG		int	   	3 = ( temp ODDLOTFLAGTRD )
+field price_code        int		3 = ( get 118 )
+field deleted_time 		msectime 	3 = ( const 0 )
+field tick_status 		int 		3 = ( const 0 )
+#field exch_time_old 		timeoffset 	0 = ( timeoffset ( get 379 ) )
+field EXCH_TIME  msectime = ( if ( exists 3854 3853 3856 )  ( wombat_time ( token ( getone 3854 3853 3856 ) 0 . ) )  ( wombat_time ( getone 379 5 ) ) )
+
+field seqnum			long		0 = ( get 1021 )
+field trade_id string[24] = ( get 3900 )
+cancel = ( value_eq 374 39 40 250 )
+matchmethod findseqnum seqnum  seqnum
+
+include bits/_omdseq
+include bits/_acc_volume
+include bits/_num_trades
+include bits/_net_chg
+
+type MKT = ( exists 8927 3852 )
+
+field trade_period string[3] = ( get 8927 )
+field period_code  string[4] = ( get 3852 )
+field STATUS_REASON int =  ( getone 118 3264 )
+

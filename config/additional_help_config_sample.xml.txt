@@ -1,0 +1,33 @@
+<GUI>
+	<HELP_MENU_ENTRIES>
+	    <ENTRY TEXT="OneTick website" URL="http://www.onetick.com"/>  
+	    <ENTRY TEXT="local help" URL="FILE://H:/DEV/TICK/DOCS/INDEX.HTML"/>  
+	    <ENTRY TEXT="txt file" URL="FILE://H:/a.txt"/>  
+            <EP_GUIDE  FILE="C:/OneTickDisplay.chm">
+                optional setting
+                chm files now cannot be opened via http ,so you can use only file path here,network addresses also are ok,
+                but the admins must explicitely allow opening chm files from intranet UNC path
+                The URI file scheme is not supported, too (file://hostname/C:/OneTickDisplay.chm or file:///C:/OneTickDisplay.chm).
+            </EP_GUIDE>
+            <TUTORIAL  URL="http://www.yahoo.com">
+                optional setting 
+                both file and http address can be used here
+            </TUTORIAL>
+            <DOC_INDEX URL="www.yahoo.com">
+                optional setting
+		both file and http address can be used here 
+            </DOC_INDEX>
+	</HELP_MENU_ENTRIES>
+        <DATABASES>
+            <DATABASE NAME="TAQ" DESCRIPTION="HTTP://ONETICK.COM" SUMMARY="h:/a.cpp"/>
+            <DATABASE NAME="FULL_DEMO_L1" DESCRIPTION="HTTP://YAHOO.COM" SUMMARY="HTTP://WWW.google.COM">
+                  both DESCIPTION an SUMMARY can be either local files or HTTP URL's
+                  For SUMMARY  please use a file containing plain text , recommended size - less than 1024 bytes
+            </DATABASE>
+	</DATABASES>	
+	<GUI_LABELS>
+            <TITLE_BAR_LABEL TEXT="CustomTitle"/>
+                optional setting
+				overwrites the title bar text of OneTickDisplay
+	</GUI_LABELS>
+</GUI>

@@ -1,0 +1,169 @@
+
+
+
+{{- define "omd.clusterLoaderTemplate" }}
+spec:
+  backoffLimit: 1
+  template:
+    metadata:
+      {{- with .Values.podAnnotations }} 
+      annotations:
+        {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 8 }}
+      {{- end }}
+      labels:
+        {{- include "omd.labels" . | nindent 8 }} 
+        {{- with .Values.podLabels}}
+        {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 8 }}
+        {{- end }}
+    spec:
+      {{- include "omd.podParams" $ | nindent 6}}
+      serviceAccountName: {{ include "omd.serviceAccountName" . }}
+      containers:
+        {{- with .Values.extraContainers }}
+          {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 8 }}
+        {{- end }} 
+        - name: {{ .Chart.Name }}
+          
+          {{- if (.Values.diagnosticMode).enabled }}
+          {{- with .Values.diagnosticMode.command }}
+          command:
+            {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 12 }}
+          {{- end }}
+          {{- with .Values.diagnosticMode.args }}
+          args:
+            {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 12 }}
+          {{- end }}
+          {{- else }}
+          {{- if .Values.command }}
+          command:
+            {{- include "omd.tpl" (dict "val" .Values.command "vars" $) | nindent 12 }}
+          {{- else }}
+          command: 
+            - kube_loader_entry_point.sh 
+            - cluster_archive_loader.exe
+          {{- end }}
+          {{- with .Values.args }}
+          args:
+            {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 12 }}
+          {{- end }}
+          {{- end }}
+          {{- with .Values.volumeMounts }}
+          volumeMounts: {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 12 }}
+            - mountPath: /var/run/onetick.com/cluster-archive-loader
+              name: omd-archive-cluster-loader-template
+              readOnly: true
+          {{- end }}
+          {{- include "omd.containerParams" $ | nindent 10 }}
+          ports:
+            {{- with .Values.extraContainerPorts }}
+              {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 12 }}
+            {{- end }}
+      {{- with .Values.volumes }}
+      volumes:
+        - name: omd-archive-cluster-loader-template
+          configMap:
+            name: {{ include "omd.fullname" $ }}-template
+        {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 8 }}
+      {{- end }}
+{{- end -}}
+
+
+{{- define "omd.jobTemplate" }}
+spec:
+  backoffLimit: 3
+  template:
+    metadata:
+      {{- with .Values.podAnnotations }} 
+      annotations:
+        {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 8 }}
+      {{- end }}
+      labels:
+        {{- include "omd.labels" . | nindent 8 }} 
+        {{- with .Values.podLabels}}
+        {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 8 }}
+        {{- end }}
+    spec:
+      {{- include "omd.podParams" $ | nindent 6}}
+      containers:
+        {{- with .Values.extraContainers }}
+          {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 8 }}
+        {{- end }} 
+        - name: {{ .Chart.Name }}
+          command:
+            - kube_loader_entry_point.sh
+
+          {{- with .Values.volumeMounts }}
+          volumeMounts: {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 12 }}
+          {{- end }}
+          {{- include "omd.containerParams" $ | nindent 10 }}
+          ports:
+            {{- with .Values.extraContainerPorts }}
+              {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 12 }}
+            {{- end }}
+      {{- with .Values.volumes }}
+      volumes:
+        {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 8 }}
+      {{- end }}
+{{- end -}}
+
+
+
+
+apiVersion: batch/v1
+{{- if and ( .Capabilities.APIVersions.Has "batch/v1/CronJob" ) (.Values.cronjob).schedule }}
+kind: CronJob
+{{- else }}
+kind: Job
+{{- end }}
+metadata:
+  name: {{ include "omd.fullname" . }}
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "omd.labels" . | nindent 4 }}      
+  annotations:
+    {{- include "omd.annotations" . | nindent 4 }} 
+
+{{- if and ( .Capabilities.APIVersions.Has "batch/v1/CronJob" )  (.Values.cronjob).schedule }}
+spec:
+  {{- with (.Values.cronjob).schedule }}
+  schedule:
+    {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 4 }}
+  {{- end }}  
+  {{- with (.Values.cronjob).timeZone }}
+  timeZone:
+    {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 4 }}
+  {{- end }}  
+  {{- with (.Values.cronjob).concurrencyPolicy  }}
+  concurrencyPolicy:
+    {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 4 }}
+  {{- end }}  
+  {{- with (.Values.cronjob).startingDeadlineSeconds   }}
+  startingDeadlineSeconds :
+    {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 4 }}
+  {{- end }}
+  jobTemplate:
+    {{- include "omd.clusterLoaderTemplate" . | nindent 4}}
+{{- else }}
+{{- include "omd.clusterLoaderTemplate" . }}
+{{- end }}
+---
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "omd.fullname" . }}-template
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "omd.labels" . | nindent 4 }}      
+  annotations:
+    {{- include "omd.annotations" . | nindent 4 }} 
+data:
+  template.yaml: |
+    apiVersion: batch/v1
+    kind: Job
+    metadata:
+      name: onetick-loader-job
+      annotations:
+        onetick.com/onetick-client-action: "template"
+        
+    {{- include "omd.jobTemplate" . | nindent 4}}

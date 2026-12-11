@@ -1,0 +1,101 @@
+
+[passthrough_for_dynamic_symbol_list]
+COMMENT = 
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST = 
+graph_reuse = 0
+NODE_2 = PASSTHROUGH(FIELDS=PRICE)
+NODE_2_EP_PARAMETERS_FLAG = 0
+NODE_2_TICK_TYPE = TEST_FEED::EXMP
+NODE_2_X = 1430
+NODE_2_Y = 210
+one_to_many_symbol_mapping = 0
+QUERY_BATCH_SIZE = 0
+ROOT = ADD_FIELDS(FIELDS="PARAM_PRICE=_SYMBOL_PARAM_VARIABLE.PRICE")
+ROOT_EP_PARAMETERS_FLAG = 0
+ROOT_SOURCE =  NODE_2
+ROOT_X = 1534
+ROOT_Y = 432
+SECURITY = eval("THIS::read_file_continuously","filename=dynamic_symbols.txt,_CONTINUOUS=true") 0
+SHOW_TEMPLATE = 
+TYPE = GRAPH
+
+[merge_for_dynamic_symbol_list]
+COMMENT = 
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST = 
+graph_reuse = 0
+NODE_2 = PASSTHROUGH(FIELDS=PRICE)
+NODE_2_EP_PARAMETERS_FLAG = 0
+NODE_2_TICK_TYPE = TEST_FEED::EXMP
+NODE_2_X = 1430
+NODE_2_Y = 210
+NODE_4 = ADD_FIELDS(FIELDS="PARAM_PRICE=_SYMBOL_PARAM_VARIABLE.PRICE")
+NODE_4_EP_PARAMETERS_FLAG = 0
+NODE_4_SOURCE =  NODE_2
+NODE_4_X = 1534
+NODE_4_Y = 432
+one_to_many_symbol_mapping = 0
+QUERY_BATCH_SIZE = 0
+ROOT = MERGE
+ROOT_BIND_SECURITY = eval("THIS::read_file_continuously","filename=dynamic_symbols.txt,_CONTINUOUS=true") 0
+ROOT_EP_PARAMETERS_FLAG = -2
+ROOT_SOURCE =  NODE_4
+ROOT_X = 1606
+ROOT_Y = 648
+SHOW_TEMPLATE = 
+TYPE = GRAPH
+
+[read_file_continuously]
+COMMENT = 
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST = 
+DYNAMIC_SYMBOL_LIST = 1
+graph_reuse = 0
+one_to_many_symbol_mapping = 0
+PARAMETER = filename dynamic_symbols.txt
+QUERY_BATCH_SIZE = 0
+ROOT = CSV_FILE_LISTING(TIME_ASSIGNMENT=_START_TIME,FILE_READ_INTERVAL=1,ALLOW_FILE_OVERWRITE=true)
+ROOT_EP_PARAMETERS_FLAG = 0
+ROOT_TICK_TYPE = SYMBOL_DIR
+ROOT_X = 976
+ROOT_Y = 326
+SECURITY = LOCAL::$filename 0
+SHOW_TEMPLATE = <OTQ_DATA_WINDOW_TEMPLATE NAME="">\
+    <TABS NAME="" LEFT="1">\
+        <TAB NAME="Tab_1">\
+            <ROW NAME="Display_Row_1" TOP="0">\
+                <DISPLAY TYPE="MERGE" NAME="Merge_1" LEFT="0">\
+                    <PATTERNS>\
+                        <PATTERN SYMBOL="%" NODE="%" />\
+                    </PATTERNS>\
+                    <SETTINGS>\
+                        <AddExtaColumn VALUE="true" />\
+                        <AddIndexColumn VALUE="true" />\
+                        <AddNodeColumn VALUE="true" />\
+                        <AddSymbolColumn VALUE="true" />\
+                        <SortedByTimestamp VALUE="true" />\
+                        <UseDataserieColors VALUE="true" />\
+                    </SETTINGS>\
+                </DISPLAY>\
+            </ROW>\
+        </TAB>\
+    </TABS>\
+    <DATASERIES>\
+        <STREAM BACKCOLOR="13427667" FORECOLOR="5513476" SYMBOL="CSVFILE::a.txt" NODE="PASSTHROUGH" />\
+    </DATASERIES>\
+</OTQ_DATA_WINDOW_TEMPLATE>
+TYPE = GRAPH
+
+[_meta]
+app_version = OneTick Display Build tag: dev_build Build timestamp : 20201202140810
+ApplyTimesDaily = 0
+end = 20140305230000000
+end_expression = GET_TIME_USEC()/1000+120000
+execute_based_on_query_structure = 1
+file_version = 1.0
+RunningQuery = 1
+start = 20140304-00000002
+start_expression = NOW()
+SYMBOL_DATE = 
+TZ = GMT

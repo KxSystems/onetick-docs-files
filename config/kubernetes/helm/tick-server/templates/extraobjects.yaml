@@ -1,0 +1,4 @@
+{{- range .Values.extraObjects }}
+---
+{{ merge ((include "omd.tpl" (dict "val" . "vars" $)) | fromYaml) (include "omd.commonParameters" $ | fromYaml) | toYaml }}
+{{- end }}

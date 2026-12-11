@@ -1,0 +1,12 @@
+version 1
+
+date 20170724 99999999
+
+#Included new exchanges related with NYSE and NASDAQ respectively
+# Due to DN091971 and DN088388
+
+include exch_config_20170724
+
+date 0 20170724
+
+include exch_config_00000000

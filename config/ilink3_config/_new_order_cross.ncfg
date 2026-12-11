@@ -1,0 +1,52 @@
+
+
+field SeqNum                int        = ( temp tmp_SeqNum )
+field SecurityIDsource      string[20] = ( temp tmp_SecurityIDsource )
+field OrdType               string[20] = ( switch ( temp tmp_OrdType ) ( temp tmp_OrdType ) 
+    1 MARKET
+    2 LIMIT
+    3 STOP
+    4 STOP_LIMIT
+    K MARKET_LIMIT )
+field Price                 double     = ( temp tmp_Price )
+field SecurityID            int        = ( temp tmp_SecurityID )
+field SecurityName          string[20] = ( temp tmp_SecurityName )
+field Symbol                string[12] = ( temp tmp_Symbol )
+field TransactTime          msectime   = ( temp tmp_TransactTime )
+field ManualOrderIndicator  string[12] = ( temp tmp_ManualOrderIndicator )
+field SecurityType          string[20] = ( temp tmp_SecurityType )
+field CrossID               string[32] = ( temp tmp_CrossID )
+field CrossType             string[40] = ( temp tmp_CrossType )
+field CrossPrioritization   string[10] = ( temp tmp_CrossPrioritization )
+field TransBkdTime          msectime   = ( temp tmp_TransBkdTime )
+
+field Side                  string[5] = ( switch ( get Side ) ( get Side ) 
+    1 BUY
+    2 SELL
+ )
+field ClOrdID               string[20] = ( get ClOrdID )
+field CustOrderHandlingInst string[50] = ( switch ( get CustOrderHandlingInst ) ( get CustOrderHandlingInst )
+    A PHONE_SIMPLE
+    B PHONE_COMPLEX
+    C FCM_PROVIDED_SCREEN
+    D OTHER_PROVIDED_SCREEN
+    E CLIENT_PROVIDED_PLATFORM_CONTROLLED_BY_FCM
+    F CLIENT_PROVIDED_PLATFORM_DIRECT_TO_EXCHANGE
+    G FCM_API_OR_FIX
+    H ALGO_ENGINE
+    J PRICE_AT_EXECUTION
+    W DESK_ELECTRONIC
+    X DESK_PIT
+    Y CLIENT_ELECTRONIC
+    Z = CLIENT_PIT
+ )
+field OrderQty              int  = ( get OrderQty )
+field Text                  string[120] = ( get Text )
+field SideTimeInForce       string[80] = ( switch ( get SideTimeInForce ) ( get SideTimeInForce ) 
+    0 KEEP_ON_BOOK
+    3 ELIMINATE_REMAINING_QUANTITY_WHEN_RFC_INSTRUMENT_STATE_RETURNS_TO_NORMAL
+ )
+field CmtaGiveupCD          string[12] = ( switch ( get CmtaGiveupCD ) ( get CmtaGiveupCD ) 
+    GU GIVE_UP
+    SX SGX_OFFSET
+ )

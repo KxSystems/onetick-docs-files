@@ -1,0 +1,157 @@
+##
+#New York Mercantile
+#
+
+date 0 20111106
+#Cross Scale Rate
+temp iRate int = ( get 825 ) 
+temp wRate double = ( switch ( temp iRate ) 1
+ 0 1
+ 1 1E+1
+ 2 1E+2
+ 3 1E+3
+ 4 1E+4
+ 5 1E+5
+ 6 1E+6
+ 7 1E-1
+ 8 1E-2
+ 9 1E-3
+ 10 1E-4
+ 11 1E-5
+ 12 1E-6
+ 13 1E-7
+ 14 1E-8
+ 15 1E-9
+ 16 1E-10
+ )
+
+#  bid, ask, bidsize, asksize
+temp wBidPrice double = ( get 22 )
+temp wAskPrice double = ( get 25 )
+temp wBidSize int = ( get 30 )
+temp wAskSize int = ( get 31 )
+
+#----------------CLS---------------------
+temp wClosingPrice     double      = ( get 70 )
+#----------------PRL---------------------
+include bits/_temp_nummmkr_prl
+include bits/_after_nummmkr_prl
+
+type[i] TRD = ( nonzero 6 178 )
+
+include bits/_omdseq
+field price double 1 = ( * ( get 6 ) ( temp wRate ) )
+field net_chg double 1 = ( get 11 )
+field tick int 1 = ( get 14 )
+field acc_volume int 0 = ( get 32 )
+field pct_chg double 1 = ( get 56 )
+field num_trades int 0 = ( get 77 )
+field size int = ( get 178 )
+field deleted_time msectime 2 = ( const 0 )
+field tick_status int 2 = ( const 0 )
+field exch_time timeoffset 0 = ( timeoffset ( get 379 ) )
+
+type[i] QTE = ( exists 22 25 30 31 )
+
+include bits/_omdseq
+field bid_price double 1 = ( * ( temp wBidPrice ) ( temp wRate ) )
+field ask_price double 1 = ( * ( temp wAskPrice ) ( temp wRate ) )
+field bid_size int = ( temp wBidSize )
+field ask_size int = ( temp wAskSize )
+field exch_time timeoffset = ( timeoffset ( get 379 ) )
+
+type[sZpi] PRL = ( const 1 )
+
+include bits/_omdseq
+field exch_time timeoffset = ( timeoffset ( get 5 ) )
+
+type CLS = ( exists 288 )
+
+field closing_date int = ( date ( get 288 ) )
+field closing_price double = ( * ( temp wClosingPrice ) ( temp wRate ) )
+include bits/_omdseq
+
+date 20111106 99999999
+
+#####################################
+#DN057896  ( effective date 20111106 )
+#DN057896 included fix for TRD according DN067862 ( effective date  05 Apr 2013 ) , where field   irg_price_type  (Fid 374 ) will reflect :
+#Fid374=32732  is representing Globex Calculated Trade, 
+#Fid374=32756  is representing cancelled trade 
+#Fid374=611 is representing a block trade
+#######################################
+#Cross Scale Rate
+temp iRate int = ( get 825 ) 
+temp wRate double = ( switch ( temp iRate ) 1
+ 0 1
+ 1 1E+1
+ 2 1E+2
+ 3 1E+3
+ 4 1E+4
+ 5 1E+5
+ 6 1E+6
+ 7 1E-1
+ 8 1E-2
+ 9 1E-3
+ 10 1E-4
+ 11 1E-5
+ 12 1E-6
+ 13 1E-7
+ 14 1E-8
+ 15 1E-9
+ 16 1E-10
+ )
+
+#  bid, ask, bidsize, asksize
+temp wBidPrice double = ( if ( nonzero 22 ) ( get 22 ) nul )
+temp wAskPrice double = ( if ( nonzero 25 ) ( get 25 ) nul )
+temp wBidSize int = ( if ( nonzero 30 ) ( get 30 ) nul )
+temp wAskSize int = ( if ( nonzero 31 ) ( get 31 ) nul )
+
+#----------------CLS---------------------
+temp wClosingPrice     double      = ( get 70 )
+#----------------PRL---------------------
+include bits/_temp_nummmkr_prl
+include bits/_after_nummmkr_prl
+
+type[i] TRD = ( nonzero 6 178 372 373 )
+
+include bits/_omdseq
+field price double 1 = ( * ( getone 6 372 ) ( temp wRate ) )
+field net_chg double 1 = ( get 11 )
+field tick int 1 = ( get 14 )
+field acc_volume int 0 = ( get 32 )
+field pct_chg double 1 = ( get 56 )
+field num_trades int 0 = ( get 77 )
+field size int = ( getone 178 373 )
+field deleted_time msectime 2 = ( const 0 )
+field tick_status int 2 = ( const 0 )
+field seqnum int 0 = ( get 1021 )
+field irg_price_type int 2 = ( get 374 )
+field exch_time timeoffset 0 = ( timeoffset ( getone 379 375 ) )
+
+cancel = ( value_eq 374 32756 ) 
+matchmethod multi_field_compare EXCH_TIME EXCH_TIME PRICE PRICE  SIZE SIZE 
+
+type[i] QTE = ( or  ( nonzero 22 30 ) ( nonzero 25 31 ) )
+
+include bits/_omdseq
+field bid_price double 1 = ( * ( temp wBidPrice ) ( temp wRate ) )
+field ask_price double 1 = ( * ( temp wAskPrice ) ( temp wRate ) )
+field bid_size int 2 = ( temp wBidSize )
+field ask_size int 2 = ( temp wAskSize )
+field price_qual  string[3] 2 = ( get 3264 )
+field seqnum int 0 = ( get 1021 )
+field exch_time timeoffset = ( timeoffset ( get 379 ) )
+ 
+
+type[sZpi] PRL = ( const 1 )
+
+include bits/_omdseq
+field exch_time timeoffset = ( timeoffset ( get 5 ) )
+
+type CLS = ( exists 288 )
+
+field closing_date int = ( date ( get 288 ) )
+field closing_price double = ( * ( temp wClosingPrice ) ( temp wRate ) )
+include bits/_omdseq

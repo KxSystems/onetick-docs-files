@@ -1,0 +1,63 @@
+date 0 99999999
+
+temp	ASK_PRICE		double		= ( get 10 )
+temp	ASK_SIZE		int		    = ( get 11 )
+temp	BID_PRICE		double		= ( get 12 )
+temp	BID_SIZE		int		    = ( get 13 )
+
+
+include bits/_ignore_refresh_24
+#************************************************************************
+
+
+#___________ QUOTE _______________________________
+type[i] QTE = ( nonzero 10 11 12 13 ) # ASK_PRICE ASK_SIZE BID_PRICE BID_SIZE
+
+field ASK_PRICE			double		1 = ( temp ASK_PRICE )
+field ASK_SIZE			int		2 = ( temp ASK_SIZE )
+field BID_PRICE			double		3 = ( temp BID_PRICE )
+field BID_SIZE			int		4 = ( temp BID_SIZE )
+field EXCH_TIME			msectime	  = ( time ( get 20 ) 	%#%'	EST5EDT )
+include bits/_omdseq
+
+include bits/_printif_TRD_cancel
+
+#___________ TRADE _______________________________
+#Correction ticks procedure will not work because
+#CTF tokens 461,250,249 don't exists for New Zeland Stock Exchange
+#Cancellation ticks procedure will work. 
+#CTF Token 252-Trade price to be corrected
+#CTF Token 253-Trade size to be corrected
+
+type[i] TRD = ( nonzero 8 250 447 ) # TRADE_DATETIME
+
+field PRICE			double		1 = ( getone 8 250 447 )
+field SIZE			int	    	2 = ( getone 9 249 448 )
+field EXCH_TIME			msectime	  = ( time ( get 18 ) 	%#%'	EST5EDT )
+field TRADE_UID			long      	3 = ( get 461 )
+include bits/_acc_volume
+field DELETED_TIME   		msectime 	4 = ( const 0 )
+field TICK_STATUS    		int      	4 = ( const 0 )
+field COND_CODE			int		4 = ( get 2500 )
+field TRADE_CROSS_IND		int		4 = ( get 1238 )
+
+cancel = ( exists 252 253 )
+
+insert = ( exists 250 249 )
+matchmethod multi_field_compare TRADE_UID TRADE_UID
+
+include bits/_omdseq
+
+#**********************************************************************
+include bits/_alert_high_low   
+
+#************************************************************************
+type[i] OPN = ( nonzero 400 )
+
+field OPEN_PRICE		double	  	1 = ( get 400 )
+field OPEN_DATE			msectime  	1 = ( time ( get 437 ) 	%#%'	EST5EDT )
+
+#******************************************************************************
+include bits/_unhandled_tick_type
+#********************************************
+include bits/_err_tick_type

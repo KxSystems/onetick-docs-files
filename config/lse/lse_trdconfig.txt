@@ -1,0 +1,9 @@
+
+symbol_index=0
+time_index=8
+config=lse_trdnormal
+timeformat=DATE_TIME_MSEC
+time_format_spec=%d%m%Y%H%M%S
+timezone=::GMT0BST::GB
+delimiter=|
+stop_on_new_date=0

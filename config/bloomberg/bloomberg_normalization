@@ -1,0 +1,67 @@
+
+date 0 99999999
+
+# Expected file format (compatible mode requests))
+#8001    JT Equity|04/20|01:59:54|T|849|JT|1400||
+#8001    JT Equity|04/20|01:59:54|B|849|JT|16700|A|850|JT|99200||
+
+#*******************************************************************************
+# It is possible that data retrieved from Bloomberg contains special fonts, so we handle it here (the current format is expected to be changed in Q3 2010)
+# We check if the last char of bid/ask/trd price is a hex value and get the corresponding fraction from special char map
+temp bid_price_last_val_code int    = ( if ( value_eq 3 B ) ( ntoh ( substr ( get 4 ) ( - ( strlen ( get 4 ) ) 1 ) 1 ) ) nul )
+temp is_bid_price_hex        int    = ( if ( value_eq 3 B ) ( if ( cmp ge ( temp bid_price_last_val_code ) 128 ) 1 0 ) nul )
+temp bid_special_char        string = ( if ( value_eq 3 B ) ( trim ( map_using_file BB_SPECIAL_CHARS.TXT ( temp bid_price_last_val_code ) 0 ) ) nul )
+temp bid_price_frac          double = ( if ( value_eq 3 B ) ( / ( token ( temp bid_special_char ) 0 "/" ) ( token ( temp bid_special_char ) 1 "/" ) ) nul )
+temp new_bid_price           double = ( if ( and ( exists 4 ) ( value_eq 3 B ) ) ( if ( temp is_bid_price_hex ) ( + ( substr ( get 4 ) 0 ( - ( strlen ( get 4 ) ) 2 ) ) ( temp bid_price_frac ) ) ( get 4 ) ) 0 )
+
+temp ask_price_last_val_code int    = ( if ( value_eq 3 B ) ( ntoh ( substr ( get 8 ) ( - ( strlen ( get 8 ) ) 1 ) 1 ) ) nul )
+temp is_ask_price_hex        int    = ( if ( value_eq 3 B ) ( if ( cmp ge ( temp ask_price_last_val_code ) 128 ) 1 0 ) nul )
+temp ask_special_char        string = ( if ( value_eq 3 B ) ( trim ( map_using_file BB_SPECIAL_CHARS.TXT ( temp ask_price_last_val_code ) 0 ) ) nul )
+temp ask_price_frac          double = ( if ( value_eq 3 B ) ( / ( token ( temp ask_special_char ) 0 "/" ) ( token ( temp ask_special_char ) 1 "/" ) ) nul )
+temp new_ask_price           double = ( if ( and ( exists 8 ) ( value_eq 3 B ) ) ( if ( temp is_ask_price_hex ) ( + ( substr ( get 8 ) 0 ( - ( strlen ( get 8 ) ) 2 ) ) ( temp ask_price_frac ) ) ( get 8 ) ) 0 )
+
+temp trd_price_last_val_code int    = ( if ( value_eq 3 T ) ( ntoh ( substr ( get 4 ) ( - ( strlen ( get 4 ) ) 1 ) 1 ) ) nul )
+temp is_trd_price_hex        int    = ( if ( value_eq 3 T ) ( if ( cmp ge ( temp trd_price_last_val_code ) 128 ) 1 0 ) nul )
+temp trd_special_char        string = ( if ( value_eq 3 T ) ( trim ( map_using_file BB_SPECIAL_CHARS.TXT ( temp trd_price_last_val_code ) 0 ) ) nul )
+temp trd_price_frac          double = ( if ( value_eq 3 T ) ( / ( token ( temp trd_special_char ) 0 "/" ) ( token ( temp trd_special_char ) 1 "/" ) ) nul )
+temp new_trd_price           double = ( if ( and ( exists 4 ) ( value_eq 3 T ) ) ( if ( temp is_trd_price_hex ) ( + ( substr ( get 4 ) 0 ( - ( strlen ( get 4 ) ) 2 ) ) ( temp trd_price_frac ) ) ( get 4 ) ) 0 )
+
+#*******************************************************************************
+# This is for debugging
+#type[i] temp = ( printif ( and ( value_eq 2 "09:15:14" ) ( symbol_eq GCM0 ) ( value_eq 3 B ) ) "\n" ( msgtext ) "\n" ( temp is_bid_price_hex ) = ( temp bid_price_last_val_code ) * ( temp new_bid_price ) => ( temp bid_price_frac ) / ( temp bid_special_char )  )
+
+#*******************************************************************************
+# Indexes will be captured with equities.
+
+#*******************************************************************************
+type TRD = ( value_eq 3 T )
+
+field PRICE          double       = ( temp new_trd_price )
+field SIZE           int          = ( trim ( get 6 ) )
+field EXCHANGE       string[3]  1 = ( get 5 )
+field COND           string[17] 1 = ( get 7 )
+
+field DELETED_TIME   msectime   2 = ( const 0 )
+field TICK_STATUS    byte       2 = ( const 0 )
+
+insert = ( value_eq 7 "*C" )
+cancel = ( value_eq 7 "*X" "CT" )                       # CT is not for all exchanges
+matchmethod multi_field_compare PRICE PRICE SIZE SIZE 
+
+#*******************************************************************************
+type QTE = ( value_eq 3 B )
+
+field BID_PRICE      double       = ( if ( value_eq 4 "N.A." ) ( nan ) ( temp new_bid_price ) )
+field BID_SIZE       int          = ( trim ( get 6 ) )
+field ASK_PRICE      double       = ( if ( value_eq 8 "N.A." ) ( nan ) ( temp new_ask_price ) )
+field ASK_SIZE       int          = ( trim ( get 10 ) )
+
+field BID_EXCHANGE   string[3]  1 = ( trim ( get 5 ) )
+field ASK_EXCHANGE   string[3]  1 = ( trim ( get 9 ) )
+field COND           string[17] 1 = ( get 11 )
+
+#*******************************************************************************
+type ERR = ( const 1 )
+
+field message     string[128] 0 = ( msgtext )
+

@@ -1,0 +1,318 @@
+
+date 0 99999999
+
+#******************************************************************************* Vars
+temp tmp_exch_time         long   = ( if ( is_null ( strsearch ( get 52 ) . ) ) ( time ( get 52 ) "%Y%m%d-%H:%M:%S" GMT ) ( time ( get 52 ) "%Y%m%d-%H:%M:%S.%q" GMT ) )
+temp tmp_exchange          string = ( get 207 ) 
+temp requested_entry_type  string = ( get -5 )
+temp tmp_num_entries       int    = ( get 268 )
+temp tmp_message_type      string = ( get 35 )
+
+temp tmp_STRIKE_PRICE      double = ( if ( value_eq -5 6 ) ( get 202 ) nul )
+temp tmp_PUT_CALL          string = ( if ( value_eq -5 6 ) ( if ( value_eq 201 0 ) P ( if ( value_eq 201 1 ) C nul ) ) nul )
+temp tmp_MATURITY_MMYY     string = ( if ( value_eq -5 6 ) ( get 200 ) nul )
+
+# For the same PRL condition compute the value of the size here
+temp curr_key      string  = ( strcat ( get 270 ) ( get -5 ) )
+temp old_size     int      = ( if ( and ( value_eq -1 4 ) ( value_eq -5 0 1 Y Z ) ( not ( is_null ( global_map get size_map ( temp curr_key ) ) ) ) ) ( global_map get size_map ( temp curr_key ) ) ( const 0 ) )
+temp curr_size    int      = ( if ( and ( value_eq -1 4 ) ( value_eq -5 0 1 Y Z ) ) ( if ( value_eq 279 0 ) ( + ( temp old_size ) ( get 271 ) ) ( if ( value_eq 279 2 ) ( - ( temp old_size ) ( get 271 ) ) ( get 271 ) ) ) nul )
+
+#******************************************************************************* Global Map Update/Remove the map entry
+type[i] update_map = ( and ( value_eq -1 4 ) ( value_eq -5 0 1 Y Z ) ( global_map update size_map ( temp curr_key ) ( temp curr_size ) ) )
+type[i] update_map = ( and ( cmp eq ( temp curr_size ) 0 ) ( value_eq -1 4 ) ( value_eq -5 0 1 Y Z ) ( global_map delete size_map ( temp curr_key ) ) )
+
+#******************************************************************************* Debug
+type[i] INFO = ( printif ( and ( value_eq 279 1 2 ) ( value_eq -5 2 ) ) "\nTrade correction message has arrived on" ( msg_timestamp ) )
+
+#type[i] TEST = ( printif ( value_eq -1 2 3 4 ) "\n-------------------- \t" ( temp requested_entry_type ) "\n" ( msgtext ) )
+
+#create Z tick, when we receive FullSnapshot(35=W)
+type PRL = ( value_eq MsgType W )
+descriptor_property PRICE_NOT_KEY true
+field PRICE				double		= ( const 0 )
+field BUY_SELL_FLAG		int			= ( const 0 )
+field SIZE          	long		= ( const 0 )
+field ENTRY_ID 			string[50] 	= ( const "" )
+field[k] REF_ENTRY_ID	string[50] 	= ( const "" )
+field[k] ORIGINATOR		string[5]	= ( const "" )
+field QUOTE_CONDITION 	string[1] 	= ( const "" )
+field MIN_QTY			long		= ( const 0 ) 
+field SETTL_DATE		int			= ( const 0 )
+field MATURITY_DATE		int			= ( const 0 )
+field EXCH_TIME			msectime	= ( const 0 )
+field ORIG_TIME			msectime	= ( const 0 )
+field RECORD_TYPE		string[1]	= ( const Z )
+field TICK_STATUS		int			= ( const 31 )
+field DELETED_TIME		msectime	= ( const 0 )
+
+#create B tick, when FullSnapshot(35=W) or IncrementalSnapshot(35=X) starts (-1=2).
+type PRL = ( and ( or ( eq ( temp tmp_message_type ) ( const W ) ) ( eq ( temp tmp_message_type ) ( const X ) ) ) ( value_eq -1 2 ) )
+descriptor_property PRICE_NOT_KEY true
+field PRICE				double		= ( const 0 )
+field BUY_SELL_FLAG		int			= ( const 0 )
+field SIZE          	long		= ( const 0 )
+field ENTRY_ID 			string[50] 	= ( const "" )
+field[k] REF_ENTRY_ID	string[50] 	= ( const "" )
+field[k] ORIGINATOR		string[5]	= ( const "" )
+field QUOTE_CONDITION 	string[1] 	= ( const "" )
+field MIN_QTY			long		= ( const 0 ) 
+field SETTL_DATE		int			= ( const 0 )
+field MATURITY_DATE		int			= ( const 0 )
+field EXCH_TIME			msectime	= ( const 0 )
+field ORIG_TIME			msectime	= ( const 0 )
+field RECORD_TYPE		string[1]	= ( const B )
+field TICK_STATUS		int			= ( const 32 )
+field DELETED_TIME		msectime	= ( const 0 )
+
+#create E tick, when FullSnapshot(35=W) or IncrementalSnapshot(35=X) ends (-1=3).
+type PRL = ( and ( or ( eq ( temp tmp_message_type ) ( const W ) ) ( eq ( temp tmp_message_type ) ( const X ) ) ) ( value_eq -1 3 ) )
+descriptor_property PRICE_NOT_KEY true
+field PRICE				double		= ( const 0 )
+field BUY_SELL_FLAG		int			= ( const 0 )
+field SIZE          	long		= ( const 0 )
+field ENTRY_ID 			string[50] 	= ( const "" )
+field[k] REF_ENTRY_ID	string[50] 	= ( const "" )
+field[k] ORIGINATOR		string[5]	= ( const "" )
+field QUOTE_CONDITION 	string[1] 	= ( const "" )
+field MIN_QTY			long		= ( const 0 ) 
+field SETTL_DATE		int			= ( const 0 )
+field MATURITY_DATE		int			= ( const 0 )
+field EXCH_TIME			msectime	= ( const 0 )
+field ORIG_TIME			msectime	= ( const 0 )
+field RECORD_TYPE		string[1]	= ( const E )
+field TICK_STATUS		int			= ( const 33 )
+field DELETED_TIME		msectime	= ( const 0 )
+
+#create regular PRL tick from FullSnapshot(35=W) and (-1=4)
+# we also fill the global maps (priceMap and sizeMap and originatorMap) with corresponding Price, Size and Originator values
+# the key for the map is symbol+MDEntryRefID
+# this is necessary for updates, which are missing price or size value.
+type PRL = ( and 
+				( eq ( temp tmp_message_type ) ( const W ) ) ( value_eq -1 4 ) 
+				( or 
+					( global_map update priceMap ( strcat ( symbol ) ( get 280 ) ) ( get 270 ) )
+					( global_map update sizeMap ( strcat ( symbol ) ( get 280 ) ) ( get 271 ) )
+					( global_map update originatorMap ( strcat ( symbol ) ( get 280 ) ) ( get 282 ) )
+					( const 1 ) ) )
+descriptor_property PRICE_NOT_KEY true
+field PRICE				double		= ( get 270 )
+field BUY_SELL_FLAG		int			= ( get 269 )
+field SIZE          	long		= ( get 271 )
+field ENTRY_ID 			string[50] 	= ( get 278 )
+field[k] REF_ENTRY_ID	string[50] 	= ( get 280 )
+field[k] ORIGINATOR		string[5]	= ( get 282 )
+field QUOTE_CONDITION 	string[1] 	= ( get 276 )
+field MIN_QTY			long		= ( get 110 ) 
+field SETTL_DATE		int			= ( get 8025 )
+field MATURITY_DATE		int			= ( get 541 )
+field EXCH_TIME			msectime	= ( if ( exists 273 ) ( time ( strcat ( get 272 ) ( const " " ) ( get 273 ) ) "%Y%m%d %H:%M:%S.%q" GMT ) ( const 0 ) )
+field ORIG_TIME			msectime	= ( time ( strcat ( time_format ( msg_timestamp ) "%Y%m%d" "GMT" ) ( const " " ) ( get 9122 ) ) "%Y%m%d %H:%M:%S.%q" GMT )
+field RECORD_TYPE		string[1]	= ( const R )
+field TICK_STATUS		int			= ( const 0 )
+field DELETED_TIME		msectime	= ( const 0 )
+
+
+#create regular PRL tick from IncrementalSnapshot(35=X) and (-1=4)
+# we also fill the global maps (priceMap and sizeMap) with corresponding Price, Size and Originator values
+# but only if such fields exists and non-empty
+# otherwise we will take the value from the map to use it for Price, Size and Originator fields.
+# the key for the map is symbol+MDEntryRefID
+type PRL = ( and 
+				( eq ( temp tmp_message_type ) ( const X ) ) ( value_eq -1 4 ) 
+				( or 
+					( if ( exists 270 ) ( global_map update priceMap ( strcat ( symbol ) ( get 280 ) ) ( get 270 ) ) ( const 1 ) )
+					( if ( exists 271 ) ( global_map update sizeMap ( strcat ( symbol ) ( get 280 ) ) ( get 271 ) ) ( const 1 ) )
+					( if ( exists 282 ) ( global_map update originatorMap ( strcat ( symbol ) ( get 280 ) ) ( get 282 ) ) ( const 1 ) )
+					( const 1 ) ) )
+descriptor_property PRICE_NOT_KEY true
+field PRICE				double		= ( if ( exists 270 ) ( get 270 ) ( global_map get priceMap ( strcat ( symbol ) ( get 280 ) ) ) )
+field BUY_SELL_FLAG		int			= ( get 269 )
+field SIZE          	long		= ( if ( value_eq 279 2 ) ( const 0 ) ( if ( exists 271 ) ( get 271 ) ( global_map get sizeMap ( strcat ( symbol ) ( get 280 ) ) ) ) )
+field ENTRY_ID 			string[50] 	= ( get 278 )
+field[k] REF_ENTRY_ID	string[50] 	= ( get 280 )
+field[k] ORIGINATOR		string[5]	= ( if ( exists 282 ) ( get 282 ) ( global_map get originatorMap ( strcat ( symbol ) ( get 280 ) ) ) )
+field QUOTE_CONDITION 	string[1] 	= ( get 276 )
+field MIN_QTY			long		= ( get 110 ) 
+field SETTL_DATE		int			= ( get 8025 )
+field MATURITY_DATE		int			= ( get 541 )
+field EXCH_TIME			msectime	= ( if ( exists 273 ) ( time ( strcat ( get 272 ) ( const " " ) ( get 273 ) ) "%Y%m%d %H:%M:%S.%q" GMT ) ( const 0 ) )
+field ORIG_TIME			msectime	= ( time ( strcat ( time_format ( msg_timestamp ) "%Y%m%d" "GMT" ) ( const " " ) ( get 9122 ) ) "%Y%m%d %H:%M:%S.%q" GMT )
+field RECORD_TYPE		string[1]	= ( const R )
+field TICK_STATUS		int			= ( const 0 )
+field DELETED_TIME		msectime	= ( const 0 )
+
+#******************************************************************************* Quote ticks
+type QTE = ( value_eq 35 S )
+
+field BID_PRICE       double       = ( get 132 )
+field BID_SIZE        double       = ( get 134 )
+field ASK_PRICE       double       = ( get 133 )
+field ASK_SIZE        double       = ( get 135 )
+
+field SEQ_NUM         int         0 = ( get 34 )
+field MESSAGE_TYPE    string[3]   1 = ( temp tmp_message_type )
+
+field EXCH_TIME       msectime      = ( temp tmp_exch_time )
+field EXCHANGE        string[6]   1 = ( temp tmp_exchange )
+
+
+#******************************************************************************* Z tick
+type[i] PRL = ( value_eq 326 17 )
+
+field[k] PRICE              double    1 = ( const 0 )
+field    SIZE               int       2 = ( const 0 )
+field[k] ENTRY_TYPE         string[4] 1 = ( const "" )
+field    BUY_SELL_FLAG      int       3 = ( const 0 )
+field    RECORD_TYPE        string[1] 3 = ( const Z )
+
+field    EXCH_TIME          msectime    = ( temp tmp_exch_time )
+field    EXCHANGE           string[6]   = ( const "" )
+
+field    TICK_STATUS        int       4 = ( const 0 )
+field    DELETED_TIME       msectime  4 = ( const 0 )
+
+# The following 4 lines can be removed after all dev is done 
+#field    NUM_ENTRIES        int       5 = ( const 0 )
+#field    ACTION             int       5 = ( const 0 )
+#field    ENTRY_TYPE         string[1] 5 = ( const "" )
+#field    SRC_LEVEL          int       3 = ( const 0 )
+
+#******************************************************************************* SecurityStatus
+type STAT = ( value_eq 35 f )
+
+field EXCH_TIME          msectime      = ( temp tmp_exch_time )
+
+field SECURITY_ID        string[30]    = ( get 48 )
+field SECURITY_TYPE      string[10]  1 = ( get 167 )
+field TICKER             string[16]    = ( get 55 )
+field TRADING_STATUS     int           = ( get 326 )
+field EXCHANGE           string[6]   1 = ( get 207 )
+
+#******************************************************************************* B/E ticks
+type PRL = ( and ( value_eq -1 2 3 ) ( cmp gt ( temp tmp_num_entries ) 1 ) ( value_eq -5 0 1 Y Z ) )
+
+field[k] PRICE              double    1 = ( const 0 )
+field    SIZE               int       2 = ( const 0 )
+field[k] ENTRY_TYPE         string[4] 1 = ( const "" )
+field    BUY_SELL_FLAG      int       3 = ( const 0 )
+field    RECORD_TYPE        string[1] 3 = ( if ( value_eq -1 2 ) ( const B ) ( const E ) )
+
+field    EXCH_TIME          msectime    = ( temp tmp_exch_time )
+field    EXCHANGE           string[6]   = ( const "" )
+
+field    TICK_STATUS        int       4 = ( if ( value_eq -1 2 ) ( const 32 ) ( const 33 ) )
+field    DELETED_TIME       msectime  4 = ( const 0 )
+
+# The following 4 lines can be removed after all dev is done
+#field    NUM_ENTRIES        int       5 = ( const 0 )
+#field    ACTION             int       5 = ( const 0 )
+#field    ENTRY_TYPE         string[1] 5 = ( const "" )
+#field    SRC_LEVEL          int       3 = ( const 0 )
+
+#******************************************************************************* Quotes
+type PRL = ( and ( value_eq -1 4 ) ( value_eq -5 0 1 Y Z ) )
+
+field[k] PRICE              double    1 = ( get 270 )
+#field    SIZE               int       2 = ( if ( value_eq 279 2 ) ( const 0 ) ( get 271 ) )
+field    SIZE               int       2 = ( temp curr_size )
+field[k] ENTRY_TYPE         string[4] 1 = ( if ( value_eq 269 Y Z ) ( const IMPL ) ( const "" ) )
+field    BUY_SELL_FLAG      int       3 = ( value_eq -5 1 Z )
+field    RECORD_TYPE        string[1] 3 = ( const R )
+
+field    EXCH_TIME          msectime    = ( temp tmp_exch_time )
+field    EXCHANGE           string[6]   = ( temp tmp_exchange )
+
+field    TICK_STATUS        int       4 = ( const 0 )
+field    DELETED_TIME       msectime  4 = ( const 0 )
+
+# The following 4 lines can be removed after all dev is done
+#field    NUM_ENTRIES        int       5 = ( get 268 )
+#field    ACTION             int       5 = ( get 279 )
+#field    ENTRY_TYPE         string[1] 5 = ( get -5 )
+#field    SRC_LEVEL          int       3 = ( get 290 )
+
+#******************************************************************************* Global Map Update
+#type[i] update_map = ( and ( value_eq -1 4 ) ( value_eq -5 0 1 Y Z ) ( global_map update size_map ( temp curr_key ) ( temp curr_size ) ) )
+#type[i] update_map = ( and ( cmp eq ( temp curr_size ) 0 ) ( value_eq -1 4 ) ( value_eq -5 0 1 Y Z ) ( global_map delete size_map ( temp curr_key ) ) )
+
+#******************************************************************************* Trades
+type TRD = ( and ( or ( and ( value_eq 35 X ) ( value_eq 268 0 ) ) ( value_eq -1 4 ) ) ( value_eq -5 2 ) )
+
+field PRICE           double        = ( get 270 )
+field SIZE            int           = ( get 271 )
+field SEQ_NUM         int         0 = ( get 34 )
+field MESSAGE_TYPE    string[3]   1 = ( temp tmp_message_type )
+
+field EXCH_TIME       msectime      = ( temp tmp_exch_time )
+field EXCHANGE        string[6]   1 = ( temp tmp_exchange )
+
+field TICK_STATUS     int         2 = ( const 0 )
+field DELETED_TIME    msectime    2 = ( const 0 )
+
+cancel = ( value_eq 279 2 )
+matchmethod multi_field_compare SEQ_NUM SEQ_NUM
+
+#field request_entry_type string[2]   1 = ( get -5 )
+#field RCVD_MESSAGE_TYPE  string[3]   1 = ( get 35 )
+#field LOCAL_MESSAGE_TYPE int           = ( get -1 )
+
+#*******************************************************************************
+# FID269 - 4=Opening;5=Closing;7=TradingHigh;8=TradingLow;
+type DAY = ( and ( exists 270 ) ( value_eq -5 4 5 7 8 ) ) 
+
+field OPEN               double       = ( if ( value_eq -5 4 ) ( get 270 ) 0 )
+field HIGH               double       = ( if ( value_eq -5 7 ) ( get 270 ) 0 )
+field LOW                double       = ( if ( value_eq -5 8 ) ( get 270 ) 0 )
+field CLOSE              double       = ( if ( value_eq -5 5 ) ( get 270 ) 0 )
+
+field EXCH_TIME          msectime     = ( temp tmp_exch_time )
+field EXCHANGE           string[6]  1 = ( get 207 )
+
+#*******************************************************************************
+# FID269 - 6=Settlement;
+type OPT = ( and ( value_eq -1 4 ) ( value_eq -5 6 ) )
+
+field PRICE           double      = ( get 270 )
+field MATURITY_MMYY   string[6]   = ( temp tmp_MATURITY_MMYY )
+field EXCH_TIME       msectime    = ( temp tmp_exch_time )
+
+# These are only for Options
+field STRIKE_PRICE    double      = ( temp tmp_STRIKE_PRICE )
+field PUT_CALL        string[1] 1 = ( temp tmp_PUT_CALL )
+
+#******************************************************************************* Ignore
+# FID35 - 0=Heartbeat; A=Logon; 3=Reject; not_exist=logon response; f=SecurityStatus; Y=MarketDataRequestReject
+type IGNORE1 = ( or ( value_eq 35 0 3 A f Y ) ( not ( exists 35 ) ) )
+#type IGNORE = ( symbol_eq ADMINISTRATIVE )
+type IGNORE2 = ( cmp gt ( get 268 ) 0 )
+
+#******************************************************************************* Error
+type ERR = ( const 1 )
+
+field PRICE              double        = ( get 270 )
+field SIZE               int           = ( get 271 )
+field LOCAL_MESSAGE_TYPE int           = ( get -1 )
+field SESSION_QUALIFIER  int           = ( get -2 )
+field request_entry_type string[2]   1 = ( get -5 )
+field ENTRY_TYPE         string[2]   1 = ( get 269 )
+field STRIKE_PRICE       double        = ( get 202 )
+field PUT_CALL           string[1]   1 = ( if ( exists 201 ) ( if ( value_eq 201 0 ) P C ) "" )
+
+field EXCH_TIME          msectime      = ( temp tmp_exch_time )
+
+field SEQ_NUM            int           = ( get 34 )
+field SECURITY_ID        string[30]    = ( get 48 )
+field SECURITY_TYPE      string[10]    = ( get 167 )
+field TICKER             string[16]    = ( get 55 )
+field MSG_REQ_ID         int           = ( get 262 )
+field MSG_COUNT          int           = ( get 268 )
+field QUOTE_POSITION     int           = ( get 290 )
+field ACC_VOL            long          = ( get 387 )
+field TRADING_STATUS     int           = ( get 326 )
+
+field MATURITY_MMYY      string[6]     = ( get 200 )
+field EXCHANGE           string[6]   1 = ( get 207 )
+field RCVD_MESSAGE_TYPE  string[3]   1 = ( get 35 )
+field MSG_SENDER_ID      string[10]  1 = ( get 49 )
+field MSG_RECEIVER_ID    string[10]  1 = ( get 56 )
+field MESSAGE            string[700] 0 = ( msgtext )

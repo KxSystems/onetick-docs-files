@@ -1,0 +1,27 @@
+
+date 0 99999999
+
+# Euronext has switched the bid/ask data positions in raw data file starting March 2008.
+# 1204326000 = Fri, 29 Feb 2008 23:00:00 GMT (which is the same as: Sat, 1 Mar 2008 00:00:00 CET)
+
+temp IS_BEFORE_MARCH_2008   int = ( cmp lt ( msg_timestamp ) 1204326000000 )
+
+# ******************************************************************************
+type QTE = ( const 1 )
+
+field internal_code int = ( get 0 )
+field isin string[12] 1 = ( get 1 )
+field instrument_name string[18] 1 = ( get 2 )
+field place string[10] 1 = ( get 3 )
+field bbo_id string[9] = ( get 6 )
+# In documentation and file header ask_price follows bid_price but actual data is reversed (until March 2008).
+field ask_price double = ( if ( temp IS_BEFORE_MARCH_2008 ) ( get 7 ) ( get 8 ) )
+field bid_price double = ( if ( temp IS_BEFORE_MARCH_2008 ) ( get 8 ) ( get 7 ) )
+# The same as for price.
+field ask_size int = ( if ( temp IS_BEFORE_MARCH_2008 ) ( get 9 ) ( get 10 ) )
+field bid_size int = ( if ( temp IS_BEFORE_MARCH_2008 ) ( get 10 ) ( get 9 ) )
+# The same as for price.
+field ask_number int = ( if ( temp IS_BEFORE_MARCH_2008 ) ( get 11 ) ( get 12 ) )
+field bid_number int = ( if ( temp IS_BEFORE_MARCH_2008 ) ( get 12 ) ( get 11 ) )
+
+field PICOS int = ( * ( msecusecs ) ( const 1000000 ) )

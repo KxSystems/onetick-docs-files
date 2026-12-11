@@ -1,0 +1,57 @@
+
+date 0 99999999
+
+temp PRICE	    double		= ( get 8 )
+temp SIZE		    int		    = ( get 9 )
+temp ASK_PRICE	double		= ( get 10 )
+temp BID_PRICE	double		= ( get 12 )
+
+temp IS_TRADE int  = ( if ( exists 8 9 ) 1 0 )
+
+
+# * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+type IDX = ( exists 8 9 10 12 ) 
+
+field TYPE  		string[1] 1 = ( if ( temp IS_TRADE ) T Q )
+field PRICE		double		1 = ( temp PRICE )
+field SIZE		int         = ( temp SIZE )
+
+field EXCH_TIME	    	msectime = ( time ( if ( temp IS_TRADE ) ( get 18 ) ( get 20 ) ) "%#" GMT )
+field ASK_PRICE		double   = ( temp ASK_PRICE )
+field BID_PRICE		double	 = ( temp BID_PRICE )
+include bits/_acc_volume
+field COND_CODE		 int	1 = ( get 2500 )
+field BUYER_ID           int   	1 = ( get 375 )
+field SELLER_ID          int   	1 = ( get 309 )
+include bits/_vwap
+include bits/_trade_block_count
+include bits/_trade_block_volume
+
+include bits/_omdseq
+
+
+# * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+# Ignore refresh messages for indices
+type IGNORE = ( exists 24 ) 
+
+
+# * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+#Ignore messages that contain only Record Reset (416) field
+type IGNORE = ( fields_belong_to_set 0 1 2 3 4 5 416 )
+
+
+# * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+type DAY = ( exists 407 451 473 )
+
+field YEST_TRADE_CLOSE  double	 = ( get 407 )
+field PREV_TRADE_DATE   msectime = ( time ( get 451 ) "%#" GMT )
+field YEST_TRADE_VOL    int      = ( get 473 )
+
+include bits/_omdseq
+
+
+# * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+#******************************************************************************
+include bits/_unhandled_tick_type
+#********************************************
+include bits/_err_tick_type

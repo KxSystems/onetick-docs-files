@@ -1,0 +1,2 @@
+# The holidays list has been collected from the Exchange websites to the best of our ability.
+# Still, the customers are advised to review it before deploying it into production. 

@@ -1,0 +1,11 @@
+#2.4 EXECUTION MESSAGE (MSG TYPE ‘103’)
+
+type EXEC = ( value_eq Msg_Type 103 )
+
+field SYMBOLSEQNUM              int          0    = ( get SymbolSeqNum ) 
+field ORDER_ID                  int          0    = ( get EXEC_OrderID )
+field PRICE                     double            = ( get EXEC_Price   ) 
+field SIZE                      long              = ( get EXEC_Volume  ) 
+field ORDERIDGTCINDICATOR       int          3    = ( get EXEC_OrderIDGTCIndicator )
+field REASONCODE                int          3    = ( get EXEC_ReasonCode )
+field TRADEID                   int          0    = ( get EXEC_TradeID ) 

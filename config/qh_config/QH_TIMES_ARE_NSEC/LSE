@@ -1,0 +1,21 @@
+date 0 99999999
+# ****************************************** Temp
+include _temp_trd
+include _temp_prl
+include _temp_qte
+
+#****************************************** Quotes
+include _qte
+#******************************************Auctions
+include _ind
+
+#****************************************** Trades
+include _trd
+field LSE_MIT_OFFBOOK_TRADE_TYPE  string[5]  4 = ( get MARKET_LSE_MIT_OffBookReportingTradeTypeIndicator  )
+field MIT_Auction_Type            string[1]  4 = ( get MARKET_LSE_MIT_AuctionTypeIndicator )
+  
+#**************************************************************Index levels
+include _idx
+#**************************************************************PRL
+include _prl
+

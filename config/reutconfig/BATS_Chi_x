@@ -1,0 +1,109 @@
+#BATS_Chi-X
+#FID1709=1289
+
+
+date 0 99999999
+
+
+
+
+
+type[i] OPN = ( nonzero 19 16 )
+
+field open_price double      = ( get 19 )
+field opening_date int       = ( date ( get 16 ) )
+field TRADE_EXCH string[20]  = ( get 8519 )
+
+type[i] CLS = ( nonzero 6762 3372 )
+
+field closing_date int      = ( date ( get 6762 ) )
+field closing_price double  = ( get 3372 )
+#field TRADE_EXCH string[20] = ( get 8519 )
+
+type TRD = ( nonzero 6583 )
+
+field price double 1 = ( frac 6583 )
+field size  int      = ( get 6584 )
+include bits/_omdseq
+include bits/_acc_volume
+include bits/_num_trades
+field act_flag   string[1] 2 = ( get 975 )
+field TRADE_EXCH string[4]   = ( get 8519 )
+field TRADE_ID   long  = ( get 3900 )
+field EXCH_TIME  msectime    = ( if ( exists 3854 3853 3856 )  ( wombat_time ( token ( getone 3854 3853 3856 ) 0 . ) )  ( wombat_time ( get 379 ) ) )
+field corr_trade_id long     = ( get 6587 ) # CANCELLED TRD ID
+field corr_trade_exch string[4]  4 = ( get 8523 ) # CANCELLED TRD ID
+field deleted_time msectime 2 = ( const 0 )
+field tick_status int 2 = ( const 0 )
+
+insert = ( const 0 )
+cancel = ( value_eq 6585  32755 )
+matchmethod multi_field_compare trade_id corr_trade_id 5
+
+type[i] TRD = ( nonzero 6 178 )
+
+field price double 1 = ( frac 6 )
+field size int       = ( get 178 )
+include bits/_omdseq
+include bits/_acc_volume
+include bits/_num_trades
+field act_flag string[1] 2  = ( get 975 )
+field TRADE_EXCH string[4]  = ( get 8519 )
+field TRADE_ID long   = ( get 3900 ) #trade id
+field EXCH_TIME  msectime   = ( if ( exists 3854 3853 3856 )  ( wombat_time ( token ( getone 3854 3853 3856 ) 0 . ) )  ( wombat_time ( get 379 ) ) )
+field corr_trade_id long = ( get 6587 ) # CANCELLED TRD ID
+field corr_trade_exch string[4] 4 = ( get 8523 ) # CANCELLED TRD ID
+field deleted_time msectime 2 = ( const 0 )
+field tick_status int 2 = ( const 0 )
+
+insert = ( const 0 )
+cancel = ( const 0 )
+matchmethod multi_field_compare trade_id corr_trade_id 5
+
+type TRD = ( nonzero 376 )  #for insert ticks
+
+field price double 1 = ( frac 376 )
+field size int = ( get 377 )
+include bits/_omdseq
+include bits/_acc_volume
+include bits/_num_trades
+field act_flag string[1] 2 = ( get 975 )
+field TRADE_EXCH string[4] = ( get 8519 )
+field TRADE_ID long = ( get 3900 ) #trade id
+field EXCH_TIME  msectime = ( if ( exists 3854 3853 3856 )  ( wombat_time ( token ( getone 3854 3853 3856 ) 0 . ) )  ( wombat_time ( get 379 ) ) )
+field corr_trade_id long = ( get 8649 ) # INSERTED TRD ID
+field corr_trade_exch string[4] 4 = ( get 8523 ) # INSERTED TRD ID
+field deleted_time msectime 2 = ( const 0 )
+field tick_status int 2 = ( const 0 )
+
+insert = ( exists 376 )
+cancel = ( const 0 )
+matchmethod multi_field_compare trade_id corr_trade_id 5
+
+type[i] TRD = ( nonzero 3880 )
+
+field price double 1 = ( frac 3880 )
+field size int       = ( get 3881 )
+include bits/_omdseq
+include bits/_acc_volume
+include bits/_num_trades
+field act_flag string[1] 2  = ( get 975 )
+field TRADE_EXCH string[4]  = ( get 8519 )
+field TRADE_ID long   = ( get 8644 ) #trade id
+field EXCH_TIME msectime = ( if ( exists 14291 ) ( time ( strcat ( get 3882 ) ( const " " ) ( get 14291 ) ) "%d %b %Y %H:%M:%S:%q" GMT ) ( time ( strcat ( get 3882 ) ( const " 00:00:00:000" ) ) "%d %b %Y %H:%M:%S:%q" GMT ) ) 
+field corr_trade_id long = ( get 6587 ) # CANCELLED TRD ID
+field corr_trade_exch string[4] 4 = ( get 8523 ) # CANCELLED TRD ID
+field deleted_time msectime 2 = ( const 0 )
+field tick_status int 2 = ( const 0 )
+
+insertion_time = ( if ( exists 14291 ) ( time ( strcat ( get 3882 ) ( const " " ) ( get 14291 ) ) "%d %b %Y %H:%M:%S:%q" GMT ) ( time ( strcat ( get 3882 ) ( const " 00:00:00:000" ) ) "%d %b %Y %H:%M:%S:%q" GMT ) )
+insert_at_specific_time = ( nonzero 3880 )
+
+insert = ( const 0 )
+cancel = ( const 0 )
+matchmethod multi_field_compare trade_id corr_trade_id 5
+
+include _prl_nummkr_10_newbookdiff
+
+
+

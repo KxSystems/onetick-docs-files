@@ -1,0 +1,9 @@
+
+symbol_index=1
+time_index=4,5
+config=euronext_qtenormal
+timeformat=DATE_TIME_MSEC
+time_format_spec=%Y-%m-%d %H:%M:%S
+timezone=Europe/Berlin
+delimiter=;
+stop_on_new_date=0

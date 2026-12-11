@@ -1,0 +1,30 @@
+
+
+#----------Required fields for this message/group----------
+
+field SeqNum                int        = ( get SeqNum )
+field MassStatusReqID       string[20] = ( get MassStatusReqID )
+field MassStatusReqType     string[20] = ( switch ( get MassStatusReqType ) ( get MassStatusReqType ) 
+    1 INSTRUMENT
+    3 INSTRUMENT_GROUP
+    7 ALL_ORDERS
+    100 MARKET_SEGMENT
+ )
+field MarketSegmentID       int = ( get MarketSegmentID )
+field OrdStatusReqType      string[20] = ( switch ( get OrdStatusReqType ) ( get OrdStatusReqType ) 
+    100 SENDER_SUB_ID
+    101 ACCOUNT
+ )
+field Account       string[12] = ( get Account )
+field Symbol        string[6] = ( get Symbol )
+field TimeInForce   string[20] =  ( switch ( get TimeInForce ) ( get TimeInForce ) 
+    0 DAY
+    1 GOOD_TILL_CANCEL_GTC
+    2 FILL_AND_KILL
+    3 GOOD_TILL_DATE
+ )
+field TransactTime  msectime  = ( temp tmp_TransactTime ) 
+field ManualOrderIndicator string[12] = ( switch ( get ManualOrderIndicator ) ( get ManualOrderIndicator ) 
+    N AUTOMATED
+    Y MANUAL
+ )

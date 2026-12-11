@@ -1,0 +1,46 @@
+{{- if (.Values.autoscaling).enabled }}
+apiVersion: {{include "omd.hpaApiVersion" .}} #TODO make sure that it is works for any cluster
+kind: HorizontalPodAutoscaler
+metadata:
+  name: {{ include "omd.fullname" . }}
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "omd.labels" . | nindent 4 }}
+  annotations:
+    {{- include "omd.annotations" . | nindent 4 }} 
+  {{- with (.Values.hpa).annotations }}
+    {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 4 }}
+  {{- end }}
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: {{ include "omd.fullname" . }}
+  minReplicas: {{- include "omd.tpl" (dict "val" .Values.autoscaling.minReplicas "vars" $) | nindent 4 }}
+  maxReplicas: {{- include "omd.tpl" (dict "val" .Values.autoscaling.maxReplicas "vars" $) | nindent 4 }}
+  metrics:
+    {{- with .Values.autoscaling.targetCPU }}
+    - type: Resource
+      resource:
+        name: cpu
+        {{- if semverCompare "<1.22-0" $.Capabilities.KubeVersion.Version }}
+        targetAverageUtilization: {{ include "omd.tpl" (dict "val" . "vars" $) }}
+        {{- else }}
+        target:
+          type: Utilization
+          averageUtilization: {{ include "omd.tpl" (dict "val" . "vars" $) }}
+        {{- end }}
+    {{- end }}
+    {{- with .Values.autoscaling.targetMemory }}
+    - type: Resource
+      resource:
+        name: memory
+        {{- if semverCompare "<1.22-0" $.Capabilities.KubeVersion.Version }}
+        targetAverageUtilization: {{ include "omd.tpl" (dict "val" . "vars" $) }}
+        {{- else }}
+        target:
+          type: Utilization
+          averageUtilization: {{ include "omd.tpl" (dict "val" . "vars" $) }}
+        {{- end }}
+    {{- end }}
+{{- end }}

@@ -1,0 +1,5 @@
+time_index=6
+timezone=GMT
+time_format_spec=%S
+delimiter=,:
+config=./OT_entitlement_history_normconfig.txt

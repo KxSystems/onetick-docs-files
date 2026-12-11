@@ -1,0 +1,72 @@
+time_filter_holidays.otq converted to TXT
+
+[NYSE_hollidays]
+COMMENT = This query generates 1 tick per day for time interval [01/01/2010,12/31/2013] and filter non holiday NYSE days ( to filter holidays change DISCARD_ON_MATCH parameter)\
+The pattern contains dates which are the same for each year ( 01/01,1.3.1 ) and dates for particular year (12/25,2010)
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST = 
+graph_reuse = 0
+NODE_2 = TICK_GENERATOR(BUCKET_INTERVAL=86400,BUCKET_TIME=BUCKET_START,FIELDS="FIELD=\"SOMETHING\"")
+NODE_2_TICK_TYPE = NA
+NODE_2_X = 1256
+NODE_2_Y = 150
+one_to_many_symbol_mapping = 0
+PARAMETER = PTRN 01/01,1.3.1,2.3.1,5.6.1,07/04,9.1.1,11.4.4,12/25,2010/04/02,2011/04/22,2012/04/06,2013/03/29,2010/07/05,2010/12/24,2011/12/26,2012/01/02
+PARAMETER = TZ America/New_York
+QUERY_BATCH_SIZE = 0
+ROOT = TIME_FILTER(START_TIME=0,END_TIME=240000000,TIMEZONE="$TZ",DAY_PATTERNS="$PTRN")
+ROOT_SOURCE =  NODE_2
+ROOT_X = 1256
+ROOT_Y = 526
+SECURITY = DEMO_L1::A 0
+SHOW_TEMPLATE = 
+TYPE = GRAPH
+
+[read_calendar]
+COMMENT = 
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST = 
+graph_reuse = 0
+one_to_many_symbol_mapping = 0
+PARAMETER = FILE us_holidays_string.txt
+QUERY_BATCH_SIZE = 0
+ROOT = CSV_FILE_LISTING(STORE_FILE_IN_ONE_FIELD=true)
+ROOT_TICK_TYPE = NA
+ROOT_X = 1260
+ROOT_Y = 284
+SECURITY = LOCAL::$FILE 0
+SHOW_TEMPLATE = 
+TYPE = GRAPH
+
+[NYSE_hollidays_from_file]
+COMMENT = This query generates 1 tick per day for time interval [01/01/2010,12/31/2013] and filter non holiday NYSE days ( to filter holidays change DISCARD_ON_MATCH parameter)\
+Query uses eval statement as parameter in TIME_FILTER. This eval reads file ( query "read_calendar" ) where holidays are stored.
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST = 
+graph_reuse = 0
+NODE_2 = TICK_GENERATOR(BUCKET_INTERVAL=86400,BUCKET_TIME=BUCKET_START,FIELDS="FIELD=\"SOMETHING\"")
+NODE_2_TICK_TYPE = NA
+NODE_2_X = 1256
+NODE_2_Y = 150
+one_to_many_symbol_mapping = 0
+PARAMETER = FILE us_holidays_string.txt
+PARAMETER = TZ America/New_York
+QUERY_BATCH_SIZE = 0
+ROOT = TIME_FILTER(START_TIME=0,END_TIME=240000000,TIMEZONE="$TZ",DAY_PATTERNS="eval(\"THIS::read_calendar\",\"FILE=$FILE\").COLUMN1")
+ROOT_SOURCE =  NODE_2
+ROOT_X = 1256
+ROOT_Y = 526
+SECURITY = DEMO_L1::A 0
+SHOW_TEMPLATE = 
+TYPE = GRAPH
+
+[_meta]
+app_version = OneTick Display Build tag:  1.8.0 Build timestamp : 20150409174027
+ApplyTimesDaily = 0
+end = 20140101000000000
+file_version = 1.0
+RunningQuery = 0
+start = 20100101000000000
+SYMBOL_DATE = 
+TZ = EST5EDT
+USER_NAME = Elena

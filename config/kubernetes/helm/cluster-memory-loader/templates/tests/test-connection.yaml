@@ -1,0 +1,50 @@
+{{- define "omd.connectionTestPodTemplate"}}
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: "{{ include "omd.fullname" . }}-test-connection"
+  annotations:
+  {{- with .Values.podAnnotations }} 
+    {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 4 }}
+  {{- end }}
+    "helm.sh/hook": test-success
+    "helm.sh/hook-delete-policy": hook-succeeded,before-hook-creation #,hook-failed
+  labels:
+    {{- with .Values.podLabels}}
+    {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 4 }}
+    {{- end }}
+spec:
+  serviceAccountName: {{ include "omd.serviceAccountName" . }}
+  {{- include "omd.podParams" $ | nindent 2}}
+
+  containers:
+    {{- with .Values.extraContainers }}
+      {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 6 }}
+    {{- end }} 
+    {{ include "omd.variableMerger" (dict "key" $.Values.testPod "globals" $ "func" "omd.memloaderStatefulSetContainerTemplate" "omdContainerName" "test"   ) | nindent 4 }}
+
+  volumes:
+    - name: omd-metadata-cm
+      configMap:
+        name: "{{ include "omd.fullname" $ }}-cm"
+  {{- with .Values.volumes }}
+    {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 4 }}
+  {{- end }}
+  {{ if .Values.omdGenerateTemplateForCli }}
+    {{`{{- with .Values.hostPath }}`}}
+    - name: omd-host-path
+      hostPath:
+        path: {{`{{.}}`}}
+        type: DirectoryOrCreate
+    {{`{{- end }}`}}
+  {{ end }}
+
+
+{{- end }}
+
+
+{{ include "omd.variableMerger" (dict "key" $.Values.testPod "globals" $ "func" "omd.connectionTestPodTemplate" ) }}
+---
+
+  

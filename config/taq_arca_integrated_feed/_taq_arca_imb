@@ -1,0 +1,27 @@
+# 2.9 IMBALANCE MESSAGE (MSG TYPE ‘105’) 
+type IMB = ( value_eq Msg_Type 105 )
+
+#field 		MSG_TYPE                  			int            		5			= 	( get Msg_Type                                )
+field 		CHANNEL_SEQUENCENUMBER    			int            		0			= 	( get SequenceNumber                           ) 
+#field 		SourceTime                			string[20]     		0			= 	( get SourceTime                              )
+#msg_timestamp returns msectime
+#field 		SOURCETIME                			msectime        		0			= 	( msg_timestamp                                 ) 
+
+#field 		SYMBOL                    			string[20]     		5			= 	( get Symbol                                  )
+field 		SYMBOLSEQNUM              			int            		0			= 	( get SymbolSeqNum                             ) 
+
+
+field        REFERENCEPRICE                  double      = ( get  "ReferencePrice"                )   #5 Numeric 
+field        PAIREDQTY                       int         = ( get  "PairedQty"                     )   # 6 Numeric 
+field        TOTALIMBALANCEQTY               int         = ( get  "TotalImbalanceQty"             )   # 7 Numeric 
+field        MARKETIMBALANCEQTY              int         = ( get  "MarketImbalanceQty"            )   # 8 Numeric 
+field        AUCTIONTIME_STR                 string[5]   = ( get "AuctionTime"                    )   # 9 hh:mm Projected Auction Time 
+#field       AUCTIONTIME_WOMBAT_TIME         msectime    = ( wombat_time ( get "AuctionTime" ) EST5EDT )   # 9 hh:mm Projected Auction Time 
+field        AUCTIONTIME                     msectime    = ( time ( strcat ( time_format  ( msg_timestamp ) "%Y%m%d" EST5EDT ) ( get "AuctionTime" ) ) "%Y%m%d%H:%M" EST5EDT ) 
+
+field        AUCTIONTYPE                     string[1]   = ( get  "AuctionType"                   )   # 10 Alpha ¦ ‘O’ – Open (4am) Arca Only...
+field        IMBALANCESIDE                   string[1]   = ( get  "ImbalanceSide"                 )   # 11 Alpha 
+field        CONTINUOUSBOOK_CLEARINGPRICE    int         = ( get  "ContinuousBook_ClearingPrice"  )   # 12 Numeric 
+field        CLOSINGONLY_CLEARINGPRICE       int         = ( get  "ClosingOnly_ClearingPrice"     )   # 13 Numeric 
+field        SSRFILINGPRICE                  int         = ( get  "SSRFilingPrice"                )   # 14 Numeric
+#

@@ -1,0 +1,40 @@
+date 0 99999999
+
+temp wTradeStatus		int		  = ( get 457 )	
+temp wNetChange			double		  = ( get 361 )
+temp wPctChange			double		  = ( get 362 )
+
+include bits/_ignore_refresh_24
+#************************************************************************
+#There is no quotes for exch 216
+#___________ TRADE _______________________________
+#Correction cancelation fields doesn't exist for exch 216.
+
+type[i] TRD = ( exists 18 ) # TRADE_DATETIME
+
+field PRICE			double		1 = ( get 8 )
+field EXCH_TIME			msectime	  = ( time ( get 18 ) 	%#%'	EST5EDT )
+field TRADE_STATUS		int		1 = ( temp wTradeStatus ) 
+field NET_CHANGE        	double	  	1 = ( temp wNetChange )
+field PCT_CHANGE        	double	  	1 = ( temp wPctChange )
+field CODE_COND			int		1 = ( get 2500 )
+include bits/_omdseq
+#***************************************************************************
+include bits/_alert_high_low   
+
+#************************************************************************
+type[i] OPN = ( nonzero 400 )
+
+field OPEN_PRICE		double	  	1 = ( get 400 )
+
+
+#************************************************************************
+type[i] CLS = ( nonzero 418 )
+
+field CLOSE_PRICE		double		1 = ( get 418 )
+
+
+#******************************************************************************
+include bits/_unhandled_tick_type
+#********************************************
+include bits/_err_tick_type

@@ -1,0 +1,10 @@
+date 0 99999999
+
+temp tmp_TRD_PRICE_VALUE   double = ( getone Trade.Price Trade.Discount Trade.Spread Trade.Yield )
+temp tmp_EXISTS_TRD        int    = ( exists Trade.Price.Message Trade.Spread.Message Trade.Discount.Message Trade.Yield.Message )
+
+#****************************************** Qoutes
+include _mod_qte
+#****************************************** Trades
+include _trd
+

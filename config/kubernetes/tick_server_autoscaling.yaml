@@ -1,0 +1,125 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: onetick-namespace
+
+---
+
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: onetick-log-volume
+  namespace: onetick-namespace
+  labels:
+    type: local
+spec:
+  storageClassName: local # use other types of storages to store logs,data or config files
+  capacity:
+    storage: 10Gi
+  accessModes:
+    - ReadWriteOnce
+  hostPath:
+    path: "/var/log/onetick" # path of volume inside node
+
+---
+
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: onetick-log-volume-claim
+  namespace: onetick-namespace
+spec:
+  storageClassName: local
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+---
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tick-server-deployment
+  namespace: onetick-namespace
+spec:
+  replicas: 2  # initial number of tick server instances
+  selector:
+    matchLabels:
+      app: tick-server-deployment
+  template:
+    metadata:
+      labels:
+        app: tick-server-deployment
+    spec:
+      volumes:
+      - name: onetick-config-volume
+        persistentVolumeClaim:
+          claimName: onetick-config-volume-claim
+      - name: onetick-log-volume
+        persistentVolumeClaim:
+          claimName: onetick-log-volume-claim
+      containers:
+        - name: tick-server-docker
+          image: "docker.aws.onetick.com/server"
+          resources:
+            limits: # maximum amount of resources, required if you use horizontal autoscaling
+              cpu: 2
+              memory: 512Mi
+            requests: # minimum amount of resources, k8s will choose node that satisfy minimal requirments of pod  
+              cpu: 0.2
+              memory: 128Mi
+          ports:
+             - containerPort: 40001
+          volumeMounts:
+            - mountPath: /home/omd/client_data/config
+              name: onetick-config-volume
+              subPath: tick_server
+              readOnly: true
+            - mountPath: /home/omd/client_data/logs
+              name: onetick-log-volume
+            
+---
+
+apiVersion: autoscaling/v1
+kind: HorizontalPodAutoscaler
+metadata:
+  name: tick-server-deployment-scaler 
+  namespace: onetick-namespace
+spec:
+  scaleTargetRef:
+    kind: Deployment
+    apiVersion: apps/v1
+    name: tick-server-deployment # name of resource that should be scaled
+  minReplicas: 1
+  maxReplicas: 11
+  targetCPUUtilizationPercentage: 75 # usage is equal to usage/cpu.core.limit from deployment config 
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: ts-load-balancer
+  namespace: onetick-namespace
+  annotations:
+    service.beta.kubernetes.io/aws-load-balancer-type: nlb
+    #service.beta.kubernetes.io/aws-load-balancer-eip-allocations: "eipalloc-09b17dfddb69b6740,eipalloc-09b17dfddb69b6740" # specify elastic ips for each subnet, if  you want to choose some of them then specify service.beta.kubernetes.io/aws-load-balancer-subnets parameter
+spec:
+  type: LoadBalancer
+  ports:
+    - targetPort: 40001   #port of tick servers where we want to forward traffic 
+      port: 40001  #load balancer will be bound to this port
+      protocol: TCP
+  selector:
+    app: tick-server-deployment   # label of resources that should be load balanced
+
+---
+
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: core-limit
+spec:
+  hard:
+    cpu: "50"

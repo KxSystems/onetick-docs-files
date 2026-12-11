@@ -1,0 +1,44 @@
+
+date 0 99999999
+
+type TRD = ( const 1 )
+
+field issuepriceid			int 0					= ( if ( value_eq 0 null ) ( const 0 ) ( get 0 ) )
+field sequencenumber		int 0					= ( if ( value_eq 1 null ) ( const 0 ) ( get 1 ) )
+field issueid						int 1					= ( if ( value_eq 2 null ) ( const 0 ) ( get 2 ) )
+field cusip							string[9] 1		= ( get 3 )
+field nasdsymbol				string[14] 1	= ( get 4 )
+field pricechangecode		int 2					= ( if ( value_eq 5 null ) ( const 0 ) ( get 5 ) )
+field salescondcode			string[1] 2		= ( get 6 )
+field secondmodifier		string[1] 2		= ( get 7 )
+field wiflag						string[1] 1		= ( get 8 )
+field commisionflag			string[1] 2		= ( get 9 )
+field asoffflag					string[1] 2		= ( get 10 )
+field specialpriceind		string[1] 2		= ( get 11 )
+field quantityind				string[1] 2		= ( get 12 )
+field sellersaledays		int	3					= ( if ( value_eq 13 null ) ( const 0 ) ( get 13 ) )
+field datasource				string[4] 1		=	( get 14 )
+field price							double 3			= ( if ( value_eq 15 null ) ( nan ) ( get 15 ) )
+field yield							double 3			= ( if ( value_eq 16 null ) ( nan ) ( get 16 ) )
+field yielddirection		string[1] 3		=	( get 17 )
+field quantity					int	4					= ( if ( value_eq 18 null ) ( const 0 ) ( get 18 ) )
+field effectivedate			string[10] 1	= ( get 19 )
+field effectivetime			string[10] 0	= ( get 20 )
+field halt							string[1] 2		= ( get 23 )
+field correctflag				string[1] 2		= ( get 25 )
+field benchmarkspread		double 3			= ( if ( value_eq 26 null ) ( nan ) ( get 26 ) )
+field benchmarkissueid	int	1					= ( if ( value_eq 27 null ) ( const 0 ) ( get 27 ) )
+field benchmarkcusip		string[9] 1		= ( get 28 )
+field benchmarkticker		string[15] 1	= ( get 29 )
+field benchmarkcoupon		double 1					= ( if ( value_eq 30 null ) ( nan ) ( get 30 ) )
+field benchmarkmaturity	string[10] 1	= ( get 31 )
+field oaspread					double 3			= ( if ( value_eq 32 null ) ( nan ) ( get 32 ) )
+field parspread					double 3			= ( if ( value_eq 33 null ) ( nan ) ( get 33 ) )
+field mktspread					double 3			= ( if ( value_eq 34 null ) ( nan ) ( get 34 ) )
+field ispread						double 3			= ( if ( value_eq 35 null ) ( nan ) ( get 35 ) )
+
+# Cancellation. Since the trade is cancelled and we don't know when,
+# we use a deleted_time of 0. cancelled status is 1, so value_eq works.
+
+field tick_status				int 2					= ( value_eq 24 Y )
+field deleted_time			msectime 1		= ( const 0 )

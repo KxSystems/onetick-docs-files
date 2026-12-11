@@ -1,0 +1,37 @@
+#
+##****************************************************************************************************************
+## AUC (Auction Info) 
+
+#temps defined in _trd
+#temp   tmp_INT_LA_TIME                            long     = ( get InternalLastAuctionTimestamp )
+#temp   tmp_TS                                     int     = ( get TradingStatus    )
+#temp   tmp_LA_PRICE                               double         = ( if ( value_eq LastAuctionPrice ? )   nul ( get LastAuctionPrice  ) )
+#temp   tmp_LA_VOLUME                              double         = ( if ( value_eq LastAuctionVolume  ? ) nul ( get LastAuctionVolume ) )
+#temp   tmp_IMB_VOL                                double         = ( if ( value_eq LastAuctionImbalanceVolume  ? ) nul ( get LastAuctionImbalanceVolume ) )
+
+
+##****************************************************************************************************************
+##* AUC (Auction Info)  Message Handling
+#
+
+type     AUC  = ( and ( exists LastAuctionPrice  LastAuctionVolume LastAuctionImbalanceSide LastAuctionImbalanceVolume InternalLastAuctionTimestamp ) 
+                      ( or ( cmp eq ( temp tmp_TS ) ( const 5  ) ) 
+                           ( cmp eq ( temp tmp_TS ) ( const 15 ) ) 
+                       )
+                )
+
+field   LA_PRICE                               double         = ( temp   tmp_LA_PRICE )
+field   LA_VOLUME                              double         = ( temp   tmp_LA_VOLUME )
+field   IMB_VOL                                double         = ( temp   tmp_IMB_VOL )
+field   IMB                                    string[1]   2  = ( temp   tmp_IMB )
+
+field   TRADE_STATUS                           string[5]   2  = ( temp tmp_TS          )
+field   INT_LA_TIME                            msectime    2  = ( temp tmp_INT_LA_TIME )
+
+#for debug info
+#field   FOSMarketId                            string[25]   1  = ( temp tmp_FOSMarketId                         )
+#field   InstrCodeString                        string[25]   1  = ( temp tmp_InstrumentCodeStringRepresentation  )
+#field   MarketID                               string[25]   1  = ( temp tmp_MarketIDExtractedFromInstrumentCode )
+#field   QhIntInstrumentCode                    string[25]   1  = ( temp tmp_QhInternalInstrumentCode            )
+#field   Market                                 string[50]   1  = ( temp tmp_ReadableDescriptionOfTheMarket      )
+#field   QhTicketNumber                         string[50]   1  = ( temp   tmp_QhTicketNumber                    )

@@ -1,0 +1,92 @@
+{{- range $podKey, $pod := .Values.pods }}
+{{- $ctx := dict }}
+{{- range $containerKey, $container := $pod.containers }}
+{{- if eq $container.schedule "daemon" }}{{- $_ := set $ctx "hasDaemons" true }}{{- end }}
+{{- if $container.configs }}{{- $_ := set $ctx "hasConfigs" true }}{{- end }}
+{{- if $container.secrets }}{{- $_ := set $ctx "hasSecrets" true }}{{- end }}
+{{- end }}
+{{- if get $ctx "hasDaemons" }}
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ $.Release.Name }}-{{ $pod.name }}
+  namespace: {{ $.Release.Namespace }}
+  {{- with $pod.labels }}
+  labels:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  {{- with $pod.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  serviceName: {{ $.Release.Name }}-{{ $pod.name }}-hs
+  {{- if not ($pod.autoscaling).enabled }}
+  replicas: {{ $pod.replicas }}
+  {{- end }}
+  selector:
+    matchLabels:
+      app: {{ $pod.name }}
+  template:
+    metadata:
+      labels:
+        app: {{ $pod.name }}
+        {{- with $pod.labels }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+      annotations:
+        {{- with $pod.annotations }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+        {{- if get $ctx "hasConfigs" }}
+        checksum/configs: {{ include (print (dir $.Template.Name) "/configmap.yaml") $ | sha256sum }}
+        {{- end }}
+        {{- if get $ctx "hasSecrets" }}
+        checksum/secrets: {{ include (print (dir $.Template.Name) "/secret.yaml") $ | sha256sum }}
+        {{- end }}
+    spec:
+      serviceAccountName: {{ $.Release.Name }}-{{ $pod.serviceAccount }}
+      containers:
+        {{- range $containerKey, $container := $pod.containers }}
+        {{- if eq $container.schedule "daemon" }}
+        {{- include "onetick-am.containerSpec" (dict "container" $container "pod" $pod "root" $) | nindent 8 }}
+        {{- end }}
+        {{- end }}
+      volumes:
+        {{- range $containerKey, $container := $pod.containers }}
+        {{- if eq $container.schedule "daemon" }}
+        - name: {{ $.Release.Name }}-{{ $container.name }}-vol
+          projected:
+            sources:
+              {{- if $container.configs }}
+              - configMap:
+                  name: {{ $.Release.Name }}-{{ $container.name }}-cfg
+              {{- end }}
+              {{- if $container.secrets }}
+              - secret:
+                  name: {{ $.Release.Name }}-{{ $container.name }}-sc
+              {{- end }}
+        {{- end }}
+        {{- end }}
+        {{- range $volKey, $vol := $pod.volumes }}
+        - name: {{ $.Release.Name }}-{{ $pod.name }}-{{ $volKey | kebabcase }}
+          {{- if $vol.emptyDir }}
+          emptyDir: {}
+          {{- else if $vol.volumeRef }}
+          {{- $sv := index $.Values.volumes $volKey }}
+          {{- if or $sv.nfsCsi $sv.efsCsi }}
+          persistentVolumeClaim:
+            claimName: {{ $.Release.Name }}-{{ $volKey | kebabcase }}
+          {{- else }}
+          {{- toYaml $sv | nindent 10 }}
+          {{- end }}
+          {{- else if $vol.pvc }}
+          persistentVolumeClaim:
+            claimName: {{ $.Release.Name }}-{{ $pod.name }}-{{ $volKey | kebabcase }}
+          {{- else }}
+          {{- toYaml (omit $vol "mountPath") | nindent 10 }}
+          {{- end }}
+        {{- end }}
+{{- end }}
+{{- end }}

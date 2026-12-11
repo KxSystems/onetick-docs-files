@@ -1,0 +1,75 @@
+#Fid1709=692
+#BOAT
+#*.mGBP
+
+date 0 99999999
+#___________ QUOTE ______________________________        
+temp wAskPrice        double      = ( frac 25 )  # F64                
+temp wAskSize         int         = ( get 31 )  # F64   
+temp wBidPrice        double      = ( frac 22 )  # F64
+temp wBidSize         int         = ( get 30 )  # F64
+temp wQTETime  string  = ( if ( nonzero 1025 1067 379 5 ) ( getone 1025 1067 379 5 ) nul )
+
+#----------------CLS---------------------
+temp wClosingPrice     double      = ( frac 70 )
+#----------------TRD------------------------
+#The FID 1003 is illogically used to carry the Trade type
+#indicators for the latest Trade price held in
+#TRDPRC_1 (FID 6). The FID may show more than
+#one trade indicator at the same time. Possible
+#values are: 
+#'O' - Price other than current market Valuation; 
+#'N' - Negotiated Trade; 
+#'A' - Amended Trade; 
+#'P' - Trade Executed previous business day; and 
+#'D' - Delayed Trade. 
+#The Values are always same as the the value in GN_TX20_1 (FID
+#1665). (Duplicate)
+
+type[i] QTE = ( nonzero 25 31 22 30 )
+
+field BID_PRICE       double     1 = ( temp wBidPrice  )
+field ASK_PRICE       double     2 = ( temp wAskPrice  )
+field BID_SIZE        int        3 = ( temp wBidSize   )
+field ASK_SIZE        int        4 = ( temp wAskSize   )
+field exch_time timeoffset = ( timeoffset ( temp wQTETime ) )
+include bits/_omdseq
+
+# type CLS = ( printif ( or ( nonzero 21 79 ) ( value_eq 118 94 ) ) "DATE:\n" ( symbol )  "\n" ( msgtext ) )
+type CLS = ( or ( nonzero 21 79 ) ( value_eq 118 94 ) )
+
+field closing_date int = ( date ( get 79 )  )
+
+ field closing_price double = ( get 21 )
+ field official_closing_price double = ( get 3372 )
+ 
+type TRD =  ( nonzero 6 178 372 373 806 ) 
+
+#type[i] TRD = ( and ( nonzero 6 178 372  ) ( not ( value_eq 1003 "P     " "O     " "N     " "A     " "D     " ) ) )
+
+
+field price double 1 = ( get 6 )
+field size int 2 = ( get 178 )
+include bits/_omdseq
+include bits/_acc_volume
+include bits/_num_trades
+field act_flag string[1] 3 = ( get 975 )
+field deleted_time msectime 3 = ( const 0 )
+field tick_status int 3 = ( const 0 )
+field exch_time timeoffset = ( timeoffset ( getone 1067 379 5 ) )
+field irg_price_type int 4 = ( get 374 )
+field update_date int = ( date ( get 1028 )  )
+field update_time timeoffset = ( timeoffset ( get 1061 ) )
+field trade_type_flag string[6] 4 = ( get 1003 )
+field longlink6 long 5 = ( get 805 )
+field longlink7 long 6 = ( get 806 )
+field irg_price double 7 = ( get 372 )
+field irg_volume long  7 = ( get 373 )
+
+cancel = ( value_eq 374 408 )
+
+matchmethod multi_field_compare	  longlink6  longlink7 10
+
+include _prl_nummkr_10_newbookdiff
+
+

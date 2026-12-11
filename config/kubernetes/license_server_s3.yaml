@@ -1,0 +1,124 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: onetick-namespace
+
+---
+
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: onetick-license-server-user
+  namespace: onetick-namespace
+---
+
+kind: Role
+apiVersion: rbac.authorization.k8s.io/v1
+metadata:
+  name: cluster-metadata-reader-role
+  namespace: onetick-namespace
+rules:
+- apiGroups: [""]
+  resources: ["namespaces"]
+  resourceNames: ["kube-system","onetick-namespace"] 
+  verbs: ["get"]
+- apiGroups: [""]
+  resources: ["pods"]
+  verbs: ["get","watch"]
+- apiGroups: [""]
+  resources: ["resourcequotas"]
+  verbs: ["get","watch","list"]
+---
+kind: RoleBinding
+apiVersion: rbac.authorization.k8s.io/v1
+metadata:
+  name: cluster-metadata-reader-role
+  namespace: onetick-namespace
+subjects:
+- kind: ServiceAccount
+  name: onetick-license-server-user
+  namespace: onetick-namespace
+roleRef:
+  kind: Role
+  name: cluster-metadata-reader-role
+  apiGroup: rbac.authorization.k8s.io
+
+---
+apiVersion: v1
+kind: Service # create NodePort service instead if you also want to make license server accesible from outside of the cluster 
+metadata:
+  name: license-tick-server
+  namespace: onetick-namespace
+  labels:
+    app: license-tick-server-deployment
+spec:
+  ports:
+  - port: 40001
+    name: license-tick-server-deployment
+  clusterIP: None # will be accesible only inside cluster via dns
+  selector:
+    app: license-tick-server-deployment
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: license-tick-server-deployment
+  namespace: onetick-namespace
+spec:
+  serviceName: license-tick-server
+  replicas: 1
+  selector:
+    matchLabels:
+      app: license-tick-server-deployment
+  template:
+    metadata:
+      labels:
+        app: license-tick-server-deployment
+    spec:
+      serviceAccountName: onetick-license-server-user
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: role
+                operator: In
+                values:
+                - license-ng #kubernetes will use node that have role label with license-ng value to create pod
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchExpressions:
+              - key: app
+                operator: In
+                values:
+                - license-tick-server-deployment #kubernetes will not create pod on node which already have instance of license-tick-server-deployment 
+            topologyKey: "kubernetes.io/hostname"
+      priorityClassName: system-cluster-critical
+      volumes:
+        - name: onetick-config-volume
+          persistentVolumeClaim:
+            claimName: onetick-config-volume-claim
+        - name: license-dir
+          secret:
+            secretName: server-license-file
+      containers:
+        - name: license-tick-server-docker
+          image: "docker.aws.onetick.com/server"
+          env:
+            - name: AWS_ACCESS_KEY_ID
+              value: "YOUR_AWS_ACCESS_KEY_ID_FOR_S3"
+            - name: AWS_SECRET_ACCESS_KEY
+              value: "YOUR_AWS_SECRET_ACCESS_KEY_FOR_S3"
+          ports:
+             - containerPort: 40001
+          resources:
+            limits:
+              cpu: 0.3
+          volumeMounts:
+            - mountPath: /home/omd/client_data/config
+              name: onetick-config-volume
+              subPath: license_server
+              readOnly: true
+            - mountPath: /home/omd/client_data/license_repository_dir
+              name: license-dir

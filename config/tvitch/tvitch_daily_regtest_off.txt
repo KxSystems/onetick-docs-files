@@ -1,0 +1,10 @@
+# This is the output_format_file for tvitch regtest (for v.3 data only)
+# Used in text_reporter.exe
+
+
+label_name=all_data
+TICK_TYPE=TVITCH_DATA
+output_file=temp_report_tvitch.tmp
+#order=TRANS_TYPE,SERIES_ID,SYMBOL,CALL_PUT_FLAG,EXP_MONTH,EXERCISE_PRICE,VERSION,GENERATION,SIDE,COMB_IND,PRICE,INTV_START,INTV_END_STR,INTV_LENGTH,SIZE,NUM_PARTICIPANTS,AGGR_O_IND
+separator=,
+#PRICE=%1G

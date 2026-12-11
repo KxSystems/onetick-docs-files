@@ -1,0 +1,86 @@
+nameOverride: ""
+fullnameOverride: ""
+
+licenseServers: "license-tick-server-0.license-server:40001" # will be assigned to OMD_KUBE_LICENSE_SERVER env var
+
+volumes:
+  - name: client-data
+    persistentVolumeClaim:
+      claimName: "onetick-client-data-efs-claim" # assuming that you already have this volume,we recommend to place config files on remote volumes
+volumeMounts:
+  - mountPath: /home/omd/client_data # OMD_KUBE_VOLUME_CLIENT_DATA env var will point to this path
+    name: client-data 
+    readOnly: true
+
+env: 
+  - name: ONE_TICK_CONFIG # required to set this env var
+    value: "$(OMD_KUBE_VOLUME_CLIENT_DATA)/config/one_tick_config.txt"
+  - name: OMD_ROOT # not required,as example it will be used inside onetick config file as path of onetick server distribution 
+    value: "/home/omd/one_market_data"
+
+resources:
+  limits:
+    cpu: 100m
+    memory: 128Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
+
+autoscaling:
+  enabled: true
+  minReplicas: 1
+  maxReplicas: 100
+  targetCPU: 80
+
+service:
+  type: LoadBalancer
+  port: 40001
+  annotations:
+    service.beta.kubernetes.io/aws-load-balancer-type: nlb 
+    #service.beta.kubernetes.io/aws-load-balancer-eip-allocations: "eipalloc-09b17dfddb69b6740,eipalloc-09b17dfddb69b6740"
+
+extraObjects:
+- apiVersion: v1
+  kind: ResourceQuota
+  metadata:
+    name: "{{.omd.fullname}}"
+  spec:
+    hard:
+      limits.cpu: "30"
+
+- apiVersion: v1
+  kind: ConfigMap
+  metadata:
+    name: "{{.omd.fullname}}"
+  data:
+    one_tick_config.txt: |
+      ONE_TICK_CONFIG.ALLOW_ENV_VARS=TRUE
+      DB_LOCATOR.DEFAULT = "${OMD_KUBE_VOLUME_CLIENT_DATA}/config/locator.default"
+      SERVER_LOGGING_LEVEL = "3"
+      #SERVER_LOG_DIR = "${OMD_KUBE_VOLUME_CLIENT_DATA}/logs"
+      OTQ_FILE_PATH = "${OMD_ROOT}/one_tick/otqlib" 
+      LICENSE_REPOSITORY_DIR = "/var/omd/license_repository_dir"
+      ONE_TICK_LICENSE_FILE = /var/omd/license.dat"  
+      LICENSE_TICK_SERVERS = "${OMD_KUBE_LICENSE_SERVER}"
+      LICENSE_FEATURES = "COLL,LOAD,QUERY"
+      LICENSE_TYPE = "exported"
+      SOCKET.TCP_KEEPALIVE_INTERVAL_SEC = 30
+      SOCKET.TCP_KEEPALIVE_RETRY_COUNT = 100
+      SERVER_LOG.FILE_WITH_REGEX_FOR_LINES_TO_EXCLUDE="${OMD_KUBE_VOLUME_CLIENT_DATA}/config/log_filter_regex.dat"
+      GRANT_MODE_LICENSE_KEY="new_key123"
+
+    log_filter_regex.dat: |
+      .*Received empty request.*
+
+    locator.default: |
+      &lt;VERSION_INFO VERSION="2"/&gt;
+      &lt;DATABASES&gt;
+        &lt;DB ID="DEMO_L1" SYMBOLOGY="TICKER_DEMO"&gt;
+          &lt;LOCATIONS&gt;
+            &lt;location access_method="file" location="${OMD_ROOT}/one_tick/examples/data/demo_level1" start_time="19930101000000" end_time="20101231000000" /&gt;
+          &lt;/LOCATIONS&gt;
+        &lt;/DB&gt;
+      &lt;/DATABASES&gt;
+
+serviceAccount:
+  create: true

@@ -1,0 +1,13 @@
+
+#****************************************************************************************************************
+# Quote message temp fields.
+temp tmp_QUOTE_TIME           long    = ( getone BestAskTime BestBidTime MarketTimeL1 ServerTimeL1 )
+
+#Price
+temp tmp_ASK_SIZE             long    =  ( get BestAskSize  ) 
+temp tmp_BID_SIZE             long    =  ( get BestBidSize  ) 
+temp tmp_ASK_PRICE            double  =  ( get BestAskPrice ) 
+temp tmp_BID_PRICE            double  =  ( get BestBidPrice ) 
+temp tmp_ASK_ORDER_COUNT      int     = ( get BestAskOrderCount )
+temp tmp_BID_ORDER_COUNT      int     = ( get BestBidOrderCount )
+

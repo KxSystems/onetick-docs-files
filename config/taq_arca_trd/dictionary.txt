@@ -1,0 +1,50 @@
+!#FIELD_NAME FIELD_ORDER FORMAT DESCRIPTION
+"Msg_Type" 0 
+"SequenceNumber" 1 
+"SourceTime" 2 
+"Symbol" 3 
+"SymbolSeqNum" 4 
+"TradeID" 5 
+"Price" 6 
+"Volume" 7 
+"TradeCond1" 8 
+"TradeCond2" 9 
+"TradeCond3" 10
+"TradeCond4" 11
+"Trade_Through_Exempt" 12
+"LiquidityIndicatorFlag" 13
+"Ask_Price" 14
+"Bid_Price" 15
+"Ask_Volume" 16
+"Bid_Volume" 17
+"Transaction_ID" 18
+"Tick" 19
+"Seller_Days" 20
+"Stop_Stock_Indicator" 21
+
+!#BUST
+!#"Msg_Type" 0
+!#"SequenceNumber" 1
+!#"SourceTime" 2
+!#"Symbol" 3
+!#"SymbolSeqNum" 4
+"OriginalTradeID" 5
+!#CORRECTIONS
+!#"Msg_Type" 0
+!#"SequenceNumber" 1
+!#"SourceTime" 2
+!#"Symbol" 3
+!#"SymbolSeqNum" 4
+!#"OriginalTradeID" 5
+"CORRECTION_TradeID" 6
+"CORRECTION_Price" 7
+"CORRECTION_Volume" 8
+"CORRECTION_TradeCond1" 9
+"CORRECTION_TradeCond2" 10
+"CORRECTION_TradeCond3" 11
+"CORRECTION_TradeCond4" 12
+"CORRECTION_Trade_Through_Exempt" 13
+"CORRECTION_Transaction_ID" 14
+"CORRECTION_Tick" 15
+"CORRECTION_Seller_Days" 16
+"CORRECTION_Stop_Stock_Indicator" 17

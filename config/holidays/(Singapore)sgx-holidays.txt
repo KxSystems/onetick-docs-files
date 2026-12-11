@@ -1,0 +1,40 @@
+#https://www.tradinghours.com/markets/sgx#:~:text=Trading%20Hours%20Summary%3A,for%20lunch%20%2F%20intermission%20each%20day
+20240101	# New Year's Day
+20240209	# Chinese New Year*
+20240212	# Chinese New Year
+20240329	# Good Friday
+20240410	# Eid al-Fitr
+20240501	# Labour Day
+20240522	# Vesak Day
+20240617	# Eid al-Adha
+20240809	# National Day
+20241031	# Diwali
+20241224	# Christmas*
+20241225	# Christmas
+20241231	# New Year's Day*
+#*Market is open at 9:00am - 12:00pm
+
+#https://www.tradinghours.com/markets/sgx#:~:text=Trading%20Hours%20Summary%3A,for%20lunch%20%2F%20intermission%20each%20day
+20250101	# New Year's Day
+20250129	# Chinese New Year
+20250130	# Chinese New Year
+20250331	# Eid al-Fitr
+20250418	# Good Friday
+20250501	# Labor Day
+20250512	# Vesak Day
+20250606	# Eid al-Adha
+20251020	# Diwali
+20251225	# Christmas
+
+#https://www.tradinghours.com/markets/sgx#:~:text=Trading%20Hours%20Summary%3A,for%20lunch%20%2F%20intermission%20each%20day
+20260101	# New Year's Day
+20260217	# Chinese New Year
+20260218	# Chinese New Year
+20260321	# Eid al-Fitr
+20260403	# Good Friday
+20260501	# Labor Day
+20260527	# Eid al-Adha
+20260601	# Vesak Day (observed)
+20260801	# National Day (observed)
+20261109	# Diwali (observed)
+20261225	# Christmas

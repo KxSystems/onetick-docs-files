@@ -1,0 +1,245 @@
+date 0 20100322 
+
+temp ASK_PRICE	double = ( get 10 )
+temp ASK_SIZE		int		 = ( get 11 )
+temp BID_PRICE	double = ( get 12 )
+temp BID_SIZE		int		 = ( get 13 )
+
+temp IS_INDEX   int    = ( eq ( substr ( get 5 ) 2 3 ) "OMX" )
+
+temp late_trade_time string = ( if ( eq ( strlen ( get 459 ) ) 5 ) ( strcat "0" ( get 459 ) ) ( get 459 ) )
+temp tt              long   = ( const nul )
+
+
+# * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+# 24=REFRESH; 49=OFFICIAL_VWAP; 54=OFFICIAL_CURRENT_PRICE 463=TRADE_OFFICIAL_VOLUME
+include bits/_ignore_refresh_24
+type IGNORE = ( if ( exists 416 ) ( const 1 ) nul ) 
+type IGNORE = ( if ( exists 49 463 ) ( const 1 ) nul )
+#type REFRESH = ( exists 24 49 54 463 )
+
+#field ASK_PRICE			    double	  = ( get 10 )
+#field ASK_SIZE			    int		    = ( get 11 )
+#field BID_PRICE			    double	  = ( get 12 )
+#field BID_SIZE			    int		    = ( get 13 )
+#field CURRENT_PRICE	    double	  = ( get 14 )
+#field ACTIVITY_DATETIME	msectime	= ( time ( get 16 ) "%#" GMT )
+#field QUOTE_DATETIME		msectime	= ( time ( get 18 ) "%#" GMT )
+#field TRADE_TIME		    msectime	= ( time ( get 20 ) "%#" GMT )
+#field TRADE_VOL			    int		    = ( get 22 )
+#field SESSION_VOL		    int		    = ( get 23 )
+#field BID_CLOSE			    double		= ( get 218 )
+#field BID_HIGH			    double		= ( get 220 )
+#field BID_LOW			      double		= ( get 221 )
+#field BID_CHG			      double		= ( get 224 )
+#field DELAY_MINS		    int		    = ( get 269 )
+#field TRADE_HIGH		    double		= ( get 388 )
+#field TRADE_LOW			    double		= ( get 394 )
+#field TRADE_OPEN		    double		= ( get 400 )
+#field TRADE_BLOCK_COUNT	int		    = ( get 440 )
+#field TRADE_BLOCK_VOL		int		    = ( get 441 )
+#field VWAP			        double	  = ( get 474 )
+#field QUOTE_COND		    int		    = ( get 2000 )
+
+## These are fields for official refresh data including a flag to differentiate the tick
+#field OFFICIAL_VWAP		       double = ( get 49 )
+#field OFFICIAL_CURRENT_PRICE double = ( get 54 )
+#field TRADE_OFFICIAL_VOLUME	 int    = ( get 463 )
+#field TARGIN_ID_CODE         int    = ( get 192 )
+#field SOURCE_EXCH_ID  	     int    = ( get 885 )
+#field OFFICIAL_REFRESH       int    = ( if ( exists 49 54 463 ) 1 0 )
+
+
+# * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+include bits/_alert_high_low 
+
+# * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+type IDX = ( temp IS_INDEX ) 
+
+field PRICE		      double		= ( getone 8 )
+field EXCH_TIME			msectime	= ( time ( get 18 ) "%#" GMT )
+
+include bits/_omdseq
+
+
+# * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+type[i] QTE = ( exists 10 11 12 13 )
+
+field ASK_PRICE			double   = ( temp ASK_PRICE )
+field ASK_SIZE			int		   = ( temp ASK_SIZE )
+field BID_PRICE			double	 = ( temp BID_PRICE )
+field BID_SIZE			int		   = ( temp BID_SIZE )
+field EXCH_TIME			msectime = ( time ( get 20 ) "%#" GMT )
+field SOURCE_EXCH_ID  	     int    = ( get 885 )
+field TARGIN_ID_CODE         int    = ( get 192 )
+include bits/_omdseq
+
+
+# * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+type TRD = ( nonzero 8 9 18 252 253 ) 
+
+field PRICE		      double		1 = ( getone 8 252 )
+field SIZE		      int         = ( getone 9 253 )
+field EXCH_TIME			msectime	  = ( time ( get 18 ) "%#" GMT )
+#CTF tokens 882 and 883 exists in raw data but not exists in documentation.  
+field SELLER_ID     string[5]   	  1 = ( get 882 )
+field BUYER_ID      string[5]   	  1 = ( get 883 )
+
+field TRADE_UID			 int      0 = ( get 461 )
+include bits/_acc_volume
+include bits/_trade_block_count
+include bits/_trade_block_volume
+field DELETED_TIME   msectime 2	= ( const 0 )
+field TICK_STATUS    int      2	= ( const 0 )
+field COND_CODE			int		= ( get 2500 )
+field LATE_TRADE     int      1	= ( const 0 )
+
+include bits/_omdseq
+
+cancel = ( exists 252 )
+insert = ( exists 250 )
+matchmethod multi_field_compare TRADE_UID TRADE_UID
+
+
+# * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+# These are Late Trades
+# Late trades may have correction/cancellations, but they will be captured in previous TRD type,
+# however, we need to maintain same TRD type descriptor by including correction fields here.
+type TRD = ( exists 630 657 ) 
+
+field PRICE		      double		1 = ( getone 630 252 )
+field SIZE		      int         = ( getone 657 253 )
+field EXCH_TIME		  msectime    =	( offset_time_tz tt GMT ( strcat ( substr ( temp late_trade_time ) 0 2 ) ":" ( substr ( temp late_trade_time ) 2 2 ) ":" ( substr ( temp late_trade_time ) 4 2 ) ) ) 
+
+field SELLER_ID     string[5]   	  1 = ( get 882 )
+field BUYER_ID      string[5]   	  1 = ( get 883 )
+
+field TRADE_UID			 int      0 = ( get 461 )
+include bits/_acc_volume
+include bits/_trade_block_count
+include bits/_trade_block_volume
+
+field DELETED_TIME   msectime 2	= ( const 0 )
+field TICK_STATUS    int      2	= ( const 0 )
+
+field LATE_TRADE     int      1	= ( const 1 )
+
+include bits/_omdseq
+
+cancel = ( const 0 )
+insert = ( const 0 )
+matchmethod multi_field_compare TRADE_UID TRADE_UID
+
+
+# * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+# This is being ignored, because they were captured in QTE type above
+type IGNORE = ( exists 10 11 12 13 ) 
+
+
+# * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+type DAY = ( exists 407 451 473 812 40 3039 )
+
+field YEST_TRADE_CLOSE  double	 = ( get 407 )
+field PREV_TRADE_DATE   msectime = ( time ( get 451 ) "%#" GMT )
+field YEST_TRADE_VOL    int      = ( get 473 )
+field DIV_DATE          string[8] = ( get 40 )
+field ISSUE_DATE        string[8] = ( get 812 )
+field DIV_PRICE         double    = ( get 3039 )
+
+include bits/_omdseq
+
+
+# * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+type MKT = ( exists 351 )
+
+field MKT_PHASE         int  1 = ( get 351 )
+field TARGIN_ID_CODE    int  1 = ( get 192 )
+field SOURCE_EXCH_ID  	int  1 = ( get 885 )
+
+# * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+#Ignore messages that contain only Record Reset (416) field
+type IGNORE = ( fields_belong_to_set 0 1 2 3 4 5 416 )
+
+#Ignore messages that contain only TARGIN_ID (192) and SOURCE_EXCHANGE_ID (885) fields
+type IGNORE = ( fields_belong_to_set 0 1 2 3 4 5 192 885 )
+
+
+# * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+# The loop should not get here
+#******************************************************************************
+#include bits/_unhandled_tick_type
+type[i] ERROR = ( printif ( const 1 ) "UNHANDLED TICK TYPE: \n" ( msgtext ) )
+#********************************************
+include bits/_err_tick_type
+
+date 20100323 99999999
+
+temp ASK_PRICE		double 		= ( get 10 )
+temp ASK_SIZE		int		= ( get 11 )
+temp BID_PRICE		double 		= ( get 12 )
+temp BID_SIZE		int		= ( get 13 )
+temp MKT_PHASE		int		= ( get 351 )
+
+# * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+# 24=REFRESH; 49=OFFICIAL_VWAP; 54=OFFICIAL_CURRENT_PRICE 463=TRADE_OFFICIAL_VOLUME
+include bits/_ignore_refresh_24
+type IGNORE = ( if ( exists 416 ) ( const 1 ) nul ) 
+type IGNORE = ( if ( exists 49 463 ) ( const 1 ) nul )
+
+#Ignore messages that contain only Record Reset (416) field
+type IGNORE = ( fields_belong_to_set 0 1 2 3 4 5 416 )
+
+#Ignore messages that contain only TARGIN_ID (192) and SOURCE_EXCHANGE_ID (885) fields
+type IGNORE = ( fields_belong_to_set 0 1 2 3 4 5 192 885 )
+type IGNORE = ( fields_belong_to_set 0 1 2 3 4 5 812 192 885 )
+type IGNORE = ( fields_belong_to_set 0 1 2 3 4 5 192 885 3409 )
+
+# * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+type[i] MKT = ( exists 351 )
+
+field MKT_PHASE         	int  1 = ( temp MKT_PHASE )
+field TARGIN_ID_CODE    	int  1 = ( get 192 )
+field SOURCE_EXCH_ID  		int  1 = ( get 885 )
+
+type QTE = ( exists 10 11 12 13 )
+
+field ASK_PRICE			double  1 = ( temp ASK_PRICE )
+field ASK_SIZE			int	2 = ( temp ASK_SIZE )
+field BID_PRICE			double	3 = ( temp BID_PRICE )
+field BID_SIZE			int	4 = ( temp BID_SIZE )
+field EXCH_TIME			msectime  = ( time ( get 20 ) "%#" GMT )
+field MKT_PHASE			int	5 = ( temp MKT_PHASE )
+include bits/_omdseq
+
+
+
+type TRD = ( nonzero 8 9 18 252 253 ) 
+
+field PRICE		      	double		1 = ( getone 8 252 )
+field SIZE		      	int         	2 = ( getone 9 253 )
+field EXCH_TIME			msectime	  = ( time ( get 18 ) "%#" GMT )
+#CTF tokens 882 and 883 exists in raw data but not exists in documentation.  
+field SELLER_ID     		string[5]   	3 = ( get 882 )
+field BUYER_ID      		string[5]   	3 = ( get 883 )
+field MKT_PHASE			int		3 = ( temp MKT_PHASE )
+field TRADE_UID			int      	4 = ( get 461 )
+include bits/_acc_volume
+include bits/_trade_block_count
+include bits/_trade_block_volume
+field DELETED_TIME   		msectime 	3 = ( const 0 )
+field TICK_STATUS    		int      	3 = ( const 0 )
+field COND_CODE			int		3 = ( get 2500 )
+
+include bits/_omdseq
+
+cancel = ( exists 252 253 )
+
+matchmethod multi_field_compare TRADE_UID TRADE_UID
+
+
+
+#******************************************************************************
+include bits/_unhandled_tick_type
+#type[i] ERROR = ( printif ( const 1 ) "UNHANDLED TICK TYPE: \n" ( msgtext ) )
+#********************************************
+include bits/_err_tick_type

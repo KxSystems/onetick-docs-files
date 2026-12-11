@@ -1,0 +1,4 @@
+message_entries=anonymous_root(symbol=subject,time=ot_timestamp)
+timezone=GMT
+time_format_spec=%Y-%m-%dT%H:%M:%S.%J
+

@@ -1,0 +1,31 @@
+# File format:
+# "TRANSACTIONID","ISSUEID","CUSIP","ISIN","TICKER","COUPON","MATURITY","DATASOURCE","PRICE","YIELD","SIZEBUCKET","EFFECTIVEDATE","EFFECTIVETIME","SETTLEMENTDATE","SPREAD","BENCHMARKISSUEID","BENCHMARKCUSIP","BENCHMARKTICKER","BENCHMARKCOUPON","BENCHMARKMATURITY","OASSPREAD","PARSPREAD","MKTSPREAD","ISPREAD","BUY_SELL"
+# Last column ("BUY_SELL") was added by the vendor on mid-May 2010. Config was modified on June 7 2010.
+
+date 0 99999999
+
+type TRD = ( const 1 )
+
+field transactionid		string[15] 0 = ( get 0 )
+field issueid			int        1 = ( if ( value_eq 1 null ) ( const 0 ) ( get 1 ) )
+field cusip				string[9]  1 = ( get 2 )
+field ISIN  			string[12] 1 = ( get 3 )
+field ticker			string[15] 1 = ( get 4 )
+field coupon			double     1 = ( if ( value_eq 4 null ) ( nan ) ( get 5 ) )
+field maturity			string[10] 1 = ( get 6 )
+field datasource		string[4]  1 = ( get 7 )
+field price				double     2 = ( if ( value_eq 8 null ) ( nan ) ( get 8 ) )
+field yield				double     2 = ( if ( value_eq 9 null ) ( nan ) ( get 9 ) )
+field sizebucket		string[10] 3 = ( get 10 )
+field settlementdate	string[10] 2 = ( get 13 )
+field spread			double     2 = ( if ( value_eq 14 null ) ( nan ) ( get 14 ) )
+field benchmarkissueid	int	       1 = ( if ( value_eq 15 null ) ( const 0 ) ( get 15 ) )
+field benchmarkcusip	string[9]  1 = ( get 16 )
+field benchmarkticker	string[15] 1 = ( get 17 )
+field benchmarkcoupon	double	   1 = ( if ( value_eq 18 null ) ( nan ) ( get 18 ) )
+field benchmarkmaturity	string[10] 1 = ( get 19 )
+field oaspread			double     2 = ( if ( value_eq 20 null ) ( nan ) ( get 20 ) )
+field parspread			double     2 = ( if ( value_eq 21 null ) ( nan ) ( get 21 ) )
+field mktspread			double     2 = ( if ( value_eq 22 null ) ( nan ) ( get 22 ) )
+field ispread			double     2 = ( if ( value_eq 23 null ) ( nan ) ( get 23 ) )
+field buy_sell_flag 	int	       1 = ( value_eq 24 S )

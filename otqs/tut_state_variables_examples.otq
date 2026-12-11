@@ -1,0 +1,44 @@
+
+[QTEs_since_last_Trade]
+COMMENT = Example of using state variables to count the number of QTE ticks since the last TRD tick from a merged stream.
+CPU_NUMBER = 1
+SHOW_TEMPLATE = 
+QUERY_BATCH_SIZE = 0
+PROCESS_DBS_CONCURENTLY = 0
+TYPE = GRAPH
+ROOT = UPDATE_FIELD(FIELD="STATE::COUNT_QTE",VALUE=0,WHERE="TICK_TYPE = \"TRD\"")
+ROOT_X = 664
+ROOT_Y = 930
+ROOT_COMMENT = If TICK_TYPE of current tick is TRD, set STATE::COUNT_QTE to 0
+ROOT_SOURCE = NODE_8
+NODE_8 = ADD_FIELD(FIELD=QTE_SINCE_LAST_TRD,VALUE="STATE::COUNT_QTE")
+NODE_8_X = 662
+NODE_8_Y = 750
+NODE_8_COMMENT = Add field QTE_SINCE_LAST_TRD and put value of STATE::COUNT_QTE into it.
+NODE_8_SOURCE = NODE_3
+NODE_3 = UPDATE_FIELD(FIELD="STATE::COUNT_QTE",VALUE="STATE::COUNT_QTE + 1",WHERE="TICK_TYPE = \"QTE\"")
+NODE_3_X = 660
+NODE_3_Y = 554
+NODE_3_COMMENT = Add 1 to STATE_COUNT_QTE if the current TICK_TYPE field is QTE
+NODE_3_SOURCE = NODE_6
+NODE_6 = UPDATE_FIELD(FIELD="STATE::COUNT_QTE",VALUE=0,WHERE="UNDEFINED(\"STATE::COUNT_QTE\")")
+NODE_6_X = 662
+NODE_6_Y = 336
+NODE_6_COMMENT = Initialise STATE::COUNT_QTE to 0 if it is undefined.
+NODE_6_SOURCE = NODE_2
+NODE_2 = MERGE
+NODE_2_TICK_TYPE = TRD QTE
+NODE_2_X = 662
+NODE_2_Y = 168
+NODE_2_COMMENT = Create merged stream of TRD and QTE ticks.
+SECURITY = FULL_DEMO_L1::GS 0
+
+[_meta]
+TZ = America/New_York
+start = 20060601093000000
+end = 20060601163000000
+ApplyTimesDaily = 0
+RunningQuery = 0
+SYMBOL_DATE = 
+app_version = OneTick Display Release: 1.5.0 Build timestamp : Aug-5-2010  12:01:21
+file_version = 1.0

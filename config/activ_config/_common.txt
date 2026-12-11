@@ -1,0 +1,3 @@
+
+include _common_bookdiff
+#include _common_old_diff

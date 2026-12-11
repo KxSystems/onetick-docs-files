@@ -1,0 +1,10 @@
+label_name=
+error_file=error.txt
+warning_file=warning.txt
+data_quality_file=data_quality.txt
+PRICE=%.2f
+SIZE=%d
+separator=;
+TIME=%|GMT|%Y-%m-%d %H:%M:%S;%Q
+DATE=%|GMT|%Y-%m-%d
+order=EXCHANGE|DATE|TIME|WKN|ISIN|INSTRUMENT_NAME|PRICE|PRICE_TYPE|SIZE

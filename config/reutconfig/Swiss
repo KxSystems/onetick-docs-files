@@ -1,0 +1,51 @@
+#FID1709=335
+#.S
+
+date 0 99999999
+
+#___________ QUOTE ______________________________        
+temp wAskPrice        double      = ( frac 25 )  # F64                
+temp wAskSize         int         = ( get 31 )  # F64   
+temp wBidPrice        double      = ( frac 22 )  # F64
+temp wBidSize         int         = ( get 30 )  # F64
+temp wNBidMmkr	      int	  = ( get 291 )
+temp wNAskMmkr	      int	  = ( get 292 )
+#----------------TRD------------------------
+temp wTradePrice	double     = ( frac 6 )
+temp t_exch_time      long 	  = ( const nul )
+#----------------CLS---------------------
+temp wClosingPrice     double      = ( frac 70 )
+
+type[i] QTE = ( nonzero 25 31 22 30  )
+
+field ASK_PRICE		double	1 = ( temp wAskPrice  )
+field BID_PRICE		double	2 = ( temp wBidPrice  )
+field ASK_SIZE		int	3 = ( temp wAskSize   )
+field BID_SIZE		int	4 = ( temp wBidSize   )
+field NO_ASKMMKR	int 	5 = ( temp wNAskMmkr )
+field NO_BIDMMKR	int 	5 = ( temp wNBidMmkr )
+field exch_time timeoffset = ( timeoffset ( getone 1025 5 ) )
+include bits/_omdseq
+
+type[i] TRD = ( nonzero 6 178 )
+
+field price double 1 = ( temp wTradePrice )
+field size int = ( get 178 )
+include bits/_omdseq
+include bits/_acc_volume
+include bits/_num_trades
+field act_flag string[1] 2 = ( get 975 )
+field deleted_time msectime 2 = ( const 0 )
+field tick_status int 2 = ( const 0 )
+field exch_time msectime = ( if ( exists 18 ) (  wombat_time ( get 18 ) ) ( offset_time_tz  t_exch_time  ::CET-1CEST::CET  ( getone  379 1067  ) ) ) 
+
+#------------------PRL--------------------------
+
+include _prl_nummkr_10_newbookdiff
+
+
+type CLS = ( nonzero 288 70 )
+
+field closing_date int = ( date ( get 288 ) )
+field closing_price double = ( temp wClosingPrice )
+include bits/_omdseq

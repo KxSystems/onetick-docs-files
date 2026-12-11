@@ -1,0 +1,10 @@
+
+date 0 99999999
+
+type[s] PERM = ( const 1 )
+
+field PERMISSION_ID       int   = ( get -40 )
+field PERMISSION_LEVEL    int   = ( get -41 )
+field DELETED_TIME  msectime    = ( const 0 )
+field TICK_STATUS   int         = ( const 0 )
+

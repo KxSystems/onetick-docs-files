@@ -1,0 +1,3 @@
+#This is an issue tick (No tick should get to this point)
+#type ERR = ( const 1 )
+#field MESSAGE			string[256] 0 = ( msgtext )

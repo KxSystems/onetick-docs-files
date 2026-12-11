@@ -1,0 +1,222 @@
+#run following command to generate
+#TEMP_DIR=`mktemp -d` ; cp -r cluster-memory-loader/* $TEMP_DIR && rm -r $TEMP_DIR/templates/*.yaml && cat cluster-memory-loader/templates/*.yaml > $TEMP_DIR/templates/NOTES.txt && helm install fullname-to-replace $TEMP_DIR  -f cml-cli-values.yml --dry-run | sed -n '/NOTES/,$p' | tail -n +2 | sed 's/fullname-to-replace/{{ .Values.fullname }}/g;s/PRIMARY_ZONE_TO_REPLACE/{{ if .Values.primaryZone }}{{.Values.primaryZone}}{{else}}[linux]{{end}}/g;s/BACKUP_ZONE_TO_REPLACE/{{ if .Values.backupZone }}{{.Values.backupZone}}{{else}}[linux]{{end}}/g' > cluster_memory_loader_cli_template.yaml
+
+omdGenerateTemplateForCli: true
+
+nameOverride: ""
+fullnameOverride: fullname-to-replace #{{ .Values.fullname }}
+namespaceOverride: "{{`{{ .Values.namespace }}`}}"
+
+commonAnnotations: {}
+commonLabels: {}
+
+image:
+  registry: "{{`{{ .Values.registry }}`}}"
+  repository: "{{`{{ .Values.repository }}`}}"
+  #pullPolicy: IfNotPresent
+  # Overrides the image tag whose default is 'latest_stable'
+  release: "{{`{{ .Values.release }}`}}"
+  #pullSecrets: []
+
+
+#add ability to rollout stateful set after upgrade of helm
+
+diagnosticMode:
+  enabled: false
+  appendToCommand: false #TODO implement
+  command:
+    - sleep
+  args:
+    - "infinity"
+
+volumes:
+  - name: shared-disk
+    persistentVolumeClaim:
+      claimName: "{{.omd.fullname}}-shared"
+volumeMounts:
+  - mountPath: /home/omd/shared_disk
+    name: shared-disk
+
+persistentStorage:
+  reclaimPolicy: Delete
+  volumeSize: volume-size-to-replace #"{{`{{ .Values.persistentStorageSize }}`}}"
+  provisioner: provisioner-to-replace #"{{`{{ .Values.persistentStorageType }}`}}"
+  accessModes: [ "ReadWriteOnce" ]
+  disks:
+  - name: a
+  - name: b
+
+# primaryZone:
+#   - us-west-1a
+# backupZone:
+#   - us-west-1b
+#   - us-west-1c
+# replicas: 5
+# sharedDiskCapacity: 10Gi 
+# sharedDiskRootPath: "/"
+# sharedDiskAddress: ""
+# sharedDiskConfigDir: "config"
+# persistentStorageType: "ebs.csi.aws.com"
+# persistentStorageSize: 10Gi
+# licenseServers: "" 
+# registry: "939286301355.dkr.ecr.us-east-1.amazonaws.com"
+# repository: "server"
+# release: "latest"
+# namespace: "onetick-ns-a36ba237"
+# fullname: "cml_cli_test"
+# nodePort: 30000
+# memLoaderMaxCPU
+# memLoaderMaxMemory
+# memLoaderMinCPU
+# memLoaderMinMemory
+# tickServerMaxCPU
+# tickServerMaxMemory
+# tickServerMinCPU
+# tickServerMinMemory
+
+ft:
+  - name: primary
+    commonAnnotations: 
+      onetick.com/onetick-client-action: autoscale
+    affinity:
+      nodeAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          nodeSelectorTerms:
+          - matchExpressions:
+            - key: "{{`{{ if .Values.primaryZone}}topology.kubernetes.io/zone{{else}}kubernetes.io/os{{end}}`}}"
+              operator: In
+              values: 
+                - PRIMARY_ZONE_TO_REPLACE #{{ if .Values.primaryZone }}{{.Values.primaryZone}}{{else}}[linux]{{end}} 
+  - name: backup
+    commonAnnotations: 
+      onetick.com/onetick-client-action: backup-action-to-replace
+    affinity:
+      nodeAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          nodeSelectorTerms:
+          - matchExpressions:
+            - key: "{{`{{ if .Values.backupZone}}topology.kubernetes.io/zone{{else}}kubernetes.io/os{{end}}`}}"
+              operator: In
+              values: 
+                - BACKUP_ZONE_TO_REPLACE #{{ if .Values.backupZone }}{{.Values.backupZone}}{{else}}[linux]{{end}}
+
+memoryLoader:
+  command: ["/bin/bash"]
+  args: ["-c", "cp /var/run/onetick.com/metadata-cm/start_mem_loader.bash /home/omd/start_mem_loader.bash && chmod +x /home/omd/start_mem_loader.bash && /home/omd/start_mem_loader.bash"]
+tickServer:
+  containerPort: 40001
+  command: ["/bin/sh"]
+  args: ["-c", "local_license_getter.exe -features COLL,LOAD && tick_server.exe -port 40001 -context SERVER"]
+
+# memoryLoader:
+#   resources:
+#     limits:
+#       cpu: "{{`{{ if .Values.memLoaderMaxCPU}}{{.Values.memLoaderMaxCPU}}{{else}}0{{end}}`}}"
+#       memory: "{{`{{ if .Values.memLoaderMaxMemory}}{{.Values.memLoaderMaxMemory}}{{else}}0{{end}}`}}"
+#     requests:
+#       cpu: "{{`{{ if .Values.memLoaderMinCPU}}{{.Values.memLoaderMinCPU}}{{else}}0{{end}}`}}"
+#       memory: "{{`{{ if .Values.memLoaderMinMemory}}{{.Values.memLoaderMinMemory}}{{else}}0{{end}}`}}"
+# tickServer:
+#   resources:
+#     limits:
+#       cpu: "{{`{{ if .Values.tickServerMaxCPU}}{{.Values.tickServerMaxCPU}}{{else}}0{{end}}`}}"
+#       memory: "{{`{{ if .Values.tickServerMaxMemory}}{{.Values.tickServerMaxMemory}}{{else}}0{{end}}`}}"
+#     requests:
+#       cpu: "{{`{{ if .Values.tickServerMinCPU}}{{.Values.tickServerMinCPU}}{{else}}0{{end}}`}}"
+#       memory: "{{`{{ if .Values.tickServerMinMemory}}{{.Values.tickServerMinMemory}}{{else}}0{{end}}`}}"
+
+
+
+#podLabels: {}
+#podAnnotations: {}
+
+#nodeSelector: {}
+
+#tolerations: []
+
+affinity:
+  podAntiAffinity:
+    requiredDuringSchedulingIgnoredDuringExecution:
+    - labelSelector:
+        matchExpressions:
+        - key: app.kubernetes.io/name
+          operator: In
+          values:
+          - "{{ .omd.name }}"
+        - key: app.kubernetes.io/instance
+          operator: In
+          values:
+          - "{{ .Release.Name }}"
+      topologyKey: kubernetes.io/hostname #can be changed to zone or region
+
+#podSecurityContext: {}
+  # fsGroup: 2000
+
+#containerSecurityContext: {}
+  # capabilities:
+  #   drop:
+  #   - ALL
+  # readOnlyRootFilesystem: true
+  # runAsNonRoot: true
+  # runAsUser: 1000
+
+
+replicaCount: "{{`{{ .Values.replicas }}`}}"
+
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 100
+  targetCPU: 80
+  # targetMemory: 80
+
+
+# extraContainerPorts:
+#   - name: http-port
+#     containerPort: 80
+#     protocol: TCP
+
+service:
+  type: NodePort
+  port: 40001
+  nodePort: "{{`{{ .Values.nodePort }}`}}"  
+  annotations: {}
+
+env: 
+  - name: ONE_TICK_CONFIG
+    value: "$(OMD_KUBE_VOLUME_SHARED_DISK)/{{`{{ .Values.sharedDiskConfigDir }}`}}/one_tick_config.txt"
+  - name: OMD_KUBE_LICENSE_SERVER
+    value: "{{`{{ .Values.licenseServers }}`}}"
+
+
+extraObjects:
+- apiVersion: v1
+  kind: PersistentVolume
+  metadata:
+    name: "{{.omd.fullname}}-shared"
+  spec:
+    capacity:
+      storage: "{{`{{ .Values.sharedDiskCapacity }}`}}"
+    accessModes:
+      - ReadWriteMany 
+    persistentVolumeReclaimPolicy: Delete 
+    nfs: 
+      path: "{{`{{ .Values.sharedDiskRootPath }}`}}"
+      server: "{{`{{ .Values.sharedDiskAddress }}`}}"
+      readOnly: false
+- apiVersion: v1
+  kind: PersistentVolumeClaim 
+  metadata:
+    name: "{{.omd.fullname}}-shared" 
+  spec:
+    volumeName: "{{.omd.fullname}}-shared"
+    storageClassName: ""
+    accessModes:
+    - ReadWriteMany      
+    resources:
+      requests:
+        storage: "{{`{{ .Values.sharedDiskCapacity }}`}}"     
+
+
+serviceAccount:
+  create: true

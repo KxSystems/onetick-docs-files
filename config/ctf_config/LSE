@@ -1,0 +1,84 @@
+date 0 99999999
+
+temp	ASK_PRICE		double		= ( get 10 )
+temp	ASK_SIZE		int		    = ( get 11 )
+temp	BID_PRICE		double		= ( get 12 )
+temp	BID_SIZE		int		    = ( get 13 )
+
+include bits/_ignore_refresh_24
+# ******************************************************************************
+type QTE = ( nonzero 10 11 12 13 )
+
+field ASK_PRICE			double 1 = ( temp ASK_PRICE )
+field ASK_SIZE			int		 = ( temp ASK_SIZE )
+field BID_PRICE			double   = ( temp BID_PRICE )
+field BID_SIZE			int	     = ( temp BID_SIZE )
+field EXCH_TIME			msectime = ( time ( get 20 ) "%#" EST5EDT )
+include bits/_omdseq
+
+include bits/_printif_TRD_cancel
+
+# ******************************************************************************
+type TRD = ( exists 8 18 252 253 630 468 )
+
+field PRICE		      double    1 = ( getone 8 252 630 468 )
+field SIZE		      int         = ( getone 9 253 657 674 )
+#field TRADE_TIME	  msectime	  = ( + ( time ( get 18 ) "%#" EST5EDT ) ( token ( get 18 ) 1 "." ) )
+field EXCH_TIME		  msectime	  = ( if ( exists 630 ) ( time ( strcat ( get 53 ) ( get 459 ) ) "%Y%m%d%H%M%S" EST5EDT ) ( time ( get 16 ) "%#" EST5EDT ) )
+
+field BARGAIN_COND    string[1] 1 = ( get 2501 )
+field COND_CODE		  int		1 = ( if ( exists 468 ) ( const 28 ) ( get 2500 ) )
+field TRADE_UID		  long		0 = ( get 461 )
+field DELETED_TIME    msectime  2 = ( const 0 )
+field TICK_STATUS     int       2 = ( const 0 )
+include bits/_omdseq
+
+cancel = ( exists 252 )
+matchmethod multi_field_compare TRADE_UID TRADE_UID
+
+# ******************************************************************************
+type MKT = ( exists 1048 )
+
+field UNCROSSING_COMPLETED  int = ( get 1048 )
+
+# ******************************************************************************
+include bits/_refresh_ignore
+
+# ******************************************************************************
+include bits/_alert_high_low
+# ******************************************************************************
+# This will ignore ticks that contain only the mentioned FIDs 
+type IGNORE = ( fields_belong_to_set 3 4 5 48 49 269 280 349 407 416 418 442 451 463 473 597 636 637 655 691 814 846 3680 3683 )
+# 48=Price Format Code
+# 49=VWAP(All Trades)
+# 269=DELAY_MINS
+# 280=DISPLAY.PRECISION?
+# 349=Normal Market Size; 655=Bid Takeover Status
+# 407=Previous Official Close; 451=Close Trade Date; 473=Previous day’s Cumulative Volume
+# 416=Symbol reset
+# 418=Official LSE Close Price
+# 442=Number of Trades
+# 451=Previous Trade Date
+# 463=LSE Total Volume
+# 473=Previous day’s Cumulative Volume
+# 597=VWAP(Automatic Trades)
+# 636=Daily Official List Low
+# 637=Daily Official List High
+# 655=Bid Takeover Status
+# 691=Trade Time Indicator
+# 814=
+# 846=Segment/Sector Information
+# 3680=Exchange Market Size
+# 3683=Publication Threshold Size
+# ******************************************************************************
+# This will ignore ticks that contain only the mentioned FIDs 
+type IGNORE = ( fields_belong_to_set 3 4 5 343 344 280 )
+# 343 - High mid price of the trading session
+# 344 - Low mid price of the trading session
+# 280 - "DISPLAY.PRECISION"
+
+# ******************************************************************************
+include bits/_unhandled_tick_type
+#********************************************
+include bits/_err_tick_type
+

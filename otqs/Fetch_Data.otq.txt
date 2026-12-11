@@ -1,0 +1,24 @@
+Fetch_Data.otq converted to TXT
+
+[FetchData]
+SECURITY = $db::$symbol 0
+COMMENT = 
+CPU_NUMBER = 1
+TICK_TYPE = TRD
+TYPE = CHAIN
+QUERY = PASSTHROUGH(FIELDS="PRICE,SIZE,EXCHANGE",GO_BACK_TO_FIRST_TICK=0)
+QUERY_ALIAS = FetchData
+QUERY_ENTRY_FLAG = 1
+PARAMETER = symbol IBM
+PARAMETER = db FULL_DEMO_L1
+
+[_meta]
+TZ = EST5EDT
+start = 20060601093000000
+end = 20060601103000000
+COMMENT = 
+ApplyTimesDaily = 0
+RunningQuery = 0
+SYMBOL_DATE = 
+app_version = 1.1
+file_version = 1.0

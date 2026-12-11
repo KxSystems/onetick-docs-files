@@ -1,0 +1,135 @@
+
+# OrderBookDeltaAction values.
+# 0 = ALLClearFromLevel /** delete ALL entries, starting from Level (included) */,
+# 1 = BidClearFromLevel /** delete Bid entries, starting from Level (included) */,
+# 2 = AskClearFromLevel /** delete Ask entries, starting from Level (included) */,
+# 3 = BidInsertAtLevel /** insert line (Price,Qty) at Level and shift subsequent lines down */,
+# 4 = AskInsertAtLevel /** insert line (Price,Qty) at Level and shift subsequent lines down */,
+# 5 = BidRemoveLevel /** remove line at Level and shift subsequent lines up */,
+# 6 = AskRemoveLevel /** remove line at Level and shift subsequent lines up */,
+# 7 = BidChangeQtyAtLevel /** change Qty at Level */,
+# 8 = AskChangeQtyAtLevel /** change Qty at Level */,
+# 9 = BidRemoveLevelAndAppend /** remove line at Level, shift subsequent lines up and append a new limit at MaxVisibleDepth-1 */,
+# 10= AskRemoveLevelAndAppend /** remove line at Level, shift subsequent lines up and append a new limit at MaxVisibleDepth-1 */
+
+#******************************************************************************
+# Received Message types.
+#************************
+# MSG_MBL_SNAPSHOT			= 2, // Submit Z tick
+# MSG_MBL_FULL_REFRESH_STARTED	= 3, // Sumibt B followed by Z tick
+# MSG_MBL_FULL_REFRESH_ENDED		= 5, // Submit E tick
+
+# MSG_MBL_LAYER		= 4, // do nothing
+# MSG_MBL_MAX_VISIBLE_DEPTH	= 12, // do nothing
+
+# MSG_MBL_ORDER_BOOK_ENTRY_BEGIN	= 6,
+# MSG_MBL_ORDER_BOOK_ENTRY_UNIT	= 7,
+# MSG_MBL_ORDER_BOOK_ENTRY_END	= 8,
+
+# MSG_MBL_OVERLAP_REFRESH		= 9,
+# MSG_MBL_OVERLAP_REFRESH_END	= 10,
+
+# MSG_MBL_DELTA_REFRESH		= 11, // handle all actions individually
+
+#******************************************************************************
+# BOOK AMD action types.
+#***********************
+# COMMAND_ADD = 1,
+# COMMAND_DEL = 2,
+# COMMAND_DELALL = 3,
+# COMMAND_DELALLWORSE = 4,
+# COMMAND_DELALLLAYERS = 5,
+# COMMAND_DELSIDE = 6,
+# COMMAND_DELWORSE = 7,
+# COMMAND_DELBETTER = 8,
+# // 9 is reserved
+# COMMAND_DELINTERVAL = 10,
+# COMMAND_EXEC = 11,
+# COMMAND_MOD = 12,
+# COMMAND_RM_AND_APP = 13,
+# COMMAND_REPLACE = 14,
+# COMMAND_UPD_LEVEL = 15,
+# COMMAND_MOD_ORDER = 16,
+# COMMAND_ADD_AND_DELWORSE = 17,
+# // 18, 19 are reserved
+# COMMAND_BEGIN = 20,
+# COMMAND_END = 21,
+# COMMAND_BEGIN_AND_DELWORSE = 22,
+# COMMAND_BEGIN_AND_DELINTERVAL = 23,
+# // generic MOD version that checks if the price has been modified or not, and handles the case appropriately
+# COMMAND_MOD_GENERIC = 24,
+# COMMAND_BEGIN_AND_DELALLLAYERS = 28,
+
+
+#****************************************************************************************
+# Ignore redundant messages from snapshot (keep only delete commands recorded at collector restart)
+type[s] IGN = ( and ( is_image ) ( not ( value_eq ReceivedMessageType 2 ) ) )
+
+# Custom book handling.
+custom type[s] PRL = ( value_eq ReceivedMessageType 2 3 5 6 7 9 10 11 )
+
+feature book_amd
+
+fetch_initial_book_in_db = 1
+level_numbering  = 0
+handle_qh_magic_prices = 1
+
+layer_id         = ( temp tmp_MBL_LAYER_ID )
+level            = ( temp tmp_POS )
+level_count      = ( get MessageCountInGroup )
+command          = 
+	( switch ( get ReceivedMessageType ) ( const 0 ) 
+		2 ( const 5 )
+		3 ( const 28 )
+		5 ( const 21 )
+		6 ( if ( value_eq IsBookSideFull 1 ) 
+			( const 7 )
+			( const 10 )
+		)
+		8 ( const 21 )
+		7 ( if ( exists IsBookSideFull )
+  	 ( if ( value_eq IsBookSideFull 1 ) 
+				( const 17 )
+				( const 24 )
+	 )
+			( const 1 )
+		)	
+		9 ( const 20 )
+		10 ( const 21 )
+		11 ( switch ( get OrderBookDeltaAction ) ( const 0 ) 
+ 		0 ( const 4 )
+		1 ( const 7 )
+ 		2 ( const 7 )
+ 		3 ( const 1 )
+ 		4 ( const 1 )
+ 		5 ( const 2 )
+ 		6 ( const 2 )
+ 		7 ( const 15 )
+ 		8 ( const 15 )
+ 		9 ( const 13 )
+ 		10 ( const 13 )
+ 	)
+ )
+
+end
+
+field    SIZE              int          = ( get EntryCummulativeUnits )
+field[k] PRICE             double       = ( get EntryPrice )
+field    NUM_ORDERS        long       0 = ( get EntryOrderNum )
+field 	 EXCH_TIME         msectime   0 = ( temp tmp_MBL_TIME )
+# Entry Side is 1 for ASK and 0 for BID
+field    BUY_SELL_FLAG     int        1 = ( if ( value_eq ReceivedMessageType 11 ) ( value_eq OrderBookDeltaAction 2 4 6 8 10 ) 
+                                               ( temp tmp_ENTRY_SIDE ) )
+field[k] LAYER_ID          int        1 = ( temp tmp_MBL_LAYER_ID )
+
+field    RECORD_TYPE       string[1]  1 = ( const R )
+field    DELETED_TIME      msectime   2 = ( const 0 )
+field    TICK_STATUS       int        2 = ( const 0 )
+field    OMDSEQ            int          = ( msecusecs )
+field    PRICE_TYPE        string[1]  1 = ( temp tmp_PRICE_TYPE )
+
+# N NORMAL    
+# U UNQUOTED  666666.666
+# B BEST      999999.999
+# O OPEN      999999.989
+# P PEG       999999.979

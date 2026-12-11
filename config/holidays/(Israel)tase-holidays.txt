@@ -1,0 +1,80 @@
+#https://www.tase.co.il/en/content/knowledge_center/trading_vacation_schedule#vacations
+#https://www.tradinghours.com/markets/tase#holidays-2023
+20240130	# Municipal Election Day (not included in TradingHours
+20240324	# Purim
+20240325	# Shushan Purim - Trading open at 9:59am - 3:39pm
+20240422	# Passover Eve
+20240423	# Passover
+20240424	# Passover - Trading open at 9:59am - 2:14pm
+20240425	# Passover - Trading open at 9:59am - 2:14pm
+20240428	# Passover II Eve
+20240429	# Passover II
+20240513	# Memorial Day
+20240514	# Independence Day
+20240611	# Pentecost (Shavuot) Eve
+20240612	# Pentecost (Shavuot)
+20240813	# Fast Day (Tisha B'Av)
+20241002	# Jewish New Year Eve
+20241003	# Jewish New Year I
+20241004	# Jewish New Year II (not included in TradingHours)
+20241011	# Yom Kippur Eve (not included in TradingHours)
+20241016	# Feast of Tabernacles (Sukkoth) Eve
+20241017	# Feast of Tabernacles (Sukkoth)
+20241018 - 20241022	# Trading open at 9:59am - 2:14pm
+20241023	# Rejoicing of the Law (Simchat Tora) Eve
+20241024	# Rejoicing of the Law (Simchat Tora)
+
+
+
+#https://www.tradinghours.com/markets/tase#holidays-2023
+#20250314	# Purim
+20250413	# Passover
+#20250414	# Passover - Trading open at 9:59am - 2:14pm
+#20250415	# Passover - Trading open at 9:59am - 2:14pm
+#20250416	# Passover - Trading open at 9:59am - 2:14pm
+#20250417	# Passover - Trading open at 9:59am - 2:14pm
+20250418	# Passover II Eve
+20250430	# Memorial Day
+20250501	# Independence Day
+20250601	# Pentecost
+20250602	# Pentecost
+20250803	# Fast Day
+20250922	# Rosh Hashanah
+20250923	# Rosh Hashanah
+20250924	# Rosh Hashanah
+20251001	# Yom Kippur
+20251002	# Yom Kippur
+20251006	# Festival of Tabernacles
+20251007	# Festival of Tabernacles
+#20251008	# Festival of Tabernacles - Trading open at 9:59am - 2:14pm
+#20251009	# Festival of Tabernacles - Trading open at 9:59am - 2:14pm
+20251013	# Simchat Torah
+20251014	# Simchat Torah
+
+
+#https://www.tradinghours.com/markets/tase#holidays-2023
+20260303	# Purim
+20260401	# Passover
+20260402	# Passover
+20260403	# Passover
+#20260406	# Passover - Trading open at 9:59am - 2:14pm
+20260407	# Passover
+20260408	# Passover
+#20260416	# Market Holiday - Trading open at 9:59am - 4:54pm
+20260421	# Memorial Day
+20260422	# Independence Day
+20260521	# Pentecost
+20260522	# Pentecost
+20260723	# Fast Day
+20260911	# Rosh Hashanah
+20260913	# Rosh Hashanah
+20260918	# Yom Kippur (observed)
+20260920	# Yom Kippur
+20260921	# Yom Kippur
+20260925	# Festival of Tabernacles
+#20260928	# Festival of Tabernacles - Trading open at 9:59am - 2:14pm
+#20260929	# Festival of Tabernacles - Trading open at 9:59am - 2:14pm
+#20260930	# Festival of Tabernacles - Trading open at 9:59am - 2:14pm
+#20261001	# Festival of Tabernacles - Trading open at 9:59am - 2:14pm
+20261002	# Simchat Torah
+#20261015	# Market Holiday - Trading open at 9:59am - 4:54pm

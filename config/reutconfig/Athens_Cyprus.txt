@@ -1,0 +1,74 @@
+#Fid1709=62
+#Athens Stock Exchange
+#Fid1709=303
+#Cyprus Stock Exchange
+#Region=EU
+
+date 0 99999999
+#___________ QUOTE ______________________________        
+temp wAskPrice        double      = ( get 25 )  # F64                
+temp wAskSize         int         = ( get 31 )  # F64   
+temp wBidPrice        double      = ( get 22 )  # F64
+temp wBidSize         int         = ( get 30 )  # F64
+temp wNBidMmkr	      int	  = ( get 291 )
+temp wNAskMmkr	      int	  = ( get 292 )
+temp wQTETime	      string  = ( if ( nonzero 1025 5 ) ( getone 1025 5 ) nul )
+temp wUpLimit         double      = ( get 75 )
+temp wLoLimit	      double	  = ( get 76 )
+#----------------CLS---------------------
+temp wClosingPrice     double      = ( get 70 )
+#----------------TRD------------------------
+temp wTradePrice	double     = ( get 6 )
+
+type LULD =   ( nonzero 75 76 )
+ 
+field UPLIMIT double = ( temp wUpLimit )
+field LOLIMIT double = ( temp wLoLimit )
+ 
+ 
+
+type[i] QTE = ( nonzero 25 31 22 30 291 292 )
+
+field BID_PRICE       double	1 	= ( temp wBidPrice  )
+field ASK_PRICE       double	2 	= ( temp wAskPrice  )
+field BID_SIZE        int	3 	= ( temp wBidSize   )
+field ASK_SIZE        int	4 	= ( temp wAskSize   )
+field NO_ASKMMKR      int 	5 	= ( temp wNAskMmkr )
+field NO_BIDMMKR      int 	5 	= ( temp wNBidMmkr )
+field exch_time	      timeoffset 	= ( timeoffset ( temp wQTETime ) )
+include bits/_omdseq
+
+
+type[i] TRD = ( nonzero 6 178 )
+
+field price		double		1	= ( temp wTradePrice )
+field size		int			= ( get 178 )
+include bits/_omdseq
+include bits/_acc_volume
+include bits/_num_trades
+field act_flag		string[1]	3 	= ( get 975 )
+field PRICE_CODE	int 		3 	= ( get 118 )
+field TRADE_ID		long 			= ( get 3900 )
+field MMT_class		string[16] 		= ( get 8582 )
+field deleted_time	msectime 	2 	= ( const 0 )
+field tick_status	int 		2 	= ( const 0 )
+field exch_time		timeoffset 		= ( timeoffset ( getone 14266 1067 379 5 ) )
+
+type MKT = ( nonzero 131 3264 118 )
+field instr_phase   int = ( get 8927 )
+field PRICE_CODE	int	= ( get 118 )
+field price_code_2	int	= ( get 131 )
+field STATUS_REASON	int	= ( get 3264 )
+field TRD_STATUS   int  = ( get 6614 )
+
+
+type CLS = ( nonzero 963  )
+
+field closing_date	int	= ( date ( get 1051 ) )
+field closing_price	double	= ( get 963 )
+ 
+type CLS = ( nonzero 288 70 )
+
+field closing_date	int	= ( date ( get 288 ) )
+field closing_price	double	= ( temp wClosingPrice )
+ 

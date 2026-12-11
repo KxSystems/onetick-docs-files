@@ -1,0 +1,26 @@
+
+[create_tick_blocks]
+COMMENT = 
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST = 
+graph_reuse = 0
+one_to_many_symbol_mapping = 0
+QUERY =  PASSTHROUGH(FIELDS="PRICE,SIZE") , CREATE_TICK_BLOCKS , VWAP
+QUERY_ALIAS = create_tick_blocks
+QUERY_BATCH_SIZE = 0
+QUERY_ENTRY_FLAG =  1 1 1
+SECURITY = FULL_DEMO_L1::A 0
+SHOW_TEMPLATE = 
+TICK_TYPE = TRD
+TYPE = CHAIN
+
+[_meta]
+app_version = OneTick Display Build tag:  1.8.0 Build timestamp : 20180516130055
+ApplyTimesDaily = 0
+end = 20031201093134800
+file_version = 1.0
+RunningQuery = 0
+start = 20031201093112800
+SYMBOL_DATE = 
+TZ = EST5EDT
+USER_NAME = Karen

@@ -1,0 +1,67 @@
+#Fid1709=155
+#SES
+#Singapore Exchange Securities Trading Ltd
+
+date 0 99999999
+#___________ QUOTE ______________________________        
+temp wAskPrice        double      = ( if ( nonzero 25 )  ( get 25 ) nul )  # F64                
+temp wAskSize         long         = ( if ( nonzero 31 ) ( get 31 ) nul )  # F64   
+temp wBidPrice        double      = ( if ( nonzero 22 ) ( get 22 ) nul )  # F64
+temp wBidSize         long         = ( if ( nonzero 30 ) ( get 30 ) nul )  # F64
+#temp wExchTimeOld string = ( get 5 )
+temp wExchTime string = ( if ( exists 3855 )  ( wombat_time ( token ( get 3855 ) 0 . ) )  ( wombat_time ( getone 1025 5 ) ) )
+#----------------TRD------------------------
+temp wTradePrice	double     = ( if ( nonzero 6 ) ( get 6 ) nul )
+
+type[i] QTE = ( nonzero 25 31 22 30 )
+
+field BID_PRICE      	double     	1 = ( temp wBidPrice  )
+field ASK_PRICE       	double     	2 = ( temp wAskPrice  )
+field BID_SIZE        	long        		3 = ( temp wBidSize   )
+field ASK_SIZE        	long        		4 = ( temp wAskSize   )
+field exch_time msectime = ( wombat_time ( temp wExchTime ) )
+#field exch_time_old timeoffset = ( timeoffset ( temp wExchTimeOld ) )
+include bits/_omdseq
+
+type[i] TRD = ( nonzero 6 178 )
+
+field price			double		1  =  ( temp wTradePrice )
+field size			int			2  =  ( get 178 )
+include bits/_omdseq
+include bits/_acc_volume
+include bits/_pct_chg
+include bits/_volxprice
+field num_trades 	int 			4 = ( get 77 )
+field act_flag 		string[1] 	3 = ( get 975 )
+field deleted_time 	msectime 	3 = ( const 0 )
+field tick_status 		int 			3 = ( const 0 )
+field trade_id string[24] = ( get 3900  )
+field trade_flag string[4] =  ( get 13432 )
+field elig_trd_flag string[4] = ( get 12840 )
+#field exch_time_old timeoffset = ( timeoffset ( getone 379 5 ) )
+field EXCH_TIME  msectime = ( if ( exists 3854 3853 3856 )  ( wombat_time ( token ( getone 3854 3853 3856 ) 0 . ) )  ( wombat_time ( getone 379 5 ) ) )
+
+
+include _prl_10_newbookdiff
+
+type MKT = ( nonzero 8927 3852 8647 3984 ) 
+
+field trade_period string[3] = ( get 8927 )
+field period_code  string[4] = ( getone 3852 3984 )
+field period_code_2  string[24] = ( get 8647 )
+
+
+type LULD =   ( nonzero 75 76 )
+ 
+field UPLIMIT double = ( get 75 )
+field LOLIMIT double = ( get 76 )
+field exch_time_ms  msectime = ( wombat_time ( get 3853 ) )
+
+type CLS = ( nonzero 3372 60 61 )
+
+field closing_date 	int 		= ( if  ( regex_matches \d{4}\-\d{2}\-\d{2} ( get 3580 ) ) ( date ( get 3580 ) "%Y-%m-%d" ) ( date ( get 3580 ) ) )
+field closing_price 	double	= ( frac 3372 )
+field close_bid 		double	= ( frac 60 )
+field close_ask 		double	= ( frac 61 )
+include bits/_omdseq
+

@@ -1,0 +1,10 @@
+symbol_index=n.Symbol
+time_index=n.Timestamp
+config=taq_nbbo_normalization
+delimiter=|
+ignore_first_line=1
+time_format_spec=%H%M%S%J
+field_dictionary=taq_nbbo_data_dictionary
+timezone=EST5EDT
+#stop_on_new_date=0
+#extract_field_dictionary_from_first_line=1

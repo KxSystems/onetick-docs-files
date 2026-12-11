@@ -1,0 +1,115 @@
+#temps are moved to _temp_mbo
+
+#temp tmp_MBO_ENTRY_SIDE               int = ( get MBOEntrySide_AskOrBid )
+#temp tmp_MBO_TIME                    long = ( get MarketTimeMBO ) 
+
+#******************************************************************************
+# Received Message types.
+#************************
+# MSG_MBO_SNAPSHOT			= 13, // won't be called in the new version 
+# MSG_MBO_DETAILED_STARTED = 25, // Stands for MSG_MBO_SNAPSHOT			= 13, - should be handled exactly as "MSG_MBO_RETRANSMISSION		= 23" to support old data.
+
+# MSG_MBO_RETRANSMISSION		= 23, // this is going to be the initial snapshot message (and later snapshots as well).
+# MSG_MBO_DETAILED_END		= 14, // indicates the end of snapshot processing. We need to submit End record.
+
+# MSG_MBO_SHEET_ENTRY_STARTED	= 15, // If exists a Begin tick should be submitted.
+# MSG_MBO_SHEET_ENTRY_ENDED	= 17,	// If exists an End tick should be submitted.
+# MSG_MBO_SHEET_ENTRY_UNIT	= 16, // Should be submitted standalone - it is either between B/E or simply a single atomic update.
+
+# MSG_MBO_NEW_ORDER			= 18,
+# MSG_MBO_MODIFY_ORDER		= 19,
+# MSG_MBO_REMOVE_ONE_ORDER	= 20,
+# MSG_MBO_REMOVE_ALL_PREVIOUS_ORDERS	= 21,
+# MSG_MBO_REMOVE_ALL_ORDERS	= 22,
+
+# MSG_MBO_VALUES_UPDATE_ONE_INSTRUMENT = 24 // don't know how to handle
+# MSG_MBO_STARTED				= 26,
+
+#******************************************************************************
+# BOOK AMD action types.
+#***********************
+# COMMAND_ADD = 1,
+# COMMAND_DEL = 2,
+# COMMAND_DELALL = 3,
+# COMMAND_DELALLWORSE = 4,
+# COMMAND_DELALLLAYERS = 5,
+# COMMAND_DELSIDE = 6,
+# COMMAND_DELWORSE = 7,
+# COMMAND_DELBETTER = 8,
+# // 9 is reserved
+# COMMAND_DELINTERVAL = 10,
+# COMMAND_EXEC = 11,
+# COMMAND_MOD = 12,
+# COMMAND_RM_AND_APP = 13,
+# COMMAND_REPLACE = 14,
+# COMMAND_UPD_LEVEL = 15,
+# COMMAND_MOD_ORDER = 16,
+# // 17, 18, 19 are reserver
+# COMMAND_BEGIN = 20,
+# COMMAND_END = 21,
+# COMMAND_BEGIN_AND_DELWORSE = 22,
+# COMMAND_BEGIN_AND_DELINTERVAL = 23,
+# // generic MOD version that checks if the price has been modified or not, and handles the case appropriately
+# COMMAND_MOD_GENERIC = 24,
+# COMMAND_BEGIN_AND_DELALLLAYERS = 28,
+
+#****************************************************************************************
+# Ignore redundant messages from snapshot (keep only delete commands recorded at collector restart)
+type[s] IGN = ( and ( is_image ) ( not ( value_eq ReceivedMessageType 26 ) ) )
+
+# Custom book handling.
+# IMPORTANT NOTE:
+#**********************
+# For message type 19 (MSG_MBO_MODIFY_ORDER) the use of 
+# 	COMMAND_MOD_ORDER = 16 makes more precise checks, while
+#   COMMAND_MOD_GENERIC = 24 will not generate any auxilary B/E and Delete ticks.
+# So, use COMMAND_MOD_GENERIC with your own risk.
+#****************************************************************************************
+custom type[s] PRL_MBO = ( value_eq ReceivedMessageType 14 15 16 17 18 19 20 21 22 23 25 26 )
+
+feature book_amd
+
+fetch_initial_book_in_db = 1
+force_order_id_checking = 1
+layer_id = ( const 0 )
+
+level_numbering  = 0
+level            = ( getone SheetLevel MessageIdInGroup ) 
+old_level        = ( get SheetOldLevel )
+command          = ( switch ( get ReceivedMessageType ) ( const 0 )
+						14 ( const 21 )
+						15 ( const 20 )
+						16 ( const 1 ) 
+						17 ( const 21 )
+						18 ( const 1 )
+						19 ( const 24 )
+						20 ( const 2 )
+						21 ( const 8 )
+						22 ( const 6 )
+						23 ( const 28 )
+						25 ( const 28 )
+						26 ( const 5 )
+                   )
+end
+
+field[k] PRICE             double       = ( get EntryPriceMBO )
+field[k] ORDER_ID          string[15]   = ( get EntryOrderIdInMBO )
+field    SIZE              long         = ( get EntryQuantityMBO )
+field 	 EXCH_TIME         msectime   0 = ( temp tmp_MBO_TIME )
+
+# Entry Side is 1 for ASK and 0 for BID - for tmp_MBO_ENTRY_SIDE
+# Entry Side is 1, 49 - BID, 2, 50 for ASK - FixSideMBO
+field    BUY_SELL_FLAG     int        1 = ( if ( exists FixSideMBO ) 
+											  ( switch ( get FixSideMBO ) ( get FixSideMBO )
+												1  ( const 0 )
+												49 ( const 0 )
+												2  ( const 1 )
+												50 ( const 1 )
+											  )
+											  ( temp tmp_MBO_ENTRY_SIDE )
+											)
+
+field    RECORD_TYPE       string[1]  1 = ( const R )
+field    DELETED_TIME      msectime   2 = ( const 0 )
+field    TICK_STATUS       int        2 = ( const 0 )
+field    OMDSEQ            int          = ( msecusecs )

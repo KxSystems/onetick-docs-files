@@ -1,0 +1,16 @@
+
+
+
+#********************************** Off/On Book Trade *************************************************
+type TRD = ( and ( value_eq ReceivedMessageType const 1 ) ( exists TradePrice ) ( exists LastTradeSize ) )
+field  EXCH_TIME                    nsectime      = ( getone TradeTime MarketTimeL1 ServerTimeL1 )
+#field  MARKET_TIME	    	        nsectime      = ( get MarketTimeL1 )
+#field  QH_SERVER_TIME               nsectime      = ( get ServerTimeL1 )
+
+field  PRICE                        double      1 = ( get TradePrice )
+field  SIZE                         int         2 = ( get LastTradeSize )
+field  IS_OFFBOOK                   int         3 = ( temp temp_IS_OFFBOOK )
+field  TICK_STATUS                  int         3 = ( const 0 )
+field  DELETED_TIME                 msectime    3 = ( const 0 )
+field  OMDSEQ                       int           = ( msecusecs )
+field  TRADE_STATUS                 int         3 = ( temp   tmp_TS )

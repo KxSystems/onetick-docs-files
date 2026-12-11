@@ -1,0 +1,176 @@
+#Euronext Brussels .BR
+date 0 99999999
+
+# bid, ask, bidsize, asksize
+#QTE
+temp wExchTime string = ( if ( exists 3855 )  ( wombat_time ( token ( get 3855 ) 0 . ) )  ( wombat_time ( token ( getone 1025 1067 379 5  ) 0 . ) )  )
+temp wBidPrice double = ( get 22 )
+temp wAskPrice double = ( get 25 )
+temp wBidSize int = ( get 30 )
+temp wAskSize int = ( get 31 )
+
+#--------section added buy Ursit Patel, 27 Nov 09 ---------------------------------------
+# all bids
+temp new_bid1 double = ( frac 436 )
+temp new_bid2 double = ( frac 437 )
+temp new_bid3 double = ( frac 438 )
+temp new_bid4 double = ( frac 439 )
+temp new_bid5 double = ( frac 440 )
+temp new_bid6 double = ( frac 2407 )
+temp new_bid7 double = ( frac 2408 )
+temp new_bid8 double = ( frac 2409 )
+temp new_bid9 double = ( frac 2410 )
+temp new_bid10 double = ( frac 2411 )
+
+# all asks
+temp new_ask1 double = ( frac 441 )
+temp new_ask2 double = ( frac 442 )
+temp new_ask3 double = ( frac 443 )
+temp new_ask4 double = ( frac 444 )
+temp new_ask5 double = ( frac 445 )
+temp new_ask6 double = ( frac 2412 )
+temp new_ask7 double = ( frac 2413 )
+temp new_ask8 double = ( frac 2414 )
+temp new_ask9 double = ( frac 2415 )
+temp new_ask10 double = ( frac 2416 )
+
+# all bids size
+
+temp new_bidsize1 int = ( get 730 )
+temp new_bidsize2 int = ( get 731 )
+temp new_bidsize3 int = ( get 732 )
+temp new_bidsize4 int = ( get 733 )
+temp new_bidsize5 int = ( get 734 )
+temp new_bidsize6 int = ( get 2417 )
+temp new_bidsize7 int = ( get 2418 )
+temp new_bidsize8 int = ( get 2419 )
+temp new_bidsize9 int = ( get 2420 )
+temp new_bidsize10 int = ( get 2421 )
+
+# all asks size
+
+temp new_asksize1 int = ( get 735 )
+temp new_asksize2 int = ( get 736 )
+temp new_asksize3 int = ( get 737 )
+temp new_asksize4 int = ( get 738 )
+temp new_asksize5 int = ( get 739 )
+temp new_asksize6 int = ( get 2422 )
+temp new_asksize7 int = ( get 2423 )
+temp new_asksize8 int = ( get 2424 )
+temp new_asksize9 int = ( get 2425 )
+temp new_asksize10 int = ( get 2426 )
+
+######## temp fields to be used internally ###########
+
+temp bidtime1 long = ( const nul )
+temp bidtime2 long = ( const nul )
+temp bidtime3 long = ( const nul )
+temp bidtime4 long = ( const nul )
+temp bidtime5 long = ( const nul )
+temp bidtime6 long = ( const nul )
+temp bidtime7 long = ( const nul )
+temp bidtime8 long = ( const nul )
+temp bidtime9 long = ( const nul )
+temp bidtime10 long = ( const nul )
+temp asktime1 long = ( const nul )
+temp asktime2 long = ( const nul )
+temp asktime3 long = ( const nul )
+temp asktime4 long = ( const nul )
+temp asktime5 long = ( const nul )
+temp asktime6 long = ( const nul )
+temp asktime7 long = ( const nul )
+temp asktime8 long = ( const nul )
+temp asktime9 long = ( const nul )
+temp asktime10 long = ( const nul )
+temp stamp int = ( const nul )
+
+
+
+#########################################
+
+# all bids
+after old_bid1 double = ( temp new_bid1 )
+after old_bid2 double = ( temp new_bid2 )
+after old_bid3 double = ( temp new_bid3 )
+after old_bid4 double = ( temp new_bid4 )
+after old_bid5 double = ( temp new_bid5 )
+after old_bid6 double = ( temp new_bid6 )
+after old_bid7 double = ( temp new_bid7 )
+after old_bid8 double = ( temp new_bid8 )
+after old_bid9 double = ( temp new_bid9 )
+after old_bid10 double = ( temp new_bid10 )
+
+# all asks
+after old_ask1 double = ( temp new_ask1 )
+after old_ask2 double = ( temp new_ask2 )
+after old_ask3 double = ( temp new_ask3 )
+after old_ask4 double = ( temp new_ask4 )
+after old_ask5 double = ( temp new_ask5 )
+after old_ask6 double = ( temp new_ask6 )
+after old_ask7 double = ( temp new_ask7 )
+after old_ask8 double = ( temp new_ask8 )
+after old_ask9 double = ( temp new_ask9 )
+after old_ask10 double = ( temp new_ask10 )
+
+# all bids size
+
+after old_bidsize1 int = ( temp new_bidsize1 )
+after old_bidsize2 int = ( temp new_bidsize2 )
+after old_bidsize3 int = ( temp new_bidsize3 )
+after old_bidsize4 int = ( temp new_bidsize4 )
+after old_bidsize5 int = ( temp new_bidsize5 )
+after old_bidsize6 int = ( temp new_bidsize6 )
+after old_bidsize7 int = ( temp new_bidsize7 )
+after old_bidsize8 int = ( temp new_bidsize8 )
+after old_bidsize9 int = ( temp new_bidsize9 )
+after old_bidsize10 int = ( temp new_bidsize10 )
+
+# all asks size
+
+after old_asksize1 int = ( temp new_asksize1 )
+after old_asksize2 int = ( temp new_asksize2 )
+after old_asksize3 int = ( temp new_asksize3 )
+after old_asksize4 int = ( temp new_asksize4 )
+after old_asksize5 int = ( temp new_asksize5 )
+after old_asksize6 int = ( temp new_asksize6 )
+after old_asksize7 int = ( temp new_asksize7 )
+after old_asksize8 int = ( temp new_asksize8 )
+after old_asksize9 int = ( temp new_asksize9 )
+after old_asksize10 int = ( temp new_asksize10 )
+
+#---------------------------- end section -------------------------
+
+
+type TRD = ( nonzero 6 178 )
+# type[i] TRD = ( nonzero 32 6 178 ) #for Unit test
+
+field price double 1 = ( get 6 )
+field size int 2 = ( get 178 )
+# include bits/_acc_volume # for Unit Test
+include bits/_omdseq
+field deleted_time msectime 3 = ( const 0 )
+field tick_status int 3 = ( const 0 )
+field act_flag string[1] 4 = ( get 975 )
+#field exch_time timeoffset = ( timeoffset ( get 379 ) )
+field EXCH_TIME  msectime = ( if ( exists 3854 3853 3856 )  ( wombat_time ( token ( getone 3854 3853 3856 ) 0 . ) )  ( wombat_time ( getone 1025 1067 379 )  )  )
+
+type[i] QTE = ( nonzero 22 25 30 31 )
+
+field bid_price double 1 = ( temp wBidPrice )
+field ask_price double 2 = ( temp wAskPrice )
+field bid_size int 3 = ( temp wBidSize )
+field ask_size int 4 = ( temp wAskSize )
+field qte_cond_bid string[1] 5 = ( get 345 )
+field qte_cond_ask string[1] 5 = ( get 346 )
+#field exch_time timeoffset = ( timeoffset ( get 5 ) )
+field exch_time msectime = ( wombat_time ( temp wExchTime ) )
+include bits/_omdseq
+
+
+#--------section added buy Ursit Patel, 27 Nov 09 ---------------------------------------
+type[sZi] PRL = ( const 1 )
+
+include bits/_omdseq
+field exch_time timeoffset = ( timeoffset ( get 5 ) )
+#---------------------------- end section -------------------------
+

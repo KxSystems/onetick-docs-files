@@ -1,0 +1,24 @@
+where_clause_with_filters.otq converted to TXT
+
+[Size_100_or_200]
+COMMENT = 
+CPU_NUMBER = 1
+SHOW_TEMPLATE = 
+QUERY_BATCH_SIZE = 0
+PROCESS_DBS_CONCURENTLY = 0
+SECURITY = DEMO_L1::A 0
+TICK_TYPE = TRD
+TYPE = CHAIN
+QUERY = WHERE_CLAUSE(WHERE="VALUE_COMPARE(FIELD=\"SIZE\",VALUE=\"100\",RELATIONSHIP_TO_CONST=\"EQ\") or SIZE=200")
+QUERY_ALIAS = Size_100_or_200
+QUERY_ENTRY_FLAG = 1
+
+[_meta]
+TZ = America/New_York
+start = 20031201093000000
+end = 20031201160000000
+ApplyTimesDaily = 0
+RunningQuery = 0
+SYMBOL_DATE = 
+app_version = OneTick Display Release: 1.5.0 Build timestamp : Aug-5-2010  12:01:21
+file_version = 1.0

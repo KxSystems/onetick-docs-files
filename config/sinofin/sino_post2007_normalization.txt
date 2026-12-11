@@ -1,0 +1,53 @@
+
+date 0 99999999
+
+temp t_field_count int = ( field_count )
+#after prev_avolume double = ( get 4 )
+
+type IGNORE = ( value_eq 0 TICKER )
+
+type STAT = ( eq 3 ( temp t_field_count ) )
+
+field exch_code int = ( get 1 )
+field sec_type int = ( get 2 )
+
+# this is for post-2007 data
+type SNAP = ( eq 26 ( temp t_field_count ) )
+
+field price double = ( get 3 )
+#field size double = ( - ( get 4 ) ( temp prev_avolume ) )
+
+field acc_volume double = ( get 4 )
+field turnover double = ( get 5 )
+
+field bid_price1 double = ( get 6 )
+field bid_price2 double = ( get 7 )
+field bid_price3 double = ( get 8 )
+field bid_price4 double = ( get 9 )
+field bid_price5 double = ( get 10 )
+
+field ask_price1 double = ( get 16 )
+field ask_price2 double = ( get 17 )
+field ask_price3 double = ( get 18 )
+field ask_price4 double = ( get 19 )
+field ask_price5 double = ( get 20 )
+
+field ask_size1 double = ( get 21 )
+field ask_size2 double = ( get 22 )
+field ask_size3 double = ( get 23 )
+field ask_size4 double = ( get 24 )
+field ask_size5 double = ( get 25 )
+
+field bid_size1 double = ( get 11 )
+field bid_size2 double = ( get 12 )
+field bid_size3 double = ( get 13 )
+field bid_size4 double = ( get 14 )
+field bid_size5 double = ( get 15 )
+
+
+# This is to catch anything that is not picked up by the above types
+type ERR = ( exists 1 )
+
+field err_price double = ( get 3 )
+field err_avolume double = ( get 4 )
+field err_avalue double = ( get 5 )

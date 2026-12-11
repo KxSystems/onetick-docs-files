@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: "{{ include "omd.fullname" . }}-cm"
+  namespace: {{ include "omd.namespace" . }}  
+  labels:
+    {{- include "omd.labels" . | nindent 4 }}      
+  annotations:
+    {{- include "omd.annotations" . | nindent 4 }} 
+data:
+  start_mem_loader.bash: |
+    #!/bin/bash
+    POD_HOSTANME=`hostname`
+    MEM_LOADER_ID=${POD_HOSTANME##*-}
+    export OMD_FILE_WITH_MEMDB_DISK_NUMBER=/var/run/onetick.com/metadata-cm/disk_number_$MEM_LOADER_ID.txt
+    local_license_getter.exe && native_memory_loader.exe -dbname TEST -run_as_part_of_cml -recovery_state_file_dir $OMD_KUBE_VOLUME_SHARED_DISK/rec_dir
+    sleep 1h
+
+    
+---

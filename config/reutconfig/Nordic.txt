@@ -1,0 +1,133 @@
+# FID1709=133	- Helsinki Exchange
+# FID1709=68 	- Copenhagen Stock Exchange
+# FID1709=373 	- Riga Stock Exchange
+# FID1709=374 	- Vilnus Stock Exchange
+# FID1709=368   - Iceland Stock Exchange
+# FID1709=375   - NASDAQ OMX Baltic Equity & Fixed Income
+# FID1709=70    - Stockholmsborsen - cash
+date 0 20171120
+#____________IND_________________________________
+temp wIndicativeAuctionsPrice 	double 	=	( frac 999 )
+temp wIndicativeAuctionsSize		int			=	( get 1030 )
+#___________ QUOTE ______________________________        
+temp wAskPrice        double      = ( frac 25 )  # F64                
+temp wAskSize         int         = ( get 31 )  # F64   
+temp wBidPrice        double      = ( frac 22 )  # F64
+temp wBidSize         int         = ( get 30 )  # F64
+#----------------CLS---------------------
+temp wClosingPrice     double      = ( frac 70 )
+#----------------TRD------------------------
+temp wTradePrice	double     = ( frac 6 )  
+
+type[i] IND = ( exists 999 1030 )
+#Indicative Auctions
+
+field  IA_PRICE				double		1 = ( temp wIndicativeAuctionsPrice )
+field  IA_SIZE				int			2 = ( temp wIndicativeAuctionsSize )
+include bits/_omdseq
+
+
+type[i] QTE = ( exists 25 31 22 30 )
+
+field ASK_PRICE       double     1 = ( temp wAskPrice  )
+field BID_PRICE       double     2 = ( temp wBidPrice  )
+field ASK_SIZE        int        3 = ( temp wAskSize   )
+field BID_SIZE        int        4 = ( temp wBidSize   )
+include bits/_omdseq
+field exch_time timeoffset = ( timeoffset ( getone 1025 1067 379 5 ) )
+
+
+type[i] TRD = ( nonzero 6 178 )
+
+field price double 1 = ( temp wTradePrice )
+field size int = ( get 178 )
+include bits/_omdseq
+include bits/_acc_volume
+include bits/_num_trades
+field act_flag string[1] 2 = ( get 975 )
+field deleted_time msectime 2 = ( const 0 )
+field tick_status int 2 = ( const 0 )
+field exch_time timeoffset = ( timeoffset ( getone 1067 379 5 ) )
+field OT_COND_CODE1 string[18] 4 = ( get 2320 )
+field OT_COND_CODE2 string[3] 5 = ( get 374 )
+
+
+include _prl_nummkr_10_newbookdiff
+
+type CLS = ( nonzero 288 70 )
+
+field closing_date int = ( date ( get 288 ) )
+field closing_price double = ( temp wClosingPrice )
+include bits/_omdseq
+
+date 20171120 99999999
+
+#DN094212-MIFID II: Nasdaq Nordic – FID changes due to exchange feed protocol changes
+
+
+#____________IND_________________________________
+temp wIndicativeAuctionsPrice 	double 	=	( frac 999 )
+temp wIndicativeAuctionsSize		int			=	( get 1030 )
+#___________ QUOTE ______________________________        
+temp wAskPrice        double      = ( frac 25 )  # F64                
+temp wAskSize         int         = ( get 31 )  # F64   
+temp wBidPrice        double      = ( frac 22 )  # F64
+temp wBidSize         int         = ( get 30 )  # F64
+#____________MKT___________________________________
+temp wMktPhase        int	  = ( get 3132 ) 
+type[i] MKT = ( exists 118 3132 )
+
+field PRICE_CODE	int	= ( get 118 )
+field MKT_PHASE	  	int	= ( get 3132 )
+ 
+
+#The FID 3132 is illogically used to carry Orderbook status flag. The possible
+#values are '1' - Closed; '2' - Pre-Trading; '3' - Pre-Call; '4' - Call
+#Interaction; '5' - Uncrossing; '6' - Continuous Trading; '7' - Terminating;
+#'8' - Post-Trading; '9' - Issuer Po
+
+
+type CLS = ( nonzero 963 )
+
+field closing_date 	int 		= ( date ( get 1051 ) )
+field OT_COND_CODE1 	string[18] 	= ( get 2320 )
+field OT_COND_CODE2 string[5] 	5 	= ( get 374 )
+field closing_price 	double 		= ( get 963 )
+
+
+type[i] TRD = ( nonzero 6 178 372 373 )
+
+field price 	double 		1 	= ( getone 6 372 )
+field size 	int 		2	= ( getone 178 373 )
+include bits/_omdseq
+include bits/_acc_volume
+include bits/_num_trades
+field buyer_id 	string[4] 	4 	= ( get 162 )
+field seller_id string[4] 	4 	= ( get 163 )
+field OT_COND_CODE1 string[18] 	5 	= ( get 2320 )
+field OT_COND_CODE2 string[5] 	5 	= ( get 374 )
+field MMT_class     string[16] 	6	= ( get 8582 )
+field TRADE_ID      string[16]  	= ( get 3900 )
+field deleted_time  msectime 	2 	= ( const 0 )
+field tick_status   int 	2 	= ( const 0 )
+field exch_time timeoffset = ( timeoffset ( getone 14266 14312 1067 379 5 ) )
+
+type[i] IND = ( nonzero 999 1030 )
+#Indicative Auctions
+
+field  IA_PRICE				double		1 = ( temp wIndicativeAuctionsPrice )
+field  IA_SIZE				int		2 = ( temp wIndicativeAuctionsSize )
+field  MKT_PHASE                        int 		3 =  ( temp wMktPhase )
+include bits/_omdseq
+ 
+
+type[i] QTE = ( nonzero 25 31 22 30 )
+
+	
+field BID_PRICE 	double      2 = ( if ( cmp eq ( temp wBidSize ) 0 ) ( nan ) ( temp wBidPrice ) )
+field BID_SIZE 		int         3 = ( temp wBidSize )
+field ASK_PRICE 	double      4 = ( if ( cmp eq ( temp wAskSize ) 0 ) ( nan ) ( temp wAskPrice ) )
+field ASK_SIZE 		int         5 = ( temp wAskSize )
+field exch_time timeoffset = ( timeoffset ( getone 5 1067 ) )
+ 
+include _prl_nummkr_10_newbookdiff

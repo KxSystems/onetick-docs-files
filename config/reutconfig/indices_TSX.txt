@@ -1,0 +1,18 @@
+#indices
+date 0 99999999
+
+type[i] QTE = ( nonzero 22 25 )
+
+include bits/_omdseq
+field bid_price double 1 = ( get 22 )
+field ask_price double 2 = ( get 25 )
+field exch_time  msectime = ( if ( exists 4148  )  ( wombat_time ( token ( get 4148 ) 0 . ) )  ( wombat_time ( getone 379 18 ) ) )
+ 
+type TRD = ( nonzero 6 )
+ 
+field price double 1 = ( frac 6 )
+include bits/_num_trades
+field exch_time  msectime = ( if ( exists 4148  )  ( wombat_time ( token ( get 4148 ) 0 . ) )  ( wombat_time ( getone 379 18 ) ) )
+include bits/_omdseq
+
+ 

@@ -1,0 +1,26 @@
+
+date 0 99999999
+
+type TRD = ( const 1 )
+
+field internal_code int 1 = ( get 0 )
+field isin string[12] 1 = ( get 1 )
+field instrument_name string[18] 1 = ( get 2 )
+field place string[10] 1 = ( get 3 )
+field category string[20] 1 = ( get 4 )
+field country string[3] 1 = ( get 5 )
+field segment string[11] = ( get 6 )
+field currency string[3] = ( get 7 )
+field unit string[1] = ( get 8 )
+field register_date string[10] = ( get 9 )
+field trade_number string[7] = ( get 10 )
+field cross_trade string[1] = ( get 14 )
+field price double = ( get 15 )
+field size int = ( get 16 )
+field turnover double = ( get 17 )
+
+field deleted_time msectime 1 = ( const 0 )
+field tick_status int 1 = ( value_eq 11 2 )
+
+field PICOS int = ( * ( msecusecs ) ( const 1000000 ) )
+

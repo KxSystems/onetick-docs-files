@@ -1,0 +1,26 @@
+# This is the output_format_file for NYSE NBBO sanity check reporting 
+# Used in text_reporter.exe
+
+label_name=ERR_type_ticks
+output_file=temp_report2.tmp
+order=TICK_TYPE|SYMBOL_NAME|VALUE
+separator=\t
+TICK_TYPE=ERR_type_ticks
+
+label_name=NBBO_zero_prices
+output_file=temp_report3.tmp
+order=TICK_TYPE|SYMBOL_NAME|VALUE
+separator=\t
+TICK_TYPE=NBBO_zero_prices
+
+label_name=NBBO_zero_sizes
+output_file=temp_report4.tmp
+order=TICK_TYPE|SYMBOL_NAME|VALUE
+separator=\t
+TICK_TYPE=NBBO_zero_sizes
+
+label_name=NBBO_crossing
+output_file=temp_report5.tmp
+order=TICK_TYPE|SYMBOL_NAME|VALUE
+separator=\t
+TICK_TYPE=NBBO_crossing

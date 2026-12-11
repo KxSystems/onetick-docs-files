@@ -1,0 +1,85 @@
+
+#****************************************************************************************
+# This is for capturing QTE ticks when only top of the book is being collected  (used in config_1)
+
+temp tmp_BID_PRICE			double = ( if ( get 50 ) ( / ( get 53 ) ( switch ( get 54 ) 1 -1 10 -2 100 -3 1000 -4 10000 -5 100000 -6 1000000 ) ) nul )
+temp tmp_BID_SIZE			int    = ( if ( get 50 ) ( get 52 ) nul )
+temp tmp_BID_ORDER_ID		long   = ( if ( get 50 ) ( get 51 ) nul )
+temp tmp_BID_MMID			string = ( if ( get 50 ) ( get 55 ) nul )
+temp tmp_ASK_PRICE			double = ( if ( get 50 ) nul ( / ( get 53 ) ( switch ( get 54 ) 1 -1 10 -2 100 -3 1000 -4 10000 -5 100000 -6 1000000 ) ) )
+temp tmp_ASK_SIZE			int    = ( if ( get 50 ) nul ( get 52 ) )
+temp tmp_ASK_ORDER_ID		long   = ( if ( get 50 ) nul ( get 51 ) )
+temp tmp_ASK_MMID			string = ( if ( get 50 ) nul ( get 55 ) )
+
+#****************************************************************************************
+type QTE = ( value_eq 11 18 )
+
+field BID_PRICE			double       = ( temp tmp_BID_PRICE )
+field BID_SIZE			int          = ( temp tmp_BID_SIZE )
+field BID_ORDER_ID		long       0 = ( temp tmp_BID_ORDER_ID )
+field BID_MMID			string[5]  1 = ( temp tmp_BID_MMID )
+field ASK_PRICE			double       = ( temp tmp_ASK_PRICE )
+field ASK_SIZE			int          = ( temp tmp_ASK_SIZE )
+field ASK_ORDER_ID		long       0 = ( temp tmp_ASK_ORDER_ID )
+field ASK_MMID			string[5]  1 = ( temp tmp_ASK_MMID )
+field EXCH_TIME			msectime   0 = ( wombat_time ( get 13 ) EST5EDT )
+field EXCH_TIME_NANO    long       0 = ( get 17 )
+field ORDER_PROPERTY    string[1]  1 =	( if ( exists 152 )
+											( get 56 )
+											( switch ( get 56 ) ""
+												32 " " 46 "."
+												48 "0" 49 "1" 50 "2" 51 "3" 52 "4"
+												53 "5" 54 "6" 55 "7" 56 "8" 57 "9"
+												64 "@"
+												65 "A" 66 "B" 67 "C" 68 "D" 69 "E" 70 "F"
+												71 "G" 72 "H" 73 "I" 74 "J" 75 "K" 76 "L"
+												77 "M" 78 "N" 79 "O" 80 "P" 81 "Q" 82 "R"
+												83 "S" 84 "T" 85 "U" 86 "V" 87 "W" 88 "X"
+												89 "Y" 90 "Z"
+											)
+										)
+#field IS_BBO			int        1 = ( get 57 )
+#field IS_AGGR_PRICE	int        1 = ( get 58 )
+#field BUY_SELL_FLAG	int        1 = ( not ( get 50 ) )
+field ORIGIN			string[1]  1 = ( const "Q" )
+field EXCHANGE_ORDER_ID		string[8] = ( get 153 )
+field FEED_SPECIFIC_DATA	int		 = ( get 152 )
+
+#****************************************************************************************
+# Processing messages from onModifyExecution()
+type[i] QTE = ( value_eq 11 19 )
+
+field BID_PRICE			double       = ( temp tmp_BID_PRICE )
+field BID_SIZE			int          = ( temp tmp_BID_SIZE )
+field BID_ORDER_ID		long       0 = ( temp tmp_BID_ORDER_ID )
+field BID_MMID			string[5]  1 = ( temp tmp_BID_MMID )
+field ASK_PRICE			double       = ( temp tmp_ASK_PRICE )
+field ASK_SIZE			int          = ( temp tmp_ASK_SIZE )
+field ASK_ORDER_ID		long       0 = ( temp tmp_ASK_ORDER_ID )
+field ASK_MMID			string[5]  1 = ( temp tmp_ASK_MMID )
+field EXCH_TIME			msectime   0 = ( wombat_time ( get 13 ) EST5EDT )
+field EXCH_TIME_NANO    long       0 = ( get 17 )
+field ORDER_PROPERTY    string[1]  1 =	( if ( exists 152 )
+											( get 56 )
+											( switch ( get 56 ) ""
+												32 " " 46 "."
+												48 "0" 49 "1" 50 "2" 51 "3" 52 "4"
+												53 "5" 54 "6" 55 "7" 56 "8" 57 "9"
+												64 "@"
+												65 "A" 66 "B" 67 "C" 68 "D" 69 "E" 70 "F"
+												71 "G" 72 "H" 73 "I" 74 "J" 75 "K" 76 "L"
+												77 "M" 78 "N" 79 "O" 80 "P" 81 "Q" 82 "R"
+												83 "S" 84 "T" 85 "U" 86 "V" 87 "W" 88 "X"
+												89 "Y" 90 "Z"
+											)
+										)
+#field IS_BBO			int        1 = ( get 57 )
+#field IS_AGGR_PRICE	int        1 = ( get 58 )
+#field BUY_SELL_FLAG	int        1 = ( not ( get 50 ) )
+field ORIGIN			string[1]  1 = ( const "M" )
+field EXCHANGE_ORDER_ID		string[8] = ( get 153 )
+field FEED_SPECIFIC_DATA int		 = ( get 152 )
+
+#****************************************************************************************
+# Ignore book rebuild messages
+### type IGNORE = ( and ( value_eq 11 9 10 ) ( value_eq 16 1 ) )

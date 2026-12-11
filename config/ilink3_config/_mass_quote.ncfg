@@ -1,0 +1,40 @@
+#----------Required fields for this message/group----------
+# https://www.cmegroup.com/confluence/display/EPICSANDBOX/iLink+3+Mass+Quote
+#
+field PartyDetailsListReqID     long        = ( temp tmp_PartyDetailsListReqID )
+field SendingTimeEpoch          nsectime    = ( temp tmp_SendingTimeEpoch )
+field ManualOrderIndicator      string[12]  = ( temp tmp_ManualOrderIndicator )
+field SeqNum                    int         = ( temp tmp_SeqNum )
+field SenderID                  string[20]  = ( temp tmp_SenderID )
+field QuoteReqID                long        = ( temp tmp_QuoteReqID )
+field Location                  string[5]   = ( temp tmp_Location )
+field QuoteID                   long        = ( temp tmp_QuoteID )
+field TotNoQuoteEntries         short       = ( temp tmp_TotNoQuoteEntries )
+field MMProtectionReset         short       = ( temp tmp_MMProtectionReset )
+field LiquidityFlag             short       = ( temp tmp_LiquidityFlag )
+field ShortSaleType             short       = ( temp tmp_ShortSaleType )
+field Reserved                  string[30]  = ( temp tmp_Reserved )
+field NoQuoteEntries            short       = ( temp tmp_NoQuoteEntries )
+
+#Fields from Repeating groups
+field BidPx                     double      = ( get BidPx )
+field BidSize                   int         = ( get BidSize )
+field OfferPx                   double      = ( get OfferPx )
+field OfferSize                 int         = ( get OfferSize )
+field SecurityID                int         = ( get SecurityID )
+field SecurityName              string[20]  = ( temp tmp_SecurityName )
+field QuoteSetID                string[12]  = ( temp tmp_QuoteSetID )
+field QuoteEntryID              string[12]  = ( get QuoteEntryID )
+field UnderlyingSecurityID      long        = ( get UnderlyingSecurityID )
+
+
+#<group name="NoQuoteEntries" id="295" description="The number of quoute entries for a quote set" blockLength="38" dimensionType="groupSize">
+#    <field name="BidPx" id="132" type="PRICENULL9" description="Bid price/rate. This goes together with bid size (tag 134). Note that either BidPx, OfferPx or both must be specified for a new quote. Resting quote can be cancelled by not providing either of these four parameters" offset="0" semanticType="Price"/>
+#    <field name="OfferPx" id="133" type="PRICENULL9" description="Offer price/rate. This goes together with offer size (tag 135). Note that either BidPx, OfferPx or both must be specified for a new quote. Resting quote can be cancelled by not p   roviding either of these four parameters" offset="8" semanticType="Price"/>
+#    <field name="QuoteEntryID" id="299" type="uInt32" description="Unique identifier for a quote. The QuoteEntryID stays with the quote as a static identifier even if the quote is updated. For fills this value is transposed into client order ID (tag 11)" offset="16" semanticType="int"/>
+#    <field name="SecurityID" id="48" type="Int32" description="Security ID as defined by CME. For the security ID list, see the security definition messages" offset="20" semanticType="int"/>
+#    <field name="BidSize" id="134" type="uInt32NULL" description="Quantity of bid. This goes together with bid price (tag 132)." offset="24" semanticType="int"/>
+#    <field name="OfferSize" id="135" type="uInt32NULL" description="Quantity of offer. This goes together with offer price (tag 133)." offset="28" semanticType="int"/>
+#    <field name="UnderlyingSecurityID" id="309" type="Int32NULL" description="Underlying Security ID. This value will be the same as that contained in Security Definition Tag 48-SecurityID of the underlying instrument" offset="32" semanticType="int"/>
+#    <field name="QuoteSetID" id="302" type="uInt16" description="Unique id for the Quote Set" offset="36" semanticType="int"/>
+#</group>

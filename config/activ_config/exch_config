@@ -1,0 +1,689 @@
+
+version 1
+
+exch_map us_est A
+exch_map us_est AIS
+exch_map us_est AO
+exch_map us_est ATS
+exch_map us_est B
+exch_map us_est BISX
+exch_map us_est BO
+exch_map us_est BT
+exch_map us_est BX
+exch_map us_est BY
+exch_map us_est C
+exch_map us_est C2
+exch_map us_est CAC
+exch_map us_est CHIC
+exch_map us_est CQ
+exch_map us_est CSX
+exch_map us_est CX
+exch_map us_est CX2
+exch_map us_est CXA
+exch_map us_est DA
+exch_map us_est DME
+exch_map us_est DX
+exch_map us_est EA
+exch_map us_est EB
+exch_map us_est EDA
+exch_map us_est EDX
+exch_map us_est EI
+exch_map us_est EP
+exch_map us_est EXO
+exch_map us_est EXOO
+exch_map us_est EX-TF
+exch_map us_est GX
+exch_map us_est I
+exch_map us_est ICX
+exch_map us_est IEX
+exch_map us_est IX
+exch_map us_est JAM
+exch_map us_est LIQ
+exch_map us_est LT
+exch_map us_est LYX
+exch_map us_est M
+exch_map us_est MB
+exch_map us_est MI
+exch_map us_est MW
+exch_map us_est N
+exch_map us_est NGI
+exch_map us_est NB
+exch_map us_est NBE
+exch_map us_est NL
+exch_map us_est NLF
+exch_map us_est NQ
+exch_map us_est NX
+exch_map us_est NXC
+exch_map us_est NXE
+exch_map us_est NXG
+exch_map us_est NXL
+exch_map us_est O
+exch_map us_est OB
+exch_map us_est OMG
+exch_map us_est PA
+exch_map us_est PO
+exch_map us_est PS
+exch_map us_est PT
+exch_map us_est Q
+exch_map us_est QB
+exch_map us_est QD
+exch_map us_est QGI
+exch_map us_est QO
+exch_map us_est QX
+# exch_map us_est TF
+exch_map us_est RT
+exch_map us_est SEL
+exch_map us_est SGM
+exch_map us_est TCM
+exch_map us_est TO
+exch_map us_est TV
+exch_map us_est US
+exch_map us_est USQ
+exch_map us_est W
+exch_map us_est X
+exch_map us_est XB
+exch_map us_est XO
+exch_map us_est Y
+exch_map us_est Y2
+exch_map us_est index
+
+exch_map us_cst CB
+exch_map us_cst CBE
+exch_map us_cst CF
+exch_map us_cst CM
+exch_map us_cst CM*
+exch_map us_cst CMG
+exch_map us_cst KC
+exch_map us_cst KCE
+exch_map us_cst MG
+exch_map us_cst MGE
+exch_map us_cst OC
+# exch_map us_cst SPI
+exch_map us_cst USB
+
+exch_map gmt ICE
+exch_map gmt SPI
+exch_map gmt DJ
+exch_map gmt DJI
+exch_map gmt BBG
+
+#Asia
+
+exch_map almaty CHT
+exch_map almaty DSE
+
+exch_map amman AMM
+exch_map amman DAM
+
+exch_map baghdad ISX
+exch_map baghdad QE
+
+exch_map bangkok HNX
+exch_map bangkok HSX
+exch_map bangkok IDX
+exch_map bangkok SET
+exch_map bangkok TFEX
+
+exch_map beirut BEI
+
+exch_map calcutta BB
+exch_map calcutta NS
+
+exch_map dubai ADX
+exch_map dubai DFM
+exch_map dubai DIFX
+exch_map dubai MSM
+exch_map dubai SEM
+
+exch_map jerusalem PEX
+exch_map jerusalem TA
+
+exch_map kathmandu NEP
+
+exch_map kuala_lumpur BM
+exch_map kuala_lumpur BMD
+exch_map kuala_lumpur PH
+exch_map kuala_lumpur SG
+
+exch_map novosibirsk KYR
+
+exch_map riyadh BAH
+exch_map riyadh KAW
+exch_map riyadh KHA
+exch_map riyadh TAD
+
+exch_map seoul KS
+exch_map seoul KQ
+
+#exch_map hong_kong HF
+#exch_map hong_kong HK
+
+exch_map shanghai HF
+exch_map shanghai HK
+exch_map shanghai SHF
+exch_map shanghai SS
+exch_map shanghai SZ
+exch_map shanghai TX
+
+exch_map taipei GTSM
+exch_map taipei TW
+
+exch_map tashkent COL
+exch_map tashkent KAR
+exch_map tashkent KASE
+
+exch_map tehran TEH
+
+#exch_map singapore SG
+
+exch_map sydney ASX
+exch_map sydney SF
+exch_map sydney TF-SF
+
+exch_map tokyo CBX
+exch_map tokyo CHIJ
+exch_map tokyo EFU
+exch_map tokyo EK
+exch_map tokyo ENG
+exch_map tokyo ESP
+exch_map tokyo ET
+exch_map tokyo ETM
+exch_map tokyo FU
+exch_map tokyo NG
+exch_map tokyo OS
+exch_map tokyo SB
+exch_map tokyo SBX
+exch_map tokyo SP
+exch_map tokyo T
+exch_map tokyo TC
+exch_map tokyo TD
+exch_map tokyo TGE
+exch_map tokyo TM
+
+#Pacific
+exch_map auckland NZ
+exch_map fiji SPSE
+
+# Europe
+exch_map london AQX
+exch_map london BTE
+exch_map london BXTR
+exch_map london CHIX
+exch_map london L
+exch_map london LI
+exch_map london LM
+exch_map london TF
+exch_map london TU
+
+exch_map berlin AM
+exch_map berlin BE
+exch_map berlin BIT
+exch_map berlin BN
+exch_map berlin D
+exch_map berlin DU
+exch_map berlin EL
+exch_map berlin EUR
+exch_map berlin EX
+exch_map berlin F
+exch_map berlin FNLT
+exch_map berlin FNLV
+exch_map berlin FNSE
+exch_map berlin H
+exch_map berlin HA
+exch_map berlin IC
+exch_map berlin ISEC
+exch_map berlin LU
+exch_map berlin MU
+exch_map berlin NAE
+exch_map berlin NM
+exch_map berlin P
+exch_map berlin RI
+exch_map berlin SBC
+exch_map berlin SC
+exch_map berlin SCS
+exch_map berlin SIX
+exch_map berlin SPO
+exch_map berlin ST
+exch_map berlin SX
+exch_map berlin TF-EX
+exch_map berlin TL
+exch_map berlin VI
+exch_map berlin VN
+exch_map berlin XE
+exch_map berlin XIM
+exch_map berlin XOMF
+exch_map berlin XOPV
+exch_map berlin XSAT
+
+exch_map budapest BD
+exch_map budapest BEL
+exch_map budapest BL
+exch_map budapest FNEE
+exch_map budapest HE
+exch_map budapest MAC
+exch_map budapest ON
+exch_map budapest PR
+exch_map budapest PRS
+exch_map budapest WA
+
+exch_map istanbul AT
+exch_map istanbul BVB
+exch_map istanbul CYP
+exch_map istanbul IST
+exch_map istanbul MT
+
+exch_map kiev LJ
+exch_map kiev PFTS
+exch_map kiev UKR
+
+exch_map minsk BAN
+
+exch_map moscow MICEX
+exch_map moscow RTS
+
+exch_map paris BR
+exch_map paris CO
+exch_map paris LS
+exch_map paris MC
+exch_map paris MEF
+exch_map paris OL
+exch_map paris XFND
+
+exch_map warsaw ZAG
+
+#Atlantic
+
+exch_map cape_verde CV
+
+exch_map reykjavik CAS
+exch_map reykjavik GH
+
+# Africa
+
+exch_map cairo EGX
+
+exch_map johannesburg BOT
+exch_map johannesburg J
+exch_map johannesburg LUSE
+exch_map johannesburg MAL
+exch_map johannesburg RW
+exch_map johannesburg SSX
+exch_map johannesburg ZIM
+
+exch_map lagos ALG
+exch_map lagos BRVM
+exch_map lagos DSX
+exch_map lagos NGR
+exch_map lagos TUN
+
+exch_map nairobi DAR
+exch_map nairobi NR
+exch_map nairobi UGA
+
+exch_map generic generic
+
+exch_map us_est ALL_US_EST
+exch_map us_cst ALL_US_CST
+exch_map gmt ALL_US_GMT
+
+exch_map seoul ALL_SEOUL
+exch_map singapore ALL_SINGAPORE
+exch_map sydney ALL_SYDNEY
+exch_map tokyo ALL_TOKYO
+
+exch_map london ALL_LONDON
+
+exch_map berlin ALL_BERLIN
+exch_map budapest ALL_BUDAPEST
+exch_map warsaw ALL_WARSAW
+exch_map paris ALL_PARIS
+exch_map moscow ALL_MOSCOW
+exch_map minsk ALL_MINSK
+exch_map kiev ALL_KIEV
+exch_map istanbul ALL_ISTANBUL
+
+exch_map cairo ALL_CAIRO
+exch_map johannesburg ALL_JOHANNESBURG
+exch_map lagos ALL_LAGOS
+exch_map nairobi ALL_NAIROBI
+
+exch_map almaty ALL_ALMATY
+exch_map amman ALL_AMMAN
+exch_map baghdad ALL_BAGHDAD
+exch_map bangkok ALL_BANGKOK
+exch_map beirut ALL_BEIRUT
+
+exch_map calcutta ALL_CALCUTTA
+exch_map dubai ALL_DUBAI
+exch_map jerusalem ALL_JERUSALEM
+exch_map kathmandu ALL_KATHMANDU
+exch_map kuala_lumpur ALL_KUALA_LUMPUR
+exch_map novosibirsk ALL_NOVOSIBIRSK
+exch_map riyadh ALL_RIYADH
+
+exch_map shanghai ALL_SHANGHAI
+exch_map taipei ALL_TAIPEI
+exch_map tashkent ALL_TASHKENT
+exch_map tehran ALL_TEHRAN
+
+exch_map cape_verde ALL_CAPE_VERDE
+exch_map reykjavik ALL_REYKJAVIK
+
+exch_map auckland ALL_AUCKLAND
+exch_map fiji ALL_FIJI
+
+# if symbol contains ";", symbol format is <root symbol>.<exchange>;<order id>
+# override symbol <root symbol>.<exchange>
+exch_def ( if ( is_null ( strsearch ( symbol ) ";" ) )
+              nul
+              ( trim ( token ( token ( token ( symbol ) 0 ; ) -1 . ) 0 - ) )
+        )
+symbol_override ( token ( symbol ) 0 ; )
+
+# catches common case where symbol is <root symbol>.<exchange> or <root symbol>.<exchange>-10
+exch_def ( if ( eq ( strlen ( trim ( token ( token ( symbol ) -1 . ) 0 - ) ) ) 0 )
+              nul
+              ( trim ( token ( token ( symbol ) -1 . ) 0 - ) )
+         )
+
+# catches case of index symbol with format =<index name>
+exch_def ( if ( eq 
+                   ( substr ( symbol ) 0 1 )
+                   '='
+              )
+             ( const index )
+             nul
+         )
+# catches case symbol with no extension
+
+exch_def ( if ( eq
+                 ( strlen ( trim ( token ( symbol ) -1 . ) ) ) 0 ) 
+                           ( const us_est )
+                            nul
+                         )
+
+
+exch_def ( if ( value_eq 4 A AIS AO ATS B BISX BO BT BX BY C C2 CAC CHIC CQ CSX CX CX2 CXA DA DME DX EA EB EBY EDA EDX EI EXO EXOO EX-TF GX I ICX JAM LIQ LYX M MI MW N NB NBE NGI NL NLF NQ NX NXC NXE NXG NXL O OB OMG PA PO PS PT Q QB QD QGI QO QX RT SEL SGM TCM TO TV US W X XB XO Y Y2 ) ( const ALL_US_EST ) nul )
+exch_def ( if ( value_eq 9 A AIS AO ATS B BISX BO BT BX BY C C2 CAC CHIC CQ CSX CX CX2 CXA DA DME DX EA EB EBY EDA EDX EI EXO EXOO EX-TF GX I ICX JAM LIQ LYX M MI MW N NB NBE NGI NL NLF NQ NX NXC NXE NXG NXL O OB OMG PA PO PS PT Q QB QD QGI QO QX RT SEL SGM TCM TO TV US W X XB XO Y Y2 ) ( const ALL_US_EST ) nul )
+exch_def ( if ( value_eq 17 A AIS AO ATS B BISX BO BT BX BY C C2 CAC CHIC CQ CSX CX CX2 CXA DA DME DX EA EB EBY EDA EDX EI EXO EXOO EX-TF GX I ICX JAM LIQ LYX M MI MW N NB NBE NGI NL NLF NQ NX NXC NXE NXG NXL O OB OMG PA PO PS PT Q QB QD QGI QO QX RT SEL SGM TCM TO TV US W X XB XO Y Y2 ) ( const ALL_US_EST ) nul )
+exch_def ( if ( value_eq 57 A AIS AO ATS B BISX BO BT BX BY C C2 CAC CHIC CQ CSX CX CX2 CXA DA DME DX EA EB EBY EDA EDX EI EXO EXOO EX-TF GX I ICX JAM LIQ LYX M MI MW N NB NBE NGI NL NLF NQ NX NXC NXE NXG NXL O OB OMG PA PO PS PT Q QB QD QGI QO QX RT SEL SGM TCM TO TV US W X XB XO Y Y2 ) ( const ALL_US_EST ) nul )
+exch_def ( if ( value_eq 59 A AIS AO ATS B BISX BO BT BX BY C C2 CAC CHIC CQ CSX CX CX2 CXA DA DME DX EA EB EBY EDA EDX EI EXO EXOO EX-TF GX I ICX JAM LIQ LYX M MI MW N NB NBE NGI NL NLF NQ NX NXC NXE NXG NXL O OB OMG PA PO PS PT Q QB QD QGI QO QX RT SEL SGM TCM TO TV US W X XB XO Y Y2 ) ( const ALL_US_EST ) nul )
+exch_def ( if ( value_eq 66 A AIS AO ATS B BISX BO BT BX BY C C2 CAC CHIC CQ CSX CX CX2 CXA DA DME DX EA EB EBY EDA EDX EI EXO EXOO EX-TF GX I ICX JAM LIQ LYX M MI MW N NB NBE NGI NL NLF NQ NX NXC NXE NXG NXL O OB OMG PA PO PS PT Q QB QD QGI QO QX RT SEL SGM TCM TO TV US W X XB XO Y Y2 ) ( const ALL_US_EST ) nul )
+
+exch_def ( if ( value_eq 4 CB CBE CF CM CM* CMG KC KCE MG MGE OC ) ( const ALL_US_CST ) nul )
+exch_def ( if ( value_eq 9 CB CBE CF CM CM* CMG KC KCE MG MGE OC ) ( const ALL_US_CST ) nul )
+exch_def ( if ( value_eq 17 CB CBE CF CM CM* CMG KC KCE MG MGE OC ) ( const ALL_US_CST ) nul )
+exch_def ( if ( value_eq 57 CB CBE CF CM CM* CMG KC KCE MG MGE OC ) ( const ALL_US_CST ) nul )
+exch_def ( if ( value_eq 59 CB CBE CF CM CM* CMG KC KCE MG MGE OC ) ( const ALL_US_CST ) nul )
+exch_def ( if ( value_eq 66 CB CBE CF CM CM* CMG KC KCE MG MGE OC ) ( const ALL_US_CST ) nul )
+
+exch_def ( if ( value_eq 4 ICE SPI DJ DJI BBG ) ( const ALL_US_GMT ) nul )
+exch_def ( if ( value_eq 9 ICE SPI DJ DJI BBG ) ( const ALL_US_GMT ) nul )
+exch_def ( if ( value_eq 17 ICE SPI DJ DJI BBG ) ( const ALL_US_GMT ) nul )
+exch_def ( if ( value_eq 57 ICE SPI DJ DJI BBG ) ( const ALL_US_GMT ) nul )
+exch_def ( if ( value_eq 59 ICE SPI DJ DJI BBG ) ( const ALL_US_GMT ) nul )
+exch_def ( if ( value_eq 66 ICE SPI DJ DJI BBG ) ( const ALL_US_GMT ) nul )
+
+exch_def ( if ( value_eq 4 KS KQ ) ( const ALL_SEOUL ) nul )
+exch_def ( if ( value_eq 9 KS KQ ) ( const ALL_SEOUL ) nul )
+exch_def ( if ( value_eq 17 KS KQ ) ( const ALL_SEOUL ) nul )
+exch_def ( if ( value_eq 57 KS KQ ) ( const ALL_SEOUL ) nul )
+exch_def ( if ( value_eq 59 KS KQ ) ( const ALL_SEOUL ) nul )
+exch_def ( if ( value_eq 66 KS KQ ) ( const ALL_SEOUL ) nul )
+
+exch_def ( if ( value_eq 4 ASX SF TF-SF ) ( const ALL_SYDNEY ) nul )
+exch_def ( if ( value_eq 9 ASX SF TF-SF ) ( const ALL_SYDNEY ) nul )
+exch_def ( if ( value_eq 17 ASX SF TF-SF ) ( const ALL_SYDNEY ) nul )
+exch_def ( if ( value_eq 57 ASX SF TF-SF ) ( const ALL_SYDNEY ) nul )
+exch_def ( if ( value_eq 59 ASX SF TF-SF ) ( const ALL_SYDNEY ) nul )
+exch_def ( if ( value_eq 66 ASX SF TF-SF ) ( const ALL_SYDNEY ) nul )
+
+exch_def ( if ( value_eq 4 CBX CHIJ EFU EK ENG ESP ET ETM FU NG OS SB SBX SP T TC TD TGE TM ) ( const ALL_TOKYO ) nul )
+exch_def ( if ( value_eq 9 CBX CHIJ EFU EK ENG ESP ET ETM FU NG OS SB SBX SP T TC TD TGE TM ) ( const ALL_TOKYO ) nul )
+exch_def ( if ( value_eq 17 CBX CHIJ EFU EK ENG ESP ET ETM FU NG OS SB SBX SP T TC TD TGE TM ) ( const ALL_TOKYO ) nul )
+exch_def ( if ( value_eq 57 CBX CHIJ EFU EK ENG ESP ET ETM FU NG OS SB SBX SP T TC TD TGE TM ) ( const ALL_TOKYO ) nul )
+exch_def ( if ( value_eq 59 CBX CHIJ EFU EK ENG ESP ET ETM FU NG OS SB SBX SP T TC TD TGE TM ) ( const ALL_TOKYO ) nul )
+exch_def ( if ( value_eq 66 CBX CHIJ EFU EK ENG ESP ET ETM FU NG OS SB SBX SP T TC TD TGE TM ) ( const ALL_TOKYO ) nul )
+
+exch_def ( if ( value_eq 4 AQX BTE BXTR CHIX L LI LM TF TU ) ( const ALL_LONDON ) nul )
+exch_def ( if ( value_eq 9 AQX BTE BXTR CHIX L LI LM TF TU ) ( const ALL_LONDON ) nul )
+exch_def ( if ( value_eq 17 AQX BTE BXTR CHIX L LI LM TF TU ) ( const ALL_LONDON ) nul )
+exch_def ( if ( value_eq 57 AQX BTE BXTR CHIX L LI LM TF TU ) ( const ALL_LONDON ) nul )
+exch_def ( if ( value_eq 59 AQX BTE BXTR CHIX L LI LM TF TU ) ( const ALL_LONDON ) nul )
+exch_def ( if ( value_eq 66 AQX BTE BXTR CHIX L LI LM TF TU ) ( const ALL_LONDON ) nul )
+ 
+exch_def ( if ( value_eq 4 AM BE BIT BN D DU EL EUR EX F FNLT FNLV FNSE H HA IC ISEC LU MU NAE NM P RI SBC SC SCS SIX SPO ST SX TF-EX TL VI VN XE XIM XOMF XOPV XSAT ) ( const ALL_BERLIN ) nul )
+exch_def ( if ( value_eq 9 AM BE BIT BN D DU EL EUR EX F FNLT FNLV FNSE H HA IC ISEC LU MU NAE NM P RI SBC SC SCS SIX SPO ST SX TF-EX TL VI VN XE XIM XOMF XOPV XSAT ) ( const ALL_BERLIN ) nul )
+exch_def ( if ( value_eq 17 AM BE BIT BN D DU EL EUR EX F FNLT FNLV FNSE H HA IC ISEC LU MU NAE NM P RI SBC SC SCS SIX SPO ST SX TF-EX TL VI VN XE XIM XOMF XOPV XSAT ) ( const ALL_BERLIN ) nul )
+exch_def ( if ( value_eq 57 AM BE BIT BN D DU EL EUR EX F FNLT FNLV FNSE H HA IC ISEC LU MU NAE NM P RI SBC SC SCS SIX SPO ST SX TF-EX TL VI VN XE XIM XOMF XOPV XSAT ) ( const ALL_BERLIN ) nul )
+exch_def ( if ( value_eq 59 AM BE BIT BN D DU EL EUR EX F FNLT FNLV FNSE H HA IC ISEC LU MU NAE NM P RI SBC SC SCS SIX SPO ST SX TF-EX TL VI VN XE XIM XOMF XOPV XSAT ) ( const ALL_BERLIN ) nul )
+exch_def ( if ( value_eq 66 AM BE BIT BN D DU EL EUR EX F FNLT FNLV FNSE H HA IC ISEC LU MU NAE NM P RI SBC SC SCS SIX SPO ST SX TF-EX TL VI VN XE XIM XOMF XOPV XSAT ) ( const ALL_BERLIN ) nul )
+
+
+exch_def ( if ( value_eq 4 BD BEL BL FNEE HE MAC ON PR PRS WA ) ( const ALL_BUDAPEST ) nul )
+exch_def ( if ( value_eq 9 BD BEL BL FNEE HE MAC ON PR PRS WA ) ( const ALL_BUDAPEST ) nul )
+exch_def ( if ( value_eq 17 BD BEL BL FNEE HE MAC ON PR PRS WA ) ( const ALL_BUDAPEST ) nul )
+exch_def ( if ( value_eq 57 BD BEL BL FNEE HE MAC ON PR PRS WA ) ( const ALL_BUDAPEST ) nul )
+exch_def ( if ( value_eq 59 BD BEL BL FNEE HE MAC ON PR PRS WA ) ( const ALL_BUDAPEST ) nul )
+exch_def ( if ( value_eq 66 BD BEL BL FNEE HE MAC ON PR PRS WA ) ( const ALL_BUDAPEST ) nul )
+
+exch_def ( if ( value_eq 4 AT BVB CYP IST MT ) ( const ALL_ISTANBUL ) nul )
+exch_def ( if ( value_eq 9 AT BVB CYP IST MT ) ( const ALL_ISTANBUL ) nul )
+exch_def ( if ( value_eq 17 AT BVB CYP IST MT ) ( const ALL_ISTANBUL ) nul )
+exch_def ( if ( value_eq 57 AT BVB CYP IST MT ) ( const ALL_ISTANBUL ) nul )
+exch_def ( if ( value_eq 59 AT BVB CYP IST MT ) ( const ALL_ISTANBUL ) nul )
+exch_def ( if ( value_eq 66 AT BVB CYP IST MT ) ( const ALL_ISTANBUL ) nul )
+
+exch_def ( if ( value_eq 4 LJ PFTS UKR ) ( const ALL_KIEV ) nul )
+exch_def ( if ( value_eq 9 LJ PFTS UKR ) ( const ALL_KIEV ) nul )
+exch_def ( if ( value_eq 17 LJ PFTS UKR ) ( const ALL_KIEV ) nul )
+exch_def ( if ( value_eq 57 LJ PFTS UKR ) ( const ALL_KIEV ) nul )
+exch_def ( if ( value_eq 59 LJ PFTS UKR ) ( const ALL_KIEV ) nul )
+exch_def ( if ( value_eq 66 LJ PFTS UKR ) ( const ALL_KIEV ) nul )
+
+exch_def ( if ( value_eq 4 BAN ) ( const ALL_MINSK ) nul )
+exch_def ( if ( value_eq 9 BAN ) ( const ALL_MINSK ) nul )
+exch_def ( if ( value_eq 17 BAN ) ( const ALL_MINSK ) nul )
+exch_def ( if ( value_eq 57 BAN ) ( const ALL_MINSK ) nul )
+exch_def ( if ( value_eq 59 BAN ) ( const ALL_MINSK ) nul )
+exch_def ( if ( value_eq 66 BAN ) ( const ALL_MINSK ) nul )
+
+exch_def ( if ( value_eq 4 MICEX RTS ) ( const ALL_MOSCOW ) nul )
+exch_def ( if ( value_eq 9 MICEX RTS ) ( const ALL_MOSCOW ) nul )
+exch_def ( if ( value_eq 17 MICEX RTS ) ( const ALL_MOSCOW ) nul )
+exch_def ( if ( value_eq 57 MICEX RTS ) ( const ALL_MOSCOW ) nul )
+exch_def ( if ( value_eq 59 MICEX RTS ) ( const ALL_MOSCOW ) nul )
+exch_def ( if ( value_eq 66 MICEX RTS ) ( const ALL_MOSCOW ) nul )
+
+exch_def ( if ( value_eq 4 BR CO LS MC MEF OL XFND ) ( const ALL_PARIS ) nul )
+exch_def ( if ( value_eq 9 BR CO LS MC MEF OL XFND ) ( const ALL_PARIS ) nul )
+exch_def ( if ( value_eq 17 BR CO LS MC MEF OL XFND ) ( const ALL_PARIS ) nul )
+exch_def ( if ( value_eq 57 BR CO LS MC MEF OL XFND ) ( const ALL_PARIS ) nul )
+exch_def ( if ( value_eq 59 BR CO LS MC MEF OL XFND ) ( const ALL_PARIS ) nul )
+exch_def ( if ( value_eq 66 BR CO LS MC MEF OL XFND ) ( const ALL_PARIS ) nul )
+
+exch_def ( if ( value_eq 4 ZAG ) ( const ALL_WARSAW ) nul )
+exch_def ( if ( value_eq 9 ZAG ) ( const ALL_WARSAW ) nul )
+exch_def ( if ( value_eq 17 ZAG ) ( const ALL_WARSAW ) nul )
+exch_def ( if ( value_eq 57 ZAG ) ( const ALL_WARSAW ) nul )
+exch_def ( if ( value_eq 59 ZAG ) ( const ALL_WARSAW ) nul )
+exch_def ( if ( value_eq 66 ZAG ) ( const ALL_WARSAW ) nul )
+
+exch_def ( if ( value_eq 4 EGX ) ( const ALL_CAIRO ) nul )
+exch_def ( if ( value_eq 9 EGX ) ( const ALL_CAIRO ) nul )
+exch_def ( if ( value_eq 17 EGX ) ( const ALL_CAIRO ) nul )
+exch_def ( if ( value_eq 57 EGX ) ( const ALL_CAIRO ) nul )
+exch_def ( if ( value_eq 59 EGX ) ( const ALL_CAIRO ) nul )
+exch_def ( if ( value_eq 66 EGX ) ( const ALL_CAIRO ) nul )
+
+exch_def ( if ( value_eq 4 BOT J LUSE MAL RW SSX ZIM ) ( const ALL_JOHANNESBURG ) nul )
+exch_def ( if ( value_eq 9 BOT J LUSE MAL RW SSX ZIM ) ( const ALL_JOHANNESBURG ) nul )
+exch_def ( if ( value_eq 17 BOT J LUSE MAL RW SSX ZIM ) ( const ALL_JOHANNESBURG ) nul )
+exch_def ( if ( value_eq 57 BOT J LUSE MAL RW SSX ZIM ) ( const ALL_JOHANNESBURG ) nul )
+exch_def ( if ( value_eq 59 BOT J LUSE MAL RW SSX ZIM ) ( const ALL_JOHANNESBURG ) nul )
+exch_def ( if ( value_eq 66 BOT J LUSE MAL RW SSX ZIM ) ( const ALL_JOHANNESBURG ) nul )
+
+exch_def ( if ( value_eq 4 ALG BRVM DSX NGR TUN ) ( const ALL_LAGOS ) nul )
+exch_def ( if ( value_eq 9 ALG BRVM DSX NGR TUN ) ( const ALL_LAGOS ) nul )
+exch_def ( if ( value_eq 17 ALG BRVM DSX NGR TUN ) ( const ALL_LAGOS ) nul )
+exch_def ( if ( value_eq 57 ALG BRVM DSX NGR TUN ) ( const ALL_LAGOS ) nul )
+exch_def ( if ( value_eq 59 ALG BRVM DSX NGR TUN ) ( const ALL_LAGOS ) nul )
+exch_def ( if ( value_eq 66 ALG BRVM DSX NGR TUN ) ( const ALL_LAGOS ) nul )
+
+exch_def ( if ( value_eq 4 DAR NR UGA ) ( const ALL_NAIROBI ) nul )
+exch_def ( if ( value_eq 9 DAR NR UGA ) ( const ALL_NAIROBI ) nul )
+exch_def ( if ( value_eq 17 DAR NR UGA ) ( const ALL_NAIROBI ) nul )
+exch_def ( if ( value_eq 57 DAR NR UGA ) ( const ALL_NAIROBI ) nul )
+exch_def ( if ( value_eq 59 DAR NR UGA ) ( const ALL_NAIROBI ) nul )
+exch_def ( if ( value_eq 66 DAR NR UGA ) ( const ALL_NAIROBI ) nul )
+
+exch_def ( if ( value_eq 4 CHT DSE ) ( const ALL_ALMATY ) nul )
+exch_def ( if ( value_eq 9 CHT DSE ) ( const ALL_ALMATY ) nul )
+exch_def ( if ( value_eq 17 CHT DSE ) ( const ALL_ALMATY ) nul )
+exch_def ( if ( value_eq 57 CHT DSE ) ( const ALL_ALMATY ) nul )
+exch_def ( if ( value_eq 59 CHT DSE ) ( const ALL_ALMATY ) nul )
+exch_def ( if ( value_eq 66 CHT DSE ) ( const ALL_ALMATY ) nul )
+
+exch_def ( if ( value_eq 4 AMM DAM ) ( const ALL_AMMAN ) nul )
+exch_def ( if ( value_eq 9 AMM DAM ) ( const ALL_AMMAN ) nul )
+exch_def ( if ( value_eq 17 AMM DAM ) ( const ALL_AMMAN ) nul )
+exch_def ( if ( value_eq 57 AMM DAM ) ( const ALL_AMMAN ) nul )
+exch_def ( if ( value_eq 59 AMM DAM ) ( const ALL_AMMAN ) nul )
+exch_def ( if ( value_eq 66 AMM DAM ) ( const ALL_AMMAN ) nul )
+
+exch_def ( if ( value_eq 4 ISX QE ) ( const ALL_BAGHDAD ) nul )
+exch_def ( if ( value_eq 9 ISX QE ) ( const ALL_BAGHDAD ) nul )
+exch_def ( if ( value_eq 17 ISX QE ) ( const ALL_BAGHDAD ) nul )
+exch_def ( if ( value_eq 57 ISX QE ) ( const ALL_BAGHDAD ) nul )
+exch_def ( if ( value_eq 59 ISX QE ) ( const ALL_BAGHDAD ) nul )
+exch_def ( if ( value_eq 66 ISX QE ) ( const ALL_BAGHDAD ) nul )
+
+exch_def ( if ( value_eq 4 HNX HSX IDX SET TFEX ) ( const ALL_BANGKOK ) nul )
+exch_def ( if ( value_eq 9 HNX HSX IDX SET TFEX ) ( const ALL_BANGKOK ) nul )
+exch_def ( if ( value_eq 17 HNX HSX IDX SET TFEX ) ( const ALL_BANGKOK ) nul )
+exch_def ( if ( value_eq 57 HNX HSX IDX SET TFEX ) ( const ALL_BANGKOK ) nul )
+exch_def ( if ( value_eq 59 HNX HSX IDX SET TFEX ) ( const ALL_BANGKOK ) nul )
+exch_def ( if ( value_eq 66 HNX HSX IDX SET TFEX ) ( const ALL_BANGKOK ) nul )
+
+exch_def ( if ( value_eq 4 BEI ) ( const ALL_BEIRUT ) nul )
+exch_def ( if ( value_eq 9 BEI ) ( const ALL_BEIRUT ) nul )
+exch_def ( if ( value_eq 17 BEI ) ( const ALL_BEIRUT ) nul )
+exch_def ( if ( value_eq 57 BEI ) ( const ALL_BEIRUT ) nul )
+exch_def ( if ( value_eq 59 BEI ) ( const ALL_BEIRUT ) nul )
+exch_def ( if ( value_eq 66 BEI ) ( const ALL_BEIRUT ) nul )
+
+exch_def ( if ( value_eq 4 BB NS ) ( const ALL_CALCUTTA ) nul )
+exch_def ( if ( value_eq 9 BB NS ) ( const ALL_CALCUTTA ) nul )
+exch_def ( if ( value_eq 17 BB NS ) ( const ALL_CALCUTTA ) nul )
+exch_def ( if ( value_eq 57 BB NS ) ( const ALL_CALCUTTA ) nul )
+exch_def ( if ( value_eq 59 BB NS ) ( const ALL_CALCUTTA ) nul )
+exch_def ( if ( value_eq 66 BB NS ) ( const ALL_CALCUTTA ) nul )
+
+exch_def ( if ( value_eq 4 ADX DFM DIFX MSM SEM ) ( const ALL_DUBAI ) nul )
+exch_def ( if ( value_eq 9 ADX DFM DIFX MSM SEM ) ( const ALL_DUBAI ) nul )
+exch_def ( if ( value_eq 17 ADX DFM DIFX MSM SEM ) ( const ALL_DUBAI ) nul )
+exch_def ( if ( value_eq 57 ADX DFM DIFX MSM SEM ) ( const ALL_DUBAI ) nul )
+exch_def ( if ( value_eq 59 ADX DFM DIFX MSM SEM ) ( const ALL_DUBAI ) nul )
+exch_def ( if ( value_eq 66 ADX DFM DIFX MSM SEM ) ( const ALL_DUBAI ) nul )
+
+exch_def ( if ( value_eq 4 PEX TA ) ( const ALL_JERUSALEM ) nul )
+exch_def ( if ( value_eq 9 PEX TA ) ( const ALL_JERUSALEM ) nul )
+exch_def ( if ( value_eq 17 PEX TA ) ( const ALL_JERUSALEM ) nul )
+exch_def ( if ( value_eq 57 PEX TA ) ( const ALL_JERUSALEM ) nul )
+exch_def ( if ( value_eq 59 PEX TA ) ( const ALL_JERUSALEM ) nul )
+exch_def ( if ( value_eq 66 PEX TA ) ( const ALL_JERUSALEM ) nul )
+
+exch_def ( if ( value_eq 4 NEP ) ( const ALL_KATHMANDU ) nul )
+exch_def ( if ( value_eq 9 NEP ) ( const ALL_KATHMANDU ) nul )
+exch_def ( if ( value_eq 17 NEP ) ( const ALL_KATHMANDU ) nul )
+exch_def ( if ( value_eq 57 NEP ) ( const ALL_KATHMANDU ) nul )
+exch_def ( if ( value_eq 59 NEP ) ( const ALL_KATHMANDU ) nul )
+exch_def ( if ( value_eq 66 NEP ) ( const ALL_KATHMANDU ) nul )
+
+exch_def ( if ( value_eq 4 BM BMD PH SG ) ( const ALL_KUALA_LUMPUR ) nul )
+exch_def ( if ( value_eq 9 BM BMD PH SG ) ( const ALL_KUALA_LUMPUR ) nul )
+exch_def ( if ( value_eq 17 BM BMD PH SG ) ( const ALL_KUALA_LUMPUR ) nul )
+exch_def ( if ( value_eq 57 BM BMD PH SG ) ( const ALL_KUALA_LUMPUR ) nul )
+exch_def ( if ( value_eq 59 BM BMD PH SG ) ( const ALL_KUALA_LUMPUR ) nul )
+exch_def ( if ( value_eq 66 BM BMD PH SG ) ( const ALL_KUALA_LUMPUR ) nul )
+
+exch_def ( if ( value_eq 4 KYR ) ( const ALL_NOVOSIBIRSK ) nul )
+exch_def ( if ( value_eq 9 KYR ) ( const ALL_NOVOSIBIRSK ) nul )
+exch_def ( if ( value_eq 17 KYR ) ( const ALL_NOVOSIBIRSK ) nul )
+exch_def ( if ( value_eq 57 KYR ) ( const ALL_NOVOSIBIRSK ) nul )
+exch_def ( if ( value_eq 59 KYR ) ( const ALL_NOVOSIBIRSK ) nul )
+exch_def ( if ( value_eq 66 KYR ) ( const ALL_NOVOSIBIRSK ) nul )
+
+exch_def ( if ( value_eq 4 BAH KAW KHA TAD ) ( const ALL_RIYADH ) nul )
+exch_def ( if ( value_eq 9 BAH KAW KHA TAD ) ( const ALL_RIYADH ) nul )
+exch_def ( if ( value_eq 17 BAH KAW KHA TAD ) ( const ALL_RIYADH ) nul )
+exch_def ( if ( value_eq 57 BAH KAW KHA TAD ) ( const ALL_RIYADH ) nul )
+exch_def ( if ( value_eq 59 BAH KAW KHA TAD ) ( const ALL_RIYADH ) nul )
+exch_def ( if ( value_eq 66 BAH KAW KHA TAD ) ( const ALL_RIYADH ) nul )
+
+exch_def ( if ( value_eq 4 HF HK SHF SS SZ TX ) ( const ALL_SHANGHAI ) nul )
+exch_def ( if ( value_eq 9 HF HK SHF SS SZ TX ) ( const ALL_SHANGHAI ) nul )
+exch_def ( if ( value_eq 17 HF HK SHF SS SZ TX ) ( const ALL_SHANGHAI ) nul )
+exch_def ( if ( value_eq 57 HF HK SHF SS SZ TX ) ( const ALL_SHANGHAI ) nul )
+exch_def ( if ( value_eq 59 HF HK SHF SS SZ TX ) ( const ALL_SHANGHAI ) nul )
+exch_def ( if ( value_eq 66 HF HK SHF SS SZ TX ) ( const ALL_SHANGHAI ) nul )
+
+exch_def ( if ( value_eq 4 GTSM TW ) ( const ALL_TAIPEI ) nul )
+exch_def ( if ( value_eq 9 GTSM TW ) ( const ALL_TAIPEI ) nul )
+exch_def ( if ( value_eq 17 GTSM TW ) ( const ALL_TAIPEI ) nul )
+exch_def ( if ( value_eq 57 GTSM TW ) ( const ALL_TAIPEI ) nul )
+exch_def ( if ( value_eq 59 GTSM TW ) ( const ALL_TAIPEI ) nul )
+exch_def ( if ( value_eq 66 GTSM TW ) ( const ALL_TAIPEI ) nul )
+
+exch_def ( if ( value_eq 4 COL KAR KASE ) ( const ALL_TASHKENT ) nul )
+exch_def ( if ( value_eq 9 COL KAR KASE ) ( const ALL_TASHKENT ) nul )
+exch_def ( if ( value_eq 17 COL KAR KASE ) ( const ALL_TASHKENT ) nul )
+exch_def ( if ( value_eq 57 COL KAR KASE ) ( const ALL_TASHKENT ) nul )
+exch_def ( if ( value_eq 59 COL KAR KASE ) ( const ALL_TASHKENT ) nul )
+exch_def ( if ( value_eq 66 COL KAR KASE ) ( const ALL_TASHKENT ) nul )
+
+exch_def ( if ( value_eq 4 TEH ) ( const ALL_TEHRAN ) nul )
+exch_def ( if ( value_eq 9 TEH ) ( const ALL_TEHRAN ) nul )
+exch_def ( if ( value_eq 17 TEH ) ( const ALL_TEHRAN ) nul )
+exch_def ( if ( value_eq 57 TEH ) ( const ALL_TEHRAN ) nul )
+exch_def ( if ( value_eq 59 TEH ) ( const ALL_TEHRAN ) nul )
+exch_def ( if ( value_eq 66 TEH ) ( const ALL_TEHRAN ) nul )
+
+exch_def ( if ( value_eq 4 CV ) ( const ALL_CAPE_VERDE ) nul )
+exch_def ( if ( value_eq 9 CV ) ( const ALL_CAPE_VERDE ) nul )
+exch_def ( if ( value_eq 17 CV ) ( const ALL_CAPE_VERDE ) nul )
+exch_def ( if ( value_eq 57 CV ) ( const ALL_CAPE_VERDE ) nul )
+exch_def ( if ( value_eq 59 CV ) ( const ALL_CAPE_VERDE ) nul )
+exch_def ( if ( value_eq 66 CV ) ( const ALL_CAPE_VERDE ) nul )
+
+exch_def ( if ( value_eq 4 CAS GH ) ( const ALL_REYKJAVIK ) nul )
+exch_def ( if ( value_eq 9 CAS GH ) ( const ALL_REYKJAVIK ) nul )
+exch_def ( if ( value_eq 17 CAS GH ) ( const ALL_REYKJAVIK ) nul )
+exch_def ( if ( value_eq 57 CAS GH ) ( const ALL_REYKJAVIK ) nul )
+exch_def ( if ( value_eq 59 CAS GH ) ( const ALL_REYKJAVIK ) nul )
+exch_def ( if ( value_eq 66 CAS GH ) ( const ALL_REYKJAVIK ) nul )
+
+exch_def ( if ( value_eq 4 NZ ) ( const ALL_AUCKLAND ) nul )
+exch_def ( if ( value_eq 9 NZ ) ( const ALL_AUCKLAND ) nul )
+exch_def ( if ( value_eq 17 NZ ) ( const ALL_AUCKLAND ) nul )
+exch_def ( if ( value_eq 57 NZ ) ( const ALL_AUCKLAND ) nul )
+exch_def ( if ( value_eq 59 NZ ) ( const ALL_AUCKLAND ) nul )
+exch_def ( if ( value_eq 66 NZ ) ( const ALL_AUCKLAND ) nul )
+
+exch_def ( if ( value_eq 4 SPSE ) ( const ALL_FIJI ) nul )
+exch_def ( if ( value_eq 9 SPSE ) ( const ALL_FIJI ) nul )
+exch_def ( if ( value_eq 17 SPSE ) ( const ALL_FIJI ) nul )
+exch_def ( if ( value_eq 57 SPSE ) ( const ALL_FIJI ) nul )
+exch_def ( if ( value_eq 59 SPSE ) ( const ALL_FIJI ) nul )
+exch_def ( if ( value_eq 66 SPSE ) ( const ALL_FIJI ) nul )
+
+
+# This was replaced with the series of exch_def-s above, and the first 2 exch_def-s were brought before this
+# exch_def ( any ( get 4 ) ( get 9 ) ( get 17 ) ( get 57 ) ( get 59 ) ( get 66 ) )
+
+exch_def ( const generic )
+
+
+
+
+

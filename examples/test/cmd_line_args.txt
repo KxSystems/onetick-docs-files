@@ -1,0 +1,22 @@
+OtqQueryExample
+------------
+
+run_example.bat OtqQueryExample -otq_file ../test/examples.otq::SIMPLE_STAT -context REMOTE -start 20050103080000 -end 20050104160000 -symbol FULL_DEMO_L1::AA -symbol FULL_DEMO_L1::A -symbol_file ../test/symbols.txt -apply_times_daily true -timezone EST5EDT -running_query false -param sec=1800
+./run_example.sh OtqQueryExample -otq_file ../test/examples.otq::SIMPLE_STAT -context REMOTE -start 20050103080000 -end 20050104160000 -symbol FULL_DEMO_L1::AA -symbol FULL_DEMO_L1::A -symbol_file ../test/symbols.txt -apply_times_daily true -timezone EST5EDT -running_query false -param sec=1800
+
+ChainQueryExample
+------------
+
+run_example.bat ChainQueryExample -context REMOTE -start 20031201093000 -end 20031201160000 -timezone EST5EDT -symbol DEMO_L1::AA -symbol DEMO_L1::A
+./run_example.sh ChainQueryExample -context REMOTE -start 20031201093000 -end 20031201160000 -timezone EST5EDT -symbol DEMO_L1::AA -symbol DEMO_L1::A
+
+GraphQueryExample
+------------
+
+run_example.bat GraphQueryExample -context REMOTE -start 20031201080000 -end 20031201160000 -timezone EST5EDT -symbol DEMO_L1::AA 
+./run_example.bat GraphQueryExample -context REMOTE -start 20031201080000 -end 20031201160000 -timezone EST5EDT -symbol DEMO_L1::AA 
+
+SQL statement
+-------------------
+
+select * from DEMO_L1.TRD where symbol_name = 'AA' and timestamp >= '2003-12-1 9:30 EST5EDT' and timestamp < '2003-12-1 16:00 EST5EDT' 

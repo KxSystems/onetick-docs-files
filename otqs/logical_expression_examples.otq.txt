@@ -1,0 +1,93 @@
+logical_expression_examples.otq converted to TXT
+
+[obtain_symbol_set]
+COMMENT = 
+CPU_NUMBER = 1
+SHOW_TEMPLATE = 
+QUERY_BATCH_SIZE = 0
+PROCESS_DBS_CONCURENTLY = 0
+SECURITY = FULL_DEMO_L1::TINY_SYMBOL_SET 0
+TICK_TYPE = TRD
+TYPE = CHAIN
+QUERY = CSV_FILE_QUERY(FILE="symbol_set.txt") , RENAME_FIELDS(RENAME_FIELDS="SYMBOL_NAME=SYMBOL_SET_NAME") , RENAME_FIELDS(RENAME_FIELDS="REAL_SYMBOL_NAME=SYMBOL_NAME")
+QUERY_ALIAS = obtain_symbol_set
+QUERY_ENTRY_FLAG = 1 1 1
+
+[example_1__basic_logical_expressions]
+COMMENT = This example illustrates usage of basic logical expressions as parameters for VALUE_COMPARE EP:\
+  boolean expression NOT(1+1=2) evaluates to 0 (false)\
+  'S'+'I'+'Z'+'E' evaluates to "SIZE"\
+  arithmetic expression 5*1000+5*100+5*10+5 evaluates to integer number 5555\
+  built-in function TOKEN("LT,LE,GT,GE,EQ,NE",3,',') evaluates to "GE"
+CPU_NUMBER = 1
+SHOW_TEMPLATE = 
+QUERY_BATCH_SIZE = 0
+PROCESS_DBS_CONCURENTLY = 0
+SECURITY = FULL_DEMO_L1::A 0
+SECURITY = FULL_DEMO_L1::AA 0
+SECURITY = FULL_DEMO_L1::AAA 0
+TICK_TYPE = TRD
+TYPE = CHAIN
+QUERY = VALUE_COMPARE(DISCARD_ON_MATCH="expr(NOT(1+1=2))",FIELD="expr('S'+'I'+'Z'+'E')",VALUE="expr(5*1000+5*100+5*10+5)",RELATIONSHIP_TO_CONST="expr(TOKEN(\"LT,LE,GT,GE,EQ,NE\",3,','))")
+QUERY_ALIAS = example_1__basic_logical_expressions
+QUERY_ENTRY_FLAG = 1
+
+[example_2__symbol_parameters_for_external_symbols]
+COMMENT = This example illustrates usage of symbol parameters in logical expressions. Here external symbol list is evaluated on daily basis,\
+and each symbol carries a numeric parameter with it, which is further used as the value for BUCKET_INTERVAL parameter in\
+NUM_TICKS EP.
+CPU_NUMBER = 1
+SHOW_TEMPLATE = 
+QUERY_BATCH_SIZE = 0
+PROCESS_DBS_CONCURENTLY = 0
+TYPE = GRAPH
+ROOT = NUM_TICKS(BUCKET_INTERVAL="expr(ATOF(_SYMBOL_PARAM.BUCKET_INTERVAL))")
+ROOT_TICK_TYPE = TRD
+ROOT_X = 1432
+ROOT_Y = 734
+SECURITY = eval(logical_expression_examples.otq::obtain_symbol_set) 0
+
+[example_3__symbol_parameters_for_bound_symbols]
+COMMENT = This example illustrates usage of symbol parameters in logical expressions. Here bound symbol list is evaluated on daily basis,\
+and each symbol carries a numeric parameter with it, which is further used as the value for BUCKET_INTERVAL parameter in\
+NUM_TICKS EP.
+CPU_NUMBER = 1
+SHOW_TEMPLATE = 
+QUERY_BATCH_SIZE = 0
+PROCESS_DBS_CONCURENTLY = 0
+TYPE = GRAPH
+ROOT = MERGE
+ROOT_BIND_SECURITY = eval(logical_expression_examples.otq::obtain_symbol_set) 0
+ROOT_X = 1432
+ROOT_Y = 1098
+ROOT_SOURCE = NODE_1
+NODE_1 = NUM_TICKS(BUCKET_INTERVAL="expr(ATOF(_SYMBOL_PARAM.BUCKET_INTERVAL))")
+NODE_1_TICK_TYPE = TRD
+NODE_1_X = 1432
+NODE_1_Y = 366
+
+[example_3__start_end_times]
+COMMENT = This example illustrates usage of query start/end times in logical expressions. Here BUCKET_INTERVAL parameter in\
+VWAP EP is computed via a logical expression using _START_TIME and _END_TIME.
+CPU_NUMBER = 1
+SHOW_TEMPLATE = 
+QUERY_BATCH_SIZE = 0
+PROCESS_DBS_CONCURENTLY = 0
+TYPE = GRAPH
+ROOT = VWAP(BUCKET_INTERVAL="expr((_END_TIME-_START_TIME)/10000)")
+ROOT_TICK_TYPE = TRD
+ROOT_X = 1430
+ROOT_Y = 736
+SECURITY = FULL_DEMO_L1::A 0
+SECURITY = FULL_DEMO_L1::AA 0
+SECURITY = FULL_DEMO_L1::AAA 0
+
+[_meta]
+TZ = America/New_York
+start = 20050103093000000
+end = 20050104160000000
+ApplyTimesDaily = 1
+RunningQuery = 0
+SYMBOL_DATE = 
+app_version = OneTick Display Release: 1.5.0 Build timestamp : Jul-24-2010  05:17:54
+file_version = 1.0

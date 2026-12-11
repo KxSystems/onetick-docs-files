@@ -1,0 +1,26 @@
+
+date 0 99999999
+
+type TRD = ( const 1 )
+
+field isin string[12] 1 = ( get 0 )
+field tidm string[4] 1 = ( get 1 )
+field issuer_name string[35] 1 = ( get 2 )
+field country string[2] 1 = ( get 3 )
+field currency string[3] 1 = ( get 4 )
+field market_segment string[4] 1 = ( get 5 )
+field market_sector string[4] 1 = ( get 6 )
+field sedol string[7] 1 = ( get 7 )
+field exch_time msectime = ( time ( get 10 ) "%d%m%Y%H%M%S" ::GMT0BST::GB )
+field size int = ( get 11 )
+field price double = ( get 12 )
+field type_indicator string[2] = ( get 13 )
+field time_indicator string[1] = ( get 14 )
+field trade_code string[10] = ( get 15 )
+field converted_price string[1] = ( get 16 )
+ 
+field deleted_time msectime 1 = ( const 0 )
+field tick_status int 1 = ( const 0 )
+
+cancel = ( exists 9 )
+matchmethod multi_field_compare TRADE_CODE TRADE_CODE

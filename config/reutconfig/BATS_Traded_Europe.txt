@@ -1,0 +1,96 @@
+# FID 1709 = 764
+# testing done for date 20171031
+date 0 99999999
+
+#___________ QUOTE ______________________________
+temp wAskPrice        double      = ( get 25 )  # F64                
+temp wAskSize         int         = ( get 31 )  # F64   
+temp wBidPrice        double      = ( get 22 )  # F64
+temp wBidSize         int         = ( get 30 )  # F64
+temp wNBidMmkr	      int	  = ( get 291 )
+temp wNAskMmkr	      int	  = ( get 292 )
+temp wHigh double = ( get 12 )
+temp wLow double = ( get 13 )
+#---------------------------------------------------------------------------------------------
+
+type[i] QTE = ( nonzero 25 31 22 30 )
+
+field BID_PRICE       double     2 = ( temp wBidPrice  )
+field ASK_PRICE       double     1 = ( temp wAskPrice  )
+field BID_SIZE        int        4 = ( temp wBidSize   )
+field ASK_SIZE        int        3 = ( temp wAskSize   )
+field NUM_ASKMMKR	int 	5 = ( temp wNAskMmkr )
+field NUM_BIDMMKR	int 	5 = ( temp wNBidMmkr )
+field exch_time  msectime = ( if ( exists 3855  )  ( wombat_time ( token ( get 3855 ) 0 . ) )  ( wombat_time ( get 1025 ) ) )
+
+
+type TRD = ( and ( nonzero 6 178 3880 3881 ) ( not ( value_eq 13432 9 ) ) )
+
+field price double 1 = ( getone 6 3880 )
+field size int 2 = ( getone 178 3881 )
+field low double 1 = ( temp wLow )
+field high double 1 = ( temp wHigh )
+
+include bits/_omdseq
+include bits/_net_chg
+field uptick int 1 = ( get 14 )
+include bits/_acc_volume
+include bits/_pct_chg
+include bits/_volxprice
+include bits/_num_trades
+field trade_flag string[5] = ( get 13432 )
+field act_flag1  string[1]	4  = ( get 975 )
+field act_flag2  string[1]	4  = ( get 976 )
+field trade_id long = ( getone 3900 5520 8644 )
+field irg_price_type int 2 = ( getone 374 378 )
+
+field deleted_time msectime 2 = ( const 0 )
+field tick_status int 2 = ( const 0 )
+field corr_trade_id long = ( get 6587 )
+#field exch_time msectime = ( if ( exists 3882 ) ( time ( strcat ( get 3882 ) ( const " " ) ( get 5 ) ) "%d %b %Y %H:%M:%S:%q" GMT ) ( wombat_time ( getone 1067 379 5 18 ) ) )
+field exch_time msectime = ( if ( exists 14213 ) ( time ( strcat ( get 3882 ) ( const " " ) ( get 14213 ) ) "%d %b %Y %H:%M:%S:%q" GMT ) ( wombat_time ( getone 3854 3853 ) ) )
+
+cancel = ( const 0 )
+matchmethod multi_field_compare trade_id corr_trade_id
+
+type TRD = ( nonzero 372 373 )
+
+field price double 1 = ( get 372 )
+field size int = ( get 373 )
+field low double 1 = ( temp wLow )
+field high double 1 = ( temp wHigh )
+
+include bits/_omdseq
+include bits/_net_chg
+field uptick int 1 = ( get 14 )
+include bits/_acc_volume
+include bits/_pct_chg
+include bits/_volxprice
+include bits/_num_trades
+field trade_flag string[5] = ( get 13432 )
+field act_flag1  string[1]	4  = ( get 975 )
+field act_flag2  string[1]	4  = ( get 976 )
+field trade_id long 0 = ( getone 3900 5520 )
+field irg_price_type int 2 = ( getone 374 378 )
+
+field deleted_time msectime 2 = ( const 0 )
+field tick_status int 2 = ( const 0 )
+field corr_trade_id long = ( get 6587 )
+field exch_time msectime = ( if ( exists 3853 3854 3856  )  ( wombat_time ( token ( getone 3853 3854 3856 ) 0 . ) )  ( wombat_time ( getone 1067 379 375 5 18 ) ) )
+cancel = ( exists 6587 )
+matchmethod multi_field_compare trade_id corr_trade_id
+
+
+type CLS = ( nonzero 6762 3372 )
+
+field closing_date int = ( date ( get 6762 ) )
+field closing_price double = ( get 3372 )
+include bits/_omdseq
+
+type MKT = ( exists 8927 3852 8647 )
+
+field trade_period string[3] = ( get 8927 )
+field period_code  string[4] = ( get 3852 )
+field TRD_STATUS 	int = ( get 6614 )
+
+

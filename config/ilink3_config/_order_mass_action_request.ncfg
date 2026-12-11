@@ -1,0 +1,40 @@
+
+#----------Required fields for this message/group----------
+field SeqNum            int        = ( get SeqNum )
+field ClOrdID           string[20] = ( get ClOrdID )
+field MassActionType    string[16] = ( switch ( get MassActionType ) ( get MassActionType ) 
+    3 CANCEL_ORDERS
+ )
+field MassActionScope   string[20] = ( switch ( get MassActionScope ) ( get MassActionScope ) 
+    1 INSTRUMENT
+    9 MARKET_SEGMENT_ID
+    10 INSTRUMENT_GROUP
+ )
+field MarketSegmentID           string[3] = ( get MarketSegmentID )
+field Symbol                    string[6] = ( get Symbol )
+field MassCancelRequestType     string[20] = ( switch ( get MassCancelRequestType ) ( get MassCancelRequestType ) 
+    100 SENDER_SUB_ID
+    101 ACCOUNT
+ )
+field Side          string[5]    = ( switch ( get Side ) ( get Side ) 
+    1 BUY
+    2 SELL
+ )
+field OrdType       string[20] = ( switch ( get OrdType ) ( get OrdType ) 
+    1 MARKET
+    2 LIMIT
+    3 STOP
+    4 STOP_LIMIT
+    K MARKET_LIMIT
+ )
+field TimeInForce   string[20] =  ( switch ( get TimeInForce ) ( get TimeInForce ) 
+    0 DAY
+    1 GOOD_TILL_CANCEL_GTC
+    2 FILL_AND_KILL
+    3 GOOD_TILL_DATE
+ )
+field TransactTime  msectime  = ( temp tmp_TransactTime ) 
+field ManualOrderIndicator string[12] = ( switch ( get ManualOrderIndicator ) ( get ManualOrderIndicator ) 
+    N AUTOMATED
+    Y MANUAL
+ )

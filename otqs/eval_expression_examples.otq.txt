@@ -1,0 +1,106 @@
+eval_expression_examples.otq converted to TXT
+
+[generic_bucket_interval]
+COMMENT = determines bucket interval values on daily basis
+CPU_NUMBER = 1
+SHOW_TEMPLATE = 
+QUERY_BATCH_SIZE = 0
+PROCESS_DBS_CONCURENTLY = 0
+SECURITY = FULL_DEMO_L1::GENERIC 0
+TICK_TYPE = TRD
+TYPE = CHAIN
+QUERY = CSV_FILE_QUERY(FILE="$FILE_NAME")
+QUERY_ALIAS = generic_bucket_interval
+QUERY_ENTRY_FLAG = 1
+PARAMETER = FILE_NAME bucket_intervals.txt
+
+[per_symbol_bucket_interval]
+COMMENT = determines per-symbol bucket interval values on daily basis
+CPU_NUMBER = 1
+SHOW_TEMPLATE = 
+QUERY_BATCH_SIZE = 0
+PROCESS_DBS_CONCURENTLY = 0
+SECURITY = FULL_DEMO_L1::A 0
+SECURITY = FULL_DEMO_L1::AA 0
+SECURITY = FULL_DEMO_L1::AAA 0
+TICK_TYPE = TRD
+TYPE = CHAIN
+QUERY = CSV_FILE_QUERY(FILE="bucket_intervals.txt") , PASSTHROUGH(FIELDS=BUCKET_INTERVAL)
+QUERY_ALIAS = per_symbol_bucket_interval
+QUERY_ENTRY_FLAG = 1 1
+
+[example_1_daily_eval]
+COMMENT = This example illustrates how could eval-expressions be used to compute event processor parameters\
+(BUCKET_INTERVAL for NUM_TICKS EP, in this case) on daily basis. Eval expression in BUCKET_INTERVAL\
+parameter calls another query from this otq file (generic_bucket_interval), which returns different bucket\
+intervals for different execution days of this query: namely, 1hour for the first day, and 2 hours for the\
+second day.\
+Note usage of FILE_NAME parameter in the eval-expression.
+CPU_NUMBER = 1
+SHOW_TEMPLATE = 
+QUERY_BATCH_SIZE = 0
+PROCESS_DBS_CONCURENTLY = 0
+SECURITY = FULL_DEMO_L1::A 0
+SECURITY = FULL_DEMO_L1::AA 0
+SECURITY = FULL_DEMO_L1::AAA 0
+TICK_TYPE = TRD
+TYPE = CHAIN
+QUERY = NUM_TICKS(BUCKET_INTERVAL="eval(\"eval_expression_examples.otq::generic_bucket_interval\",\"FILE_NAME=bucket_intervals.txt\").BUCKET_INTERVAL")
+QUERY_ALIAS = example_1_daily_eval
+QUERY_ENTRY_FLAG = 1
+
+[example_2__per_symbol_eval_for_external_symbols_]
+COMMENT = This example illustrates how could eval-expressions be used to compute event processor parameters\
+(BUCKET_INTERVAL for NUM_TICKS EP, in this case) on daily and per-symbol basis. Eval expression in\
+BUCKET_INTERVAL parameter calls another query from this otq file (per_symbol_bucket_interval),\
+which returns different bucket intervals for different execution days and different external symbols\
+of this query.\
+Note, that .<FIELD_NAME> part is omitted from the eval-expression, since evaluated query returns\
+ticks consisting of a single field.
+CPU_NUMBER = 1
+SHOW_TEMPLATE = 
+QUERY_BATCH_SIZE = 0
+PROCESS_DBS_CONCURENTLY = 0
+TYPE = GRAPH
+ROOT = NUM_TICKS(BUCKET_INTERVAL="eval(\"eval_expression_examples.otq::per_symbol_bucket_interval\",\"SYMBOL_NAME=_SYMBOL_NAME\")")
+ROOT_TICK_TYPE = TRD
+ROOT_X = 1432
+ROOT_Y = 734
+SECURITY = FULL_DEMO_L1::A 0
+SECURITY = FULL_DEMO_L1::AA 0
+SECURITY = FULL_DEMO_L1::AAA 0
+
+[example_3__per_symbol_eval_for_bound_symbols_]
+COMMENT = This example illustrates how could eval-expressions be used to compute event processor parameters\
+(BUCKET_INTERVAL for NUM_TICKS EP, in this case) on daily and per-symbol basis. Eval expression in\
+BUCKET_INTERVAL parameter calls another query from this otq file (per_symbol_bucket_interval),\
+which returns different bucket intervals for different execution days and different bound symbols\
+of this query.\
+Note, that .<FIELD_NAME> part is omitted from the eval-expression, since evaluated query returns\
+ticks consisting of a single field.
+CPU_NUMBER = 1
+SHOW_TEMPLATE = 
+QUERY_BATCH_SIZE = 0
+PROCESS_DBS_CONCURENTLY = 0
+TYPE = GRAPH
+ROOT = MERGE
+ROOT_BIND_SECURITY = FULL_DEMO_L1::A 0
+ROOT_BIND_SECURITY = FULL_DEMO_L1::AA 0
+ROOT_BIND_SECURITY = FULL_DEMO_L1::AAA 0
+ROOT_X = 1432
+ROOT_Y = 628
+ROOT_SOURCE = NODE_2
+NODE_2 = NUM_TICKS(BUCKET_INTERVAL="eval(\"eval_expression_examples.otq::per_symbol_bucket_interval\",\"SYMBOL_NAME=_SYMBOL_NAME\")")
+NODE_2_TICK_TYPE = TRD
+NODE_2_X = 1432
+NODE_2_Y = 366
+
+[_meta]
+TZ = America/New_York
+start = 20050103093000000
+end = 20050104160000000
+ApplyTimesDaily = 1
+RunningQuery = 0
+SYMBOL_DATE = 
+app_version = OneTick Display Release: 1.5.0 Build timestamp : Jul-24-2010  05:17:54
+file_version = 1.0

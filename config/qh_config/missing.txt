@@ -1,0 +1,5 @@
+date 0 99999999
+
+type ERR = ( const 1 )
+field EXCH_ERR string[100] = ( const "MarketIDExtractedFromInstrumentCode field not exists in the IMAGE message" ) 
+

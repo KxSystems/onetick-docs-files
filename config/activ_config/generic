@@ -1,0 +1,11 @@
+
+date 0 99999999
+
+temp tickExchange string = ( any ( get 4 ) ( get 9 ) ( get 17 ) )
+temp symExchange  string = ( token ( token ( symbol ) -1 . ) 0 - )
+temp t int = ( printif 1 ERROR:  Could not find exchange - Symbol: ( symbol ) Ticker exchange: ( temp tickExchange ) Symbol exchange: ( temp symExchange ) )
+
+type IGN = ( const 1 )
+
+
+

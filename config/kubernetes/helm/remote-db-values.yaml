@@ -1,0 +1,129 @@
+nameOverride: ""
+fullnameOverride: ""
+
+commonAnnotations: {}
+commonLabels: {}
+
+image:
+  repository: server
+
+diagnosticMode:
+  enabled: false
+
+
+replicaCount: 1
+restartPolicy: Always
+
+service:
+  type: ClusterIP
+  port: 40001
+
+volumes:
+  - name: shared-disk
+    persistentVolumeClaim:
+      claimName: "{{.omd.fullname}}-shared"
+  - name: config
+    configMap:
+      name: "{{.omd.fullname}}"
+  - name: onetick-dist
+    hostPath:
+      path: /var/local/onetick_dist/a36ba237/one_market_data
+      type: DirectoryOrCreate
+volumeMounts:
+  - mountPath: /home/omd/client_data/config
+    name: config
+    readOnly: true
+  - mountPath: /home/omd/shared_disk
+    name: shared-disk
+  - mountPath: /home/omd/one_market_data
+    name: onetick-dist
+
+env: 
+  - name: ONE_TICK_CONFIG
+    value: $(OMD_KUBE_VOLUME_CONFIG)/one_tick_config.txt
+
+extraObjects:
+- apiVersion: v1
+  kind: PersistentVolume
+  metadata:
+    name: "{{.omd.fullname}}-shared"
+  spec:
+    capacity:
+      storage: 10Gi
+    accessModes:
+      - ReadWriteMany 
+    persistentVolumeReclaimPolicy: Retain 
+    nfs: 
+      path: "{{ .Values.sharedDiskRootPath }}"
+      server: "{{ .Values.sharedDiskAddress }}"
+      readOnly: false
+- apiVersion: v1
+  kind: PersistentVolumeClaim 
+  metadata:
+    name: "{{.omd.fullname}}-shared" 
+  spec:
+    volumeName: "{{.omd.fullname}}-shared"
+    storageClassName: ""
+    accessModes:
+    - ReadWriteMany      
+    resources:
+      requests:
+        storage: 10Gi  
+- apiVersion: v1
+  kind: ConfigMap
+  metadata:
+    name: "{{.omd.fullname}}"
+  data:
+    one_tick_config.txt: |
+      ONE_TICK_CONFIG.ALLOW_ENV_VARS=TRUE
+      DB_LOCATOR.DEFAULT = "${OMD_KUBE_VOLUME_CONFIG}/locator.dist"
+      SERVER_LOGGING_LEVEL = "3"
+      #SERVER_LOG_DIR = "${OMD_KUBE_VOLUME_SHARED_DISK}/logs" 
+      LICENSE_REPOSITORY_DIR = "/tmp/license_repository_dir"
+      ONE_TICK_LICENSE_FILE = "/tmp/license.dat"
+      LICENSE_TICK_SERVERS = "${OMD_KUBE_LICENSE_SERVER}"
+      GRANT_MODE_LICENSE_KEY="new_key123"
+      #VALIDATE_CONFIGURATION_PARAMETERS=true
+      ACCESS_CONTROL_FILE = "${OMD_KUBE_VOLUME_CONFIG}/access_control.txt" 
+      SERVER_LOG.ADD_THREAD_ID_TO_MSGS=TRUE
+    
+    #TODO only needed for tests. only test pod should contain it
+    access_control.txt: |
+      <roles>
+      <role name="Admin">
+        <user name="root" />
+      </role>
+      </roles>
+      
+      <databases>
+      <db ID="DISTRIBUTED_LOADING_INFO">
+        <allow role="Admin" write_access="true"/>
+      </db>
+      </databases>
+
+
+    locator.dist: |
+      <VERSION_INFO VERSION="2"/>
+      <DATABASES>
+
+      <DB ID="DISTRIBUTED_LOADING_INFO" SYMBOLOGY="DISTRIBUTED_LOADING_INFO" DAY_BOUNDARY_TZ="GMT" MEMORY_DB_DIR="${OMD_KUBE_VOLUME_SHARED_DISK}/data/DISTRIBUTED_LOADING_INFO/shmem" AUTO_DISCOVER_MOUNTS=TRUE  ALLOW_MULTIPLE_RAW_DATA_FILES_WITH_SAME_TIMESTAMP=true ALLOW_LATEST_TSTAMP_REPEAT_IN_APPEND_MODE=TRUE  >
+        <LOCATIONS>
+          <location access_method="file" location="${OMD_KUBE_VOLUME_SHARED_DISK}/data/DISTRIBUTED_LOADING_INFO" start_time="19930101000000" end_time="20300101000000" />
+        </LOCATIONS>
+        <RAW_DATA>
+          <RAW_DB ID="PRIMARY" prefix="DISTRIBUTED_LOADING_INFO.">
+          <LOCATIONS>
+            <location access_method="file" location="${OMD_KUBE_VOLUME_SHARED_DISK}/data/DISTRIBUTED_LOADING_INFO/raw" start_time="19930101000000" end_time="20300101000000" />
+          </LOCATIONS>
+          </RAW_DB>
+        </RAW_DATA>
+        <FEED TYPE="heartbeat_generator">
+          <options heartbeat_propagation_frequency="1" ignore_realtime_db="1"/>
+        </FEED>
+      </DB>
+
+      </DATABASES>
+
+
+serviceAccount:
+  create: true

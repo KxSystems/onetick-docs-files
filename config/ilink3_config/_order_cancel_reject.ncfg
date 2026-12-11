@@ -1,0 +1,39 @@
+
+#----------Required fields for this message/group----------
+field SeqNum        int        = ( get SeqNum )
+field ClOrdID       string[20] = ( get ClOrdID )
+field ExecID        string[40] = ( get ExecID )
+field OrderID       string[17] = ( get OrderID )
+field OrdStatus     string[10] = ( switch ( get OrdStatus ) ( get OrdStatus ) 
+    U UNDEFINED
+ )
+field OrgiClOrdID       string[20]  = ( get OrgiClOrdID )
+field SecurityID        int         = ( get SecurityID )
+field SecurityName      string[20]  = ( temp tmp_SecurityName )
+field Text              string[150] = ( get Text )
+field TransactTime      msectime    = ( temp tmp_TransactTime )
+field CXlRejReason      string[70]  = ( switch ( get CXlRejReason ) ( get CXlRejReason ) 
+    0 TOO_LATE_TO_CANCEL
+    1 UNKNOWN_ORDER
+    2 BROKER_EXCHANGE_OPTION
+    3 ORDER_ALREADY_PENDING_CANCEL_OR_CANCLE_REQUEST_SATUS
+    4 UNABLE_TO_PROCESS_ORDER_MASS_CANCEL_REQUEST
+    5 ORIGORDMODTIME_DID_NOT_MATCH_TRANSACT_TIME_OF_ORDER
+    6 DUPLICATE_CLORDID_RECEIVED
+    7 PRICE_EXCEEDS_CURRENT_PRICE
+    8 PRICE_EXCEEDS_CURRENT_PRICE_BAND
+    18 INVALID_PRICE_INCREMENT
+    99 OTHER
+    2045 THIS_ORDER_IS_NOT_IN_THE_BOOK
+    1003 ORDERS_MAY_NOT_BE_CANCELLED_WHILE_THE_MARKET_IS_CLOSED
+ )
+field CancelRejResponseTo       string[30] = ( switch ( get CancelRejResponseTo ) ( get CancelRejResponseTo ) 
+    1 ORDER_CANCEL_REQUEST
+    2 ORDER_CANCEL_REPLACE_REQUEST
+ )  
+field ManualOrderIndicator      string[12] = ( switch ( get ManualOrderIndicator ) ( get ManualOrderIndicator ) 
+    N AUTOMATED
+    Y MANUAL
+ )
+field SelfMatchPreventionID     string[12] = ( get SelfMatchPreventionID )
+ 

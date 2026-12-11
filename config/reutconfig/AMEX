@@ -1,0 +1,47 @@
+# 1
+# ASE
+# AMEX -NYSE Euronext has begun to integrate amex.com content and data into the nyse.com website. 
+# Effective the close of business, Friday, January 16, 2009, amex.com will be phased out.
+# http://www.nyse.com/attachment/amex_landing.htm
+#Fixed DN071033
+
+date 0 99999999
+
+# This not only fills a daily tick, but also prevents
+# other ticks from interpreting the reset message,
+# which would result in 0 prices.
+temp wShortSale string = ( get 1044 )
+
+type QTE = ( exists 22 25 )
+
+include bits/_omdseq
+field bid_price double 1 = ( get 22 )
+field ask_price double 1 = ( get 25 )
+field bid_size int = ( get 30 )
+field ask_size int = ( get 31 )
+field price_code int 1 = ( get 118 )
+field short_sale string[1] = ( temp wShortSale )
+field exch_time  msectime = ( if ( exists 3855 )  ( wombat_time ( token ( get 3855 ) 0 . ) )  ( wombat_time ( get 1025 ) ) )
+
+type TRD = ( nonzero 6 376 372 )
+
+include bits/_omdseq
+field price double 1 = ( getone 6 376 372 )
+field size int = ( getone 178 377 373 )
+include bits/_net_chg
+field uptick int 1 = ( get 14 )
+include bits/_acc_volume
+include bits/_pct_chg
+field cts_qual int 1 = ( get 40 )
+include bits/_num_trades
+field seqnum int 0 = ( get 1021 )
+include bits/_volxprice
+field irg_price_type int 2 = ( getone 378 374 )
+field corr_seqnum int 2 = ( get 1023 )
+field deleted_time msectime 2 = ( const 0 )
+field tick_status int 2 = ( const 0 )
+field exch_time  msectime = ( if ( exists 3854 3853 3856 )  ( wombat_time ( token ( getone 3854 3853 3856 ) 0 . ) )  ( wombat_time ( getone 1067 379 375 ) ) )
+
+insert = ( exists 376 )
+cancel = ( value_eq 374 40 20 139 382 246 249 1005 1006  )
+matchmethod findseqnum seqnum corr_seqnum

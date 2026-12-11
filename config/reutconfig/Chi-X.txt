@@ -1,0 +1,90 @@
+#Chi-X
+#FID1709=
+#47 CHI	  CHI - X Europe
+#71 CMA   Madrid SE - Chi-X     
+#89 CSM   Sibe Mercado Espanola - Chi-X     
+#90 CML   Milan SE - Chi-X     
+#95 CCH   Copenhagen SE - Chi-X     
+#96 CXE   Xetra - Chi-X     
+#97 CAM   Amsterdam SE - Chi-X     
+#98 CBS   Brussels SE - Chi-X     
+#100 CLB   Lisbon SE - Chi-X     
+#102 CPA   Paris SE - Chi-X     
+#103 CFR   Frankfurt SE - Chi-X     
+#104 CLO   London SE - Chi-X     
+#109 CHJ NII JAPAN - CHI-X Niigata Stock Exchange   
+#119 COK   Osaka Mercantile SE - Chi-X     
+#121 CSS   Swiss SE - Chi-X     
+#122 CHE   Helsinki SE - Chi-X     
+#123 CVX   Virt-X - Chi-X     
+#177 CVI   Vienna SE - Chi-X     
+#178 CIR   Irish SE - Chi-X     
+#179 CLU   Luxemburg SE - Chi-X     
+#185 CLT   Latino / America Market in Spain - Chi-X     
+#191 CVA   Valencia SE - Chi-X     
+#201 CBA   Barcelona SE - Chi-X     
+#230 COX   OFEX - Chi-X     
+#239 CBE   Berlin SE - Chi-X     
+#248 CBU   Budapest SE - Chi-X     
+#253 CMU   Munich SE - Chi-X     
+#256 COO   Oslo SE - Chi-X     
+#265 CPL   Plus Market Group - Chi-X     
+#266 CPR   Prague SE - Chi-X     
+#267 CWS   Warsaw SE - Chi-X     
+#268 CST   Stockholm SE - Chi-X     
+#269 CAT   Athens SE - Chi-X     
+#714 CXC   Instinet Chi-X Canada- Canadian ATS     
+#823 CIX   Chi-X Exchange     
+#951 CHA   AUSTRALIA - CHI-X     
+#1023 CHC   CHINA - CHI-X     
+#1024 CHH   HONGKONG - CHI-X     
+#1025 HPX CHJ Hungarian Power Exchange JAPAN - CHI-X   
+#1026 CHK   KOREA - CHI-X     
+#1027 CHS   SINGAPORE - CHI-X     
+#1028 CXI   INDIA - CHI-X
+
+date 0 99999999
+#___________ QUOTE ______________________________        
+temp wAskPrice        double      = ( frac 25 )  # F64                
+temp wAskSize         int         = ( get 31 )  # F64   
+temp wBidPrice        double      = ( frac 22 )  # F64
+temp wBidSize         int         = ( get 30 )  # F64
+temp wExchTime string = ( if ( exists 3855 )  ( wombat_time ( token ( get 3855 ) 0 . ) )  ( wombat_time ( get 1025 ) ) )
+#----------------CLS---------------------
+temp wClosingPrice     double      = ( frac 70 )
+#----------------TRD----------------------
+temp t_exch_time long = ( const nul )
+
+type[i] QTE = ( exists 25 31 22 30 )
+field BID_PRICE       double     1 = ( temp wBidPrice  )
+field ASK_PRICE       double     2 = ( temp wAskPrice  )
+field BID_SIZE        int        3 = ( temp wBidSize   )
+field ASK_SIZE        int        4 = ( temp wAskSize   )
+field exch_time msectime = ( wombat_time ( temp wExchTime ) )
+include bits/_omdseq
+
+
+type[i] TRD = ( nonzero 6 178 )
+
+field price double 1 = ( frac 6 )
+field size int = ( get 178 )
+include bits/_omdseq
+include bits/_acc_volume
+include bits/_num_trades
+field act_flag string[1] 2 = ( get 975 )
+field deleted_time msectime 2 = ( const 0 )
+field tick_status int 2 = ( const 0 )
+field seqnum	long 3 = ( get 1021 )
+#field exch_time timeoffset = ( timeoffset ( get 379 ) )
+#field EXCH_TIME_old msectime = ( offset_time_tz  t_exch_time GB ( get 379 )  )
+field OT_COND_CODE1 string[1] 3 = ( get 975 )
+field OT_COND_CODE2 string[3] 3 = ( const nul ) 
+field EXCH_TIME  msectime = ( if ( exists 3854 3853 3856 )  ( wombat_time ( token ( getone 3854 3853 3856 ) 0 . ) )  ( wombat_time ( get 379 ) ) )
+
+include _prl_nummkr_10_newbookdiff
+
+type CLS = ( nonzero 288 70 )
+
+field closing_date int = ( date ( get 288 ) )
+field closing_price double = ( temp wClosingPrice )
+include bits/_omdseq

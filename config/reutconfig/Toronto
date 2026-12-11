@@ -1,0 +1,100 @@
+#Fid1709=10
+#Toronto Stock Exchange
+
+date 0 20161121
+#___________ QUOTE ______________________________        
+temp wAskPrice        double      = ( frac 25 )  # F64                
+temp wAskSize         int         = ( get 31 )  # F64   
+temp wBidPrice        double      = ( frac 22 )  # F64
+temp wBidSize         int         = ( get 30 )  # F64
+#----------------CLS---------------------
+temp wClosingPrice     double      = ( frac 70 )
+#----------------TRD---------------------
+temp wTradePrice	double     = ( frac 6 )
+
+type QTE = ( nonzero 25 31 22 30 )
+
+field BID_PRICE       double     	1 = ( temp wBidPrice  )
+field ASK_PRICE       double     	2 = ( temp wAskPrice  )
+field BID_SIZE        int        		3 = ( temp wBidSize   )
+field ASK_SIZE        int        		4 = ( temp wAskSize   )
+include bits/_omdseq
+field exch_time timeoffset = ( timeoffset ( getone 1025 1067 379 5 ) )
+
+type[i] TRD = ( nonzero 6 178 374 )
+
+#FID 374 Toronto special
+# 538        "STS"   Special Trading Session - Toronto SE
+#242        "242"   not last non boardlot (TOR, MON, VAN, ALB)
+
+field price double 1 = ( getone 6  372 )
+field size int 3  = ( getone 178 373  )
+include bits/_omdseq
+include bits/_acc_volume
+include bits/_num_trades
+field buyer_id string[4] 4 = ( getone 162 1019 )
+field seller_id string[4] 4 = ( getone 163 1020 )
+field irg_price_type int 2 = ( get 374 )
+field PRICE_CODE_2 int 2 = ( get 131 )
+field seqnum int = ( get 1021 )
+field deleted_time msectime 2 = ( const 0 )
+field tick_status int 2 = ( const 0 )
+field exch_time timeoffset = ( timeoffset ( getone 379 375 18 5 ) )
+
+cancel = ( value_eq 374 39 40 )
+
+matchmethod findseqnum seqnum seqnum
+
+
+date 20161121 99999999
+#DN089943
+
+#___________ QUOTE ______________________________        
+temp wAskPrice        double      = ( frac 25 )  # F64                
+temp wAskSize         int         = ( get 31 )  # F64   
+temp wBidPrice        double      = ( frac 22 )  # F64
+temp wBidSize         int         = ( get 30 )  # F64
+#----------------CLS---------------------
+temp wdate int  =  ( if ( nonzero 16 ) ( date ( get 16 ) ) nul )
+#----------------TRD---------------------
+temp wTradePrice	double     = ( frac 6 )
+
+type QTE = ( nonzero 25 31 22 30 )
+
+field BID_PRICE       double     	1 = ( temp wBidPrice  )
+field ASK_PRICE       double     	2 = ( temp wAskPrice  )
+field BID_SIZE        int        		3 = ( temp wBidSize   )
+field ASK_SIZE        int        		4 = ( temp wAskSize   )
+include bits/_omdseq
+field exch_time timeoffset = ( timeoffset ( getone 1025 1067 379 5 ) )
+
+type[i] CLS = ( nonzero 3372 )
+
+field closing_price double = ( get 3372 )
+field closing_date int = ( temp wdate )
+
+type[i] TRD = ( nonzero 6 178 374 )
+
+#FID 374 Toronto special
+# 538        "STS"   Special Trading Session - Toronto SE
+#242        "242"   not last non boardlot (TOR, MON, VAN, ALB)
+
+field price double 1 = ( getone 6  372 )
+field size int 3  = ( getone 178 373  )
+include bits/_omdseq
+include bits/_acc_volume
+include bits/_num_trades
+field buyer_id string[4] 4 = ( getone 162 1019 )
+field seller_id string[4] 4 = ( getone 163 1020 )
+field irg_price_type int 2 = ( get 374 )
+field PRICE_CODE_2 int 2 = ( get 131 )
+#field seqnum int = ( get 1021 )
+field deleted_time msectime 2 = ( const 0 )
+field tick_status int 2 = ( const 0 )
+field trade_id string[24] = ( getone 3900 5520 )
+field corr_trade_id string[24] = ( get 6587 )
+field exch_time timeoffset = ( timeoffset ( getone 379 375 18 5 ) )
+
+cancel = ( value_eq 374 39 40 )
+
+matchmethod multi_field_compare trade_id corr_trade_id

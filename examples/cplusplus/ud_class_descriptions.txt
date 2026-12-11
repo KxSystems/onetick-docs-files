@@ -1,0 +1,35 @@
+code
+{
+#include "ud_classes.h"
+}
+
+package OMD;
+
+[name_in_onetick = SimpleMatrix]
+class SimpleMatrix
+{
+	SimpleMatrix(int num_rows, int num_columns);
+	int rows();
+	int cols();
+	void resize(int num_rows, int num_columns);
+	void scale(double scale);
+	void copy(const SimpleMatrix&  other);
+	
+	void fill(double val);
+
+	double get_value(int row, int column);
+
+	void set_value(int row, int column, double val);
+
+	void add(const SimpleMatrix &rhs);
+	
+	void mul(const SimpleMatrix &rhs);
+
+	void transpose();
+	
+
+};
+
+
+
+

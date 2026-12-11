@@ -1,0 +1,112 @@
+#TRANS_TYPE,SERIES_ID,PRODUCT_BUSINESS_ID,CALL_PUT_FLAG,EXP_MONTH,EXERCISE_PRICE_DC,VERSION,GENERATION,BUY_SELL_IND,COMB_IND,ORDER_PRICE,INTV_START,INTV_END,INTV_LENGTH,ORDER_SIZE,NBR_OF_ORDERS,AGGR_O_IND
+
+date 0 99999999
+
+temp PRL_cnt int = ( if ( value_eq 0 O ) ( + ( temp PRL_cnt ) 1 ) nul )
+
+#*******************************************************************************
+# Here we used to ignore PRL ticks with negative order duration. Now they go to ERR type tick
+#type[i] INFO = ( printif ( and ( value_eq 13 -1 ) ( value_eq 0 O ) ) "\nIgnoring the following Order message with negative interval length:\n" ( msgtext ) "\n" )
+#type IGNORE = ( and ( value_eq 13 -1 ) ( value_eq 0 O ) )
+
+#*********** Trades ************************************************************
+# Here we capture only Sell side of the trade data (the other side will be captured in a different tick)
+type TRD = ( and ( value_eq 0 T ) ( value_eq 8 S ) )
+
+field PRICE             double      = ( get 10 )
+field SIZE              int         = ( get 14 )
+field BUY_SELL_FLAG     int       1 = ( value_eq 8 S )
+field CALL_PUT_FLAG     string[1] 1 = ( get 3 )
+field EXP_MONTH         string[6] 1 = ( get 4 )
+field EXERCISE_PRICE    double      = ( get 5 )
+field COMB_IND          string[1] 1 = ( get 9 )
+field AGGR_O_IND        string[1] 1 = ( get 16 )
+
+field NUM_PARTICIPANTS  int       1 = ( get 15 )
+
+field DELETED_TIME      msectime  2 = ( const 0 )
+field TICK_STATUS       byte      2 = ( const 0 )
+
+# Negative trade size indicates cancellation (previous trade with the same price will be cancelled)
+cancel = ( cmp lt ( get 14 ) 0 )
+matchmethod findseqnum PRICE PRICE
+
+#****Buy side of the Trades ****************************************************
+type TRD_BUY = ( and ( value_eq 0 T ) ( value_eq 8 B ) )
+
+field PRICE             double      = ( get 10 )
+field SIZE              int         = ( get 14 )
+field BUY_SELL_FLAG     int       1 = ( value_eq 8 S )
+field CALL_PUT_FLAG     string[1] 1 = ( get 3 )
+field EXP_MONTH         string[6] 1 = ( get 4 )
+field EXERCISE_PRICE    double      = ( get 5 )
+field COMB_IND          string[1] 1 = ( get 9 )
+field AGGR_O_IND        string[1] 1 = ( get 16 )
+
+field NUM_PARTICIPANTS  int       1 = ( get 15 )
+
+field DELETED_TIME      msectime  2 = ( const 0 )
+field TICK_STATUS       byte      2 = ( const 0 )
+
+# Negative trade size indicates cancellation (previous trade with the same price will be cancelled)
+cancel = ( cmp lt ( get 14 ) 0 )
+matchmethod findseqnum PRICE PRICE
+
+
+#**** Z Record *****************************************************************
+type[i] PRL = ( and ( eq ( temp PRL_cnt ) 1 ) ( value_eq 0 O )  )
+
+field[k] PRICE          double      = ( const 0 )
+field SIZE              int         = ( const 0 )
+field RECORD_TYPE       string[1] 1 = ( const Z )
+field BUY_SELL_FLAG     int       1 = ( const 0 )
+field NUM_PARTICIPANTS  int       1 = ( const 0 )
+
+field INTV_END          msectime    = ( const 0 )
+field INTV_LENGTH       long        = ( const 0 )
+
+field SERIES_ID         long      1 = ( get 1 )
+field VERSION           string[1] 1 = ( get 6 )
+field GENERATION        string[1] 1 = ( get 7 )
+
+field TICK_STATUS       int       2 = ( const 0 )
+field DELETED_TIME      msectime  2 = ( const 0 )
+
+#*******************************************************************************
+type PRL = ( and ( not ( value_eq 13 -1 ) ) ( value_eq 0 O ) )
+
+field[k] PRICE          double      = ( get 10 )
+field SIZE              int         = ( get 14 )
+field RECORD_TYPE       string[1] 1 = ( const R )
+field BUY_SELL_FLAG     int       1 = ( value_eq 8 S )
+field NUM_PARTICIPANTS  int       1 = ( get 15 )
+
+field SERIES_ID         long      1 = ( get 1 )
+field VERSION           string[1] 1 = ( get 6 )
+field GENERATION        string[1] 1 = ( get 7 )
+
+field INTV_END          msectime    = ( time ( strcat ( const "20" ) ( if ( eq ( strlen ( get 12 ) ) 14 ) ( const "0" ) ( const "" ) ) ( get 12 ) ) "%Y%m%d%H%M%S%q" ::CET-1CEST::CET )
+field INTV_LENGTH       long        = ( get 13 )
+
+field TICK_STATUS       int       2 = ( const 0 )
+field DELETED_TIME      msectime  2 = ( const 0 )
+
+#*******************************************************************************
+type ERR = ( const 1 )
+
+field MESSAGE_TYPE      string[1]   = ( get 0 )
+field SERIES_ID         long      1 = ( get 1 )
+field CALL_PUT_FLAG     string[1] 1 = ( get 3 )
+field EXP_MONTH         string[6] 1 = ( get 4 )
+field EXERCISE_PRICE    double    1 = ( get 5 )
+field VERSION           string[1] 1 = ( get 6 )
+field GENERATION        string[1] 1 = ( get 7 )
+field BUY_SELL_FLAG     int       1 = ( value_eq 8 S )
+field COMB_IND          string[1] 1 = ( get 9 )
+field PRICE             double      = ( get 10 )
+field INTV_END          msectime    = ( time ( strcat ( const "20" ) ( if ( eq ( strlen ( get 12 ) ) 14 ) ( const "0" ) ( const "" ) ) ( get 12 ) ) "%Y%m%d%H%M%S%q" ::CET-1CEST::CET )
+field INTV_LENGTH       long        = ( get 13 )
+field SIZE              int         = ( get 14 )
+field NUM_PARTICIPANTS  int       1 = ( get 15 )
+field AGGR_O_IND        string[1] 1 = ( get 16 )
+

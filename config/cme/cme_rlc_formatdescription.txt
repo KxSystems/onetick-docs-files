@@ -1,0 +1,10 @@
+symbol_index=4
+time_index=1
+config=cme_rlc_normalization
+delimiter=,
+ignore_first_line=0
+time_format_spec=%Y%m%d%H%M%S%Q
+timezone=CST6CDT
+#CST6CDT
+stop_on_new_date=0
+#use_missing_time_lines=1

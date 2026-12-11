@@ -1,0 +1,44 @@
+# FID1709 = 175
+# TAI
+# Taiwan Stock Exchange
+# http://www.twse.com.tw/en/
+
+date 0 99999999
+
+#___________ QUOTE ______________________________        
+temp wAskPrice        double      = ( get 25 )  # F64                
+temp wAskSize         int         = ( get 31 )  # F64   
+temp wBidPrice        double      = ( get 22 )  # F64
+temp wBidSize         int         = ( get 30 )  # F64
+
+type[i] QTE = ( exists 25 31 22 30 )
+
+field BID_PRICE       double     2 = ( temp wBidPrice  )
+field ASK_PRICE       double     1 = ( temp wAskPrice  )
+field BID_SIZE        int        4 = ( temp wBidSize   )
+field ASK_SIZE        int        3 = ( temp wAskSize   )
+field exch_time timeoffset = ( timeoffset ( getone 1025 1067 379 5 ) )
+include bits/_omdseq
+
+
+type[i] TRD = ( nonzero 6 178 )
+
+field price double 1 = ( get 6 )
+field size int = ( get 178 )
+include bits/_omdseq
+include bits/_acc_volume
+include bits/_volxprice
+include bits/_num_trades
+field seqnum int = ( get 1021 )
+field weighting  	double	4  = ( get 1496 )
+field deleted_time msectime 2 = ( const 0 )
+field tick_status int 2 = ( const 0 )
+field exch_time timeoffset = ( timeoffset ( getone 1067 379 5 ) )
+
+type CLS = ( nonzero 3372 60 61  )
+
+field closing_date int = ( date ( get 3580 ) )
+field closing_price double = ( get 3372 )
+field close_bid double = ( get 60 )
+field close_ask double = ( get 61 )
+include bits/_omdseq

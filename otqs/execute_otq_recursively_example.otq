@@ -1,0 +1,26 @@
+
+[query]
+COMMENT = 
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST = 
+graph_reuse = 0
+one_to_many_symbol_mapping = 0
+QUERY =  EXECUTE_OTQ_RECURSIVELY(FILE_NAME="TICK_GENERATOR.otq::Query_add_all_types_bucket_start",DEEP_SCAN=true)
+QUERY_ALIAS = query
+QUERY_BATCH_SIZE = 0
+QUERY_ENTRY_FLAG =  1
+SECURITY = LOCAL:: 0
+SHOW_TEMPLATE = 
+TICK_TYPE = TRD
+TYPE = CHAIN
+
+[_meta]
+app_version = OneTick Display Build tag:  1.8.0 Build timestamp : 20150423120522
+ApplyTimesDaily = 0
+end = 20031201140005000
+file_version = 1.0
+RunningQuery = 0
+start = 20031201140000000
+SYMBOL_DATE = 
+TZ = GMT
+USER_NAME = karenkh

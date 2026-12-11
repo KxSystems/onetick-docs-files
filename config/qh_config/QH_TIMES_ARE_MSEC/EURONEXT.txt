@@ -1,0 +1,22 @@
+date 0 99999999
+# ****************************************** Temp
+include _temp_trd
+include _temp_prl
+include _temp_qte
+
+#****************************************** Quotes
+include _qte
+
+#****************************************** Trades
+include _trd
+field  TRADE_VENUE       string[5]   4 = ( get MARKET_EURONEXT_TradingVenue )
+field  TYPE_OF_OPERATION string[1]   4 = ( get MARKET_EURONEXT_TradeTypeOfOperation )
+field  OFF_EXCHANGE_FLAG string[1]   4 = ( get MARKET_EURONEXT_TradeOffExchangeFlag )
+field  OPENING_INDICATOR string[1]   4 = ( get MARKET_EURONEXT_OpeningTradeIndicator )
+field  DICTIONARY_KEY    long        5 = ( get TradeConditionsDictionaryKey )
+
+#************************************************************Index levels
+include _idx
+#**************************************************************PRL
+include _prl
+

@@ -1,0 +1,8 @@
+<VERSION_INFO VERSION="2"/>
+<DATABASES>
+  <DB ID="DEMO_L1" SYMBOLOGY="TICKER_DEMO">
+    <LOCATIONS>
+      <location access_method="file" location="/home/omd/one_market_data/one_tick/examples/data/demo_level1" start_time="19930101000000" end_time="20101231000000" />
+    </LOCATIONS>
+  </DB>
+</DATABASES>

@@ -1,0 +1,474 @@
+19800101 
+19800404 
+19800407 
+19800505 
+19800526 
+19800825 
+19801225 
+19801226 
+
+19810101 
+19810417 
+19810420 
+19810504 
+19810525 
+19810831 
+19811225 
+19811228 
+
+19820101 
+19820409 
+19820412 
+19820503 
+19820531 
+19820830 
+19821227 
+19821228 
+
+19830103 
+19830401 
+19830404 
+19830502 
+19830530 
+19830829 
+19831226 
+19831227 
+
+19840102 
+19840420 
+19840423 
+19840507 
+19840528 
+19840827 
+19841225 
+19841226 
+
+19850101 
+19850405 
+19850408 
+19850506 
+19850527 
+19850826 
+19851225 
+19851226 
+
+19860101 
+19860328 
+19860331 
+19860505 
+19860526 
+19860825 
+19861225 
+19861226 
+
+19870101 
+19870417 
+19870420 
+19870504 
+19870525 
+19870831 
+19871225 
+19871228 
+
+19880101 
+19880401 
+19880404 
+19880502 
+19880530 
+19880829 
+19881226 
+19881227 
+
+19890102 
+19890324 
+19890327 
+19890501 
+19890529 
+19890828 
+19891225 
+19891226 
+
+19900101 
+19900413 
+19900416 
+19900507 
+19900528 
+19900827 
+19901225 
+19901226 
+
+19910101 
+19910329 
+19910401 
+19910506 
+19910527 
+19910826 
+19911225 
+19911226 
+
+19920101 
+19920417 
+19920420 
+19920504 
+19920525 
+19920831 
+19921225 
+19921228 
+
+19930101 
+19930409 
+19930412 
+19930503 
+19930531 
+19930830 
+19931227 
+19931228 
+
+19940103 
+19940401 
+19940404 
+19940502 
+19940530 
+19940829 
+19941226 
+19941227 
+
+19950102 
+19950414 
+19950417 
+19950508 
+19950529 
+19950828 
+19951225 
+19951226 
+
+19960101 
+19960405 
+19960408 
+19960506 
+19960527 
+19960826 
+19961225 
+19961226 
+
+19970101 
+19970328 
+19970331 
+19970505 
+19970526 
+19970825 
+19971225 
+19971226 
+
+19980101 
+19980410 
+19980413 
+19980504 
+19980525 
+19980831 
+19981225 
+19981228 
+
+19990101 
+19990402 
+19990405 
+19990503 
+19990531 
+19990830 
+19991227 
+19991228 
+19991231 
+
+20000103 
+20000421 
+20000424 
+20000501 
+20000529 
+20000828 
+20001225 
+20001226 
+
+20010101 
+20010413 
+20010416 
+20010507 
+20010528 
+20010827 
+20011225 
+20011226 
+
+20020101 
+20020329 
+20020401 
+20020506 
+20020603 
+20020604 
+20020826 
+20021225 
+20021226 
+
+20030101 
+20030418 
+20030421 
+20030505 
+20030526 
+20030825 
+20031225 
+20031226 
+
+20040101 
+20040409 
+20040412 
+20040503 
+20040531 
+20040830 
+20041227 
+20041228 
+
+20050103 
+20050325 
+20050328 
+20050502 
+20050530 
+20050829 
+20051226 
+20051227 
+
+20060102 
+20060414 
+20060417 
+20060501 
+20060529 
+20060828 
+20061225 
+20061226 
+
+20070101 
+20070406 
+20070409 
+20070507 
+20070528 
+20070827 
+20071225 
+20071226 
+
+20080101 
+20080321 
+20080324 
+20080505 
+20080526 
+20080825 
+20081225 
+20081226 
+
+20090101 
+20090410 
+20090413 
+20090504 
+20090525 
+20090831 
+20091225 
+20091228 
+
+20100101 
+20100402 
+20100405 
+20100503 
+20100531 
+20100830 
+20101227 
+20101228 
+
+#http://www.londonstockexchange.com/about-the-exchange/company-overview/business-days/business-days.htm
+20110103    #New Year Monday 3 January*
+20110422    # Easter Friday 22 April
+20110425    # Monday 25 April
+20110502    # May Monday 2 May*
+20110530    # Spring Monday 30 May*
+20110829    # Summer Monday 29 August*
+20111226    # Christmas Monday 26 December*
+20111227    # Tuesday 27 December
+ 
+#http://www.londonstockexchange.com/about-the-exchange/company-overview/business-days/business-days.htm
+20120102    #New Year Monday 2 January*
+20120406    #Good Friday Friday 6 April
+20120409    #Easter Monday Monday 9 April
+20120507    #Early May Monday 7 May*
+20120604    #Spring Monday 4 June*
+20120605    #Queen's Diamond Jubilee Tuesday 5 June*
+20120827    #Summer Monday 27 August*
+20121225    #Christmas Day Tuesday 25 December
+20121226    #Boxing Day Wednesday 26 December*
+
+
+
+#http://www.londonstockexchange.com/about-the-exchange/company-overview/business-days/business-days.htm
+20130101	#Tuesday 1 January 2013 New Year's Day
+20130329	#Friday 29 March 2013 Good Friday
+20130401	#Monday 1 April 2013 Easter Monday
+20130506	#Monday 6 May 2013 Early May Bank Holiday
+20130527	#Monday 27 May 2013 Spring Bank Holiday
+20130826	#Monday 26 August 2013 Summer Bank Holiday
+#20131224	#Tuesday 24 December 2013 Christmas Eve Markets closing process commences from 12:30 London time.  Standard settlement day
+20131225	#Wednesday 25 December 2013 Christmas Day
+20131226	#Thursday 26 December 2013 Boxing Day
+#20131231	#Tuesday 31 December 2013 New Years Eve Markets closing process commences from 12:30 London time.  Standard settlement day
+ 
+
+#http://www.londonstockexchange.com/about-the-exchange/company-overview/business-days/business-days.htm
+20140101	#Wednesday 1 January 2014 New Year's Day
+20140418	#Friday 18 April 2014 Good Friday
+20140421	#Monday 21 April 2014 Easter Monday
+20140505	#Monday 5 May 2014 Early May Bank Holiday
+20140526	#Monday 26 May 2014 Spring Bank Holiday
+20140825	#Monday 25 August 2014 Summer Bank Holiday
+#20141224	#Wednesday 24 December 2014 Christmas Eve Markets closing process commences from 12:30 London time.  Standard settlement day
+20141225	#Thursday 25 December 2014 Christmas Day
+20141226	#Friday 26 December 2014 Boxing Day
+#20141231	#Wednesday 31 December 2014 New Years Eve Markets closing process commences from 12:30 London time.  Standard settlement day
+ 
+#http://www.lseg.com/areas-expertise/our-markets/london-stock-exchange/equities-markets/trading-services/business-days
+20150101	#Thursday 1 January 2015 New Year's Day
+20150403	#Friday 3 April 2015 Good Friday
+20150406	#Monday 6 April 2015 Easter Monday
+20150504	#Monday 4 May 2015 Early May Bank Holiday
+20150525	#Monday 25 May 2015 Spring Bank Holiday
+20150831	#Monday 31 August 2015 Summer Bank Holiday
+#20151224	#Thursday 24 December 2015 Christmas Eve Markets closing process commences from 12:30 London time.  Standard settlement day
+20151225	#Friday 25 December 2015 Christmas Day
+20151228	#Monday 28 December 2015 Boxing Day
+#20151231	#Thursday 31 December 2015 New Years Eve Markets closing process commences from 12:30 London time.  Standard settlement day
+
+# http://www.lseg.com/areas-expertise/our-markets/london-stock-exchange/equities-markets/trading-services/business-days
+20160101	# Friday 1 January 2016 New Year's Day
+20160325	# Friday 25 March 2016 Good Friday
+20160328	# Monday 28 March 2016 Easter Monday
+20160502	# Monday 2 May 2016 Early May Bank Holiday
+20160530	# Monday 30 May 2016 Spring Bank Holiday
+20160829	# Monday 29 August 2016 Summer Bank Holiday
+#20161223	# Friday 23 December 2016 Christmas: Markets closing process commences from 12:30 London time. Standard settlement day
+20161226	# Monday 26 December 2016 Boxing Day
+20161227	# Tuesday 27 December 2016 Christmas Holiday
+#20161230	# Friday 30 December 2016 New Year: Markets closing process commences from 12:30 London time. Standard settlement day
+
+# http://www.lseg.com/areas-expertise/our-markets/london-stock-exchange/equities-markets/trading-services/business-days
+20170102	# New Year Holiday
+20170414	# Good Friday
+20170417	# Easter Monday
+20170501	# Early May Bank Holiday
+20170529	# Spring Bank Holiday
+20170828	# Summer Bank Holiday
+#20171222	# Markets closing process commences from 12:30 London time. Standard settlement day
+20171225	# Christmas Day
+20171226	# Boxing Day
+#20171229	# Markets closing process commences from 12:30 London time. Standard settlement day
+
+# http://www.lseg.com/areas-expertise/our-markets/london-stock-exchange/equities-markets/trading-services/business-days
+20180101	# New Year's Day
+20180330	# Good Friday
+20180402	# Easter Monday
+20180507	# Early May Bank Holiday
+20180528	# Spring Bank Holiday
+20180827	# Summer bank Holiday
+#20181224	# Christmas Eve: Markets closing process commences from 12:30 London time. Standard settlement day
+20181225	# Christmas Day
+20181226	# Boxing Day
+#20181231	# New Year's Eve: Markets closing process commences from 12:30 London time. Standard settlement day
+
+# http://www.lseg.com/areas-expertise/our-markets/london-stock-exchange/equities-markets/trading-services/business-days
+20190101	# New Year's Day
+20190419	# Good Friday
+20190422	# Easter Monday
+20190506	# Early May Bank Holiday
+20190527	# Spring Bank Holiday
+20190826	# Summer bank Holiday
+#20191224	# Christmas Eve: Markets closing process commences from 12:30 London time. Standard settlement day
+20191225	# Christmas Day
+20191226	# Boxing Day
+#20191231	# New Year's Eve: Markets closing process commences from 12:30 London time. Standard settlement day
+
+# http://www.lseg.com/areas-expertise/our-markets/london-stock-exchange/equities-markets/trading-services/business-days
+20200101	# New Year's Day
+20200410	# Good Friday
+20200413	# Easter Monday
+20200508	# Early May Bank Holiday
+20200525	# Spring Bank Holiday
+20200831	# Summer bank Holiday
+#20201224	# Christmas Eve: Markets closing process commences from 12:30 London time. Standard settlement day
+20201225	# Christmas Day
+20201228	# Boxing Day
+#20201231	# New Year's Eve: Markets closing process commences from 12:30 London time. Standard settlement day
+
+#https://www.londonstockexchange.com/trade/trading-access/business-days
+20210101	# New Year's Day
+20210402	# Good Friday
+20210405	# Easter Monday
+20210503	# Early May Bank Holiday
+20210531	# Spring Bank Holiday
+20210830	# Summer Bank Holiday
+#20211224	# Christmas Eve: Markets closing process commences from 12:30 London time. Standard settlement day
+20211227	# Christmas Day (substitute)
+20211228	# Boxing Day (substitute)
+#20211231	# New Year's Eve: Markets closing process commences from 12:30 London time. Standard settlement day
+
+#https://www.londonstockexchange.com/trade/trading-access/business-days
+20220103	# New Year's Day (Substitute) (NON-trading day, Also GBX/ GBP NON-settlement day in EUI)
+20220415	# Good Friday (NON-trading day, Also GBX/ GBP NON-settlement day in EUI)
+20220418	# Easter Monday (NON-trading day, Also GBX/ GBP NON-settlement day in EUI)
+20220502	# Early May Bank Holiday (NON-trading day, Also GBX/ GBP NON-settlement day in EUI)
+20220602	# Spring Bank Holiday (NON-trading day, Also GBX/ GBP NON-settlement day in EUI)
+20220603	# Platinum Jubilee Bank Holiday (NON-trading day, Also GBX/ GBP NON-settlement day in EUI)
+20220829	# Summer Bank Holiday (NON-trading day, Also GBX/ GBP NON-settlement day in EUI)
+#20221223	# Christmas Holiday Half Day: Markets closing process commences from 12:30 London time. Standard settlement day.
+20221226	# Boxing Day (NON-trading day, Also GBX/ GBP NON-settlement day in EUI)
+20221227	# Christmas Day (Substitute Day) (NON-trading day, Also GBX/ GBP NON-settlement day in EUI)
+#20221230	# New Year Holiday Half Day: Markets closing process commences from 12:30 London time. Standard settlement day.
+
+#https://www.londonstockexchange.com/trade/trading-access/business-days
+20230102	# New Year's Day (Substitute) (NON-trading day, Also GBX/ GBP NON-settlement day in EUI)
+20230407	# Good Friday (NON-trading day, Also GBX/ GBP NON-settlement day in EUI)
+20230410	# Easter Monday (NON-trading day, Also GBX/ GBP NON-settlement day in EUI)
+20230501	# Early May Bank Holiday (NON-trading day, Also GBX/ GBP NON-settlement day in EUI)
+20230508	# Bank Holiday for the coronation of King Charles III (NON-trading day, Also GBX/ GBP NON-settlement day in EUI)
+20230529	# Spring Bank Holiday (NON-trading day, Also GBX/ GBP NON-settlement day in EUI)
+20230828	# Summer Bank Holiday (NON-trading day, Also GBX/ GBP NON-settlement day in EUI)
+#20231222	# Christmas Holiday Half Day: Markets closing process commences from 12:30 London time. Standard settlement day.
+20231225	# Christmas Day (NON-trading day, Also GBX/ GBP NON-settlement day in EUI)
+20231226	# Boxing Day (NON-trading day, Also GBX/ GBP NON-settlement day in EUI)
+#20231229	# New Year Holiday Half Day: Markets closing process commences from 12:30 London time. Standard settlement day.
+
+#https://www.londonstockexchange.com/trade/trading-access/business-days
+20240101	# New Year's Day (NON-trading day, Also GBX/ GBP NON-settlement day in EUI)
+20240329	# Good Friday (NON-trading day, Also GBX/ GBP NON-settlement day in EUI)
+20240401	# Easter Monday (NON-trading day, Also GBX/ GBP NON-settlement day in EUI)
+20240506	# Early May Bank Holiday (NON-trading day, Also GBX/ GBP NON-settlement day in EUI)
+20240527	# Spring Bank Holiday (NON-trading day, Also GBX/ GBP NON-settlement day in EUI)
+20240826	# Summer Bank Holiday (NON-trading day, Also GBX/ GBP NON-settlement day in EUI)
+#20241224	# Christmas Holiday Half Day: Markets closing process commences from 12:30 London time. Standard settlement day.
+20241225	# Christmas Day (NON-trading day, Also GBX/ GBP NON-settlement day in EUI)
+20241226	# Boxing Day (NON-trading day, Also GBX/ GBP NON-settlement day in EUI)
+#20241231	# New Year Holiday Half Day: Markets closing process commences from 12:30 London time. Standard settlement day.
+
+#https://www.londonstockexchange.com/trade/trading-access/business-days
+20250101	# New Year's Day (NON-trading day, Also GBX/ GBP NON-settlement day in EUI)
+20250418	# Good Friday (NON-trading day, Also GBX/ GBP NON-settlement day in EUI)
+20250421	# Easter Monday (NON-trading day, Also GBX/ GBP NON-settlement day in EUI)
+20250505	# Early May Bank Holiday (NON-trading day, Also GBX/ GBP NON-settlement day in EUI)
+20250526	# Spring Bank Holiday (NON-trading day, Also GBX/ GBP NON-settlement day in EUI)
+20250825	# Summer Bank Holiday (NON-trading day, Also GBX/ GBP NON-settlement day in EUI)
+#20251224	# Christmas Holiday Half Day: Markets closing process commences from 12:30 London time. Standard settlement day.
+20251225	# Christmas Day (NON-trading day, Also GBX/ GBP NON-settlement day in EUI)
+20251226	# Boxing Day (NON-trading day, Also GBX/ GBP NON-settlement day in EUI)
+#20251231	# New Year Holiday Half Day: Markets closing process commences from 12:30 London time. Standard settlement day.
+
+#https://www.londonstockexchange.com/trade/trading-access/business-days
+20260101	# New Year's Day (NON-trading day, Also GBX/ GBP NON-settlement day in EUI)
+20260403	# Good Friday (NON-trading day, Also GBX/ GBP NON-settlement day in EUI)
+20260406	# Easter Monday (NON-trading day, Also GBX/ GBP NON-settlement day in EUI)
+20260504	# Early May Bank Holiday (NON-trading day, Also GBX/ GBP NON settlement day in EUI)
+20260525	# Spring Bank Holiday (NON-trading day, Also GBX/ GBP NON-settlement day in EUI)
+20260831	# Summer Bank Holiday (NON-trading day, Also GBX/ GBP NON-settlement day in EUI)
+#20261224	# Christmas Holiday Half Day: Markets closing process commences from 12:30 London time, standard settlement day.
+20261225	# Christmas Day (NON-trading day, Also GBX/ GBP NON-settlement day in EUI)
+20261228	# Boxing Day (NON-trading day, Also GBX/ GBP NON-settlement day in EUI)
+#20261231	# New Year Holiday Half Day: Markets closing process commences from 12:30 London time, standard settlement day.

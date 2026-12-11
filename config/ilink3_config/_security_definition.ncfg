@@ -1,0 +1,48 @@
+
+#
+# https://www.cmegroup.com/confluence/display/EPICSANDBOX/iLink+3+Security+Definition+Response
+#
+
+field SeqNum                int         = ( temp tmp_SeqNum )
+field UUID                  long        = ( temp tmp_UUID )
+field Text                  string[256] = ( temp tmp_Text ) 
+field FinancialInstrumentFullName string[35] = ( temp tmp_FinancialInstrumentFullName ) 
+field SenderID              string[20]  = ( temp tmp_SenderID )
+field Symbol                string[20]  = ( temp tmp_Symbol )
+field PartyDetailsListReqID long        = ( temp tmp_PartyDetailsListReqID )
+field SecurityReqID         long        = ( temp tmp_SecurityReqID )
+field SecurityResponseID    long        = ( temp tmp_SecurityResponseID )
+field SendingTimeEpoch      nsectime    = ( temp tmp_SendingTimeEpoch )
+field SecurityGroup         string[6]   = ( temp tmp_SecurityGroup )
+field SecurityType          string[6]   = ( temp tmp_SecurityType )
+field Location              string[5]   = ( temp tmp_Location )
+field SecurityID            int         = ( temp tmp_SecurityID )
+field Currency              string[3]   = ( temp tmp_Currency )
+field SecurityIDSource      int         = ( temp tmp_SecurityIDSource )
+field MaturityMonthYear     string[14]  = ( temp tmp_MaturityMonthYear )
+field DelayDuration         int         = ( temp tmp_DelayDuration )
+field StartDate             int        = ( temp tmp_StartDate )
+field EndDate               int        = ( temp tmp_EndDate )
+field MaxNoOfSubstitutions  int        = ( temp tmp_MaxNoOfSubstitutions )
+field SourceRepoID          int        = ( temp tmp_SourceRepoID )
+field TerminationType       string[8]  = ( temp tmp_TerminationType )
+field SecurityResponseType  int        = ( temp tmp_SecurityResponseType )
+field UserDefinedInstrument string[1]  = ( temp tmp_UserDefinedInstrument )
+field ExpirationCycle       int        = ( temp tmp_ExpirationCycle )
+field ManualOrderIndicator  string[12] = ( temp tmp_ManualOrderIndicator )
+field SplitMsg              int        = ( temp tmp_SplitMsg )
+field AutoQuoteRequest      int        = ( temp tmp_AutoQuoteRequest )
+field PossRetransFlag       int        = ( temp tmp_PossRetransFlag )
+
+
+field LegPrice              double     = ( get LegPrice )
+field LegOptionDelta        double     = ( get LegOptionDelta )
+field LegSecurityIDSource   int        = ( get LegSecurityIDSource )
+field LegSecurityID         int        = ( get LegSecurityID )
+field LegSecurityName       string[20] = ( temp tmp_LegSecurityName )
+field LegSide               string[4]  = ( switch ( get LegSide ) ( get LegSide ) 
+    1 BUY
+    2 SELL
+ )
+field LegRatioQty           int        = ( get LegRatioQty ) 
+

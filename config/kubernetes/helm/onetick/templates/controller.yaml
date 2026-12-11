@@ -1,0 +1,55 @@
+
+apiVersion: apps/v1
+kind: {{ .Values.controllerType }}
+metadata:
+  name: {{ include "omd.fullname" . }}
+  namespace: {{ include "omd.namespace" . }}     
+  labels:
+    {{- include "omd.labels" . | nindent 4 }}      
+  annotations:
+    {{- include "omd.annotations" . | nindent 4 }} 
+spec:
+  {{- if eq (.Values.controllerType | lower ) "statefulset" }}
+  serviceName: {{ include "omd.serviceName" . }}
+  {{- end }}
+  
+  {{- if not (.Values.autoscaling).enabled }}
+  replicas: {{ include "omd.tpl" (dict "val" .Values.replicaCount "vars" $) }}
+  {{- end }}
+  {{- with .Values.revisionHistoryLimit }}
+  revisionHistoryLimit: {{ include "omd.tpl" (dict "val" . "vars" $) }}
+  {{- end }}
+  {{- with .Values.updateStrategy }}
+  strategy: {{ include "omd.tpl" (dict "val" . "vars" $) | nindent 4 }}
+  {{- end }}
+  selector:
+    matchLabels:
+      {{- include "omd.selectorLabels" (dict "suffix" "" "vars" $) | nindent 6 }}
+  template:
+    metadata:
+      {{- with .Values.podAnnotations }} 
+      annotations:
+        {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 8 }}
+      {{- end }}
+      labels:
+        {{- include "omd.selectorLabels" (dict "suffix" "" "vars" $) | nindent 8 }}
+        {{- with .Values.podLabels}}
+        {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 8 }}
+        {{- end }}
+    spec:
+      serviceAccountName: {{ include "omd.serviceAccountName" . }}
+      {{- include "omd.podParams" $ | nindent 6}}
+
+      containers:
+        {{- with .Values.extraContainers }}
+          {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 10 }}
+        {{- end }} 
+        {{- range $k, $v := .Values.containers }}
+        {{ include "omd.variableMerger" (dict "key" $v "globals" $ "func" "omd.memloaderStatefulSetContainerTemplate" "omdContainerName" ( $k | lower )   ) | nindent 8 }}
+        {{- end }}
+      volumes:
+      {{- with .Values.volumes }}
+        {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 8 }}
+      {{- end }}
+
+---

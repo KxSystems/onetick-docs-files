@@ -1,0 +1,284 @@
+#https://www.euronext.com/en/trade/trading-hours-holidays
+20260101	# New Year's Day
+#20260102	# Substitute for New Year's Day (no TAH in Milan, Full Trading Day in Amsterdam, Brussels, Lisbon, Paris, Dublin, Oslo)
+#20260105	# (no TAH in Milan, Full Trading Day in Amsterdam, Brussels, Lisbon, Paris, Dublin, Oslo)
+#20260106	# (no TAH in Milan, Full Trading Day in Amsterdam, Brussels, Lisbon, Paris, Dublin, Oslo)
+#20260401	# Half-Trading Day, Wednesday before Easter (Half Trading Day in Oslo, Full Trading Day in Amsterdam, Brussels, Lisbon, Milan, Paris, Dublin)
+#20260402	# Maundy Thursday (Closed in Oslo, no TAH in Milan, Full Trading Day in Amsterdam, Brussels, Lisbon, Paris, Dublin)
+20260403	# Good Friday
+20260406	# Easter Monday
+20260501	# Labour Day
+#20260504	# Irish May Bank Holiday (Closed in Dublin, Full Trading Day in Amsterdam, Brussels, Lisbon, Oslo, Paris, Milan)
+#20260514	# Ascension Day (Closed in Oslo, Full Trading Day in Amsterdam, Brussels, Lisbon, Paris, Dublin, Milan)
+#20260525	# Whit Monday (Closed in Oslo, Full Trading Day in Amsterdam, Brussels, Lisbon, Paris, Dublin, Milan)
+#20260601	# (No TAH in Milan, Full Trading Day in Amsterdam, Brussels, Lisbon, Paris, Dublin, Oslo)
+#20260602	# (No TAH in Milan, Full Trading Day in Amsterdam, Brussels, Lisbon, Paris, Dublin, Oslo)
+#20260801 - 20260831	# (no TAH in Milan all business days, Full Day Trading in Amsterdam, Brussels, Lisbon, Paris, Dublin, Oslo)
+#20261207	# (No TAH in Milan, Full Trading Day in Amsterdam, Brussels, Lisbon, Paris, Dublin, Oslo)
+#20261208	# (No TAH in Milan, Full Trading Day in Amsterdam, Brussels, Lisbon, Paris, Dublin, Oslo)
+#20261221	# (No TAH in Milan, Full Trading Day in Amsterdam, Brussels, Lisbon, Paris, Dublin, Oslo)
+#20261222	# (No TAH in Milan, Full Trading Day in Amsterdam, Brussels, Lisbon, Paris, Dublin, Oslo)
+#20261223	# (No TAH in Milan, Full Trading Day in Amsterdam, Brussels, Lisbon, Paris, Dublin, Oslo)
+#20261224	# (Closed in Milan, Oslo; Half Trading Day in Amsterdam, Brussels, Lisbon, Paris, Dublin)
+20261225	# Christmas
+#20261228	# (Closed in Dublin, Full Trading Day in Amsterdam, Brussels, Lisbon, Milan Paris, Oslo)
+#20261229	# (No TAH in Milan, Full Trading Day in Amsterdam, Brussels, Lisbon, Paris, Dublin, Oslo)
+#20261230	# (No TAH in Milan, Full Trading Day in Amsterdam, Brussels, Lisbon, Paris, Dublin, Oslo)
+#20261231	# (Closed in Milan, Oslo; Half Trading Day in Amsterdam, Brussels, Lisbon, Paris, Dublin)
+
+# Half Day Trading: closing hours for half day trading depend on the market.
+# TAH (Trading After Hours)
+# On Wednesday 1 April 2026, trading will be half day trading for Oslo Bors.
+# For Dublin, Equity instruments will close between 13:28-13:30 CET (12:28 - 12:30 Dublin time).
+# ETFs will close at 14:00 CET/CEST (13:00 Dublin time)
+
+
+#https://www.euronext.com/en/trade/trading-hours-holidays
+20250101	# New Year's Day
+#20250416	# Half-Trading Day, Wednesday before Easter (Half Trading Day in Oslo, Full Trading Day in Amsterdam, Brussels, Lisbon, Milan, Paris, Dublin)
+#20250417	# Maundy Thursday (Closed in Oslo, no TAH in Milan, Full Trading Day in Amsterdam, Brussels, Lisbon, Paris, Dublin)
+20250418	# Good Friday
+20250421	# Easter Monday
+20250501	# Labour Day
+#20250505	# Irish May Bank Holiday (Closed in Dublin, Full Trading Day in Amsterdam, Brussels, Lisbon, Oslo, Paris, Milan)
+#20250529	# Ascension Day (Closed in Oslo, Full Trading Day in Amsterdam, Brussels, Lisbon, Paris, Dublin, Milan)
+#20250609	# Whit Monday (Closed in Oslo, Full Trading Day in Amsterdam, Brussels, Lisbon, Paris, Dublin, Milan)
+#20250815	# Ferragosto (Closed in Milan, Full Trading Day in Amsterdam, Brussels, Lisbon, Paris, Dublin, Oslo)
+#20251224	# (Closed in Milan, Oslo; Half Trading Day in Amsterdam, Brussels, Lisbon, Paris, Dublin)
+20251225	# Christmas
+20251226	# St Stephens Day/Boxing Day 
+#20251231	# (Closed in Milan, Oslo; Half Trading Day in Amsterdam, Brussels, Lisbon, Paris, Dublin)
+
+# Half Day Trading: closing hours for half day trading depend on the market.
+# TAH (Trading After Hours)
+# On Wednesday 16 April 2025, trading will be half day trading for Oslo B rs. Download the exact half day trading hours.
+# For Dublin, Equity instruments will close between 13:28   13:30 CET (12:28   12:30 Dublin time).
+# ETFs will close at 14:00 CET (13:00 Dublin time)
+
+
+
+#https://www.euronext.com/en/trade/trading-hours-holidays
+20240101	# New Year's Day
+20240102	# Substitute for New Year's Day (no TAH in Milan, Full Day Trading in Amsterdam, Brussels, Lisbon, Oslo, Paris, Dublin)
+20240103	# (no TAH in Milan, Full Day Trading in Amsterdam, Brussels, Lisbon, Oslo, Paris, Dublin)
+20240104	# (no TAH in Milan, Full Day Trading in Amsterdam, Brussels, Lisbon, Oslo, Paris, Dublin)
+20240105	# (no TAH in Milan, Full Day Trading in Amsterdam, Brussels, Lisbon, Oslo, Paris, Dublin)
+20240327	# Half-Trading Day, Wednesday before Easter (Half Day Trading in Oslo, Full Day Trading in Amsterdam, Brussels, Lisbon, Milan, Paris, Dublin)
+20240328	# Maundy Thursday (Closed in Oslo, no TAH in Milan, Full Day Trading in Amsterdam, Brussels, Lisbon, Paris, Dublin)
+20240329	# Good Friday
+20240401	# Easter Monday
+20240425	# (no TAH in Milan, Full Day Trading in Amsterdam, Brussels, Lisbon, Paris, Dublin, Oslo)
+20240426	# (no TAH in Milan, Full Day Trading in Amsterdam, Brussels, Lisbon, Paris, Dublin, Oslo)
+20240501	# Labour Day
+20240506	# Irish May Bank Holiday (Closed in Dublin, Full Day Trading in Amsterdam, Brussels, Lisbon, Oslo, Paris, Milan)
+20240509	# Ascension Day (Closed in Oslo, Full Day Trading in Amsterdam, Brussels, Lisbon, Paris, Dublin, Milan)
+20240517	# Constitution Day (Closed in Oslo, Full Day Trading in Amsterdam, Brussels, Lisbon, Paris, Dublin, Milan)
+20240520	# Whit Monday (Closed in Oslo, Full Day Trading in Amsterdam, Brussels, Lisbon, Paris, Dublin, Milan)
+20240815	# Ferragosto (Closed in Milan, Full Day Trading in Amsterdam, Brussels, Lisbon, Paris, Dublin, Oslo)
+20240801 - 20240831	# (no TAH in Milan all business days, Full Day Trading in Amsterdam, Brussels, Lisbon, Paris, Dublin, Oslo)
+20241101	# (no TAH in Milan, Full Day Trading in Amsterdam, Brussels, Lisbon, Paris, Dublin, Oslo)
+20241223	# (no TAH in Milan, Full Day Trading in Amsterdam, Brussels, Lisbon, Paris, Dublin, Oslo)
+20241224	# (Closed in Milan, Oslo, Half Day Trading in Amsterdam, Brussels, Lisbon, Paris, Dublin)
+20241225	# Christmas
+20241226	# St Stephens Day/Boxing Day 
+20241227	# (no TAH in Milan, Full Day Trading in Amsterdam, Brussels, Lisbon, Paris, Dublin, Oslo)
+20241230	# (no TAH in Milan, Full Day Trading in Amsterdam, Brussels, Lisbon, Paris, Dublin, Oslo)
+20241231	# (Closed in Milan, Oslo, Half Day Trading in Amsterdam, Brussels, Lisbon, Paris, Dublin)
+
+# Half Day Trading: closing hours for half day trading depend on the market.
+# TAH (Trading After Hours)
+# On Wednesday 27 March 2024, trading will be half day trading for Oslo B rs. Download the exact half day trading hours.
+# For Dublin, Equity instruments will close between 13:28   13:30 CET (12:28   12:30 Dublin time). ETFs will close at 14:00 CET (13:00 Dublin time)
+
+#https://www.euronext.com/en/trade/trading-hours-holidays
+20230102	# Substitute for New Year's Day (Closed in Dublin,  no TAH in Milan, Full Day Trading in Amsterdam, Brussels, Lisbon, Oslo, Paris)
+20230103 - 20230106	# (no TAH in Milan, Full Day Trading in Amsterdam, Brussels, Lisbon, Oslo, Paris, Dublin)
+20230405	# Wednesday Before Easter (Half Day Trading in Oslo, Full Day Trading in Amsterdam, Brussels, Lisbon, Paris, Dublin, Milan)
+20230406	# Maundy Thursday (Closed in Oslo, no TAH in Milan, Full Day Trading in Amsterdam, Brussels, Lisbon, Paris, Dublin)
+20230407	# Good Friday
+20230410	# Easter Monday
+20230424 - 20230425	# (no TAH in Milan, Full Day Trading in Amsterdam, Brussels, Lisbon, Paris, Dublin, Oslo)
+20230501	# May Day
+20230517	# Constitution Day (Closed in Oslo, Full Day Trading in Amsterdam, Brussels, Lisbon, Paris, Dublin, Milan)
+20230518	# (Closed in Oslo, Full Day Trading in Amsterdam, Brussels, Lisbon, Paris, Dublin, Milan)
+20230529	# Whit Monday (Closed in Oslo, Full Day Trading in Amsterdam, Brussels, Lisbon, Paris, Dublin, Milan)
+20230602	# (no TAH in Milan, Full Day Trading in Amsterdam, Brussels, Lisbon, Paris, Dublin, Oslo)
+20230731 - 20230901	# (no TAH in Milan, Full Day Trading in Amsterdam, Brussels, Lisbon, Paris, Dublin, Oslo)
+20230815	# Ferragosto (Closed in Milan, Full Day Trading in Amsterdam, Brussels, Lisbon, Paris, Dublin, Oslo)
+20231101	# (no TAH in Milan, Full Day Trading in Amsterdam, Brussels, Lisbon, Paris, Dublin, Oslo)
+20231207 - 20231208	# (no TAH in Milan, Full Day Trading in Amsterdam, Brussels, Lisbon, Paris, Dublin, Oslo)
+20231222	# (Half Day Trading in Dubin, Full Day Trading in Amsterdam, Brussels, Lisbon, Oslo, Paris, Milan)
+20231225	# Christmas
+20231226	# St Stephens Day/Boxing Day
+20231227 - 20231228	# (no TAH in Milan, Full Day Trading in Amsterdam, Brussels, Lisbon, Paris, Dublin, Oslo)
+20231229	# (Half Day Trading in Dublin, no TAH in Milan, Full Day Trading Amsterdam, Brussels, Lisbon, Oslo, Paris)
+# Half Day Trading: closing hours for half day trading depend on the market.
+# On Wednesday 5 April 2023, trading will be half day trading for Oslo B rs. Download the exact half day trading hours here: https://www.euronext.com/media/7620/download
+# For Dublin, Equity instruments will close between 13:28   13:30 CET (12:28   12:30 Dublin time). ETFs will close at 14:00 CET (13:00 Dublin time).
+
+#https://www.euronext.com/en/trade/trading-hours-holidays
+20220103	# Substitute for New Year's Day (Closed in Dublin, Full Day Trading in Amsterdam, Brussels, Lisbon, Oslo, Paris)
+20220413	# Wednesday before Easter (Half Day Trading in Oslo, Full Day Trading in Amsterdam, Brussels, Dublin, Lisbon, Paris)
+20220414	# Maundy Thursday in Oslo (Closed in Oslo, Full Day Trading in Amsterdam, Brussels, Dublin, Lisbon, Paris)
+20220415	# Good Friday
+20220418	# Easter Monday
+20220502	# Irish/UK Bank Holiday (Closed in Dublin, Full Day Trading in Amsterdam, Brussels, Lisbon, Oslo, Paris)
+20220517	# Constitution Day in Oslo (Closed in Oslo, Full Day Trading in Amsterdam, Brussels, Dublin, Lisbon, Paris)
+20220526	# Ascension Day (Closed in Oslo, Full Day Trading in Amsterdam, Brussels, Dublin, Lisbon, Paris)
+20220606	# Whit Monday (Closed in Oslo, Full Day Trading in Amsterdam, Brussels, Dublin, Lisbon, Paris)
+20221223	# Substitute for Christmas Eve (Half Day Trading in Dublin, Full Day Trading in Amsterdam, Brussels, Lisbon, Oslo, Paris)
+20221226	# Stephen s Day/Boxing Day
+20221227	# Substitute for Christmas Day (Closed in Dublin, Full Day Trading in Amsterdam, Brussels, Lisbon, Oslo, Paris)
+20221230	# Substitute for New Year's Eve (Half Day Trading in Dublin, Full Day Trading in Amsterdam, Brussels, Lisbon, Oslo, Paris)
+# Half Day Trading: closing hours for half day trading depend on the market.
+# On Wednesday 13 April 2022, trading will be half day trading for Oslo B rs.
+# For Dublin, Equity instruments will close between 13:28   13:30 CET (12:28   12:30 Dublin time). ETFs will close at 14:00 CET (13:00 Dublin time).
+
+#https://www.euronext.com/en/trade/trading-hours-holidays
+20210101	# New Year's Day
+20210331	# Half Day Trading in Oslo only (Full Day Trading in Amsterdam, Brussels, Dublin, Lisbon, Paris)
+20210401	# Maundy Thursday in Oslo (Full Day Trading in Amsterdam, Brussels, Dublin, Lisbon, Paris)
+20210402	# Good Friday
+20210405	# Easter Monday
+20210503	# May Day in Dublin (Full Day Trading in Amsterdam, Brussels, Lisbon, Oslo, Paris)
+20210513	# Closed in Oslo only (Full Day Trading in Amsterdam, Brussels, Dublin, Lisbon, Paris)
+20210517	# Constitution Day in Oslo (Full Day Trading in Amsterdam, Brussels, Dublin, Lisbon, Paris)
+20210524	# Whit Monday in Oslo (Full Day Trading in Amsterdam, Brussels, Dublin, Lisbon, Paris)
+20211224	# Christmas Eve (Closed in Oslo, Half Day Trading in Amsterdam, Brussels, Dublin, Lisbon, Paris)
+20211227	# Substitute for Christmas Day in Dublin (Full Day Trading in Amsterdam, Brussels, Lisbon, Oslo, Paris)
+20211228	# Substitute for St. Stephen's Day/Boxing Day in Dublin (Full Day Trading in Amsterdam, Brussels, Lisbon, Oslo, Paris)
+20211231	# New Year's Eve (Closed in Oslo, Half Day Trading in Amsterdam, Brussels, Dublin, Lisbon, Paris)
+# Half Day Trading: closing hours for half day trading depend on the market.
+# On Friday 24 December 2021 and on Friday 31 December 2021, trading will be half day trading, with the exception of Oslo B rs, which will be closed for the entire day. 
+# Closing hours for other markets will be as follows:
+On the Euronext Amsterdam, Brussels, Lisbon and Paris Cash Markets, all instruments will close by 14:05 CET (Warrants & Certificates will close at 13:55 CET)
+# On Euronext Dublin, all instruments will close:
+For Equities between 13:28-13:30 CET (12:28-12:30 Dublin time)
+For ETFs at 14:00 CET (13:00 Dublin time).
+# Contracts on the Derivatives Markets will close at various times, commencing at 13:55 CET.
+# As some other markets have not yet published their trading schedules for next year,
+more detailed information on the trading of relevant derivatives contracts and Euronext Block will be published in due course.
+
+#https://www.euronext.com/en/trade/trading-hours-holidays
+20200101	# New Year s Day
+20200410	# Good Friday
+20200413	# Easter Monday
+20200501	# Labour Day
+#20201224	# Christmas Eve (half day trading)
+20201225	# Christmas Day
+#20201231	# New Year s Eve (half day trading)
+
+#https://www.euronext.com/en/calendars-hours
+20190101	# New Year s Day
+20190419	# Good Friday
+20190422	# Easter Monday
+20190501	# Labour Day
+20191225	# Christmas Day
+20191226	# Boxing Day
+
+#https://www.euronext.com/en/calendars-hours
+20180101	# New Year s Day
+20180330	# Good Friday
+20180402	# Easter Monday
+20180501	# Labour Day
+20181225	# Christmas Day
+20181226	# Boxing Day
+
+#https://www.euronext.com/en/calendars-hours
+20170414	# Good Friday
+20170417	# Easter Monday
+20170501	# Labour Day
+20171225	# Christmas Day
+20171226	# Boxing Day
+
+#https://www.euronext.com/en/calendars-hours
+20160101	# Friday 1 	January 2016	New Year's Day
+20160325	# Friday 25 March 2016		Good Friday
+20160328	# Monday 28 March 2016		Easter Monday
+20161226	# Monday 26 December 2016	Boxing Day
+
+#https://www.euronext.com/en/news/euronext-announces-calendar-and-early-closing-dates-2015
+20150101	#Thursday 01 January 2015 (New Years Day)
+20150403	#Friday 3 April 2015 (Good Friday)
+20150406	#Monday 06 April 2015 (Easter Monday)
+20150501	#Friday 01 May 2015 (Labour Day)
+20151225	#Friday 25 December 2015 (Christmas Day)
+20151231	#Thursday 31 December 2015 (New Year's Eve) - HALF DAY TRADING!
+#https://www.euronext.com/sites/www.euronext.com/files/if150917cade_change_to_the_2015_holiday_calendar_and_early_closing_dates_for_euronexts_cash__derivatives_markets.pdf
+# On Thursday 24 December 2015 (Christmas Eve), trading on the Cash markets will be half day trading with all instruments closing by 14:05 CET.
+# Contracts on the Derivatives markets will close at various times, commencing at 13:55 CET
+
+#https://europeanequities.nyx.com/en/trading/nyse-euronext-trading-calendar
+20140101	#Wednesday 01 January 2014 (New Years Day)
+20140418	#Friday 18 April 2014 (Good Friday)
+20140421	#Monday 21 April 2014 (Easter Monday)
+20140501	#Thursday 01 May 2014 (Labour Day)
+20141225	#Thursday 25 December 2014 (Christmas Day)
+20141226	#Friday 26 December 2014 (Boxing Day)
+# On Wednesday 24 December 2014 and Wednesday 31 December 2014 trading on the cash markets will close at 14:00 CET.
+
+#https://europeanequities.nyx.com/en/trading/nyse-euronext-trading-calendar
+20130101	#Tuesday 01 January 2013 (New Years Day)
+20130329	#Friday 29 March 2013 (Good Friday)
+20130401	#Monday 01 April 2013 (Easter Monday)
+20130501	#Wednesday 01 May 2013 (Labour Day)
+20131225	#Wednesday 25 December 2013 (Christmas Day)
+20131226	#Thursday 26 December 2013 (Boxing Day)
+# On Tuesday 24 December 2013 and Tuesday 31 December 2013 trading on the cash markets will close at 14:00 CET.
+
+#http://europeanequities.nyx.com/sites/europeanequities.nyx.com/files/ifca111115.pdf
+20120406	#Friday 6 April 2012 (Good Friday) 
+20120409	#Monday 9 April 2012 (Easter Monday)
+20120501	#Tuesday 1 May 2012 (Labour Day)
+20121225	#Tuesday 25 December 2012 (Christmas Day)
+20121226	#Wednesday 26 December 2012 (Boxing Day)
+#On Monday 24 December and Monday 31 December 2012, trading on the cash markets will close at 14:00 CET
+
+#http://www.nyse.com/press/1251799795624.html
+20110422        # April 22 Good Friday
+20111226        # December 26 Christmas Day (observed)
+ 
+#http://www.euronext.com/news/press_release/press_release-1731-EN.html?docid=780207
+20100101        #       - Friday 1 January 2010 (New Year's Day)
+20100402        #       - Friday 2 April 2010 (Good Friday)
+20100405        #       - Monday 5 April 2010 (Easter Monday)
+
+# From http://www.euronext.com/news/press_release/press_release-1731-EN.html?doc
+
+20090101        #       - Thursday 1 January 2009 (New Year's Day)
+20090410        #       - Friday 10 April 2009 (Good Friday)
+20090413        #       - Monday 13 April 2009 (Easter Monday)
+20090501        #       - Friday 1 May 2009 (*)
+20091225        #       - Friday 25 December 2009 (Christmas Day)
+    
+# From http://www.euronext.com/fic/000/027/626/276262.pdf
+
+20080101    #   - Tuesday 1 January 2008 (New Year s Day)
+20080321    #   - Friday 21 March 2008 (Good Friday)
+20080324    #   - Monday 24 March 2008 (Easter Monday)
+20080501    #   - Thursday 1 May 20081
+20081225    #   - Thursday 25 December 2008 (Christmas Day)
+20081226    #   - Friday 26 December 2008 (Boxing Day)
+
+# From http://www.euronext.com/fic/000/001/897/18976.pdf
+
+20070101    #   - Monday 1 January 2007 (New Year s Day)
+20070406    #   - Friday 6 April 2007 (Good Friday)
+20070409    #   - Monday 9 April 2007 (Easter Monday)
+20070501    #   - Tuesday 1 May 20071
+20071225    #   - Tuesday 25 December 2007 (Christmas Day)
+20071226    #   - Wednesday 26 December 2007 (Boxing Day)
+
+# From http://www.euronext.com/fic/000/010/749/107497.pdf
+
+20060414    #   Vendredi 14 avril / Friday 14 April : Vendredi Saint / Good Friday / Goede vrijdag / Sexta feira santa
+20060417    #   Lundi 17 avril / Monday 17 April : Lundi de P ques / Easter Monday / Pasen / Segunda feira de Pascoa
+20060501    #   Lundi 1er mai / Monday 1st May
+20061225    #   Lundi 25 d cembre / Monday 25 December : No l/ Christmas day/ 1ste Kerstdag/ Natal
+20061226    #   Mardi 26 d cembre / Tuesday 26 December : Lendemain de No l/ Boxing day/ 2de Kerstdag/ O dia seguinte ao Natal
+
+# From http://www.euronext.com/fic/000/010/725/107255.pdf
+
+20050325    #   Vendredi 25 mars / Friday 25 March : Vendredi Saint / Good Friday / Goede vrijdag / Sexta feira santa
+20050328    #   Lundi 28 mars / Monday 28 March : Lundi de P ques / Easter Monday / Pasen / Segunda feira de Pascoa
+20051226    #   Lundi 26 d cembre / Monday 26 December : Lendemain de No l/ Boxing day/ 2de Kerstdag/ O dia seguinte ao Natal

@@ -1,0 +1,66 @@
+date 0 99999999
+
+temp	ASK_PRICE		double		= ( get 10 )
+temp	ASK_SIZE		int		= ( get 11 )
+temp	BID_PRICE		double		= ( get 12 )
+temp	BID_SIZE		int		= ( get 13 )
+
+include bits/_ignore_refresh_24
+
+#___________ OPEN_INT ____________________________
+type[i] INT = ( exists 369 )
+
+field OPEN_INT	 		int		= ( get 369 )
+field EXCH_TIME			msectime	= ( time ( get 20 ) "%#" EST5EDT )
+include bits/_omdseq
+
+
+#___________ QUOTE _______________________________
+type QTE = ( exists 10 11 12 13 ) # ASK_PRICE ASK_SIZE BID_PRICE BID_SIZE
+
+field ASK_PRICE			double		= ( temp ASK_PRICE )
+field ASK_SIZE			int		= ( temp ASK_SIZE )
+field BID_PRICE			double		= ( temp BID_PRICE )
+field BID_SIZE			int		= ( temp BID_SIZE )
+field EXCH_TIME			msectime	= ( time ( get 20 ) "%#" EST5EDT )
+field BID_PART_SIZE		int		= ( get 30 )
+field BID_PART_PRICE		double		= ( get 32 )
+field ASK_LEVEL			double		= ( get 278 )
+field BID_LEVEL			double		= ( get 279 )
+field BID_LEVEL_SIZE		int		= ( get 609 )
+field BID_LEVEL_COUNT		int		= ( get 616 )
+field ASK_LEVEL_COUNT		int		= ( get 617 )
+include bits/_omdseq
+
+include bits/_printif_TRD_cancel
+
+#___________ TRADE _______________________________
+type TRD = ( exists 18 ) # TRADE_DATETIME
+
+
+field PRICE			double		= ( get 8 )
+field SIZE			int		= ( get 9 )
+field TRADE_DATE		int		= ( get 17 )
+field EXCH_TIME			msectime	= ( time ( get 18 ) "%#" EST5EDT )
+field TRADE_VOL			int		= ( get 22 )
+#field SESSION_VOL		int		= ( get 23 )
+field EXCH_SEQ			int		= ( get 28 )
+field CURRENT_TRADE_PART_PRICE	double		= ( get 39 )
+#field UPDATE_DATE		int		= ( get 267 )      # token 267 has become absolute on 2009-11-06, and we removed it
+field EXPIRATION_DATE		int		= ( get 292 )
+field OPEN_INT	 		int		= ( get 369 )
+field STRIKE_PRICE		double		= ( get 423 )
+#field RECORD_DEL		int		= ( get 431 )
+include bits/_trade_block_count
+include bits/_vwap
+#field UPDATE_TIME		msectime	= ( time ( get 796 ) "%#" EST5EDT )
+field COND_CODE			int		= ( get 2500 )
+field SOURCE			int		= ( const i )
+include bits/_omdseq
+
+cancel = ( value_eq 1 3 5 )
+matchmethod opra_ctf
+
+include bits/_refresh_ignore
+
+include bits/_alerts

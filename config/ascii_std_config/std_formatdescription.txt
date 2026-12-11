@@ -1,0 +1,9 @@
+
+symbol_index=0
+time_index=1
+config=std_normalization
+delimiter=,
+ignore_first_line=0
+timeformat=DATE_TIME_MSEC
+timezone=GMT
+stop_on_new_date=0

@@ -1,0 +1,17 @@
+version 1
+
+date 0 99999999
+
+# The general rule is that we dispatch based on the second component of <transport>:<source>
+# pair in fid4 (collector records it there). If there's only one component, then a source alias
+# mapping file must have been used, and we use the whole value as the exchange name.
+#
+# We handle the case of fid4 equal to "cta" specially. This value can only result from
+# a source alias mapping file and in this case we want a special file to be used, which is 
+# not used, however, for <something>:cta. This is for backward compatibility.
+
+exch_def ( if ( eq ( get 4 ) "cta" )  ( const cta_omd_aliased ) nul )
+
+exch_def ( if ( eq ( token ( get 4 ) 1 : ) "" ) ( get 4 )  ( token ( get 4 ) 1 : ) )
+ 
+

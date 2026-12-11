@@ -1,0 +1,130 @@
+
+date 0 99999999
+
+temp message string     = ( get 0 )
+temp curr_symbol string = ( strcat ( trim ( substr ( temp message ) 23 3 ) ) ( trim ( substr ( temp message ) 27 4 ) ) )
+temp curr_seqnum int    = ( substr ( temp message ) 14 8 )
+temp curr_price	double  = ( / ( substr ( temp message ) 44 7 ) ( switch ( substr ( temp message ) 51 1 ) 1 1 10 2 100 3 1000 4 10000 5 100000 ) )
+temp curr_size int      = ( substr ( temp message ) 31 5 )
+temp curr_trade_type string     = ( substr ( temp message ) 52 1 )
+temp curr_ind_quote_type string = ( substr ( temp message ) 53 1 )
+temp curr_market_quote string   = ( substr ( temp message ) 54 1 )
+
+# Save the current Size and Price for Bid and Ask if the size is not zero. Set it to zero if it is the first tick of the symbol
+temp is_new_symbol int  = ( neq ( temp prev_symbol ) ( temp curr_symbol ) )
+temp curr_bid_price	double  = ( if ( and ( temp is_new_symbol ) ( eq ( temp curr_trade_type ) "A" ) ) ( const 0 ) ( if ( and ( eq ( temp curr_trade_type ) "B" ) ( neq ( temp curr_size ) 0 ) ) ( / ( substr ( temp message ) 44 7 ) ( switch ( substr ( temp message ) 51 1 ) 1 1 10 2 100 3 1000 4 10000 5 100000 ) ) ( const nul ) ) )
+temp curr_bid_size int      = ( if ( and ( temp is_new_symbol ) ( eq ( temp curr_trade_type ) "A" ) ) ( const 0 ) ( if ( and ( eq ( temp curr_trade_type ) "B" ) ( neq ( temp curr_size ) 0 ) ) ( substr ( temp message ) 31 5 ) ( const nul ) ) )
+temp curr_ask_price	double  = ( if ( and ( temp is_new_symbol ) ( eq ( temp curr_trade_type ) "B" ) ) ( const 0 ) ( if ( and ( eq ( temp curr_trade_type ) "A" ) ( neq ( temp curr_size ) 0 ) ) ( / ( substr ( temp message ) 44 7 ) ( switch ( substr ( temp message ) 51 1 ) 1 1 10 2 100 3 1000 4 10000 5 100000 ) ) ( const nul ) ) )
+temp curr_ask_size int      = ( if ( and ( temp is_new_symbol ) ( eq ( temp curr_trade_type ) "B" ) ) ( const 0 ) ( if ( and ( eq ( temp curr_trade_type ) "A" ) ( neq ( temp curr_size ) 0 ) ) ( substr ( temp message ) 31 5 ) ( const nul ) ) )
+temp t_CANCELLED  string  	= ( trim ( substr ( temp message ) 59 1 ) )
+
+# Save the previous symbol
+after prev_symbol string = ( temp curr_symbol )
+
+# ****** T R A D E *************************************************************
+# Trade_type (pos 52) must be empty along with ind_quote_type (pos 53) 
+type TRD = ( and ( eq ( temp curr_trade_type ) " " ) ( eq ( temp curr_ind_quote_type ) " " ) )
+
+symbol = ( temp curr_symbol )
+
+field SIZE	int     = ( temp curr_size )
+field PRICE	double	= ( temp curr_price )
+
+field SEQ_NUM	     int        0 = ( temp curr_seqnum )
+field SESSION_IND    string[1]  1 = ( substr ( temp message ) 22 1 )
+field FOI_IND        string[1]  1 = ( substr ( temp message ) 26 1 )
+field DELIVERY_DATE  int        1 = ( trim ( substr ( temp message ) 27 4 ) )
+field CLOSE_OPEN_TYPE string[1] 1 = ( trim ( substr ( temp message ) 55 1 ) )
+field VALID_OPEN_EXCEPTION string[2] 1 = ( trim ( substr ( temp message ) 56 2 ) )
+field POST_CLOSE     string[1]  1 = ( trim ( substr ( temp message ) 58 1 ) )
+field INSERT_CODE    string[1]  1 = ( trim ( substr ( temp message ) 60 1 ) )
+field FAST_LATE_IND  string[1]  1 = ( trim ( substr ( temp message ) 61 1 ) )
+field CABINET_IND    string[1]  1 = ( trim ( substr ( temp message ) 62 1 ) )
+field BOOK_IND       string[1]  1 = ( trim ( substr ( temp message ) 63 1 ) )
+
+field DELETED_TIME   msectime   2 = ( const 0 )
+field TICK_STATUS    byte       2 = ( if ( eq ( temp t_CANCELLED ) X ) 7 0 )
+
+# **** Q U O T E ***************************************************************
+# if we have A or B for trade_type and M for market_quote
+type QTE = ( and ( or ( eq ( temp curr_trade_type ) "A" ) ( eq ( temp curr_trade_type ) "B" ) ) ( eq ( temp curr_market_quote ) "M" ) )
+
+symbol = ( temp curr_symbol )
+
+field BID_PRICE	double = ( temp curr_bid_price )
+field BID_SIZE	int    = ( temp curr_bid_size )
+field ASK_PRICE	double = ( temp curr_ask_price )
+field ASK_SIZE	int    = ( temp curr_ask_size )
+
+field SEQ_NUM	     int       0 = ( temp curr_seqnum )
+field TRADE_TYPE     string[1] 1 = ( trim ( temp curr_trade_type ) )
+field SESSION_IND    string[1] 1 = ( substr ( temp message ) 22 1 )
+field FOI_IND        string[1] 1 = ( substr ( temp message ) 26 1 )
+field DELIVERY_DATE  int  	   1 = ( trim ( substr ( temp message ) 27 4 ) )
+field FAST_LATE_IND  string[1] 1 = ( trim ( substr ( temp message ) 61 1 ) )
+field BOOK_IND       string[1] 1 = ( trim ( substr ( temp message ) 63 1 ) )
+
+# **** IND Q U O T E ***********************************************************
+# if we have A or B in trade_type and curr_ind_quote_type is I
+type IND = ( and ( neq ( temp curr_trade_type ) " " ) ( eq ( temp curr_ind_quote_type ) "I" ) )
+
+symbol = ( temp curr_symbol )
+
+field PRICE	double = ( temp curr_price )
+field SIZE	int    = ( temp curr_size )
+
+field SEQ_NUM	     int       0 = ( temp curr_seqnum )
+field TRADE_TYPE     string[1] 1 = ( trim ( temp curr_trade_type ) )
+field SESSION_IND    string[1] 1 = ( substr ( temp message ) 22 1 )
+field FOI_IND        string[1] 1 = ( substr ( temp message ) 26 1 )
+field DELIVERY_DATE  int	   1 = ( trim ( substr ( temp message ) 27 4 ) )
+field FAST_LATE_IND  string[1] 1 = ( trim ( substr ( temp message ) 61 1 ) )
+field BOOK_IND       string[1] 1 = ( trim ( substr ( temp message ) 63 1 ) )
+
+# **** IND Q U O T E ***********************************************************
+# this is to catch all the ticks that are indicative quotes
+# ( make sure all the fields here are same as above IND type )
+# if we have A or B in trade_type and size is zero or just the curr_ind_quote_type is I 
+type IND = ( or ( and ( neq ( temp curr_trade_type ) " " ) ( eq ( temp curr_size ) 0 ) ) ( eq ( temp curr_ind_quote_type ) "I" ) )
+
+symbol = ( temp curr_symbol )
+
+field PRICE	double = ( temp curr_price )
+field SIZE	int    = ( temp curr_size )
+
+field SEQ_NUM	       int       0 = ( temp curr_seqnum )
+field TRADE_TYPE     string[1] 1 = ( trim ( temp curr_trade_type ) )
+field SESSION_IND    string[1] 1 = ( substr ( temp message ) 22 1 )
+field FOI_IND        string[1] 1 = ( substr ( temp message ) 26 1 )
+field DELIVERY_DATE  int	     1 = ( trim ( substr ( temp message ) 27 4 ) )
+field FAST_LATE_IND  string[1] 1 = ( trim ( substr ( temp message ) 61 1 ) )
+field BOOK_IND       string[1] 1 = ( trim ( substr ( temp message ) 63 1 ) )
+
+# ******************************************************************************
+type ERR = ( const 1 )
+
+symbol = ( temp curr_symbol )
+
+field message string[70] = ( temp message )
+
+#field REPORT_DATE	  msectime	= ( time ( substr ( temp message ) 0 14 ) "%Y%m%d%H%M%S" CST6CDT )
+#field SEQ_NUM	      int     0 = ( temp curr_seqnum )
+#field SESSION_IND   string[1] = ( substr ( temp message ) 22 1 )
+#field FOI_IND       string[1] = ( substr ( temp message ) 26 1 )
+#field DELIVERY_DATE      int	 1 = ( trim ( substr ( temp message ) 27 4 ) )
+#field SIZE	        int       = ( temp curr_size )
+#field STRIKE_PRICE	double	  = ( / ( trim ( substr ( temp message ) 36 7 ) ) ( switch ( substr ( temp message ) 43 1 ) 1 1 10 2 100 3 1000 4 10000 5 100000 ) ) )
+#field PRICE	        double    = ( temp curr_price )
+#field TRADE_TYPE      string[1]	= ( trim ( temp curr_trade_type ) )
+#field IND_QUOTE_TYPE  string[1]	= ( trim ( temp curr_ind_quote_type ) )
+#field MARKET_QUOTE    string[1]	= ( trim ( temp curr_market_quote ) )
+#field CLOSE_OPEN_TYPE string[1]	= ( trim ( substr ( temp message ) 55 1 ) )
+#field VALID_OPEN_EXCEPTION string[2]	= ( trim ( substr ( temp message ) 56 2 ) )
+#field POST_CLOSE      string[1]	= ( trim ( substr ( temp message ) 58 1 ) )
+#field CANCEL_CODE    string[1]	= ( trim ( substr ( temp message ) 59 1 ) )
+#field INSERT_CODE    string[1]	= ( trim ( substr ( temp message ) 60 1 ) )
+#field FAST_LATE_IND  string[1]	= ( trim ( substr ( temp message ) 61 1 ) )
+#field CABINET_IND    string[1]	= ( trim ( substr ( temp message ) 62 1 ) )
+#field BOOK_IND       string[1]	= ( trim ( substr ( temp message ) 63 1 ) )
+#field ENTRY_DATE 		 msectime	  = ( time ( strcat ( substr ( temp message ) 64 6 ) "000000" ) "%y%m%d%H%M%S" CST6CDT )
+

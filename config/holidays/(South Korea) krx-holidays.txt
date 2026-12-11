@@ -1,0 +1,49 @@
+#https://www.tradinghours.com/markets/krx
+20240101	# New Year's Day
+20240209	# Korean New Year
+20240212	# Korean New Year (observed)
+20240301	# Independence Day
+20240501	# Labour Day
+20240506	# Children's Day (observed)
+20240515	# Vesak Day
+20240606	# Memorial Day
+20240815	# Liberation Day
+20240916 - 20240918	# Chuseok Festivity
+20241003	# National Day
+20241009	# Hangul Day
+20241225	# Christmas
+20241231	# New Year's Day
+
+#https://www.tradinghours.com/markets/krx
+20250101	# New Year's Day
+20250128	# Korean New Year
+20250129	# Korean New Year
+20250130	# Korean New Year
+20250303	# Independence Day (observed)
+20250501	# Labor Day
+20250505	# Vesak Day
+20250506	# Vesak Day (observed)
+20250606	# Memorial Day
+20250815	# Liberation Day
+20251003	# National Day
+20251006	# Chuseok Festivity
+20251007	# Chuseok Festivity
+20251008	# Chuseok Festivity (observed)
+20251009	# Hangul Day
+
+#https://www.tradinghours.com/markets/krx
+20260101	# New Year's Day
+20260216	# Korean New Year
+20260217	# Korean New Year
+20260218	# Korean New Year
+20260302	# Independence Day (observed)
+20260501	# Labor Day
+20260505	# Children's Day
+20260525	# Vesak Day (observed)
+20260817	# Liberation Day (observed)
+20260924	# Chuseok Festivity
+20260925	# Chuseok Festivity
+20261005	# National Day (observed)
+20261009	# Hangul Day
+20261225	# Christmas
+20261231	# New Year's Day (observed)

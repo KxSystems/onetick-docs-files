@@ -1,0 +1,157 @@
+
+date 0 99999999
+
+temp new_bidsize1 int    = ( if ( exists 10 ) ( get 10 ) ( const 0 ) )
+temp new_bid1     double = ( if ( exists 11 ) ( get 11 ) ( const 0 ) )
+temp new_ask1     double = ( if ( exists 12 ) ( get 12 ) ( const 0 ) )
+temp new_asksize1 int    = ( if ( exists 13 ) ( get 13 ) ( const 0 ) )
+
+temp new_bidsize2 int    = ( if ( exists 14 ) ( get 14 ) ( const 0 ) )
+temp new_bid2     double = ( if ( exists 15 ) ( get 15 ) ( const 0 ) )
+temp new_ask2     double = ( if ( exists 16 ) ( get 16 ) ( const 0 ) )
+temp new_asksize2 int    = ( if ( exists 17 ) ( get 17 ) ( const 0 ) )
+
+temp new_bidsize3 int    = ( if ( exists 18 ) ( get 18 ) ( const 0 ) )
+temp new_bid3     double = ( if ( exists 19 ) ( get 19 ) ( const 0 ) )
+temp new_ask3     double = ( if ( exists 20 ) ( get 20 ) ( const 0 ) )
+temp new_asksize3 int    = ( if ( exists 21 ) ( get 21 ) ( const 0 ) )
+
+temp new_bidsize4 int    = ( if ( exists 22 ) ( get 22 ) ( const 0 ) )
+temp new_bid4     double = ( if ( exists 23 ) ( get 23 ) ( const 0 ) )
+temp new_ask4     double = ( if ( exists 24 ) ( get 24 ) ( const 0 ) )
+temp new_asksize4 int    = ( if ( exists 25 ) ( get 25 ) ( const 0 ) )
+
+temp new_bidsize5 int    = ( if ( exists 26 ) ( get 26 ) ( const 0 ) )
+temp new_bid5     double = ( if ( exists 27 ) ( get 27 ) ( const 0 ) )
+temp new_ask5     double = ( if ( exists 28 ) ( get 28 ) ( const 0 ) )
+temp new_asksize5 int    = ( if ( exists 29 ) ( get 29 ) ( const 0 ) )
+
+temp new_bidsize6 int    = ( if ( exists 30 ) ( get 30 ) ( const 0 ) )
+temp new_bid6     double = ( if ( exists 31 ) ( get 31 ) ( const 0 ) )
+temp new_ask6     double = ( if ( exists 32 ) ( get 32 ) ( const 0 ) )
+temp new_asksize6 int    = ( if ( exists 33 ) ( get 33 ) ( const 0 ) )
+
+temp new_bidsize7 int    = ( if ( exists 34 ) ( get 34 ) ( const 0 ) )
+temp new_bid7     double = ( if ( exists 35 ) ( get 35 ) ( const 0 ) )
+temp new_ask7     double = ( if ( exists 36 ) ( get 36 ) ( const 0 ) )
+temp new_asksize7 int    = ( if ( exists 37 ) ( get 37 ) ( const 0 ) )
+
+temp new_bidsize8 int    = ( if ( exists 38 ) ( get 38 ) ( const 0 ) )
+temp new_bid8     double = ( if ( exists 39 ) ( get 39 ) ( const 0 ) )
+temp new_ask8     double = ( if ( exists 40 ) ( get 40 ) ( const 0 ) )
+temp new_asksize8 int    = ( if ( exists 41 ) ( get 41 ) ( const 0 ) )
+
+temp new_bidsize9 int    = ( if ( exists 42 ) ( get 42 ) ( const 0 ) )
+temp new_bid9     double = ( if ( exists 43 ) ( get 43 ) ( const 0 ) )
+temp new_ask9     double = ( if ( exists 44 ) ( get 44 ) ( const 0 ) )
+temp new_asksize9 int    = ( if ( exists 45 ) ( get 45 ) ( const 0 ) )
+
+temp new_bidsize10 int    = ( if ( exists 46 ) ( get 46 ) ( const 0 ) )
+temp new_bid10     double = ( if ( exists 47 ) ( get 47 ) ( const 0 ) )
+temp new_ask10     double = ( if ( exists 48 ) ( get 48 ) ( const 0 ) )
+temp new_asksize10 int    = ( if ( exists 49 ) ( get 49 ) ( const 0 ) )
+
+temp bidtime1 long = ( const nul )
+temp bidtime2 long = ( const nul )
+temp bidtime3 long = ( const nul )
+temp bidtime4 long = ( const nul )
+temp bidtime5 long = ( const nul )
+temp bidtime6 long = ( const nul )
+temp bidtime7 long = ( const nul )
+temp bidtime8 long = ( const nul )
+temp bidtime9 long = ( const nul )
+temp bidtime10 long = ( const nul )
+
+temp asktime1 long = ( const nul )
+temp asktime2 long = ( const nul )
+temp asktime3 long = ( const nul )
+temp asktime4 long = ( const nul )
+temp asktime5 long = ( const nul )
+temp asktime6 long = ( const nul )
+temp asktime7 long = ( const nul )
+temp asktime8 long = ( const nul )
+temp asktime9 long = ( const nul )
+temp asktime10 long = ( const nul )
+
+
+temp stamp int = ( const nul )
+
+after old_bid1 double = ( temp new_bid1 )
+after old_bid2 double = ( temp new_bid2 )
+after old_bid3 double = ( temp new_bid3 )
+after old_bid4 double = ( temp new_bid4 )
+after old_bid5 double = ( temp new_bid5 )
+after old_bid6 double = ( temp new_bid6 )
+after old_bid7 double = ( temp new_bid7 )
+after old_bid8 double = ( temp new_bid8 )
+after old_bid9 double = ( temp new_bid9 )
+after old_bid10 double = ( temp new_bid10 )
+
+
+after old_ask1 double = ( temp new_ask1 )
+after old_ask2 double = ( temp new_ask2 )
+after old_ask3 double = ( temp new_ask3 )
+after old_ask4 double = ( temp new_ask4 )
+after old_ask5 double = ( temp new_ask5 )
+after old_ask6 double = ( temp new_ask6 )
+after old_ask7 double = ( temp new_ask7 )
+after old_ask8 double = ( temp new_ask8 )
+after old_ask9 double = ( temp new_ask9 )
+after old_ask10 double = ( temp new_ask10 )
+
+
+after old_bidsize1 int = ( temp new_bidsize1 )
+after old_bidsize2 int = ( temp new_bidsize2 )
+after old_bidsize3 int = ( temp new_bidsize3 )
+after old_bidsize4 int = ( temp new_bidsize4 )
+after old_bidsize5 int = ( temp new_bidsize5 )
+after old_bidsize6 int = ( temp new_bidsize6 )
+after old_bidsize7 int = ( temp new_bidsize7 )
+after old_bidsize8 int = ( temp new_bidsize8 )
+after old_bidsize9 int = ( temp new_bidsize9 )
+after old_bidsize10 int = ( temp new_bidsize10 )
+
+
+after old_asksize1 int = ( temp new_asksize1 )
+after old_asksize2 int = ( temp new_asksize2 )
+after old_asksize3 int = ( temp new_asksize3 )
+after old_asksize4 int = ( temp new_asksize4 )
+after old_asksize5 int = ( temp new_asksize5 )
+after old_asksize6 int = ( temp new_asksize6 )
+after old_asksize7 int = ( temp new_asksize7 )
+after old_asksize8 int = ( temp new_asksize8 )
+after old_asksize9 int = ( temp new_asksize9 )
+after old_asksize10 int = ( temp new_asksize10 )
+
+
+type[Z] PRL = ( value_eq 3 B )
+
+field exch_time msectime = ( time ( get 2 ) "%Y%m%d %H:%M:%S.%q" GMT )
+
+
+type TRD = ( value_eq 3 T )
+
+field price double 1 = ( get 4 )
+field size int = ( get 5 )
+field exch_time msectime = ( time ( get 2 ) "%Y%m%d %H:%M:%S.%q" GMT )
+field deleted_time msectime = ( const 0 )
+field tick_status int = ( const 0 )
+
+
+type QTE = ( value_eq 3 Q )
+
+field ask_price double 1 = ( get 11 )
+field ask_size int = ( get 10 )
+field bid_price double 1 = ( get 12 )
+field bid_size int = ( get 13 )
+field exch_time msectime = ( time ( get 2 ) "%Y%m%d %H:%M:%S.%q" GMT )
+
+type OB = ( value_eq 3 M A R )
+
+field price double = ( get 4 )
+field size int = ( get 5 )
+field buy_sell_flag int = ( value_eq 6 S )
+field exch_time msectime = ( time ( get 2 ) "%Y%m%d %H:%M:%S.%q" GMT )
+field deleted_time msectime = ( const 0 )
+field record_type string[1] = ( if ( value_eq 3 R ) ( const Z ) ( const R ) )
+field tick_status int = ( const 0 )

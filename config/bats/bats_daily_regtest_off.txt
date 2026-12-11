@@ -1,0 +1,10 @@
+# This is the output_format_file for BATS regtest 
+# Used in text_reporter.exe
+
+
+label_name=all_data
+TICK_TYPE=BATS_DATA
+output_file=temp_report_bats.tmp
+#order=TRANS_TYPE,SERIES_ID,SYMBOL,CALL_PUT_FLAG,EXP_MONTH,EXERCISE_PRICE,VERSION,GENERATION,SIDE,COMB_IND,PRICE,INTV_START,INTV_END_STR,INTV_LENGTH,SIZE,NUM_PARTICIPANTS,AGGR_O_IND
+separator=
+#PRICE=%1G

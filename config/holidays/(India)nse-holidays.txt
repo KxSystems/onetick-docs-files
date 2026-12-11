@@ -1,0 +1,49 @@
+#https://www.tradinghours.com/markets/nse-india#holidays-2024
+20240126	# Republic Day
+20240308	# Maha Shivratri Day
+20240325	# Holi
+20240329	# Good Friday
+20240411	# Eid al-Fitr
+20240417	# Rama Navami
+20240501	# Maharashtra Day
+20240617	# Eid al-Adha
+20240717	# Islamic New Year
+20240815	# Independence Day
+20241002	# Mahatma Gandhi Jayanti
+20241101	# Diwali*
+20241115	# Guru Nanak Jayanti
+20241225	# Christmas
+#*Market is open at 6:15pm - 7:15pm
+
+#https://www.tradinghours.com/markets/nse-india#holidays-2024
+20250226	# Maha Shivratri Day
+20250314	# Holi
+20250331	# Eid al-Fitr
+20250410	# Mahavir Jayanti
+20250415	# Dr. Baba Saheb Ambedkar Jayanti
+20250418	# Good Friday
+20250815	# Independence Day
+20250905	# Mawlid
+20251002	# Mahatma Gandhi Jayanti
+20251020	# Diwali
+20251105	# Guru Nanak Jayanti
+20251225	# Christmas
+
+#https://www.tradinghours.com/markets/nse-india#holidays-2024
+20260126	# Republic Day
+20260304	# Holi
+20260326	# Rama Navami
+20260331	# Mahavir Jayanti
+20260403	# Good Friday
+20260414	# Dr. Baba Saheb Ambedkar Jayanti
+20260501	# Maharashtra Day
+20260527	# Eid al-Adha
+20260626	# Islamic New Year
+20260914	# Ganesh Chaturthi
+20261002	# Mahatma Gandhi Jayanti
+20261020	# Dussehra
+#20261108	# Diwali*
+20261110	# Diwali
+20261124	# Guru Nanak Jayanti
+20261225	# Christmas
+#*Market is open at 1:45pm - 2:45pm, 2:30pm - 2:45pm

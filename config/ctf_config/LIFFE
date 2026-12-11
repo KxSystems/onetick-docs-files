@@ -1,0 +1,67 @@
+date 0 99999999
+
+temp	ASK_PRICE		double		= ( get 10 )
+temp	ASK_SIZE		int		    = ( get 11 )
+temp	BID_PRICE		double		= ( get 12 )
+temp	BID_SIZE		int		    = ( get 13 )
+
+include bits/_ignore_refresh_24
+
+# * * * * * * * * * * * *
+type INT = ( exists 292 369 )
+
+field OPEN_INT	 		    int		= ( get 369 )
+field EXPIRATION_DATE		int		= ( get 292 )
+field EXCH_TIME			msectime	= ( time ( get 20 ) "%#" EST5EDT )
+include bits/_omdseq
+
+
+
+# * * * * * * * * * * * *
+type[i] QTE = ( exists 10 11 12 13 )
+
+field ASK_PRICE			double 1  = ( temp ASK_PRICE )
+field ASK_SIZE			int		  = ( temp ASK_SIZE )
+field BID_PRICE			double	= ( temp BID_PRICE )
+field BID_SIZE			int		  = ( temp BID_SIZE )
+field EXCH_TIME			msectime  = ( time ( get 20 ) "%#" EST5EDT )
+include bits/_omdseq
+
+include bits/_printif_TRD_cancel
+
+# * * * * * * * * * * * *
+type TRD = ( exists 8 18 252 253 )
+
+field PRICE		      double	1	= ( getone 8 252 )
+field SIZE		      int       = ( getone 9 253 )
+field EXCH_TIME			msectime	= ( time ( get 18 ) "%#" EST5EDT )
+
+field BARGAIN_COND string[1] 1  = ( get 2501 )
+field COND_CODE		   int		 1  = ( get 2500 )
+field TRADE_UID			 int     0  = ( get 461 )
+field DELETED_TIME   msectime    2	= ( const 0 )
+field TICK_STATUS    int         2	= ( const 0 )
+include bits/_omdseq
+
+cancel = ( exists 252 )
+insert = ( exists 250 )
+matchmethod multi_field_compare TRADE_UID TRADE_UID
+
+# * * * * * * * * * * * *
+type IND = ( exists 321 322 323 324 328 )
+
+field IND_ASK_PRICE			double  = ( get 321 )
+field IND_ASK_SIZE			int		  = ( get 322 )
+field IND_BID_PRICE			double	= ( get 323 )
+field IND_BID_SIZE			int		  = ( get 324 )
+field IND_OPEN_VOL			int		  = ( get 328 )
+field EXCH_TIME			msectime	= ( time ( get 20 ) "%#" EST5EDT )
+include bits/_omdseq
+
+include bits/_refresh_ignore
+
+# * * * * * * * * * * * *
+#******************************************************************************
+include bits/_unhandled_tick_type
+#********************************************
+include bits/_err_tick_type

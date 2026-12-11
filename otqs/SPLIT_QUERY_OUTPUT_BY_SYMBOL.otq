@@ -1,0 +1,68 @@
+
+[SIZE_PRICE_TICKER]
+COMMENT = In This query we propagates SIZE, PRICE and TICKER fields for ticks without changing their values.\
+As symbol we use following symbols\
+DEMO_L1::A\
+DEMO_L1::AA\
+DEMO_L1::AAA\
+DEMO_L1::AABC\
+DEMO_L1::AAC\
+DEMO_L1::AACB\
+DEMO_L1::AACE
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST = 
+graph_reuse = 0
+one_to_many_symbol_mapping = 0
+QUERY =  PASSTHROUGH(FIELDS="SIZE, PRICE, TICKER") , MERGE
+QUERY_ALIAS = SIZE_PRICE_TICKER
+QUERY_BATCH_SIZE = 0
+QUERY_ENTRY_FLAG =  1 1
+SECURITY = DEMO_L1::A 0
+SECURITY = DEMO_L1::AA 0
+SECURITY = DEMO_L1::AAA 0
+SECURITY = DEMO_L1::AABC 0
+SECURITY = DEMO_L1::AAC 0
+SECURITY = DEMO_L1::AACB 0
+SECURITY = DEMO_L1::AACE 0
+SHOW_TEMPLATE = 
+TICK_TYPE = TRD
+TYPE = CHAIN
+
+[SPLIT_QUERY_OUTPUT_BY_SYMBOL]
+COMMENT = 
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST = 
+graph_reuse = 0
+one_to_many_symbol_mapping = 0
+QUERY_BATCH_SIZE = 0
+ROOT = SPLIT_QUERY_OUTPUT_BY_SYMBOL(OTQ_QUERY="SPLIT_QUERY_OUTPUT_BY_SYMBOL.otq::SIZE_PRICE_TICKER",SYMBOL_FIELD_NAME=TICKER)
+ROOT_COMMENT = In the specified otq file, the query runs across 7 different symbols. But SPLIT_QUERY_OUTPUT_BY_SYMBOL EP dispatches data for only the two symbols specified for this query:\
+DEMO_L1::A\
+DEMO_L1::AA\
+\
+SPLIT_QUERY_OUTPUT_BY_SYMBOL.otq should be in your OTQ_FILE_PATH.
+ROOT_COMMENT_HEIGHT = 183.000
+ROOT_COMMENT_WIDTH = 343.000
+ROOT_EP_PARAMETERS_FLAG = 0
+ROOT_NESTED_INPUT =  IN
+ROOT_NESTED_OUTPUT =  OUT
+ROOT_SHOW_COMMENT = 1
+ROOT_TICK_TYPE = TRD
+ROOT_X = 1235.570
+ROOT_Y = 242
+SECURITY = DEMO_L1::A 0
+SECURITY = DEMO_L1::AA 0
+SHOW_TEMPLATE = 
+TYPE = GRAPH
+
+[_meta]
+app_version = OneTick Display Build tag: dev_build Build timestamp : 20200202105235
+ApplyTimesDaily = 0
+end = 20031201210000000
+execute_based_on_query_structure = 1
+file_version = 1.0
+RunningQuery = 0
+start = 20031201090000000
+SYMBOL_DATE = 
+TZ = EST5EDT
+USER_NAME = Vahan

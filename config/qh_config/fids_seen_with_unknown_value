@@ -1,0 +1,17 @@
+float64      "DailyTotalVolumeTraded"            9130 - 	Not Used in normalization
+float64      "DailyTotalAssetTraded"             9136 - 	Not Used in normalization
+Timestamp    "CurrentBusinessDay"                9144 - 	Not Used in normalization
+float64      "DailyClosingPrice"                 9132 - 	Not Used in normalization
+float64      "DailyOpeningPrice"                 9131 - 	Not Used in normalization
+float64      "DailyHighPrice"                    9134 - 	Not Used in normalization
+float64      "DailyLowPrice"                     9135 - 	Not Used in normalization
+float64      "LastAuctionPrice"                  9146 - 	Used in '_ind' config
+float64      "LastAuctionVolume"                 9147 - 	Used in '_ind' config
+char         "LastAuctionImbalanceSide"          9151 - 	Not Used in normalization
+float64      "LastAuctionImbalanceVolume"        9152 - 	Not Used in normalization
+float64      "SessionVWAPPrice"                  9126 - 	Not Used in normalization
+String       "MARKET_EURONEXT_HaltReason"       14550 - 	Not Used in normalization
+Timestamp    "TradSesOpenTime"                    342 - 	Not Used in normalization
+String       "MARKET_LSE_MIT_HaltReason"        14752 - 	Not Used in normalization
+float64      "DailySettlementPrice"              9133 - 	Not Used in normalization
+String       "MARKET_TURQUOISE_HaltReason"      14720 - 	Not Used in normalization

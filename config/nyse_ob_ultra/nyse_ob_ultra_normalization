@@ -1,0 +1,35 @@
+
+date 0 99999999
+
+# SendTime,Symbol,SourceTime,SourceTimeMicroSecs,SourceSeqNum,PriceNumerator,Volume,ChgQty,NumOrders,Side,RECORD_TYPE,ReasonCode,TICK_STATUS,
+# SecurityIndex,SourceSessionID,LinkID1,LinkID2,LinkID3
+
+
+#*******************************************************************************
+type PRL = ( exists 1 )
+
+field OMDSEQ           int       0 = ( get 3 )
+field SEQ_NUM          int       0 = ( get 4 )
+field[k] PRICE         double      = ( get 5 )
+field SIZE             int         = ( get 6 )
+field CHNG_QTY         int         = ( get 7 )
+field NUM_PARTICIPANTS int       1 = ( get 8 )
+field BUY_SELL_FLAG    int       1 = ( value_eq 9 S )
+field RECORD_TYPE      string[1] 1 = ( get 10 )
+field REASON_CODE      string[1] 1 = ( get 11 )
+field SYMBOL_ID        int       1 = ( get 13 )
+field SESSION_ID       int       1 = ( get 14 )
+field LINK_ID1         int       1 = ( get 15 )
+field LINK_ID2         int       1 = ( get 16 )
+field LINK_ID3         int       1 = ( get 17 )
+
+field TICK_STATUS  int      2 = ( get 12 )
+field DELETED_TIME msectime 2 = ( const 0 )
+
+#*******************************************************************************
+type ERR = ( const 1 )
+
+field OMDSEQ      int       0 = ( get 3 )
+field SEQ_NUM     int       0 = ( get 4 )
+field PRICE       double      = ( get 5 )
+field SIZE        int         = ( get 6 )

@@ -1,0 +1,11 @@
+label_name=
+error_file=error.txt
+warning_file=warning.txt
+data_quality_file=data_quality.txt
+PRICE=%.8f
+TURNOVER=%g
+separator=;
+TIME=%|GMT|%Y-%m-%d;%H:%M:%S
+TIDM=%-4s
+order=|INTERNAL_CODE|ISIN|INSTRUMENT_NAME|PLACE|CATEGORY|COUNTRY|SEGMENT|CURRENCY|UNIT|REGISTER_DATE|TRADE_NUMBER|TIME|CROSS_TRADE|PRICE|SIZE|TURNOVER|
+

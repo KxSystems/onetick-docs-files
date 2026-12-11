@@ -1,0 +1,23 @@
+date 0 99999999
+
+# ****************************************** TEMP
+include _temp_trd
+include _temp_prl
+include _temp_qte
+
+#****************************************** Quotes
+include _qte
+#******************************************Auctions
+include _ind
+
+#****************************************** Trades
+include _trd
+field TRADE_PHASE      string[3] 4 = ( get  MARKET_SWX_TradingPhase )
+field TYPE_INDICATOR   string[5] 4 = ( get MARKET_SWX_TradeTypeIndicator )
+field OFF_EXCHAGE_FLAG string[1] 4 = ( get MARKET_SWX_TradeOffExchangeFlag )
+
+#**************************************************************Index levels
+include _idx
+#**************************************************************PRL
+include _prl
+

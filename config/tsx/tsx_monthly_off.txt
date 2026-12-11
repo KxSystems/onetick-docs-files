@@ -1,0 +1,45 @@
+# This is the output_format_file for tsx_monthly sanity check reporting 
+# Used in text_reporter.exe
+
+label_name=exch_time
+output_file=temp_report1.tmp
+order=ALL_TICKS|TIMESTAMP
+separator=\t
+TIMESTAMP=%|EST5EDT|%d-%m-%Y %H:%M:%S
+ALL_TICKS=trading_hours
+
+label_name=zero_prices
+output_file=temp_report2.tmp
+order=TICK_TYPE|Time|SYMBOL_NAME|VALUE
+separator=\t
+TICK_TYPE=zero_prices
+
+label_name=zero_sizes
+output_file=temp_report3.tmp
+order=TICK_TYPE|SYMBOL_NAME|VALUE
+separator=\t
+TICK_TYPE=zero_sizes
+
+label_name=trading_time_ticks
+output_file=temp_report4.tmp
+order=TICK_TYPE|SYMBOL_NAME|VALUE
+separator=\t
+TICK_TYPE=trading_time_ticks
+
+label_name=price_within_quote
+output_file=temp_report5.tmp
+order=TICK_TYPE|SYMBOL_NAME|VALUE
+separator=\t
+TICK_TYPE=price_within_quote
+
+label_name=price_outliers
+output_file=temp_report6.tmp
+order=TICK_TYPE|SYMBOL_NAME|VALUE
+separator=\t
+TICK_TYPE=price_outliers
+
+label_name=ERR_type_ticks
+output_file=temp_report7.tmp
+order=TICK_TYPE|SYMBOL_NAME|VALUE
+separator=\t
+TICK_TYPE=ERR_type_ticks

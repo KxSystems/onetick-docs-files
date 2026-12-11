@@ -1,0 +1,48 @@
+
+date 0 99999999
+
+#___________ QUOTE ______________________________        
+temp wAskPrice        double      = ( get 25 )  # F64                
+temp wAskSize         int         = ( get 31 )  # F64   
+temp wBidPrice        double      = ( get 22 )  # F64
+temp wBidSize         int         = ( get 30 )  # F64
+#___________ CLS ________________________________
+temp wClosingPrice     double      = ( get 70 )
+ #----------------TRD------------------------------------------------
+temp wPriceCode	  int             = ( get 118 ) 
+# ******************************************************************************
+# The exchange time is being delivered when there is a change in the value, so we keep the previous value in a temp to use it later
+#temp wExchTime string = ( getone 1025 1067 379 )
+
+# ******************************************************************************
+type[i] QTE = ( exists 25 31 22 30 )
+
+field BID_PRICE       double     1 = ( temp wBidPrice  )
+field ASK_PRICE       double     2 = ( temp wAskPrice  )
+field BID_SIZE        int        3 = ( temp wBidSize   )
+field ASK_SIZE        int        4 = ( temp wAskSize   )
+include bits/_omdseq
+#field exch_time timeoffset = ( timeoffset ( temp wExchTime ) )
+field exch_time  msectime = ( if ( exists 3855 )  ( wombat_time ( token ( get 3855 ) 0 . ) )  ( wombat_time ( get 1025 ) ) )
+# ******************************************************************************
+type TRD = ( nonzero 6 178 )
+
+field price double 1 = ( get 6 )
+field size int = ( get 178 )
+include bits/_omdseq
+include bits/_acc_volume
+include bits/_num_trades
+field price_code int 2 = ( temp wPriceCode )
+field act_flag string[1] 2 = ( get 975 )
+field deleted_time msectime 2 = ( const 0 )
+field tick_status int 2 = ( const 0 )
+#field exch_time timeoffset = ( timeoffset ( temp wExchTime ) )
+field exch_time  msectime = ( if ( exists 3853 3854 3856  )  ( wombat_time ( token ( getone 3853 3854 3856 ) 0 . ) )  ( wombat_time ( getone 1067 379 375 18 5 ) ) )
+
+# ******************************************************************************
+type CLS = ( exists 288 )
+
+field closing_date int = ( date ( get 288 ) )
+field closing_price double = ( temp wClosingPrice )
+field official_code 	string[12] 	 = ( get 78 )
+include bits/_omdseq

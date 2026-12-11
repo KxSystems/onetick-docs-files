@@ -1,0 +1,19 @@
+
+#----------Required fields for this message/group----------
+field SeqNum        int        = ( get SeqNum )
+field ClOrdID       string[20] = ( get ClOrdID )
+field OrderID       string[17] = ( get OrderID )
+field Side          string[5]  = ( switch ( get Side ) ( get Side ) 
+    1 BUY
+    2 SELL
+ )
+field Symbol        string[6] = ( get Symbol )
+field TransactTime  msectime  = ( temp tmp_TransactTime ) 
+field ManualOrderIndicator string[12] = ( switch ( get ManualOrderIndicator ) ( get ManualOrderIndicator ) 
+    N AUTOMATED
+    Y MANUAL
+ )
+field SecurityType  string[7] = ( switch ( get SecurityType ) ( get SecurityType ) 
+    FUT FUTURE
+    OPT OPTION
+ )

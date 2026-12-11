@@ -1,0 +1,24 @@
+
+[chain_3stage]
+COMMENT = find average trade price for all symbols that have 1000 trades or over in the queried interval in DEMO_L1 database
+CPU_NUMBER = 1
+SHOW_TEMPLATE = 
+QUERY_BATCH_SIZE = 0
+PROCESS_DBS_CONCURENTLY = 0
+SECURITY = DEMO_L1:: 0
+TICK_TYPE = TRD
+TYPE = CHAIN
+QUERY = FIND_DB_SYMBOLS(PATTERN="%") , QUERY_SYMBOLS(PREV_STAGE_START_TIME=0,PREV_STAGE_END_TIME=0) , NUM_TICKS , MERGE , VALUE_COMPARE(FIELD=VALUE,VALUE=1000) , QUERY_SYMBOLS(PREV_STAGE_START_TIME=0,PREV_STAGE_END_TIME=0) , AVERAGE
+QUERY_ALIAS = chain_3stage
+QUERY_ENTRY_FLAG = 1 1 1 1 1 1 1
+
+[_meta]
+TZ = America/New_York
+start = 20031201093000000
+end = 20031201160000000
+COMMENT = compute portfolio price across days
+ApplyTimesDaily = 0
+RunningQuery = 0
+SYMBOL_DATE = 
+app_version = OneTick Display Release: 1.5.0 Build timestamp : Jul-24-2010  05:17:54
+file_version = 1.0

@@ -1,0 +1,187 @@
+{{ if .Values.namespace }}
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: {{ .Values.namespace }}
+{{ end }}
+---
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: memloader-config-map-{{ .Values.regionID }}
+  {{ if .Values.namespace }}namespace: {{ .Values.namespace }} {{ end }}
+  labels:
+    onetick-resource-flag: "1"
+    onetick-test-id: a36ba237
+  annotations:
+    onetick.com/onetick-client-action: "config-store"
+data:
+  start_mem_loader.bash: |
+    #!/bin/bash
+    POD_HOSTANME=`hostname`
+    MEM_LOADER_ID=${POD_HOSTANME##*-}
+    CONFIG_DIR=/home/omd/client_data/config
+    export ONE_TICK_CONFIG=$CONFIG_DIR/one_tick_config.txt
+    export OT_DISTRIBUTED_LOAD_DISK_NUMBER_FILE=$CONFIG_DIR/disk_number_$MEM_LOADER_ID.txt
+
+    #MEM_LOADER_CMD=`cat $CONFIG_DIR/mem_loader_cmd_$MEM_LOADER_ID.txt`
+    local_license_getter.exe && native_memory_loader.exe
+    sleep 1h
+
+  start_tick_server.bash: |
+    #!/bin/bash
+    POD_HOSTANME=`hostname`
+    MEM_LOADER_ID=${POD_HOSTANME##*-}
+    CONFIG_DIR=/home/omd/client_data/config
+    export ONE_TICK_CONFIG=$CONFIG_DIR/one_tick_config.txt
+    local_license_getter.exe || sleep 1h
+    tick_server.exe -port 40001
+
+  one_tick_config.txt: |
+    ONE_TICK_CONFIG.ALLOW_ENV_VARS=TRUE
+    OMD_ROOT="/home/omd"
+    DB_LOCATOR.DEFAULT = "${OMD_ROOT}/client_data/config/locator.server"
+    SERVER_LOGGING_LEVEL = "3"
+    #SERVER_LOG_DIR = "${OMD_ROOT}/client_data/logs" 
+    LICENSE_REPOSITORY_DIR = "${OMD_ROOT}/client_data/license_repository_dir"
+    ONE_TICK_LICENSE_FILE = "${OMD_ROOT}/client_data/license.dat"
+    LICENSE_TICK_SERVERS = "license-tick-server-deployment-0.license-tick-server:40001"
+    LICENSE_FEATURES = "COLL,LOAD,QUERY"
+    LICENSE_TYPE = "exported"
+
+
+  locator.server: |
+    <VERSION_INFO VERSION="2"/>
+    <DATABASES>
+    <DB ID="DB1" SYMBOLOGY="TICKER_DEMO">
+        <LOCATIONS>
+          <location access_method="file" location="/home/omd/one_market_data/one_tick/examples/data/demo_level1" start_time="19930101000000" end_time="20101231000000" />
+        </LOCATIONS>
+    </DB>
+    <DB ID="TEST_MMAP" SYMBOLOGY="TICKER_DEMO" TICK_TIMESTAMP_TYPE="NANOS" MEMORY_DB_DIR="/home/omd/data/mmap_tst/shmem" DAY_BOUNDARY_TZ="GMT" >
+        <LOCATIONS>
+          <location access_method="file" location="/home/omd/data/test_mmap" start_time="19930101000000" end_time="20501231000000" />
+        </LOCATIONS>
+          <RAW_DATA>
+            <RAW_DB ID="PRIMARY" prefix="TEST_MMAP.">
+              <LOCATIONS>
+                <location mount="mount_1" access_method="file" location="/home/omd/data/raw_vendor_data/test_mmap" start_time="19930101000000" end_time="20501231000000" />
+              </LOCATIONS>
+            </RAW_DB>
+          </RAW_DATA>
+    </DB>
+    </DATABASES>
+
+
+---
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  {{ if .Values.namespace }}namespace: {{ .Values.namespace }} {{ end }}
+  name: memloader-sc-{{ .Values.regionID }}
+provisioner: {{ .Values.persistentStorageType }} 
+volumeBindingMode: WaitForFirstConsumer
+allowVolumeExpansion: true
+reclaimPolicy: Delete
+
+---
+
+
+apiVersion: v1
+kind: Service 
+metadata:
+  name: onetick-memloader-service-{{ .Values.regionID }}
+  {{ if .Values.namespace }}namespace: {{ .Values.namespace }} {{ end }}
+  labels:
+    app: memloader-server-stateful-set-{{ .Values.regionID }}
+    onetick-resource-flag: "1"
+    onetick-test-id: a36ba237
+
+spec:
+  externalTrafficPolicy: Local
+  ports:
+  - port: 40001
+    targetPort: 40001
+    nodePort: 3000{{ .Values.regionID }}
+    name: memloader-server-stateful-set-{{ .Values.regionID }}
+  type: NodePort # will be accesible only inside cluster via dns
+  selector:
+    app: memloader-server-stateful-set-{{ .Values.regionID }}
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: onetick-memloader-{{ .Values.regionID }}
+  {{ if .Values.namespace }}namespace: {{ .Values.namespace }} {{ end }}
+  labels:
+    onetick-resource-flag: "1"
+    onetick-test-id: a36ba237
+  annotations:
+    onetick.com/onetick-client-action: "autoscale"
+spec:
+  serviceName: onetick-memloader-service-{{ .Values.regionID }}
+  replicas: 0
+  selector:
+    matchLabels:
+      app: memloader-server-stateful-set-{{ .Values.regionID }}
+  template:
+    metadata:
+      labels:
+        app: memloader-server-stateful-set-{{ .Values.regionID }}
+    spec:
+      volumes:
+        - name: memloader-config-volume
+          configMap:
+            name: memloader-config-map-{{ .Values.regionID }}
+        - name: onetick-dist
+          hostPath:
+            path: /var/local/onetick_dist/a36ba237/one_market_data
+            type: DirectoryOrCreate
+      containers:
+        - name: tick-server
+          image: {{ or .Values.image "939286301355.dkr.ecr.us-east-1.amazonaws.com/onetick-server" }}:{{ or .Values.release "latest_stable" }}
+          command: ["/bin/sh"]
+          args: ["-c", "cp /home/omd/client_data/config/start_tick_server.bash /home/omd/start_tick_server.bash && chmod +x /home/omd/start_tick_server.bash && /home/omd/start_tick_server.bash"]
+          ports:
+             - containerPort: 40001
+          volumeMounts:
+            - mountPath: /home/omd/one_market_data
+              name: onetick-dist
+            - mountPath: /home/omd/client_data/config
+              name: memloader-config-volume
+              readOnly: true            
+            - mountPath: /home/omd/data/mmap_tst/shmem
+              name: machine-persistence-volume
+        - name: mem-loader
+          securityContext:
+            vm.dirty_ratio: "50"
+            vm.dirty_expire_centisecs: "100000"
+            vm.dirty_background_ratio: "30"
+          image: {{ or .Values.image "939286301355.dkr.ecr.us-east-1.amazonaws.com/onetick-server" }}:{{ or .Values.release "latest_stable" }}
+          command: ["/bin/bash"]
+          resources:
+            limits:
+              memory: 100Mi
+          args: ["-c", "cp /home/omd/client_data/config/start_mem_loader.bash /home/omd/start_mem_loader.bash && chmod +x /home/omd/start_mem_loader.bash && /home/omd/start_mem_loader.bash"]
+          volumeMounts:
+            - mountPath: /home/omd/one_market_data
+              name: onetick-dist
+            - mountPath: /home/omd/client_data/config
+              name: memloader-config-volume
+              readOnly: true            
+            - mountPath: /home/omd/data/mmap_tst/shmem
+              name: machine-persistence-volume
+  volumeClaimTemplates:
+  - metadata:
+      name: machine-persistence-volume
+      labels:
+        onetick-resource-flag: "1"
+      annotations:
+        onetick.com/volume-type: "resizable"
+    spec:
+      accessModes: [ "ReadWriteOnce" ]
+      storageClassName: memloader-sc-{{ .Values.regionID }}
+      resources:
+        requests:
+          storage: {{ .Values.volumeSize }}

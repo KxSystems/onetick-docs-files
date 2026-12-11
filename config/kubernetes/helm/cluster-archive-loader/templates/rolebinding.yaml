@@ -1,0 +1,19 @@
+{{- if .Values.serviceAccount.create -}}
+kind: RoleBinding
+apiVersion: rbac.authorization.k8s.io/v1
+metadata:
+  name: {{ include "omd.roleBindingName" . }}
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "omd.labels" . | nindent 4 }}
+  annotations:
+    {{- include "omd.annotations" . | nindent 4 }} 
+subjects:
+- kind: ServiceAccount
+  name: {{ include "omd.serviceAccountName" . }}
+  namespace: {{ .Release.Namespace | quote }}
+roleRef:
+  kind: Role
+  name: {{ include "omd.roleName" . }}
+  apiGroup: rbac.authorization.k8s.io
+{{- end -}}

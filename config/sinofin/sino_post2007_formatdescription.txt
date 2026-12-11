@@ -1,0 +1,10 @@
+
+symbol_index=0
+time_index=1,2
+config=sino_post2007_normalization
+delimiter=\t
+ignore_first_line=1
+time_format_spec=%Y-%m-%d %H:%M:%S
+timezone=CCT-8
+use_missing_time_lines=1
+stop_on_new_date=0

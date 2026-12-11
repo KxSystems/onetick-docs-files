@@ -1,0 +1,94 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: "{{ include "omd.fullname" . }}-test-connection"
+  labels:
+    {{- include "omd.labels" . | nindent 4 }}
+  annotations:
+    {{- include "omd.annotations" . | nindent 4 }} 
+    "helm.sh/hook": test-success
+    #"helm.sh/hook-delete-policy": hook-succeeded,before-hook-creation #,hook-failed
+spec:      
+  serviceAccountName: {{ include "omd.serviceAccountName" . }}
+  {{- with .Values.volumes }}
+  volumes:
+    {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 4 }}
+  {{- end }}
+  containers:
+    - name: onetick-client
+      image: "{{ or .Values.image.registry "939286301355.dkr.ecr.us-east-1.amazonaws.com" }}/{{ or .Values.image.repository "onetick-server" }}:{{ or .Values.image.release "latest_stable" }}"
+      {{- with .Values.volumeMounts }}
+      volumeMounts: {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 8 }}
+      {{- end }}
+      resources:
+        limits:
+          cpu: 50m
+          memory: 128Mi
+      env:
+      - name: USE_GRANT_LICENSE_MODE
+        value: "1"
+      command: 
+      - '/bin/bash' 
+      - "-c"
+      - | 
+        set -x
+        mkdir -p /tmp/omd
+        mkdir -p /tmp/empty_db
+        
+        cat <<EOM > /tmp/omd/locator.txt
+
+        <VERSION_INFO VERSION="2"/>
+        <DATABASES>
+          <DB ID="EMPTY_DB" SYMBOLOGY="TICKER_DEMO">
+            <LOCATIONS>
+              <location access_method="file" location="/tmp/empty_db" start_time="19930101000000" end_time="20101231000000" />
+            </LOCATIONS>
+          </DB>
+        </DATABASES>
+
+        EOM
+
+        cat /tmp/omd/locator.txt
+        
+        echo "DB_LOCATOR.DEFAULT=/tmp/omd/locator.txt" >> /tmp/omd/one_tick_config.txt
+        echo "LICENSE_TICK_SERVERS={{ include "omd.serviceName" . }}:{{ include "omd.tpl" (dict "val" .Values.service.port "vars" $) }}" >> /tmp/omd/one_tick_config.txt
+        export ONE_TICK_CONFIG="/tmp/omd/one_tick_config.txt"
+        cat $ONE_TICK_CONFIG
+        
+
+        cat <<EOF > /tmp/omd/query.otq
+        [EMPTY_DB__A]
+        COMMENT = 
+        CPU_NUMBER = 1
+        DB_HINT_FOR_PROCESSING_HOST = 
+        graph_reuse = 0
+        NESTED_OTQS_USE_ONLY_SINKS_FOR_OUTPUT = TRUE
+        one_to_many_symbol_mapping = 0
+        QUERY =  PASSTHROUGH , NUM_TICKS , ADD_FIELD(FIELD=HOST,VALUE="GETHOSTNAME()")
+        QUERY_ALIAS = EMPTY_DB__A
+        QUERY_BATCH_SIZE = 0
+        QUERY_ENTRY_FLAG =  1 1 1
+        SECURITY = EMPTY_DB::A 0
+        SHOW_TEMPLATE = 
+        TICK_TYPE = TRD
+        TYPE = CHAIN
+
+        [_meta]
+        app_version = OneTick Display Build tag: dev_build Build timestamp : 20220801092235
+        ApplyTimesDaily = 1
+        end = 20031201160000000
+        execute_based_on_query_structure = 1
+        file_version = 1.0
+        RunningQuery = 0
+        start = 20031201093000000
+        SYMBOL_DATE = 
+        TZ = EST5EDT
+        USER_NAME = developer
+        EOF
+
+        export USE_GRANT_LICENSE_MODE=1
+        
+        cat /tmp/omd/query.otq
+        tickdb_query.exe -otq_file /tmp/omd/query.otq | grep "{{ include "omd.fullname" . }}-test-connection" || exit 1
+
+  restartPolicy: Never

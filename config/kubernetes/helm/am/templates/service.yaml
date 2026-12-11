@@ -1,0 +1,94 @@
+{{- range $podKey, $pod := .Values.pods }}
+{{- $ctx := dict }}
+{{- range $containerKey, $container := $pod.containers }}
+{{- if $container.ports }}{{- $_ := set $ctx "hasPorts" true }}{{- end }}
+{{- if eq $container.schedule "daemon" }}{{- $_ := set $ctx "hasDaemons" true }}{{- end }}
+{{- range $container.ports }}{{- if .accessibleFromOutside }}{{- $_ := set $ctx "hasLB" true }}{{- end }}{{- end }}
+{{- end }}
+{{- if get $ctx "hasPorts" }}
+{{- if and (get $ctx "hasDaemons") (($pod.autoscaling).enabled) }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $.Release.Name }}-{{ $pod.name }}
+  namespace: {{ $.Release.Namespace }}
+spec:
+  selector:
+    app: {{ $pod.name }}
+  ports:
+    {{- range $containerKey, $container := $pod.containers }}
+    {{- range $container.ports }}
+    - port: {{ .containerPort }}
+      targetPort: {{ .containerPort }}
+      protocol: {{ .protocol }}
+      name: {{ .name }}
+    {{- end }}
+    {{- end }}
+  sessionAffinity: ClientIP
+  sessionAffinityConfig:
+    clientIP:
+      timeoutSeconds: 10800
+{{- end }}
+{{- if and $pod.externalService (get $ctx "hasLB") }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $.Release.Name }}-{{ $pod.name }}-lb
+  namespace: {{ $.Release.Namespace }}
+  {{- with $pod.externalService.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  type: {{ $pod.externalService.type | default "LoadBalancer" }}
+  {{- with $pod.externalService.loadBalancerIP }}
+  loadBalancerIP: {{ . }}
+  {{- end }}
+  {{- with $pod.externalService.loadBalancerSourceRanges }}
+  loadBalancerSourceRanges:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  {{- with $pod.externalService.loadBalancerClass }}
+  loadBalancerClass: {{ . }}
+  {{- end }}
+  {{- with $pod.externalService.externalTrafficPolicy }}
+  externalTrafficPolicy: {{ . }}
+  {{- end }}
+  ports:
+    {{- range $containerKey, $container := $pod.containers }}
+    {{- range $container.ports }}
+    {{- if .accessibleFromOutside }}
+    - port: {{ .containerPort }}
+      targetPort: {{ .containerPort }}
+      protocol: {{ .protocol }}
+      name: {{ .name }}
+    {{- end }}
+    {{- end }}
+    {{- end }}
+  selector:
+    app: {{ $pod.name }}
+{{- end }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $.Release.Name }}-{{ $pod.name }}-hs
+  namespace: {{ $.Release.Namespace }}
+spec:
+  type: ClusterIP
+  clusterIP: None
+  ports:
+    {{- range $containerKey, $container := $pod.containers }}
+    {{- range $container.ports }}
+    - port: {{ .containerPort }}
+      targetPort: {{ .containerPort }}
+      protocol: {{ .protocol }}
+      name: {{ .name }}
+    {{- end }}
+    {{- end }}
+  selector:
+    app: {{ $pod.name }}
+{{- end }}
+{{- end }}

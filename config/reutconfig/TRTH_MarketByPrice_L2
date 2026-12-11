@@ -1,0 +1,56 @@
+date 00000000 99999999
+
+temp SeqNum    long = ( get 1021 )
+temp exchtime  string = ( getone 6527 4148 3855 )
+
+
+# MarketByPrice provides access to market depth information, which is 
+# Level II data that is aggregated by price and side.
+# example of ticks on which this normalization was developed:
+#offset 4023 message type RECORD_UPDATE size 120
+#symbol name CLF0 timestamp_sec 20191216000000 timestamp_usec 808098
+#-301            "5975.000000000B"
+#-300            "UPDATE"
+#-200            ""
+#3428    ORDER SIDE      "1"
+#3427    ORDER PRICE     "59.75"
+#8591    ORD TONE        "0E"
+#4356    ACCUMULATED SIZE        "30"
+#3430    NUMBER OF ORDERS        "14"
+#6529    LEVEL ACT DATE  "2019-12-16"
+#6527    LEVEL ACT TIME MS       "800"
+#14268   LEVEL ACT TIME NS       "00:00:00.800000000"
+#offset 4145 message type RECORD_UPDATE size 53
+#symbol name CLF0 timestamp_sec 20191216000000 timestamp_usec 808098
+#-301            "5976.000000000B"
+#-300            "DELETE"
+#-200            ""
+
+#*******************************************************************************
+type PRL = ( eq ( get -300 ) ( const "DELETE" ) )
+
+field[k] PRICE       double    1  = ( / ( substr ( get -301  ) 0 4 ) ( const 100 ) )
+field[k] BUY_SELL_FLAG  int       2 = ( if ( eq ( substr ( get -301 )  14 1 ) ( const "B" ) ) ( const 0 ) ( const 1 ) )
+field SIZE           int         = ( const 0 )
+field NUM_ENTRIES    int       3 = ( const 0 )
+field SEQ_NUM		 long		  = ( const 0 )
+field ORD_TONE       string[16]  = ( const 0 )
+field RECORD_TYPE    string[1] 2 = ( const R )
+field TICK_STATUS    int       2 = ( const 0 )
+field DELETED_TIME   msectime  2 = ( const 0 )
+field EXCH_TIME      timeoffset  = ( temp exchtime )
+
+
+
+type PRL = ( and ( or ( eq ( get -300 ) ( const "ADD" ) ) ( eq ( get -300 ) ( const "UPDATE" ) ) ) ( exists 3430 ) )
+field[k] PRICE       double    1 = ( get 3427 )
+field[k] BUY_SELL_FLAG  int       2 = ( if ( value_eq 3428 2 ) ( const 1 ) ( const 0 ) )
+field SIZE           int         = ( getone 4356 3429 )
+field NUM_ENTRIES    int       3 = ( get 3430 )
+field SEQ_NUM		 long		  = ( temp SeqNum )
+field ORD_TONE       string[16]  = ( get 8591 )
+field RECORD_TYPE    string[1] 2 = ( const R )
+field TICK_STATUS    int       2 = ( const 0 )
+field DELETED_TIME   msectime  2 = ( const 0 )
+field EXCH_TIME      timeoffset  = ( getone 6527 4148 3855 )
+

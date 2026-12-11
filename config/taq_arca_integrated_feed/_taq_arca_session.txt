@@ -1,0 +1,6 @@
+#2.14 TRADING SESSION CHANGE MESSAGE (MSG TYPE ‘33’)
+
+type SESSION = ( value_eq Msg_Type 33 )
+
+field SYMBOLSEQNUM              int          0    = ( get SymbolSeqNum ) 
+field TRADINGSESSION            int          0    = ( get TradingSession ) 

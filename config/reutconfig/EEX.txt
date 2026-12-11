@@ -1,0 +1,39 @@
+#
+#"EEX"   European Energy Exchange
+#
+
+date 0 99999999
+
+#------------------CLS-----------------
+temp wClosingPrice     double      = ( get 70 )
+
+# bid, ask, bidsize, asksize
+temp wBidPrice double = ( get 22 )
+temp wAskPrice double = ( get 25 )
+temp wBidSize int = ( get 30 )
+temp wAskSize int = ( get 31 )
+
+type[i] TRD = ( nonzero 6 178 )
+
+include bits/_omdseq
+field price double 1 = ( get 6 )
+field size int = ( get 178 )
+field exch_time timeoffset = ( timeoffset ( get 379 ) )
+field act_flag string[1] 1 = ( get 975 )
+field seq_num int = ( get 1021 )
+
+type[i] QTE = ( exists 22 25 30 31 )
+
+include bits/_omdseq
+field bid_price double 1 = ( temp wBidPrice )
+field ask_price double 1 = ( temp wAskPrice )
+field bid_size int = ( temp wBidSize )
+field ask_size int = ( temp wAskSize )
+field exch_time timeoffset = ( timeoffset ( get 1067 ) )
+
+
+type CLS = ( exists 288 )
+
+field closing_date int = ( date ( get 288 ) )
+field closing_price double = ( temp wClosingPrice )
+include bits/_omdseq

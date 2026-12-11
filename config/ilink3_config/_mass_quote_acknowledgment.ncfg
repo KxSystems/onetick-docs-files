@@ -1,0 +1,48 @@
+
+# 
+# Generated using
+# sftp://cmeconfig:<password>@sftpng.cmegroup.com/MSGW/Production/Templates/ilinkbinary.xml - 2/27/2020
+# https://www.cmegroup.com/confluence/display/EPICSANDBOX/iLink+3+Mass+Quote+Acknowledgment
+#
+
+field SeqNum                int         = ( temp tmp_SeqNum )
+field UUID                  long        = ( temp tmp_UUID )
+field Text                  string[256] = ( temp tmp_Text )
+field SenderID              string[20]  = ( temp tmp_SenderID )
+field PartyDetailsListReqID long        = ( temp tmp_PartyDetailsListReqID )
+field RequestTime           nsectime    = ( nsectime ( temp tmp_RequestTime ) "%N" GMT )
+field SendingTimeEpoch      nsectime    = ( temp tmp_SendingTimeEpoch )
+field QuoteReqID            long        = ( temp tmp_QuoteReqID )
+field Location              string[5]   = ( temp tmp_Location )
+field QuoteID               long        = ( temp tmp_QuoteID )
+field QuoteRejectReason     string[32]  = ( temp tmp_QuoteRejectReason )
+field DelayDuration         int         = ( temp tmp_DelayDuration )
+field ManualOrderIndicator  string[12]  = ( temp tmp_ManualOrderIndicator ) 
+field QuoteStatus           short       = ( temp tmp_QuoteStatus )
+field NoProcessedEntries    int         = ( temp tmp_NoProcessedEntries )
+field MMProtectionReset     short       = ( temp tmp_MMProtectionReset )
+field SplitMsg              short       = ( temp tmp_SplitMsg ) 
+field TotNoQuoteEntries     short       = ( temp tmp_TotNoQuoteEntries )
+field LiquidityFlag         short       = ( temp tmp_LiquidityFlag )
+field PossRetransFlag       short       = ( temp tmp_PossRetransFlag ) 
+field DelayToTime           long        = ( temp tmp_DelayToTime )
+field ShortSaleType         short       = ( temp tmp_ShortSaleType )
+field NoQuoteEntries        short       = ( temp tmp_NoQuoteEntries )
+
+#Group fields
+field QuoteEntryID              long        = ( get QuoteEntryID )
+field SecurityID                long        = ( get SecurityID )
+field SecurityName              string[20]  = ( temp tmp_SecurityName )
+field QuoteEntryRejectReason    int         = ( get QuoteEntryRejectReason )
+field QuoteSetID                int         = ( get QuoteSetID )
+
+
+# TODO: Groups
+#        <group name="NoQuoteEntries"
+#            <field name="QuoteEntryID"
+#            <field name="SecurityID"
+#            <field name="QuoteSetID"
+#            <field name="QuoteEntryRejectReason"
+#        </group>
+#
+

@@ -1,0 +1,53 @@
+# CANADA_COMPOSITE_QUOTE/TRADE
+# CAQ
+# 137
+
+date 0 99999999
+
+# This not only fills a daily tick, but also prevents
+# other ticks from interpreting the reset message,
+# which would result in 0 prices.
+#___________ QUOTE ______________________________        
+temp wAskPrice        double      = ( frac 25 )  # F64                
+temp wAskSize         int         = ( get 31 )  # F64   
+temp wBidPrice        double      = ( frac 22 )  # F64
+temp wBidSize         int         = ( get 30 )  # F64
+
+
+type[i] QTE = ( nonzero 25 31 22 30 )
+
+field bid_price       double     1 = ( if ( cmp eq ( temp wBidSize ) 0 ) ( nan )  ( temp wBidPrice  )  )
+field ask_price       double     2 = ( if ( cmp eq ( temp wAskSize ) 0 ) ( nan ) ( temp wAskPrice  )  )
+field bid_size        int        4 = ( temp wBidSize   )
+field ask_size        int        3 = ( temp wAskSize   )
+#field price_qual  	  string[3]  5 = ( get 3264 )
+field ask_exch   	  int        5 = ( get 3297 )
+field bid_exch  	  int        5 = ( get 3298 )
+include bits/_omdseq
+field EXCH_TIME  msectime = ( if ( exists 3855 )  ( wombat_time ( token ( get 3855 ) 0 . ) )  ( wombat_time ( getone 1025 ) ) ) 
+#field exch_time timeoffset = ( timeoffset ( get 1025 ) )
+#field exch_time_ms msectime = ( wombat_time ( token ( get 3855 ) 0 . ) )
+#field seqnum int 0 = ( get 1021 )
+
+type TRD = ( nonzero 6 372 )
+field price_qual  	  string[3]  4 = ( get 3264 )
+field trade_exch 	  int 	3 = ( getone 44 1018 )
+field uptick int 5 = ( get 14 )
+field price double 1 = ( getone 6 372 )
+field size int 2 = ( getone 178 373 )
+field irg_price_type int 6 = ( get 374 )
+include bits/_omdseq
+include bits/_net_chg
+include bits/_acc_volume
+include bits/_pct_chg
+include bits/_num_trades
+#field seqnum int 0 = ( get 1021 )
+field deleted_time msectime 2 = ( const 0 )
+field tick_status int 2 = ( const 0 )
+field EXCH_TIME  msectime = ( if ( exists 3853 3854 3856  )  ( wombat_time ( token ( getone 3853 3854 3856 ) 0 . ) )  ( wombat_time ( getone 1067 379 375 ) ) )
+
+cancel = ( value_eq 374 9 39 40 109 229 259 249 269 270 )
+matchmethod multi_field_compare price price size size trade_exch trade_exch
+
+
+

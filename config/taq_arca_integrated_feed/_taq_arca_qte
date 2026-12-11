@@ -1,0 +1,8 @@
+#2.17 QUOTE MESSAGE (MSG TYPE ‘140’)
+type QTE = ( value_eq Msg_Type 140 )
+field 		SYMBOLSEQNUM              			int            		0			= 	( get SymbolSeqNum                             ) 
+field        ASK_PRICE                        double               =   ( get  "QTE_Ask_Price"         )
+field        BID_PRICE                        double               =   ( get  "QTE_Bid_Price"         )
+field        ASK_SIZE                         int                  =   ( get  "QTE_Ask_Volume"        )
+field        BID_SIZE                         int                  =   ( get  "QTE_Bid_Volume"        )
+field        QUOTE_CONDITION                  string[1]            =   ( get  "QTE_Quote_Condition"   )

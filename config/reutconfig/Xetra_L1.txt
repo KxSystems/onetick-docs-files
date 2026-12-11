@@ -1,0 +1,103 @@
+#Xetra_L1
+#FID1709=202
+#GER
+#http://deutsche-boerse.com
+#FID1709=202
+date 0 20150516
+
+#___________ QUOTE ______________________________        
+temp wAskPrice        double      = ( frac 25 )  # F64                
+temp wAskSize         int         = ( get 31 )  # F64   
+temp wBidPrice        double      = ( frac 22 )  # F64
+temp wBidSize         int         = ( get 30 )  # F64
+temp t_exch_time      long 	      = ( const nul )
+temp wQteTime         string	  = ( get 1067 )
+#---------------TRD---------------------
+temp wTradePrice     double      = ( any ( frac 6 ) ( frac 372 ) )
+#----------------CLS---------------------
+temp wClosingPrice     double      = ( frac 1031 )
+
+
+type[i] QTE = ( nonzero 25 31 22 30 )
+
+field BID_PRICE       double     1 = ( temp wBidPrice  )
+field ASK_PRICE       double     2 = ( temp wAskPrice  )
+field BID_SIZE        int        3 = ( temp wBidSize   )
+field ASK_SIZE        int        4 = ( temp wAskSize   )
+field exch_time msectime      = ( offset_time_tz  t_exch_time  ::CET-1CEST::CET ( temp wQteTime ) )
+include bits/_omdseq
+
+type[i] TRD = ( nonzero 6 178 372 373 )
+
+field price 	double 1      = ( temp wTradePrice )
+field size 	    int    4      = ( getone 178 373 )
+field act_flag 	string[1] 2   = ( get 975 )
+field deleted_time msectime 2 = ( const 0 )
+field tick_status  int 2      = ( const 0 )
+field seqnum       int 3      = ( getone 1021 3900 )
+field corr_seqnum  int 3      = ( get 1023 )
+field exch_time msectime      =  ( if ( exists 379 1067 )  ( offset_time_tz  t_exch_time  ::CET-1CEST::CET ( getone  379 1067 ) )  ( wombat_time ( get 18 )  ) )
+cancel = ( value_eq 374 39 40 500 501 )
+matchmethod findseqnum seqnum corr_seqnum
+include bits/_omdseq
+include bits/_acc_volume
+include bits/_num_trades
+
+type CLS = ( nonzero 288 1031 )
+
+field closing_date int = ( date ( get 288 ) )
+field closing_price double = ( temp wClosingPrice )
+include bits/_omdseq
+
+date 20150516 99999999
+#___________ QUOTE ______________________________        
+temp wAskPrice        double      = ( frac 25 )  # F64                
+temp wAskSize         int         = ( get 31 )  # F64   
+temp wBidPrice        double      = ( frac 22 )  # F64
+temp wBidSize         int         = ( get 30 )  # F64
+temp wExchTime string = ( if ( exists 3855 )  ( wombat_time ( token ( get 3855 ) 0 . ) )  ( wombat_time ( getone 1025 1067 ) ) )
+#---------------TRD---------------------
+temp wTradePrice     double      = ( any ( frac 6 ) ( frac 372 ) )
+#----------------CLS---------------------
+temp wClosingPrice     double      = ( frac 1031 )
+
+
+type[i] QTE = ( nonzero 25 31 22 30 )
+
+field BID_PRICE       double     1 = ( temp wBidPrice  )
+field ASK_PRICE       double     2 = ( temp wAskPrice  )
+field BID_SIZE        int        3 = ( temp wBidSize   )
+field ASK_SIZE        int        4 = ( temp wAskSize   )
+field exch_time msectime = ( wombat_time ( temp wExchTime ) )
+include bits/_omdseq
+
+type[i] TRD = ( nonzero 6 178 372 373 )
+
+field price 	double 1 = ( temp wTradePrice )
+field size 	    int    4 = ( getone 178 373 )
+field act_flag 	string[1] 2 = ( get 975 )
+field deleted_time msectime 2 = ( const 0 )
+field tick_status  int 2 = ( const 0 )
+field seqnum       int 3 = ( getone 1021 3900 )
+field corr_seqnum  int 3 = ( get 1023 )
+
+field EXCH_TIME  msectime = ( if ( exists 3854 3853 3856 )  ( wombat_time ( token ( getone 3854 3853 3856 ) 0 . ) )  ( wombat_time ( getone 1067 379 375 ) ) )
+
+cancel = ( value_eq 374 39 40 500 501 )
+matchmethod findseqnum seqnum corr_seqnum
+include bits/_omdseq
+include bits/_acc_volume
+include bits/_num_trades
+
+type MKT = ( exists 6614 )
+field trd_status   string[3] = ( get 6614 )
+field trd_type     string[6] = ( get 3984 )
+field price_code   int 5     = ( get 118 )
+field instr_phase  int       = ( get 8927 )
+
+
+type CLS = ( nonzero 288 1031 )
+
+field closing_date int = ( date ( get 288 ) )
+field closing_price double = ( temp wClosingPrice )
+include bits/_omdseq

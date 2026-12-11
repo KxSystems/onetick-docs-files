@@ -1,0 +1,253 @@
+
+temp tmpBidPrice        double      = ( activ_get 0 -1000 )
+temp tmpBidSize         int         = ( activ_get 1 -1001 )
+temp tmpBidCondition    string      = ( activ_get 2 -1002 )
+temp tmpBidExchange     string      = ( activ_get 4 -1004 )
+
+temp tmpAskPrice        double      = ( activ_get 5 -1005 )
+temp tmpAskSize         int         = ( activ_get 6 -1006 )
+temp tmpAskCondition    string      = ( activ_get 7 -1007 )
+temp tmpAskExchange     string      = ( activ_get 9 -1009 )
+
+temp tmpCurOrderId      string      = ( get -72 )
+temp tmpCurSide         string      = ( if ( and ( exists -70 ) ( exists 46 ) ) ( get 46 ) ( global_map get side_map ( temp tmpCurOrderId ) ) )
+
+#****************************************************************************************
+
+type[i] update_map = ( and ( exists -72 ) ( exists 46 ) ( global_map update side_map ( temp tmpCurOrderId ) ( temp tmpCurSide ) ) )
+
+# Insert B/E ticks based on fid 1759
+type[i] PRL_MBO = ( and ( exists -70 ) ( value_eq 1759 0 1 ) )
+descriptor_property PRICE_NOT_KEY 1
+field_property PRICE UNINITIALIZED_VALUE -1
+
+field[k] ORDER_ID    string[20] 1 = ( const "" )        
+field PRICE          double       = ( const 0 )
+field SIZE           int          = ( const 0 )
+field BUY_SELL_FLAG  int       2  = ( const 0 )
+field RECORD_TYPE    string[1] 2  = ( switch ( get 1759 ) 0 1 B 0 E )
+field DELETED_TIME   msectime  2  = ( const 0 )
+field TICK_STATUS    int       2  = ( switch ( get 1759 ) 0 1 32 0 33 )
+
+# Regular update record
+type PRL_MBO = ( and ( exists -70 ) ( not ( exists 1759 ) ) )
+descriptor_property PRICE_NOT_KEY 1
+field_property PRICE UNINITIALIZED_VALUE -1
+
+field[k] ORDER_ID    string[20] 1 = ( get -72 )         # map key = Order ID
+field PRICE          double       = ( get 42 )          # OrderPrice
+field SIZE           int          = ( get 43 )          # OrderSize
+field BUY_SELL_FLAG  int       2  = ( switch ( temp tmpCurSide ) 9 B 0 S 1 )   # OrderBuySell
+field RECORD_TYPE    string[1] 2  = ( get -70 )         # type of order book record Z,B,E,R
+field DELETED_TIME   msectime  2  = ( const 0 )
+field TICK_STATUS    int       2  = ( switch ( get -70 ) 0 B 32 E 33 )
+
+#****************************************************************************************
+
+custom type[s] PRL_BBO = ( value_eq 399 7 0 )
+feature book_diff
+
+set levels 10
+set verify 0
+#set fast_diffing 1
+set clear_below_last_level 0
+#set optimize_expression_eval 1
+set per_level_fields 'price' double 'size' int 
+#'num_participants' int
+
+set generate = ( const 1 )
+
+#___________ Book diff fields ______________________________        
+# 1
+
+set bid price             1 = ( activ_get 80 -1080 )
+set bid size              1 = ( activ_get 82 -1082 )
+#set bid num_participants 1 = ( activ_get 83 -1083 )
+set ask price             1 = ( activ_get 84 -1084 )
+set ask size              1 = ( activ_get 86 -1086 )
+#set ask num_participants 1 = ( activ_get 87 -1087 )
+
+# 2
+set bid price             2 = ( activ_get 88 -1088 )
+set bid size              2 = ( activ_get 90 -1090 )
+#set bid num_participants 2 = ( activ_get 89 -1089 )
+set ask price             2 = ( activ_get 92 -1092 )
+set ask size              2 = ( activ_get 94 -1094 )
+#set ask num_participants 2 = ( activ_get 93 -1093 )
+
+# 3
+set bid price             3 = ( activ_get 91 -1091 )
+set bid size              3 = ( activ_get 96 -1096 )
+#set bid num_participants 3 = ( activ_get 98 -1098 )
+set ask price             3 = ( activ_get 95 -1095 )
+set ask size              3 = ( activ_get 100 -1100 )
+#set ask num_participants 3 = ( activ_get 102 -1102 )
+
+# 4
+set bid price             4 = ( activ_get 97 -1097 )
+set bid size              4 = ( activ_get 99 -1099 )
+#set bid num_participants 4 = ( activ_get 104 -1104 )
+set ask price             4 = ( activ_get 101 -1101 )
+set ask size              4 = ( activ_get 103 -1103 )
+#set ask num_participants 4 = ( activ_get 108 -1108 )
+
+# 5
+set bid price             5 = ( activ_get 106 -1106 )
+set bid size              5 = ( activ_get 105 -1105 )
+#set bid num_participants 5 = ( activ_get 107 -1107 )
+set ask price             5 = ( activ_get 110 -1110 )
+set ask size              5 = ( activ_get 109 -1109 )
+#set ask num_participants 5 = ( activ_get 111 -1111 )
+
+# 6
+set bid price             6 = ( activ_get 618 -1618 )
+set bid size              6 = ( activ_get 620 -1620 )
+#set bid num_participants 6 = ( activ_get 619 -1619 )
+set ask price             6 = ( activ_get 621 -1621 )
+set ask size              6 = ( activ_get 623 -1623 )
+#set ask num_participants 6 = ( activ_get 622 -1622 )
+
+# 7
+set bid price             7 = ( activ_get 624 -1624 )
+set bid size              7 = ( activ_get 626 -1626 )
+#set bid num_participants 7 = ( activ_get 625 -1625 )
+set ask price             7 = ( activ_get 627 -1627 )
+set ask size              7 = ( activ_get 629 -1629 )
+#set ask num_participants 7 = ( activ_get 628 -1628 )
+
+# 8
+set bid price             8 = ( activ_get 630 -1630 )
+set bid size              8 = ( activ_get 632 -1632 )
+#set bid num_participants 8 = ( activ_get 631 -1631 )
+set ask price             8 = ( activ_get 633 -1633 )
+set ask size              8 = ( activ_get 635 -1635 )
+#set ask num_participants 8 = ( activ_get 634 -1634 )
+
+# 9
+set bid price             9 = ( activ_get 636 -1636 )
+set bid size              9 = ( activ_get 638 -1638 )
+#set bid num_participants 9 = ( activ_get 637 -1637 )
+set ask price             9 = ( activ_get 639 -1639 )
+set ask size              9 = ( activ_get 641 -1641 )
+#set ask num_participants 9 = ( activ_get 640 -1640 )
+
+# 10
+set bid price             10 = ( activ_get 642 -1642 )
+set bid size              10 = ( activ_get 644 -1644 )
+#set bid num_participants 10 = ( activ_get 643 -1643 )
+set ask price             10 = ( activ_get 645 -1645 )
+set ask size              10 = ( activ_get 647 -1647 )
+#set ask num_participants 10 = ( activ_get 646 -1646 )
+
+end
+
+field[k] price double           1 = ( const 0 )
+field size int                  2 = ( const 0 )
+#field num_participants int      5 = ( const 0 )
+
+field buy_sell_flag int         3 = ( const 0 )
+field deleted_time msectime     4 = ( const 0 )
+field tick_status int           4 = ( const 0 )
+field record_type  string[1]    4 = ( const R )
+
+
+type QTE = ( value_eq 399 3 10 )
+
+field ASK_PRICE       double        = ( temp tmpAskPrice )
+field ASK_SIZE        int           = ( temp tmpAskSize   )
+field ASK_CONDITION   string[4]     = ( binasciistr ( temp tmpAskCondition ) )
+field ASK_TIME        msectime      = ( temp tmpAskTime )
+field ASK_EXCHANGE    string[2]     = ( temp tmpAskExchange )
+
+field BID_PRICE       double        = ( temp tmpBidPrice )
+field BID_SIZE        int           = ( temp tmpBidSize   )
+field BID_CONDITION   string[4]     = ( binasciistr ( temp tmpBidCondition ) )
+field BID_TIME        msectime      = ( temp tmpBidTime )
+field BID_EXCHANGE    string[2]     = ( temp tmpBidExchange )
+
+#field UPDATE_ID       int           = ( get -50 )
+#field PERMISSION_ID   int           = ( get -51 )
+#field SEQUENCE_NUMBER ulong         = ( get -52 )
+#field EXCH_TRANSACTION_TIMESTAMP nsectime = ( get -53 )
+#field SOURCE_TIMESTAMP nsectime           = ( get -54 )
+#field GATEWAY_TIMESTAMP nsectime          = ( get -55 )
+
+field FLAGS           int           = ( get -20 )
+field EXCH_TIME       msectime      = ( max ( temp tmpAskTime ) ( temp tmpBidTime ) ) #( if ( cmp gt ( temp tmpAskTime ) ( temp tmpBidTime ) ) ( temp tmpAskTime ) ( temp tmpBidTime ) )
+
+#****************************************************************************************
+
+type TRD = ( value_eq 399 1 6 )
+
+field PRICE             double 1     = ( get 12 )
+field SIZE              int          = ( get 13 )
+field EXCHANGE          string[2]  1 = ( get 17 )
+field TRADE_TIME        msectime   0 = ( temp tmpTrdTime )
+field TRADE_CONDITION   string[5]  1 = ( binasciistr ( get 14 ) )
+field TRADE_THRU_EXEMPT string[5]  1 = ( get 805 )
+field TRADE_COUNT       int        0 = ( get 26 )
+#field SEQ_NUM           int          = ( binint ( binasciistr ( get 1128 ) ) 0 )
+field CUMULATIVE_PRICE  double       = ( get 50 )
+field CUMULATIVE_VALUE  double       = ( get 51 )
+field FLAGS             int        1 = ( get -20 )
+field EXCH_TIME         msectime     = ( temp tmpTrdTime )
+#field last_trade_size   int            = ( get 777 )
+#field last_trade_condition string[8]   = ( get 778 )
+#field last_trade_time   msectime       = ( time ( strcat ( get 779 ) " " ( get 780 ) ) "%H:%M:%S.%q %Y-%m-%d" GMT )
+
+type MKT = ( and ( value_eq 399 47 ) ( exists 856 857 ) )
+
+field High_Lrp_Price      double       = ( get 856 )
+field Low_Lrp_Price       double       = ( get 857 )
+field Lrp_Price_Time      msectime   0 = ( temp tmpLrpPriceTime )
+
+#****************************************************************************************
+type IMB = ( and ( value_eq 399 43 ) ( exists 673 674 869 872 ) )
+
+field Imb_Buy_Volume     int         = ( get 673 )
+field Imb_Sell_Volume    int         = ( get 674 )
+field Cross_Type         string[1] 1 = ( get 868 )
+field Curr_Ref_Price     double      = ( get 869 )
+field Paired_Shares      int         = ( get 872 )
+field Imb_Volume_Time    msectime  0 = ( temp tmpImbalanceTime )
+
+#****************************************************************************************
+# Need to read the snapshots b/c the Z records for the consecutive days is saved in the snapshot for symbols without the order id in them
+# Need to check for existence of RecordType (fid 16) not to pick up empty snapshots 
+
+type[s] PRL = ( or ( value_eq -16 Z R ) ( and ( value_eq -16 B E ) ( not ( is_image ) ) ) )
+
+field[k] PRICE       double       = ( get -11 ) # PRICE
+field[k] ORDER_ID    string[17] 1 = ( get -19 ) # Order ID
+field SIZE           int          = ( get -12 )
+field BUY_SELL_FLAG  int       2  = ( get -13 )
+field RECORD_TYPE    string[1] 2  = ( get -16 ) #type of order record
+field DELETED_TIME   msectime  2  = ( const 0 )
+field TICK_STATUS    int       2  = ( get -18 )
+
+#****************************************************************************************
+type TICK = ( value_eq 399 2 )
+
+field PRICE             double      1 = ( get 12 )
+field SIZE              int           = ( get 13 )
+field TRADE_TIME        msectime    0 = ( temp tmpTrdTime )
+field TRADE_COUNT       int         0 = ( get 26 )
+field CUMULATIVE_PRICE  double        = ( get 50 )
+field NET_CHANGE        double      1 = ( get 54 )
+field PERCENTAGE_CHANGE double      1 = ( get 55 )
+field UPDATE_ID         int         0 = ( get 483 )
+
+#****************************************************************************************
+# Here we ignore all Imbalance and LRP messages, since they are capturd above. 
+# Also ignore any snapshot messages, and reset date messages (might need to check what their meaning is when they deliver FID361 (State)=0 )
+
+type IGN = ( or ( value_eq 399 47 ) ( value_eq 399 43 ) ( value_eq 399 0 ) ( value_eq 399 28 ) )
+
+
+#****************************************************************************************
+
+type ERR = ( const 1 )
+
+field EVENT_TYPE    int     = ( get 399 )
+field FLAGS         int     = ( get -20 )
+

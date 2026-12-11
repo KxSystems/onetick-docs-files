@@ -1,0 +1,116 @@
+#FID1709=168
+#*MX
+#Mexico_Principal
+
+date 0 99999999
+#___________ QUOTE ______________________________        
+temp wAskPrice        double      = ( frac 25 )  # F64                
+temp wAskSize         int         = ( get 31 )  # F64   
+temp wBidPrice        double      = ( frac 22 )  # F64
+temp wBidSize         int         = ( get 30 )  # F64
+
+
+type[i] QTE = ( exists 25 31 22 30 )
+
+field BID_PRICE       double     1 = ( temp wBidPrice  )
+field ASK_PRICE       double     2 = ( temp wAskPrice  )
+field BID_SIZE        int        3 = ( temp wBidSize   )
+field ASK_SIZE        int        4 = ( temp wAskSize   )
+include bits/_omdseq
+field exch_time timeoffset = ( timeoffset ( getone 1025 1067 379 5 ) )
+
+type[i] TRD = ( nonzero 6 178 )
+#Value for FID374:
+#-- "141"   sold (OPRA, CTS, NMTS)
+#-- "241"   non boardlot (TOR, MON, VAN, ALB)
+#-- "311"   recap
+
+field price double 1 = ( get 6 )
+field size int = ( get 178 )
+include bits/_omdseq
+include bits/_acc_volume
+include bits/_num_trades
+field act_flag string[1] 2 = ( get 975 )
+field deleted_time msectime 2 = ( const 0 )
+field tick_status int 2 = ( const 0 )
+field exch_time timeoffset = ( timeoffset ( getone 1067 379 5 18 ) )
+
+custom type[si] PRL = ( const 1 )
+
+feature book_diff
+
+set levels 10
+set per_level_fields 'price' double 'size' int
+set generate = ( const 1 )
+
+set fast_diffing 1
+set optimize_expression_eval 1
+
+set bid price 1 = ( frac 436 )
+set bid price 2 = ( frac 437 )
+set bid price 3 = ( frac 438 )
+set bid price 4 = ( frac 439 )
+set bid price 5 = ( frac 440 )
+set bid price 6 = ( frac 2407 )
+set bid price 7 = ( frac 2408 )
+set bid price 8 = ( frac 2409 )
+set bid price 9 = ( frac 2410 )
+set bid price 10 = ( frac 2411 )
+
+# all asks
+set ask price 1 = ( frac 441 )
+set ask price 2 = ( frac 442 )
+set ask price 3 = ( frac 443 )
+set ask price 4 = ( frac 444 )
+set ask price 5 = ( frac 445 )
+set ask price 6 = ( frac 2412 )
+set ask price 7 = ( frac 2413 )
+set ask price 8 = ( frac 2414 )
+set ask price 9 = ( frac 2415 )
+set ask price 10 = ( frac 2416 )
+
+# all bids size
+
+set bid size 1 = ( get 730 )
+set bid size 2 = ( get 731 )
+set bid size 3 = ( get 732 )
+set bid size 4 = ( get 733 )
+set bid size 5 = ( get 734 )
+set bid size 6 = ( get 2417 )
+set bid size 7 = ( get 2418 )
+set bid size 8 = ( get 2419 )
+set bid size 9 = ( get 2420 )
+set bid size 10 = ( get 2421 )
+
+# all asks size
+
+set ask size 1 = ( get 735 )
+set ask size 2 = ( get 736 )
+set ask size 3 = ( get 737 )
+set ask size 4 = ( get 738 )
+set ask size 5 = ( get 739 )
+set ask size 6 = ( get 2422 )
+set ask size 7 = ( get 2423 )
+set ask size 8 = ( get 2424 )
+set ask size 9 = ( get 2425 )
+set ask size 10 = ( get 2426 )
+
+end
+
+field exch_time timeoffset = ( timeoffset ( get 5 ) )
+include bits/_omdseq
+
+field[k] price double           = ( const nul )
+field size int                  = ( const nul )
+field buy_sell_flag int         1 = ( const nul )
+field deleted_time msectime     1 = ( const 0 )
+field tick_status int           1 = ( const 0 )
+field record_type  string[1]    1 = ( const nul )
+
+
+
+type CLS = ( value_eq 118 94  )
+
+field closing_price double = ( get 21 )
+
+include bits/_omdseq

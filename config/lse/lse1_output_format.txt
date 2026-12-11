@@ -1,0 +1,13 @@
+label_name=
+error_file=error.txt
+warning_file=warning.txt
+data_quality_file=data_quality.txt
+PRICE=%.8f
+separator=,
+TIME=%|GMT|%d%m%Y%H%M%S
+CANC_TSTAMP=%|GMT|%d%m%Y%H%M%S
+EXCH_TIME=%|GMT|%d%m%Y%H%M%S
+TIDM=%-4s
+TYPE_INDICATOR=%-2s
+order=|ISIN|TIDM|ISSUER_NAME|COUNTRY|CURRENCY|MARKET_SEGMENT|MARKET_SECTOR|TIME|CANC_TSTAMP|EXCH_TIME|SIZE|PRICE|TYPE_INDICATOR|TIME_INDICATOR|TRADE_CODE|SEDOL|CONVERTED_PRICE|
+

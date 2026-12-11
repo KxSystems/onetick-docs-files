@@ -1,0 +1,59 @@
+
+#*******************************************************************************************************************************************
+# Quote message common data.
+
+temp  tmp_BEFORE_NORMCONFIG   long    = ( get_time_usec )
+temp  tmp_ASK_SOURCE          string  = ( getone Quote.Ask.LocalSource Summary.Last.Ask.LocalSource )
+temp  tmp_BID_SOURCE          string  = ( getone Quote.Bid.LocalSource Summary.Last.Bid.LocalSource )
+
+temp  tmp_ASK_BROKER          string  = ( getone Quote.Ask.Broker.Bloomberg Summary.Last.Ask.Broker.Bloomberg )
+temp  tmp_BID_BROKER          string  = ( getone Quote.Bid.Broker.Bloomberg Summary.Last.Bid.Broker.Bloomberg )
+
+temp  tmp_ASK_BB_CONDCODE     string  = ( getone Quote.Ask.ConditionCode.Bloomberg Quote.Paired.ConditionCode.Bloomberg Summary.Last.Ask.ConditionCode.Bloomberg )
+temp  tmp_BID_BB_CONDCODE     string  = ( getone Quote.Bid.ConditionCode.Bloomberg Quote.Paired.ConditionCode.Bloomberg Summary.Last.Bid.ConditionCode.Bloomberg )
+
+temp  tmp_ASK_SOURCE_CONDCODE string  = ( getone Quote.Ask.ConditionCode.Source Summary.Last.Ask.ConditionCode.Source )
+temp  tmp_BID_SOURCE_CONDCODE string  = ( getone Quote.Bid.ConditionCode.Source Summary.Last.Bid.ConditionCode.Source )
+
+temp tmp_QUOTE_TIME           long    = ( getone Quote.Bid.Time Quote.Ask.Time Quote.Paired.Time )
+temp tmp_QUOTE_TYPE           string  = ( getone Quote.Bid.QuoteType Quote.Ask.QuoteType Quote.Paired.QuoteType )
+temp tmp_ZERO_PRICE           int     = ( getone Quote.Bid.Price.Zero Quote.Ask.Price.Zero )
+
+#Price
+temp tmp_ASK_SIZE             int     = ( getone Quote.Ask.Size Summary.Last.Ask.Size )
+temp tmp_BID_SIZE             int     = ( getone Quote.Bid.Size Summary.Last.Bid.Size )
+temp tmp_ASK_PRICE            double  = ( getone Quote.Ask.Price Summary.Price.Last.Ask )
+temp tmp_BID_PRICE            double  = ( getone Quote.Bid.Price Summary.Price.Last.Bid )
+
+# temp tmp_AFTER_TEMP           long    = ( get_time_usec )
+#****************************************************************************************************************
+#******************************************************************************* Quote Price Message Handling
+type QTE = ( exists Quote.Bid.Price.Message Quote.Ask.Price.Message Quote.Paired.Composite.Price.Message Quote.Paired.Local.Price.Message )
+field  EXCH_TIME            msectime   1 = ( temp tmp_QUOTE_TIME )
+
+field  BID_PRICE            double       = ( temp tmp_BID_PRICE )
+field  BID_SIZE             int          = ( temp tmp_BID_SIZE )
+field  ASK_PRICE            double       = ( temp tmp_ASK_PRICE )
+field  ASK_SIZE             int          = ( temp tmp_ASK_SIZE )
+
+field  QUOTE_TYPE           string[6]  2 = ( temp tmp_QUOTE_TYPE )
+field  ZERO_PRICE           int        2 = ( temp tmp_ZERO_PRICE )
+
+field  ASK_BROKER           string[10] 2 = ( temp tmp_ASK_BROKER )
+field  BID_BROKER           string[10] 2 = ( temp tmp_BID_BROKER )
+
+field  ASK_SOURCE           string[10] 2 = ( temp tmp_ASK_SOURCE )
+field  BID_SOURCE           string[10] 2 = ( temp tmp_BID_SOURCE )
+
+field  NBBO_BID             int        3 = ( bit_and ( get Quote.CompositeUpdate ) ( const 1 ) )
+field  NBBO_ASK             int        3 = ( bit_and ( get Quote.CompositeUpdate ) ( const 2 ) )
+
+field  ASK_BB_CONDCODE     string[32]  2 = ( temp tmp_ASK_BB_CONDCODE )
+field  BID_BB_CONDCODE     string[32]  2 = ( temp tmp_BID_BB_CONDCODE )
+field  ASK_SOURCE_CONDCODE string[32]  2 = ( temp tmp_ASK_SOURCE_CONDCODE )
+field  BID_SOURCE_CONDCODE string[32]  2 = ( temp tmp_BID_SOURCE_CONDCODE )
+
+field OMDSEQ               int         2 = ( msecusecs )
+
+# Timestamps for latency calculation
+# include bits/_latency_times

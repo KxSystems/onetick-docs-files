@@ -1,0 +1,80 @@
+#------- Normalization for specification v2.2a -----------
+date 20161003 20171106 
+  
+include _file_date
+temp new_symbol string = ( if ( regex_matches " " ( symbol ) ) 
+                              ( strcat ( token ( symbol ) 0 " " ) 
+                                       ( substr "      " 
+                                                0 
+                                                ( - ( const 6 ) ( strlen ( token ( symbol ) 0 " " ) ) ) 
+                                       )  
+                                       ( token ( symbol ) 1 " " ) 
+                              ) 
+                              ( symbol ) 
+                          )
+
+type TRD = ( exists t.Trade_Correction_Indicator )
+symbol = ( temp new_symbol )
+
+#Time    
+field EXCHANGE string[1] 2 = ( get t.Exchange )
+field TICKER string[16] 3 = ( get t.Symbol )
+field COND string[4] 2 = ( get t.Sale_Condition )
+field PRICE double 4 = ( get t.Trade_Price )
+field SIZE long = ( get t.Trade_Volume )
+field STOP_STOCK string[1] 2 = ( get t.Trade_Stop_Stock_Indicator )
+field CORR string[2] = ( get t.Trade_Correction_Indicator )
+field SEQ_NUM int = ( get t.Trade_Sequence_Number )
+field TRADE_ID string[20] = ( get t.Trade_ID )
+field SOURCE string[1] 2 = ( get t.Source_Of_Trade )
+field TRF string[1] 2 = ( get t.Trade_Reporting_Facility )
+field PARTICIPANT_TIME nsectime = ( if ( exists t.Participant_Timestamp ) ( nsectime ( strcat ( temp file_date ) ( get t.Participant_Timestamp ) ) "%Y%m%d%H%M%S%J" EST5EDT ) 0 )
+field TRF_TIME nsectime = ( if ( exists t.Trade_Reporting_Facility_Timestamp ) ( nsectime ( strcat ( temp file_date ) ( get t.Trade_Reporting_Facility_Timestamp ) ) %Y%m%d%H%M%S%J EST5EDT ) 0 )
+field TTE string[1] 2 = ( get t.Trade_Through_Exempt_Indicator )
+
+field DELETED_TIME msectime 4 = ( const 0 )
+field TICK_STATUS       int 4 = ( if ( value_eq t.Trade_Correction_Indicator "12" ) ( const 3 ) ( const 0 ) )
+cancel = ( value_eq t.Trade_Correction_Indicator "10" "11" )
+matchmethod findseqnum SEQ_NUM SEQ_NUM
+correctmethod copy
+
+
+#------- Normalization for specification v3.0b -----------
+date 20171106 99999999 
+include _file_date
+temp new_symbol string = ( if ( regex_matches " " ( symbol ) ) 
+                              ( strcat ( token ( symbol ) 0 " " ) 
+                                       ( substr "      " 
+                                                0 
+                                                ( - ( const 6 ) ( strlen ( token ( symbol ) 0 " " ) ) ) 
+                                       )  
+                                       ( token ( symbol ) 1 " " ) 
+                              ) 
+                              ( symbol ) 
+                          )
+
+type TRD = ( exists t.Trade_Correction_Indicator )
+symbol = ( temp new_symbol )
+
+#Time    
+field EXCHANGE string[1] 2 = ( get t.Exchange )
+field TICKER string[17] 3 = ( get t.Symbol )
+field COND string[4] 2 = ( get t.Sale_Condition )
+field PRICE double 4 = ( get t.Trade_Price )
+field SIZE long = ( get t.Trade_Volume )
+field STOP_STOCK string[1] 2 = ( get t.Trade_Stop_Stock_Indicator )
+field CORR string[2] = ( get t.Trade_Correction_Indicator )
+field SEQ_NUM int = ( get t.Trade_Sequence_Number )
+field TRADE_ID string[20] = ( get t.Trade_ID )
+field SOURCE string[1] 2 = ( get t.Source_Of_Trade )
+field TRF string[1] 2 = ( get t.Trade_Reporting_Facility )
+field PARTICIPANT_TIME nsectime = ( if ( exists t.Participant_Timestamp ) ( nsectime ( strcat ( temp file_date ) ( get t.Participant_Timestamp ) ) "%Y%m%d%H%M%S%J" EST5EDT ) 0 )
+field TRF_TIME nsectime = ( if ( exists t.Trade_Reporting_Facility_Timestamp ) ( nsectime ( strcat ( temp file_date ) ( get t.Trade_Reporting_Facility_Timestamp ) ) %Y%m%d%H%M%S%J EST5EDT ) 0 )
+field TTE string[1] 2 = ( get t.Trade_Through_Exempt_Indicator )
+
+field DELETED_TIME msectime 4 = ( const 0 )
+field TICK_STATUS       int 4 = ( if ( value_eq t.Trade_Correction_Indicator "12" ) ( const 3 ) ( const 0 ) )
+cancel = ( value_eq t.Trade_Correction_Indicator "10" "11" )
+matchmethod findseqnum SEQ_NUM SEQ_NUM
+correctmethod copy
+

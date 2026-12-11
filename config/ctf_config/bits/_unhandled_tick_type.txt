@@ -1,0 +1,2 @@
+# TODO DELETE
+# type[i] ERROR = ( printif ( const 1 ) "UNHANDLED TICK TYPE: \n" ( msgtext ) )

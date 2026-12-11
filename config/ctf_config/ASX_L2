@@ -1,0 +1,45 @@
+date 0 99999999
+
+# Price level definition for full depth source ids (detailed order feeds)
+
+# NOTE: Custom type feature ctf_orders handles resets and refreshes as well,
+# so reset/refresh messages should not be intercepted (e.g. in _types_precheck).
+# Also, refreshes require that the order fields be populated as usual.
+
+# 24	REFRESH
+# 58    BID.DEPTH.PRICE
+# 59    BID.DEPTH.SIZE
+# 60    ASK.DEPTH.PRICE
+# 61    ASK.DEPTH.SIZE
+# 308   ORDER.ID
+# 376   NEXT.ORDER.ID
+# 377   PREV.ORDER.ID
+# 416	RECORD.RESET
+# 439   TOP_BOOK_MARKER
+# 1232  EXCHANGE.PRIORITY
+
+custom type PRL = ( exists 60 61 58 59 416 5001 )
+
+feature ctf_orders
+
+is_reset	  = ( exists 416 )
+is_ask_side_reset = ( and ( value_eq 308 0 ) ( exists 61 ) )
+is_bid_side_reset = ( and ( value_eq 308 0 ) ( exists 59 ) )
+is_refresh 	  = ( value_eq 24 1 )
+query_tag_value	  = ( get 5026 )
+is_status_message = ( exists 5001 )
+accumulate_book	  = ( const 1 )
+next_order	  = ( get 376 )
+prev_order	  = ( get 377 )
+end
+
+descriptor_property PRICE_NOT_KEY 1
+
+field[k] ORDER_ID	long		1 = ( get 308 )
+field PRICE		double		1 = ( getone 58 60 )
+field SIZE		long		  = ( getone 59 61 )
+field BUY_SELL_FLAG	int		2 = ( if ( exists 58 59 ) 0 ( if ( exists 60 61 ) 1 nul ) )
+field RECORD_TYPE	string[1]	2 = ( const "R" )
+field TOP_OF_BOOK	int		2 = ( exists 439 )
+field TICK_STATUS	int		9 = ( const 0 )
+field DELETED_TIME	msectime	9 = ( const 0 )

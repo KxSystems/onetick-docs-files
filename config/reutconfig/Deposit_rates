@@ -1,0 +1,21 @@
+#Deposit_rates
+date 0 99999999
+
+#___________ QUOTE ______________________________        
+temp wAskPrice        double      = ( get 25 )  # F64                
+temp wBidPrice        double      = ( get 22 )  # F64
+temp wCONTR		string	= ( get 831 )
+temp wCTB_LOC		string	= ( get 836 )
+temp wEXCH_TIME 	string	= ( getone 1010 5 )
+type QTE = ( exists 3378 3379 3380 3381 )
+
+field ASK_PRICE 			double 	1 = ( temp wAskPrice )
+field BID_PRICE 			double 	2 = ( temp wBidPrice )
+field PCT_CHNG_3_MON 	double	3 = ( get 3378 )
+field PCT_CHNG_6_MON  double	4 = ( get 3379 )
+field PCT_CHG_MTD		double	5 = ( get 3380 )
+field PCT_CHG_YTD 		double	6 = ( get 3381 )
+field CONTRIBUTER 		string[12]	7 = ( temp wCONTR )
+field CTB_LOC			string[3] 7 = ( temp wCTB_LOC )
+field exch_time timeoffset = ( timeoffset ( temp wEXCH_TIME ) )
+include bits/_omdseq

@@ -1,0 +1,16 @@
+date 0 99999999
+
+include _MarketByPrice
+include _MarketByOrder
+include _NewsAnalytics
+
+#*******************************************************************************
+type ERR = ( const 1 )
+
+field ORDER_ID       string[16]  = ( get 3426 )
+field PRICE          double    1 = ( get 3427 )
+field BUY_SELL_FLAG  int       2 = ( value_eq 3428 2 )
+field SIZE           int         = ( get 3429 )
+field RECORD_TYPE    string[1] 2 = ( get -12000 )
+field TICK_STATUS    int       2 = ( get -12001 )
+

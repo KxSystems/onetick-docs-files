@@ -1,0 +1,15 @@
+
+# MarketByPrice provides access to market depth information, which is 
+# Level II data that is aggregated by price and side.
+#*******************************************************************************
+type PRL = ( and ( exists -12000 ) ( exists 3430 ) )
+field[k] PRICE       double    1 = ( get 3427 )
+field BUY_SELL_FLAG  int       2 = ( value_eq 3428 2 )
+field SIZE           int         = ( getone 4356 3429 )
+field NUM_ENTRIES    int       3 = ( get 3430 )
+field MMID           string[90] 0 = ( get 3435 )
+field RECORD_TYPE    string[1] 2 = ( get -12000 )
+field TICK_STATUS    int       2 = ( get -12001 )
+field DELETED_TIME   msectime  2 = ( const 0 )
+field EXCH_TIME      timeoffset  = ( getone 6527 4148 3855 )
+

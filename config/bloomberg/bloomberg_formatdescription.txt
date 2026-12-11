@@ -1,0 +1,12 @@
+symbol_index=0
+time_index=1,2
+config=bloomberg_normalization
+delimiter=|
+ignore_first_line=0
+time_format_spec=%m/%d %H:%M:%S
+#                 01/04|02:03:00
+#timezone=UTC-5:30
+#timezone=Asia/Calcutta
+timezone=EST5EDT
+stop_on_new_date=0
+#use_missing_time_lines=1

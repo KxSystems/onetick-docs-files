@@ -1,0 +1,42 @@
+# FID1709= 243
+# CSE
+# Colombo Stock Exchange
+# http://www.cse.lk/welcome.htm
+
+date 0 99999999
+
+#___________ QUOTE ______________________________        
+temp wAskPrice        double      = ( get 25 )  # F64                
+temp wAskSize         int         = ( get 31 )  # F64   
+temp wBidPrice        double      = ( get 22 )  # F64
+temp wBidSize         int         = ( get 30 )  # F64
+
+#----------------CLS---------------------
+temp wClosingPrice     double      = ( get 70 )
+
+
+type[i] QTE = ( exists 25 31 22 30 )
+field BID_PRICE       double     1 = ( temp wBidPrice  )
+field ASK_PRICE       double     2 = ( temp wAskPrice  )
+field BID_SIZE        int        3 = ( temp wBidSize   )
+field ASK_SIZE        int        4 = ( temp wAskSize   )
+include bits/_omdseq
+field exch_time timeoffset = ( timeoffset ( getone 1067 379 5 ) )
+
+type[i] TRD = ( nonzero 6 178 )
+
+field price double 1 = ( get 6 )
+field size int = ( get 178 )
+include bits/_omdseq
+include bits/_acc_volume
+include bits/_num_trades
+
+field deleted_time msectime 2 = ( const 0 )
+field tick_status int 2 = ( const 0 )
+field exch_time timeoffset = ( timeoffset ( getone 379 5 ) )
+
+type CLS = ( exists 288 70 )
+
+field closing_date int = ( date ( get 288 ) )
+field closing_price double = ( temp wClosingPrice )
+include bits/_omdseq

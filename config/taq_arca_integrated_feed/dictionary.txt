@@ -1,0 +1,131 @@
+!#FIELD_NAME FIELD_ORDER FORMAT DESCRIPTION
+"Msg_Type" 0 
+"SequenceNumber" 1 
+"SourceTime" 2 
+"Symbol" 3 
+"SymbolSeqNum" 4 
+"TradeID" 5 
+"Price" 6 
+"Volume" 7 
+"TradeCond1" 8 
+"TradeCond2" 9 
+"TradeCond3" 10
+"TradeCond4" 11
+"Trade_Through_Exempt" 12
+"LiquidityIndicatorFlag" 13
+"Ask_Price" 14
+"Bid_Price" 15
+"Ask_Volume" 16
+"Bid_Volume" 17
+"Transaction_ID" 18
+"Tick" 19
+"Seller_Days" 20
+"Stop_Stock_Indicator" 21
+
+!#BUST
+!#"Msg_Type" 0
+!#"SequenceNumber" 1
+!#"SourceTime" 2
+!#"Symbol" 3
+!#"SymbolSeqNum" 4
+"OriginalTradeID" 5
+!#CORRECTIONS
+!#"Msg_Type" 0
+!#"SequenceNumber" 1
+!#"SourceTime" 2
+!#"Symbol" 3
+!#"SymbolSeqNum" 4
+!#"OriginalTradeID" 5
+"CORRECTION_TradeID" 6
+"CORRECTION_Price" 7
+"CORRECTION_Volume" 8
+"CORRECTION_TradeCond1" 9
+"CORRECTION_TradeCond2" 10
+"CORRECTION_TradeCond3" 11
+"CORRECTION_TradeCond4" 12
+"CORRECTION_Trade_Through_Exempt" 13
+"CORRECTION_Transaction_ID" 14
+"CORRECTION_Tick" 15
+"CORRECTION_Seller_Days" 16
+"CORRECTION_Stop_Stock_Indicator" 17
+
+!#additional fields for 22x messages
+!# 2.9 IMBALANCE MESSAGE (MSG TYPE ‘105’) 
+!#FIELD_NAME FIELD_ORDER FORMAT
+!#"Msg_Type" 0 Numeric
+!#"SequenceNumber" 1 Numeric
+!#"SourceTime" 2 HH:MM:SS.nnnnnn 
+!#"Symbol" 3 NYSE Symbology
+!#"SymbolSeqNum" 4 Numeric
+"ReferencePrice" 5 Numeric
+"PairedQty" 6 Numeric
+"TotalImbalanceQty" 7 Numeric
+"MarketImbalanceQty" 8 Numeric
+"AuctionTime" 9 hh:mm
+"AuctionType" 10 Alpha
+"ImbalanceSide" 11 Alpha
+"ContinuousBook_ClearingPrice" 12 Numeric
+"ClosingOnly_ClearingPrice" 13 Numeric
+"SSRFilingPrice" 14 Numeric
+
+#disabling temporarly 
+!#2.17 QUOTE MESSAGE (MSG TYPE ‘140’)
+FIELD NAME FIELD ORDER FORMAT DESCRIPTION 
+!#"Msg_Type" 0 Numeric
+!#"SequenceNumber" 1 Numeric
+!#"SourceTime" 2 HH:MM:SS.nnnnnn 
+!#"Symbol" 3 NYSE Symbology
+!#"SymbolSeqNum" 4 Numeric
+"QTE_Ask_Price" 5 Numeric
+"QTE_Bid_Price" 6 Numeric
+"QTE_Ask_Volume" 7 Numeric
+"QTE_Bid_Volume" 8 Numeric
+"QTE_Quote_Condition" 9 ASCII
+
+!#2.1 ADD ORDER MESSAGE (MSG TYPE ‘100’)
+
+FIELD NAME FIELD ORDER FORMAT DESCRIPTION 
+!#"Msg_Type" 0 Numeric
+!#"SequenceNumber" 1 Numeric
+!#"SourceTime" 2 HH:MM:SS.nnnnnn 
+!#"Symbol" 3 NYSE Symbology
+!#"SymbolSeqNum" 4 Numeric
+"OrderID" 5 Numeric 
+!"Price" 6 Numeric 
+!"Volume" 7 Numeric 
+"Side" 8 Alpha 
+"OrderIDGTCIndicator" 9 Numeric
+"TradeSession" 10 Numeric 
+
+!#2.2 MODIFY ORDER MESSAGE (MSG TYPE ‘101’)
+"ReasonCode" 10 Numeric 
+
+!#2.3 DELETE ORDER MESSAGE (MSG TYPE ‘102’)
+
+"ORDER_DELETE_Side" 6 Alpha 
+"ORDER_DELETE_OrderIDGTCIndicator" 7 Numeric 
+"ORDER_DELETE_ReasonCode" 8 Numeric 
+
+!#2.4 EXECUTION MESSAGE (MSG TYPE ‘103’) 
+!# following fields IDs are common
+!#"Msg_Type" 0 Numeric
+!#"SequenceNumber" 1 Numeric
+!#"SourceTime" 2 HH:MM:SS.nnnnnn 
+!#"Symbol" 3 NYSE Symbology
+!#"SymbolSeqNum" 4 Numeric
+
+"EXEC_OrderID" 5 Numeric 
+"EXEC_Price" 6 Numeric 
+"EXEC_Volume" 7 Numeric 
+"EXEC_OrderIDGTCIndicator" 8 Numeric
+"EXEC_ReasonCode" 9 Numeric
+"EXEC_TradeID" 10 Numeric 
+
+!#2.14 TRADING SESSION CHANGE MESSAGE (MSG TYPE ‘33’) 
+!# following fields IDs are common
+!#"Msg_Type" 0 Numeric
+!#"SequenceNumber" 1 Numeric
+!#"SourceTime" 2 HH:MM:SS.nnnnnn 
+!#"Symbol" 3 NYSE Symbology
+!#"SymbolSeqNum" 4 Numeric
+"TradingSession" 5 Numeric

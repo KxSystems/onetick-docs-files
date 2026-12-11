@@ -1,0 +1,85 @@
+
+[COALESCE_0]
+COMMENT = Primary source has just one tick between start/end end times at 09:31:10 .. \
+All ticks between start/end times from secondary source is used to fill GAP if parameter MAX_SOURCE_DELAY=0.
+CPU_NUMBER = 1
+NODE_1 = PASSTHROUGH(FIELDS="PRICE,SIZE")
+NODE_1_BIND_SECURITY = DEMO_L1::AA 0
+NODE_1_NAME = AA
+NODE_1_TICK_TYPE = TRD
+NODE_1_X = 1250
+NODE_1_Y = 426
+NODE_3 = PASSTHROUGH(FIELDS="PRICE,SIZE")
+NODE_3_BIND_SECURITY = DEMO_L1::AAA 0
+NODE_3_NAME = AAA
+NODE_3_TICK_TYPE = TRD
+NODE_3_X = 854
+NODE_3_Y = 430
+PARAMETER = DELAY 0
+QUERY_BATCH_SIZE = 0
+ROOT = COALESCE(PRIORITY_ORDER="AAA,AA",MAX_SOURCE_DELAY="$DELAY")
+ROOT_SOURCE =  NODE_3 NODE_1
+ROOT_X = 1038
+ROOT_Y = 726
+SHOW_TEMPLATE = 
+TYPE = GRAPH
+
+[COALESCE_8]
+COMMENT = Primary source has just one tick between start/end end times at 09:31:10 .\
+Ticks of secondary source from Intervals  [start, 09:31:02) and (09:31:18,end) are used to fill GAP if parameter MAX_SOURCE_DELAY=8.
+CPU_NUMBER = 1
+NODE_1 = PASSTHROUGH(FIELDS="PRICE,SIZE")
+NODE_1_BIND_SECURITY = DEMO_L1::AA 0
+NODE_1_NAME = AA
+NODE_1_TICK_TYPE = TRD
+NODE_1_X = 1360
+NODE_1_Y = 438
+NODE_3 = PASSTHROUGH(FIELDS="PRICE,SIZE")
+NODE_3_BIND_SECURITY = DEMO_L1::AAA 0
+NODE_3_NAME = AAA
+NODE_3_TICK_TYPE = TRD
+NODE_3_X = 800
+NODE_3_Y = 422
+PARAMETER = DELAY 8
+QUERY_BATCH_SIZE = 0
+ROOT = COALESCE(PRIORITY_ORDER="AAA,AA",MAX_SOURCE_DELAY="$DELAY")
+ROOT_SOURCE =  NODE_3 NODE_1
+ROOT_X = 1080
+ROOT_Y = 738
+SHOW_TEMPLATE = 
+TYPE = GRAPH
+
+[COALESCE_50]
+COMMENT = Primary source has just one tick between start/end end times at 09:31:10 .\
+Ticks of secondary source are not used to fill GAP if parameter MAX_SOURCE_DELAY=50, because ticks which can be used should have  timestamp < 09:30:20 or timestamp>09:32:00 and they are not in the query interval.
+CPU_NUMBER = 1
+NODE_1 = PASSTHROUGH(FIELDS="PRICE,SIZE")
+NODE_1_BIND_SECURITY = DEMO_L1::AA 0
+NODE_1_NAME = AA
+NODE_1_TICK_TYPE = TRD
+NODE_1_X = 1360
+NODE_1_Y = 438
+NODE_3 = PASSTHROUGH(FIELDS="PRICE,SIZE")
+NODE_3_BIND_SECURITY = DEMO_L1::AAA 0
+NODE_3_NAME = AAA
+NODE_3_TICK_TYPE = TRD
+NODE_3_X = 800
+NODE_3_Y = 422
+PARAMETER = DELAY 50
+QUERY_BATCH_SIZE = 0
+ROOT = COALESCE(PRIORITY_ORDER="AAA,AA",MAX_SOURCE_DELAY="$DELAY")
+ROOT_SOURCE =  NODE_3 NODE_1
+ROOT_X = 1080
+ROOT_Y = 738
+SHOW_TEMPLATE = 
+TYPE = GRAPH
+
+[_meta]
+app_version = OneTick Display Build tag: BUILD_20120213235347 Build timestamp : 20120214122532
+ApplyTimesDaily = 0
+end = 20031201093200000
+file_version = 1.0
+RunningQuery = 0
+start = 20031201093100000
+SYMBOL_DATE = 
+TZ = America/New_York

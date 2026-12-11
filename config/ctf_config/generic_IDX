@@ -1,0 +1,27 @@
+date 0 99999999
+
+include bits/_ignore_refresh_24
+
+#************************************************************************
+type[i] OPN = ( nonzero 400 )
+
+field OPEN_PRICE		double	  	1 = ( get 400 )
+
+#*************************************************************************
+
+type IDX = ( exists 8 )
+
+field PRICE		 		double	  	1 = ( get 8 )
+field EXCH_TIME	 		msectime 	   = ( time  ( get 16 )	%#%' GMT )
+field NET_CHANGE 		double	  	1 = ( get 361 )
+include bits/_omdseq
+
+#*************************************************************************
+#Ignore messages that contain only Record Reset (416) field
+type IGNORE = ( fields_belong_to_set 3 4 5 14 463 470 622 )
+
+#**************************************************************************
+#******************************************************************************
+include bits/_unhandled_tick_type
+#********************************************
+include bits/_err_tick_type

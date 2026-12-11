@@ -1,0 +1,9 @@
+symbol_index=2,4,3,5
+time_index=11
+config=eurex_normalization
+delimiter=,
+ignore_first_line=1
+time_format_spec=%.%m%d%H%M%S%q
+timezone=::CET-1CEST::CET
+stop_on_new_date=0
+#use_missing_time_lines=1

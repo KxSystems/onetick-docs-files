@@ -1,0 +1,51 @@
+#Fid1709=500
+#NY Close Money Rates
+date 0 99999999
+
+#-----------------------QTE----------------
+temp wBidPrice_996 double = ( get 996 )
+temp wAskPrice_997 double = ( get 997 )    
+temp wAskPrice        double      = ( frac 25 )  # F64                
+temp wAskSize         int         = ( get 31 )  # F64   
+temp wBidPrice        double      = ( frac 22 )  # F64
+temp wBidSize         int         = ( get 30 )  # F64
+temp wDLG_CODE1       string  = ( get 826 )
+temp wCTBTR_1         string  = ( get 831 )
+temp wCTB_LOC1        string  = ( get 836 ) 
+temp wCTB_PAGE1       string  = ( get 841 ) 
+#______________________TRD_____________________________
+temp wBuyOrSell		int	= ( switch ( get 270 ) 2 31 0 32 1 )
+
+type[i] QTE = ( exists 25 22 )
+
+field BID_PRICE       double     2 = ( temp wBidPrice  )
+field ASK_PRICE       double     1 = ( temp wAskPrice  )
+field DLG_CODE        string[6]   =  ( temp wDLG_CODE1 )      # dealing code
+field CTBTR_NAME      string[12]  =  ( temp wCTBTR_1 )
+field CTBTR_LOCATION  string[3]   =  ( temp wCTB_LOC1 )
+field CTBTR_PAGE      string[4]   =  ( temp wCTB_PAGE1 )
+field exch_time msectime = ( if ( exists 3855 ) ( wombat_time ( token ( get 3855 ) 0 . ) ) ( wombat_time ( get 1025 ) ) )
+include bits/_omdseq
+
+#---EBS trades with Paid (buy_or_sell=0) and Given Rates (by_or_sell=1) and EBS FX ( buy_or_sell=2)
+
+type[i] TRD =  ( and ( or ( strlike "%=EBS" ( symbol ) ) ( strlike "%=D3" ( symbol ) ) ) ( nonzero 6 393 ) )
+
+field price double 1 = ( getone 6 393 )
+field buy_or_sell int 1 = ( temp wBuyOrSell )  
+field exch_time timeoffset = ( timeoffset ( getone  1010 375 ) )
+include bits/_num_trades
+field act_flag string[1] 2 = ( get 975 )
+field deleted_time msectime 2 = ( const 0 )
+field tick_status int 2 = ( const 0 )
+include bits/_omdseq
+
+type CLS = ( nonzero 3279 3270 3288 )
+
+field closing_date_US int =  ( date ( get 3287 ) ) 
+field closing_price_US double = ( get 3288 )
+field closing_date_EURO int = ( date ( get 3278 ) )
+field closing_price_EURO double = ( get 3279 )
+field closing_date_ASIA int = ( date ( get 3269 ) )
+field closing_price_ASIA double = ( get 3270 )
+include bits/_omdseq

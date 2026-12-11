@@ -1,0 +1,77 @@
+date 00000000 99999999
+
+
+
+
+#Ticks examples
+#offset 719 message type RECORD_UPDATE size 116
+#symbol name LCOF1 timestamp_sec 20200920220000 timestamp_usec 480296.277
+#-301    "13012765"
+#-300    "ADD"
+#-200    ""
+#3427    "40.57"
+#3429    "8"
+#3428    "1"
+#6520    "78909121"
+#6522    "2020-09-20"
+#3426    "13012765"
+#14275   "21:55:09.121581000"
+#offset 5480 message type RECORD_UPDATE size 47
+#symbol name LCOF1 timestamp_sec 20200920220000 timestamp_usec 727221.094
+#-301    "13013929"
+#-300    "DELETE"
+#-200    ""
+#*******************************************************************************
+
+temp wExchTime   string = ( getone 4148 14269 )
+
+
+type PRL = ( and ( exists -400 ) ( value_eq -400 B ) )
+descriptor_property PRICE_NOT_KEY 1
+field_property PRICE  UNINITIALIZED_VALUE -1
+descriptor_property BUY_SELL_FLAG_NOT_KEY 1
+field_property BUY_SELL_FLAG  UNINITIALIZED_VALUE -1
+
+field[k] ORDER_ID    long       = ( const 0 )
+field PRICE       	 double     = ( const 0 )
+field BUY_SELL_FLAG  int        = ( const 0 )
+field SIZE           int        = ( const 0 ) 
+field RECORD_TYPE    string[1]  = ( const B )
+field TICK_STATUS    int        = ( const 32 )
+field DELETED_TIME   msectime   = ( const 0 )
+field EXCH_TIME      msectime   = ( wombat_time ( temp wExchTime ) )
+
+
+type PRL = ( and ( exists -400 ) ( value_eq -400 E ) )
+descriptor_property PRICE_NOT_KEY 1
+field_property PRICE  UNINITIALIZED_VALUE -1
+descriptor_property BUY_SELL_FLAG_NOT_KEY 1
+field_property BUY_SELL_FLAG  UNINITIALIZED_VALUE -1
+
+field[k] ORDER_ID    long       = ( const 0 )
+field PRICE       	 double     = ( const 0 )
+field BUY_SELL_FLAG  int        = ( const 0 )
+field SIZE           int        = ( const 0 ) 
+field RECORD_TYPE    string[1]  = ( const E )
+field TICK_STATUS    int        = ( const 33 )
+field DELETED_TIME   msectime   = ( const 0 )
+field EXCH_TIME      msectime   = ( wombat_time ( temp wExchTime ) )
+
+
+
+type PRL = ( exists -300 )
+descriptor_property PRICE_NOT_KEY 1
+field_property PRICE  UNINITIALIZED_VALUE -1
+descriptor_property BUY_SELL_FLAG_NOT_KEY 1
+field_property BUY_SELL_FLAG  UNINITIALIZED_VALUE -1
+
+field[k] ORDER_ID    long       = ( get -301 )
+field PRICE       	 double     = ( if ( value_eq -300 DELETE ) ( const -1 ) ( get 3427 ) )
+field BUY_SELL_FLAG  int        = ( if ( value_eq -300 DELETE ) ( const -1 ) ( if ( value_eq 3428 2 ) ( const 1 ) ( const 0 ) ) ) 
+field SIZE           int        = ( if ( value_eq -300 DELETE ) ( const 0 ) ( get 3429 )  ) 
+field RECORD_TYPE    string[1]  = ( const R )
+field TICK_STATUS    int        = ( const 0 )
+field DELETED_TIME   msectime   = ( const 0 )
+field EXCH_TIME      msectime   = ( wombat_time ( temp wExchTime ) )
+
+

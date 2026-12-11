@@ -1,0 +1,90 @@
+
+date 0 99999999
+
+#temp t_BID_EXCHANGE string = ( if ( value_eq 0 Q ) ( get 8 ) nul )
+temp t_BID_EXCHANGE string = ( if ( and ( value_eq 0 Q ) ( not ( value_eq 9 0 ) ) ) ( get 8 ) nul )
+temp t_BID_PRICE    double = ( if ( and ( value_eq 0 Q ) ( not ( value_eq 9 0 ) ) ) ( / ( get 9 ) ( switch ( get 4 ) 1 1 10 2 100 3 1000 4 10000 5 100000 6 1000000 ) ) nul )
+temp t_BID_SIZE     int    = ( if ( and ( value_eq 0 Q ) ( not ( value_eq 10 0 ) ) ) ( get 10 ) nul )
+#temp t_ASK_EXCHANGE string = ( if ( value_eq 0 Q ) ( get 11 ) nul )
+temp t_ASK_EXCHANGE string = ( if ( and ( value_eq 0 Q ) ( not ( value_eq 12 0 ) ) ) ( get 11 ) nul )
+temp t_ASK_PRICE    double = ( if ( and ( value_eq 0 Q ) ( not ( value_eq 12 0 ) ) ) ( / ( get 12 ) ( switch ( get 4 ) 1 1 10 2 100 3 1000 4 10000 5 100000 6 1000000 ) ) nul )
+temp t_ASK_SIZE     int    = ( if ( and ( value_eq 0 Q ) ( not ( value_eq 13 0 ) ) ) ( get 13 ) nul )
+
+type[i] TEST = ( printif ( and ( value_eq 0 Q ) ( cmp gt ( strlen ( get 8 ) ) 2 ) ) "\n\tfield8>:" ( msgtext ) )
+
+#*******************************************************************************
+type QTE = ( and ( value_eq 0 Q ) ( or ( not ( value_eq 9 0 ) ) ( not ( value_eq 12 0 ) ) ) )
+ 
+field TRANS_TYPE  string[1] 1 = ( get 0 )
+field ITEM_TYPE   int       1 = ( get 1 )
+field COND        int       1 = ( get 3 )
+field SEQ_NUM     int       0 = ( get 7 )
+
+field BID_EXCHANGE string[1] 1 = ( temp t_BID_EXCHANGE )
+field BID_PRICE    double      = ( temp t_BID_PRICE )
+field BID_SIZE     int         = ( temp t_BID_SIZE )
+field ASK_EXCHANGE string[1] 1 = ( temp t_ASK_EXCHANGE )
+field ASK_PRICE    double      = ( temp t_ASK_PRICE )
+field ASK_SIZE     int         = ( temp t_ASK_SIZE )
+
+#*******************************************************************************
+type QTE = ( or ( value_eq 0 A ) ( value_eq 0 B ) )
+
+field TRANS_TYPE  string[1] 1 = ( get 0 )
+field ITEM_TYPE   int       1 = ( get 1 )
+field COND        int       1 = ( get 3 )
+field SEQ_NUM     int       0 = ( get 7 )
+
+field BID_EXCHANGE string[1] 1 = ( if ( value_eq 0 B ) ( get 8 ) ( temp t_BID_EXCHANGE ) )
+field BID_PRICE    double      = ( if ( value_eq 0 B ) ( / ( get 9 ) ( switch ( get 4 ) 1 1 10 2 100 3 1000 4 10000 5 100000 6 1000000 ) ) ( temp t_BID_PRICE ) )
+field BID_SIZE     int         = ( if ( value_eq 0 B ) ( get 10 ) ( temp t_BID_SIZE ) )
+field ASK_EXCHANGE string[1] 1 = ( if ( value_eq 0 A ) ( get 8 ) ( temp t_ASK_EXCHANGE ) )
+field ASK_PRICE    double      = ( if ( value_eq 0 A ) ( / ( get 9 ) ( switch ( get 4 ) 1 1 10 2 100 3 1000 4 10000 5 100000 6 1000000 ) ) ( temp t_ASK_PRICE ) )
+field ASK_SIZE     int         = ( if ( value_eq 0 A ) ( get 10 ) ( temp t_ASK_SIZE ) )
+
+#*******************************************************************************
+type[i] DAY = ( and ( value_eq 0 T ) ( value_eq 3 56 ) ( not ( value_eq 9 0 ) ) )
+
+field ITEM_TYPE  int       1 = ( get 1 )
+field COND       int       1 = ( get 3 )
+field SEQ_NUM    int       0 = ( get 7 )
+field EXCHANGE   string[1] 1 = ( get 8 )
+
+field CLOSING_PRICE double  = ( / ( get 9 ) ( switch ( get 4 ) 1 1 10 2 100 3 1000 4 10000 5 100000 6 1000000 ) )
+field SIZE          int     = ( get 10 )
+
+#*******************************************************************************
+type TRD = ( and ( value_eq 0 T ) ( not ( value_eq 1 3 ) ) ( not ( value_eq 9 0 ) ) )
+
+field ITEM_TYPE  int       1 = ( get 1 )
+field COND       int       1 = ( get 3 )
+field SEQ_NUM    int       0 = ( get 7 )
+field EXCHANGE   string[1] 1 = ( get 8 )
+
+field PRICE   double        = ( / ( get 9 ) ( switch ( get 4 ) 1 1 10 2 100 3 1000 4 10000 5 100000 6 1000000 ) )
+field SIZE    int           = ( get 10 )
+
+#*******************************************************************************
+type IDX = ( and ( value_eq 0 T ) ( value_eq 1 3 ) ( not ( value_eq 9 0 ) ) )
+
+field ITEM_TYPE  int       1 = ( get 1 )
+field COND       int       1 = ( get 3 )
+field SEQ_NUM    int       0 = ( get 7 )
+field EXCHANGE   string[1] 1 = ( get 8 )
+
+field PRICE   double        = ( / ( get 9 ) ( switch ( get 4 ) 1 1 10 2 100 3 1000 4 10000 5 100000 6 1000000 ) )
+field SIZE    int           = ( get 10 )
+
+#*******************************************************************************
+type ERR = ( const 1 )
+
+field TRANS_TYPE string[1]  = ( get 0 )
+
+field PRICE      double     = ( get 9  )
+field SIZE       int        = ( get 10 )
+
+field BID_PRICE  double     = ( get 9  )
+field BID_SIZE   int        = ( get 10 )
+field ASK_PRICE  double     = ( get 12 )
+field ASK_SIZE   int        = ( get 13 )
+

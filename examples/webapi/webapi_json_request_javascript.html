@@ -1,0 +1,92 @@
+<html>
+
+<head>
+	<meta charset="utf-8">
+</head>
+<meta content="text/html;charset=utf-8" http-equiv="Content-Type">
+<meta content="utf-8" http-equiv="encoding">
+
+<body style="overflow: hidden;">
+	<h1>See messages in the log</h1>
+
+	<div class="messages"></div>
+
+	<script>
+		function get_type(type) {
+			switch (type) {
+				case "TYPE_DOUBLE":
+				case "TYPE_INT32":
+				case "TYPE_UINT32":
+				case "TYPE_INT8":
+				case "TYPE_INT16":
+				case "TYPE_INT64":
+				case "TYPE_FLOAT":
+				case "TYPE_UINT64":
+				case "TYPE_UINT32":
+					return Number;
+				case "TYPE_TIME_MSEC64":
+					return (x) => new Date(+x);
+				case "TYPE_TIME_NSEC64":
+					return (x) => new Date(x/1000000);
+				default:
+					return String;
+			}
+		}
+		function processData(data) {
+			var msgStr = "";
+			var field_type_map = {};
+
+			for (var i = 0; i < data.length; i++) {
+				if (data[i] === '\n' && msgStr && msgStr.slice(-1) === '}') {
+					var msg = JSON.parse(msgStr);
+					msgStr = "";
+					var msg_type = msg["MSG_TYPE"];
+					if (msg_type == "PROCESS_TICK_DESCRIPTOR") {
+						field_type_map = {};
+						field_type_map["TIMESTAMP"] = get_type("TYPE_TIME_MSEC64");
+						var length = +msg["NUM_FIELDS"];
+						for (var index = 0; index < length; ++index) {
+							field_type_map[msg["FIELD_NAMES"][index]] = get_type(msg["FIELD_TYPES"][index])
+						}
+					}
+					else if (msg_type == "PROCESS_EVENT") {
+						var numOfTicks = msg["TIMESTAMP"].length;
+						var table = Array.from(Array(numOfTicks ), () => new Array(field_type_map.length));
+						var index = 0;
+						for (const [field_name, field_type] of Object.entries(field_type_map)) {
+							const column = msg[field_name].map(field_type);
+							for (var it = 0; it < numOfTicks; ++it) {
+								table[it][index] = column[it];
+							}
+							++index;
+						}
+						const symbol = msg["_SYMBOL_NAME"];
+						for (var it = 0; it < numOfTicks; ++it) {
+							table[it][index] = symbol;
+						}
+						console.log(table);
+					}
+					else if (msg_type == "EXCEPTION" || msg_type == "ERROR") {
+						alert(msg["MSG"])
+					}
+				}
+				else{
+					msgStr += data[i]
+				}
+			}
+		}
+
+		processData(response);
+		
+		fetch('http://192.168.0.48:51269/omdwebapi/rest/', {//Last versions of browsers do not send fetch requests from file,try this code in your client application
+			method: 'post',
+			body: '{"query_type":"otq","otq":"demo_l1_small.otq","symbols":["DEMO_L1::AAC","DEMO_L1::AAGPRT"],"context":"DEFAULT","bs_ticks":"2","response":"JSON"}',
+		}).then((response) => response.text())
+			.then((response) => processData(response));
+
+
+
+	</script>
+</body>
+
+</html>

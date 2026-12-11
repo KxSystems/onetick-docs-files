@@ -1,0 +1,82 @@
+date 0 99999999
+
+temp	ASK_PRICE		double		= ( get 10 )
+temp	ASK_SIZE		int		    = ( get 11 )
+temp	BID_PRICE		double		= ( get 12 )
+temp	BID_SIZE		int		    = ( get 13 )
+
+###############################################################################
+
+include bits/_ignore_refresh_24
+
+include bits/_printif_TRD_cancel
+include bits/_printif_TRD_insert
+
+
+# * * * * * * * * * * * *
+type[i] QTE = ( exists 10 11 12 13 )
+
+field ASK_PRICE	double   1 = ( temp ASK_PRICE )
+field ASK_SIZE	int		     = ( temp ASK_SIZE )
+field BID_PRICE	double	   = ( temp BID_PRICE )
+field BID_SIZE	int		     = ( temp BID_SIZE )
+field EXCH_TIME	msectime   = ( time ( get 20 ) "%#" GMT )
+
+field MKT_PHASE int      1 = ( get 351 )
+
+include bits/_omdseq
+
+# * * * * * * * * * * * *
+type TRD = ( exists 8 9 461 252 253 )
+
+field PRICE		      double	1	= ( getone 8 252 )
+field SIZE		      int       = ( getone 9 253 )
+field EXCH_TIME			msectime	= ( time ( get 16 ) "%#" GMT )
+
+field TRADE_UID			 int      0 = ( get 461 )
+field DELETED_TIME   msectime 2	= ( const 0 )
+field TICK_STATUS    int      2	= ( const 0 )
+
+include bits/_acc_volume
+#field BARGAIN_COND  string[1] 1 = ( get 2501 )
+field COND_CODE		  int		    1 = ( get 2500 )
+field REF_PRICE		  double		1 = ( get 622 )
+
+include bits/_omdseq
+
+cancel = ( exists 252 )
+insert = ( exists 250 )
+matchmethod multi_field_compare TRADE_UID TRADE_UID
+
+# * * * * * * * * * * * *
+# This condition is being ignored because it was used in QTE type already
+type IGNORE = ( exists 10 11 12 13 )
+
+#Ignore messages that contain only Record Reset (416) field
+type IGNORE = ( fields_belong_to_set 0 1 2 3 4 5 416 )
+
+#Ignore messages that contain only OB_TRANSPARENCY_TYPE (1049) and PRICE_BAND_PCT (1052) fields
+type IGNORE = ( fields_belong_to_set 0 1 2 3 4 5 1049 1052 )
+#Ignore messages that contain SUSPEND.RESUME.IND
+type IGNORE = ( fields_belong_to_set 3 4 5 621 )
+
+# * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+type MKT = ( fields_belong_to_set 0 1 2 3 4 5 351 )
+
+field MKT_PHASE         int  1 = ( get 351 )
+#field TARGIN_ID_CODE    int  1 = ( get 192 )
+#field SOURCE_EXCH_ID  	int  1 = ( get 885 )
+
+# * * * * * * * * * * * *
+type DAY = ( exists 407 451 473 385 )
+
+field YEST_TRADE_CLOSE  double	 = ( get 407 )
+field PREV_TRADE_DATE   msectime = ( time ( get 451 ) "%#" GMT )
+field YEST_TRADE_VOLUME	int      = ( get 473 )
+field OFFICIAL_CLOSE_PRICE  int  = ( get 385 )
+
+
+#******************************************************************************
+include bits/_unhandled_tick_type
+#********************************************
+include bits/_err_tick_type

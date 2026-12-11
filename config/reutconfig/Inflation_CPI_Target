@@ -1,0 +1,29 @@
+#Fid1709=0,
+#Fid995=	"Inflation Target"
+
+date 0 99999999
+
+
+type[s] DAY = ( exists 995 )
+field COUNTRY         string[2]   = ( substr  ( symbol ) 0 2  )
+field CTBTR_NAME      string[12]  =  ( get 831 )
+field CTBTR_LOCATION  string[3]   =  ( get 836 ) 
+field CURRENCY        string[6]	  =	( get 1001 )
+field SOURCE          string[32]  =  ( get 1275 )
+field TARGET_NOTE     string[16]  = ( get 1052 )
+field exch_time       timeoffset  = ( timeoffset ( get 1010 ) )
+field TARGET          double    1 = ( get 393 )
+
+
+type[i] QTE = ( exists 393 )
+field TARGET       double      1 = ( get 393 )
+field net_chg      double      2 = ( get 11 )
+field pct_chg      double      2 = ( get 56 )
+field bid_tick     int         2 = ( get 115 )
+field act_type1    int         2 = ( get 270 )
+
+field update_date  int         3 = ( date ( get 875 ) )
+field exch_time    timeoffset    = ( timeoffset ( get 1010 ) )
+
+include bits/_omdseq
+

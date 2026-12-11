@@ -1,0 +1,68 @@
+date 0 99999999
+
+
+
+temp    wTradeStatus		int		= ( if ( exists 457 ) ( get 457 ) ( temp oldTradeStatus ) ) 
+temp	ASK_PRICE		double		= ( if ( not ( temp wTradeStatus ) ) ( get 10 ) ( temp wASK_PRICE ) )
+temp	ASK_SIZE		int		= ( if ( not ( temp wTradeStatus ) ) ( get 11 ) ( temp wASK_SIZE ) )
+temp	BID_PRICE		double		= ( if ( not ( temp wTradeStatus ) ) ( get 12 ) ( temp wBID_PRICE ) )
+temp	BID_SIZE		int		= ( if ( not ( temp wTradeStatus ) ) ( get 13 ) ( temp wBID_SIZE ) )
+after wASK_PRICE		double		= ( temp ASK_PRICE )
+after wASK_SIZE			int		= ( temp ASK_SIZE )
+after wBID_PRICE		double		= ( temp BID_PRICE )
+after wBID_SIZE			int		= ( temp BID_SIZE )
+after oldTradeStatus		int		= ( temp wTradeStatus )
+#__________________________________________________________
+
+include bits/_ignore_refresh_24
+#____________________________________________________________
+
+#___________ QUOTE _______________________________
+type[i] QTE = ( and ( not ( temp wTradeStatus ) ) ( nonzero 10 11 12 13 ) ) # ASK_PRICE ASK_SIZE BID_PRICE BID_SIZE
+
+field ASK_PRICE			double		1 = ( temp ASK_PRICE )
+field ASK_SIZE			int		2 = ( temp ASK_SIZE )
+field BID_PRICE			double		3 = ( temp BID_PRICE )
+field BID_SIZE			int		4 = ( temp BID_SIZE )
+field EXCH_TIME			msectime	  = ( time ( get 20 ) "%#" CET )
+field ASK_COUNT			int		6 = ( get 211 )
+field BID_COUNT			int		6 = ( get 245 )
+include bits/_omdseq
+
+include bits/_printif_TRD_cancel
+
+#___________ TRADE _______________________________
+type[i] TRD = ( exists 18 ) # TRADE_DATETIME
+
+
+field PRICE			double		1 = ( getone 8 250 )
+field SIZE			int		2 = ( getone 9 249 )
+field EXCH_TIME			msectime	  = ( time ( get 18 ) "%#" CET )
+field TRADE_UID			long      	3 = ( get 461 )
+field COND_CODE			int		4 = ( get 2500 )
+include bits/_acc_volume
+field DELETED_TIME   		msectime 	4 = ( const 0 )
+field TICK_STATUS    		int      	4 = ( const 0 )
+
+cancel = ( exists 252 251 )
+insert = ( exists 250 249 )
+matchmethod multi_field_compare TRADE_UID TRADE_UID
+
+include bits/_omdseq
+
+#**********************************************************************
+include bits/_alert_high_low   
+#************************************************************************
+
+type OPN = ( nonzero 400 )
+
+field OPEN_PRICE		double	  	1 = ( get 400 )
+#************************************************************************
+
+type CLS = ( nonzero 418 )
+field CLOSE_PRICE		double		1 = ( get 418 )
+
+#***********************************************************************
+include bits/_unhandled_tick_type
+#********************************************
+include bits/_err_tick_type

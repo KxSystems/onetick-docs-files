@@ -1,0 +1,5 @@
+#****************************************** Generic config
+include _generic
+
+#****************************************** Summary Messages
+include _index

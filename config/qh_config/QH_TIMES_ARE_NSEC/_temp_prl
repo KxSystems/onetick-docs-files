@@ -1,0 +1,5 @@
+temp tmp_MBL_LAYER_ID                 int = ( get LayerIdOfOrderBook )
+temp tmp_ENTRY_SIDE                   int = ( get EntrySide_AskOrBid )
+temp tmp_POS                          int = ( getone OrderBookLevel OrderBookUpdateStartLevel )
+temp tmp_MBL_TIME                    long = ( get MarketTimeMBL ) 
+temp tmp_PRICE_TYPE                string = ( if ( exists EntryPrice ) ( if ( cmp eq ( get EntryPrice ) 999999.999 ) "B" ( if ( cmp eq ( get EntryPrice ) 999999.989 ) "O" ( if ( cmp eq ( get EntryPrice ) 999999.979 ) "P" ( if ( cmp eq ( get EntryPrice ) 666666.666 ) "U" "N" ) ) ) ) nul )

@@ -1,0 +1,62 @@
+#
+# "PCQ"    CONSOLIDATED ISSUE LISTED BY NYSE Arca
+#
+
+date 0 99999999
+#--------------------RECORD TYPE----------------
+temp wRecordType	int	= ( get 259 )
+temp wRecordDetails	int	= ( get 104 )
+temp wRecord_33_0	int	= ( and ( eq ( temp wRecordType ) ( const 33 ) ) ( eq ( temp wRecordDetails ) ( const 0 ) ) )
+
+#-----------------------QTE----------------
+ temp wShortSale string = ( get 1044 )
+# -------33-0----------------
+# fixing(libor) FID(259)=33 FID(104)=0 bid=ask=FID6
+
+type QTE = ( and ( temp wRecord_33_0 ) ( nonzero 6  ) )
+
+field bid_price       double      2 = ( get 6 )
+field ask_price       double      1 = ( get 6 )
+field update_date int 3	= ( date ( get 16 ) )
+field exch_time timeoffset = ( timeoffset ( get 18 ) )
+field price_code int 5  = ( get 118 )
+include bits/_omdseq
+
+type DIS = ( temp wRecord_33_0 )
+
+# ---generic--------------------------
+
+type QTE = ( exists 25 22 30 31 )
+
+field BID_PRICE       double     1 = ( get 22 )
+field ASK_PRICE       double     2 = ( get 25 )
+field BID_SIZE        int        3 = ( get 30 )
+field ASK_SIZE        int        4 = ( get 31 )
+field PRICE_CODE      int        5 = ( get 118 )
+field short_sale string[1] = ( temp wShortSale )
+field BID_MMID1      string[4]   5 = ( get 293 )
+field ASK_MMID1      string[4]   5 = ( get 296 )
+field exch_time msectime = ( if ( exists 3855 )  ( wombat_time ( token ( get 3855 ) 0 . ) )  ( wombat_time ( getone 1025 5 1067 379 ) ) )
+include bits/_omdseq
+
+type[i] TRD = ( nonzero 6 376 372 )
+
+
+field price double 1 = ( getone 6 376 372 )
+field size int = ( getone 178 377 373 )
+field cts_qual int 1 = ( get 40 )
+field trade_exch int 2 = ( getone 44 1018 )
+field price_code_2 int 2 = ( get 131 )
+field seqnum int 0 = ( get 1021 )
+field irg_price_type int 2 = ( getone 378 374 )
+field sub_market_id string[1] 2 = ( get 1042 )
+field corr_seqnum int 2 = ( get 1023 )
+field deleted_time msectime 2 = ( const 0 )
+field tick_status int 2 = ( const 0 )
+field exch_time msectime = ( if ( exists 3854 3853 3856 )  ( wombat_time ( token ( getone 3854 3853 3856 ) 0 . ) )  ( wombat_time ( getone 1067 379 375 ) ) )
+insert = ( exists 376 )
+cancel = ( value_eq 374 40 20 139 382 246 249 1005 1006 2279 7979 709 )
+matchmethod findseqnum seqnum corr_seqnum
+
+include bits/_omdseq
+

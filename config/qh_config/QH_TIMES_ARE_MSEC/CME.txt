@@ -1,0 +1,20 @@
+date 0 99999999
+# ****************************************** Temp
+include _temp_trd
+include _temp_prl
+include _temp_qte
+
+#****************************************** Quotes
+include _qte
+
+#****************************************** Trades
+include _trd
+
+field      TradeCondition                         string[1] = ( get TradeCondition   )
+field      AggressorSide                          string[1] = ( get AggressorSide    )
+
+#**************************************************************Index levels
+include _idx
+#**************************************************************PRL
+include _prl
+

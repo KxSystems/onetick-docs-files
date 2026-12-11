@@ -1,0 +1,43 @@
+# LME level 2 
+# source 869
+
+date 0 99999999
+
+#include bits/_ignore_refresh_24
+temp wASK_SIZE int = ( if ( value_eq 61 0 ) 1 nul )
+temp wBID_SIZE int = ( if ( value_eq 59 0 ) 1 nul )
+temp wEND      int = ( if ( value_eq 3851 0 ) 1 nul )
+temp wEXCH_TIME string = ( if ( nonzero 55 ) ( get 55 ) nul )
+include bits/_ignore_refresh_24
+
+#type PRL = ( or ( value_eq 3851 0 ) ( value_eq 59 0 ) ( value_eq 61 0 ) )
+type PRL = ( and ( temp wASK_SIZE ) ( temp wBID_SIZE ) ( value_eq 3851 0 ) )
+
+	descriptor_property PRICE_NOT_KEY 1
+	
+	#timestamp                             = ( msg_timestamp )
+	field[k] ORDER_ID 	int           = ( const 0 )
+	field[k] buy_sell_flag 	int         1 = ( const 0 )
+	field    PRICE 		double      2 = ( const 0 )
+	field    SIZE 		long        3 = ( const 0 )
+	field    NO_OF_ORDERS 	int 	    1 = ( const 0 )
+	field    record_type 	string[1]   1 = ( const "Z" )
+	field    EXCH_TIME      msectime      = ( wombat_time ( temp wEXCH_TIME ) ) 
+	field    deleted_time 	msectime    0 = ( const 0 )
+	field    tick_status 	int         0 = ( const 0 )
+
+type PRL = ( and ( exists 60 58 ) ( nonzero 59 61 ) )
+
+	descriptor_property PRICE_NOT_KEY 1
+
+	#timestamp                             = ( msg_timestamp )
+	field[k] ORDER_ID 	int           = ( get 378 )
+	field[k] buy_sell_flag 	int         1 = ( if ( exists 58 59 ) 0 ( if ( exists 60 61 ) 1 nul ) )
+	field    PRICE 		double      2 = ( getone 58 60 )
+	field    SIZE 		long        3 = ( getone 59 61 )
+	field    NO_OF_ORDERS 	int         1 = ( getone 480 481 )
+	field    record_type 	string[1]   1 = ( const "R" )
+	field    EXCH_TIME      msectime      = ( wombat_time ( temp wEXCH_TIME ) )
+	field    deleted_time 	msectime    0 = ( const 0 )
+	field    tick_status 	int         0 = ( const 0 )
+ 

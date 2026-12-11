@@ -1,0 +1,149 @@
+fid_subscription_quote_source                                   "QuoteSource"                                              10
+fid_message_type                                                "ReceivedMessageType"                                      11
+fid_exchange_timestamp_msec                                     "ExchangeTimestamp"                                        13
+fid_orig_exchange_timestamp_msec                                "ExchangeTimeOfOriginalMessage"                            14
+fid_aggregate_by_price_enabled                                  "IfAggregateByPriceEnabled"                                15
+fid_top_of_book_option_enabled                                  "IfTopOfBookOptionIsEnabled"                               16
+fid_exchange_timestamp_usec                                     "ExchangeTimestamp [Nanoseconds]"                          17
+fid_orig_exchange_timestamp_usec                                "ExchangeTimeOfOriginalMessage [Nanoseconds]"              18
+fid_symbol_index                                                "We generate fid_subscription_quote_source based on thi    19
+fid_symbol_status_high_trade_price_mantissa                     "HighTreadePriceMantissa"                                  20
+fid_symbol_status_high_trade_price_exponent                     "HighTradePriceExponent"                                   21
+fid_symbol_status_low_trade_price_mantissa                      "LowTreadePriceMantissa"                                   22
+fid_symbol_status_low_trade_price_exponent                      "LowTradePriceExponent"                                    23
+fid_symbol_status_symbol_index                                  "SymbolIndex"                                              24
+fid_symbol_status_is_high_trade_invalid                         "IsHighTradeInvalid"                                      220
+fid_symbol_status_is_low_trade_invalid                          "IsLowTradeInvalid"                                       221
+fid_symbol_status_open_price_mantissa                           "OpenPriceMantissa"                                       222
+fid_symbol_status_open_price_exponent                           "OpenPriceExponent"                                       223
+fid_symbol_status_close_price_mantissa                          "ClosePriceMantisa"                                       224
+fid_symbol_status_close_price_exponent                          "ClosePriceExponent"                                      225
+fid_symbol_status_close_price_yr                                "ClosePriceYear"                                          226
+fid_symbol_status_close_price_mon                               "ClosePriceMon"                                           227
+fid_symbol_status_close_price_day                               "ClosePriceDay"                                           228
+fid_symbol_status_last_price_mantissa                           "LastPriceMantissa"                                       229
+fid_symbol_status_last_price_exponent                           "LastPriceExponent"                                       230
+fid_symbol_status_symbol_type                                   "symbolType"                                              231
+fid_symbol_status_exchange_id                                   "exchangeId"                                              232
+fid_security_definition_header_type                             "SecurityDefinitionHeaderType"                             25
+fid_security_definition_feed_special_data                       "SecurityDefinitionFeedSpecialData"                        26
+fid_security_definition_common_data_previous_day_closing_price  "SecurityDefinitionCommonData_PreviousDayClosingPrice"     27
+fid_security_definition_header_symbol_index                     "SecurityDefinitionHeaderSymbolIndex"                      28
+fid_quote_system_api_error_error_code                           "QuoteSystemApiErrorCode"                                  30
+fid_quote_system_api_error_error_message                        "QuoteSystemApiErrorMessage"                               31
+fid_quote_stream_connection_status_status                       "QuoteStreamConnectionStatusId"                            32
+fid_quote_stream_connection_status_reason                       "QuoteStreamConnectionStatusReason"                        33
+fid_quote_alert_code                                            "QuoteAlertCode"                                           35
+fid_quote_alert_message                                         "QuoteAlertMessage"                                        36
+fid_quote_alert_ssri                                            "shortSaleRestrictionIndicator field of QuoteAlert mess    37
+fid_quote_alert_symbol_index                                    "symbolIndex field of QuoteAlert struct"                   38
+fid_quote_is_bid                                                "QuoteType"                                                50
+fid_quote_id                                                    "LimeSpecificQuoteId. "                                    51
+fid_quote_size                                                  "QuoteSize"                                                52
+fid_quote_price_mantissa                                        "QuotePriceMantissa"                                       53
+fid_quote_price_exponent                                        "QuotePriceExponent"                                       54
+fid_quote_mmid                                                  "QuoteMMID"                                                55
+fid_quote_quote_properties                                      "QuoteProperties"                                          56
+fid_quote_is_top_of_book                                        "QuoteIsTopOfBook"                                         57
+fid_quote_is_aggregated_by_price                                "QuoteIsAggregatedByPrice"                                 58
+fid_quote_symbol_index                                          "QuoteSymbolIndex"                                         59
+fid_quote_is_nbbo                                               "QuoteIsNBBO"                                             150
+fid_quote_originating_flag                                      "Field shows through wich function quote was delivered.   151
+fid_quote_feed_specific_data                                    "Feed specific field."                                    152
+fid_quote_exchange_order_id                                     "Exchange order id."                                      153
+fid_orig_quote_is_bid                                           "OriginalQuoteType"                                        60
+fid_orig_quote_id                                               "OriginalQuoteId"                                          61
+fid_orig_quote_size                                             "OriginalQuoteSize"                                        62
+fid_orig_quote_price_mantissa                                   "OriginalQuotePriceMantissa"                               63
+fid_orig_quote_price_exponent                                   "OriginalQuotePriceExponent"                               64
+fid_orig_quote_mmid                                             "OriginalQuoteMMID"                                        65
+fid_orig_quote_quote_properties                                 "OriginalQuoteProperties"                                  66
+fid_orig_quote_is_top_of_book                                   "OriginalQuoteIsTopOfBook"                                 67
+fid_orig_quote_is_aggregated_by_price                           "OriginalQuoteIsAggregatedByPrice"                         68
+fid_orig_quote_symbol_index                                     "OriginalQuoteSymbolIndex"                                 69
+fid_orig_quote_is_nbbo                                          "OriginalQuoteIsNBBO"                                     160
+fid_orig_quote_feed_specific_data                               "OriginalQuote Feed specific field."                      162
+fid_orig_quote_exchange_order_id                                "OriginalQuote Exchange order id."                        163
+fid_trade_size                                                  "TradeSize"                                                70
+fid_trade_price_mantissa                                        "TradePriceMantissa"                                       71
+fid_trade_price_exponent                                        "TradePriceExponent"                                       72
+fid_trade_total_volume                                          "TradeTotalVolume"                                         73
+fid_trade_exchange_id                                           "TradeExchangeId"                                          74
+fid_trade_trade_type                                            "TradeType"                                                75
+fid_trade_trade_properties                                      "TradeProperties"                                          76
+fid_trade_trade_id                                              "TradeID"                                                  77
+fid_trade_is_high                                               "TradeIsHigh"                                              78
+fid_trade_is_low                                                "TradeIsLow"                                               79
+fid_trade_is_cancelled                                          "TradeIsCancelled"                                         80
+fid_trade_is_corrected                                          "TradeIsCorrected"                                         81
+fid_trade_is_previous_session_last_trade                        "TradeIsPreviousSessionLastTrade"                          82
+fid_trade_symbol_index                                          "TradeSymbolIndex"                                         83
+fid_trade_is_last                                               "TradeIsLast"                                              84
+fid_trade_is_open                                               "TradeIsOpen"                                              85
+fid_trade_is_close                                              "TradeIsClose"                                             86
+fid_trade_exchange_order_id                                     "TradeExchangeOrderId"                                     87
+fid_orig_trade_size                                             "OrigTradeSize"                                            90
+fid_orig_trade_price_mantissa                                   "OrigTradePriceMantissa"                                   91
+fid_orig_trade_price_exponent                                   "OrigTradePriceExponent"                                   92
+fid_orig_trade_total_volume                                     "OrigTradeTotalVolume"                                     93
+fid_orig_trade_exchange_id                                      "OrigTradeExchangeId"                                      94
+fid_orig_trade_trade_type                                       "OrigTradeType"                                            95
+fid_orig_trade_trade_properties                                 "OrigTradeProperties"                                      96
+fid_orig_trade_trade_id                                         "OrigTradeID"                                              97
+fid_orig_trade_is_high                                          "OrigTradeIsHigh"                                          98
+fid_orig_trade_is_low                                           "OrigTradeIsLow"                                           99
+fid_orig_trade_is_cancelled                                     "OrigTradeIsCancelled"                                    100
+fid_orig_trade_is_corrected                                     "OrigTradeIsCorrected"                                    101
+fid_orig_trade_is_previous_session_last_trade                   "OrigTradeIsPreviousSessionLastTrade"                     102
+fid_orig_trade_symbol_index                                     "OrigTradeSymbolIndex"                                    103
+fid_orig_trade_is_last                                          "OrigTradeIsLast"                                         104
+fid_orig_trade_is_open                                          "OrigTradeIsOpen"                                         105
+fid_orig_trade_is_close                                         "OrigTradeIsClose"                                        106
+fid_orig_trade_exchange_order_id                                "OrigTradeExchangeOrderId"                                107
+fid_market_imbalance_side                                       "MarketImbalanceSide"                                     110
+fid_market_imbalance_price_mantissa                             "MarketImbalancePriceMantissa"                            111
+fid_market_imbalance_price_exponent                             "MarketImbalancePriceExponent"                            112
+fid_market_imbalance_paired_shares                              "MarketImbalancePairedShares"                             113
+fid_market_imbalance_exchange_id                                "MarketImbalanceExchangeId"                               114
+fid_market_imbalance_total_imbalance                            "MarketImbalanceTotalImbalance"                           115
+fid_market_imbalance_market_imbalance                           "MarketImbalanceMarketImbalance"                          116
+fid_market_imbalance_imbalance_type                             "MarketImbalanceImbalanceType"                            117
+fid_market_imbalance_feed_specifid_data                         "MarketImbalanceFeedSpecificData_undef"                   118
+fid_market_imbalance_symbol_index                               "MarketImbalanceSymbolIndex"                              119
+fid_market_imbalance_closing_clearing_price_numerator           "MarketImbalanceclosingClearingPriceNumerator"            320
+fid_option_attributes_underlying_name                           "OptionAttributesUnderlyingName"                          120
+fid_option_attributes_opra_name                                 "OptionAttributesOpraName"                                121
+fid_option_attributes_option_name_symbol                        "OptionAttributesOptionNameSymbol"                        122
+fid_option_attributes_option_name_expiration_year               "OptionAttributesOptionNameExpirationYear"                123
+fid_option_attributes_option_name_expiration_month              "OptionAttributesOptionNameExpirationMonth"               124
+fid_option_attributes_option_name_expiration_day                "OptionAttributesOptionNameExpirationDay"                 125
+fid_option_attributes_option_name_put_call                      "OptionAttributesOptionNamePutCall"                       126
+fid_option_attributes_option_name_strike_price                  "OptionAttributesOptionNameStrikePrice"                   127
+fid_option_attributes_option_name_strike_decimal                "OptionAttributesOptionNameStrikeDecimal"                 128
+fid_option_attributes_open_interest                             "OptionAttributesOpenInterest"                            129
+fid_option_attributes_quoting_exchanges                         "OptionAttributesQuotingExchange"                         130
+fid_option_attributes_underlying_inedx                          "OptionAttributesUnderlyingIndex"                         131
+fid_option_attributes_series_index                              "OptionAttributesSeriesIndex"                             132
+fid_option_attributes_symbol_index                              "OptionAttributesSymbolIndex"                             133
+fid_index_value_mantissa                                        "valueMantissa field of Index message"                    240
+fid_index_value_exponent                                        "valueExponent field of Index message"                    241
+fid_index_symbol_index                                          "symbolIndex   field of Index message"                    242
+fid_luld_symbol_index                                           ""                                                        250
+fid_luld_limit_down_price                                       ""                                                        251
+fid_luld_limit_up_price                                         ""                                                        252
+fid_luld_effective_timestamp_msec                               ""                                                        253
+fid_luld_effective_timestamp_nsec                               ""                                                        254
+fid_multicast_loss_channel_id                                   ""                                                        260
+fid_multicast_loss_skipped_messages                             ""                                                        261
+fid_channel_status_channel_id                                   ""                                                        265
+fid_channel_status_status_type                                  ""                                                        266
+fid_channel_status_value                                        ""                                                        267
+round_lot_tob_side                                              ""                                                        268
+round_lot_tob_timestamp                                         ""                                                        269
+price_aggregated_tob_size                                       ""                                                        270
+price_aggregated_tob_price                                      ""                                                        271
+odd_lot_aggregated_tob_size                                     ""                                                        272
+odd_lot_aggregated_tob_price                                    ""                                                        273
+odd_lot_filtered_tob_size                                       ""                                                        274
+odd_lot_filtered_tob_price                                      ""                                                        275
+fid_round_lot_tob_enabled                                       ""                                                        276

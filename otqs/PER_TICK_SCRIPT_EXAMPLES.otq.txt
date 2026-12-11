@@ -1,0 +1,623 @@
+PER_TICK_SCRIPT_EXAMPLES.otq converted to TXT
+
+[num_ticks]
+COMMENT = 
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST = 
+graph_reuse = 0
+one_to_many_symbol_mapping = 0
+PER_TICK_SCRIPT = static long LOCAL::num_ticks = 1;\
+long NUM_TICKS = LOCAL::num_ticks;\
+LOCAL::num_ticks += 1;
+QUERY_BATCH_SIZE = 0
+SECURITY = DEMO_L1::AAA 0
+SHOW_TEMPLATE = 
+TICK_TYPE = TRD
+TYPE = PER_TICK_SCRIPT
+
+[tick_filter]
+COMMENT = filter ticks with EXCHANGE == "D"
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST = 
+graph_reuse = 0
+one_to_many_symbol_mapping = 0
+QUERY_BATCH_SIZE = 0
+ROOT = PER_TICK_SCRIPT(SCRIPT="long LOCAL::filter_flag = 1;\
+\
+if (EXCHANGE == \"D\") /* Check if exchange is \"D\" */\
+{\
+	LOCAL::filter_flag = 0;\
+}\
+\
+return LOCAL::filter_flag == 0;")
+ROOT_EP_PARAMETERS_FLAG = 0
+ROOT_TICK_TYPE = TRD
+ROOT_X = 1122
+ROOT_Y = 410
+SECURITY = DEMO_L1::AAPL 0
+SHOW_TEMPLATE = 
+TYPE = GRAPH
+
+[tick_filter_with_filter_EP]
+COMMENT = filter ticks with EXCHANGE == "D"
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST = 
+graph_reuse = 0
+one_to_many_symbol_mapping = 0
+QUERY_BATCH_SIZE = 0
+ROOT = PER_TICK_SCRIPT(SCRIPT="return TIME_FILTER(\"START_TIME=093000000\",\"END_TIME=141000000\",\"TIMEZONE=GMT\")==1;")
+ROOT_EP_PARAMETERS_FLAG = 0
+ROOT_TICK_TYPE = TRD
+ROOT_X = 1122
+ROOT_Y = 410
+SECURITY = DEMO_L1::AAPL 0
+SHOW_TEMPLATE = 
+TYPE = GRAPH
+
+[for_each_example]
+COMMENT = 
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST = 
+graph_reuse = 0
+NODE_1 = TICK_GENERATOR(BUCKET_INTERVAL=0,FIELDS="DUMMY_FIELD=1")
+NODE_1_EP_PARAMETERS_FLAG = 0
+NODE_1_TICK_TYPE = TRD
+NODE_1_X = 1122
+NODE_1_Y = 162
+NODE_3 = DECLARE_STATE_VARIABLES(VARIABLES="TICK_LIST tl=eval(THIS::load_ticks_helper_query)")
+NODE_3_EP_PARAMETERS_FLAG = 0
+NODE_3_SOURCE =  NODE_1
+NODE_3_TICK_TYPE = TRD
+NODE_3_X = 1124
+NODE_3_Y = 362
+NODE_5 = PER_TICK_SCRIPT(SCRIPT="long SUM_SIZE = 0;\
+long LOCAL::current_size = -1;\
+\
+/*\
+ * Iterate over tick-list ticks\
+ */\
+for (TICK_LIST_TICK LOCAL::t1 : STATE::tl) {\
+	/* Get value of size field for the tick from tick-list */\
+	LOCAL::current_size = LOCAL::t1.GET_LONG_VALUE(\"SIZE\");\
+	SUM_SIZE += LOCAL::current_size;\
+}")
+NODE_5_EP_PARAMETERS_FLAG = 0
+NODE_5_SOURCE =  NODE_3
+NODE_5_X = 1126
+NODE_5_Y = 564
+one_to_many_symbol_mapping = 0
+QUERY_BATCH_SIZE = 0
+ROOT = PASSTHROUGH
+ROOT_EP_PARAMETERS_FLAG = 0
+ROOT_SOURCE =  NODE_5
+ROOT_X = 1122
+ROOT_Y = 752
+SECURITY = DEMO_L1:: 0
+SHOW_TEMPLATE = 
+TYPE = GRAPH
+
+[switch_example]
+COMMENT = 
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST = 
+graph_reuse = 0
+NODE_3 = DECLARE_STATE_VARIABLES(VARIABLES="TICK_SET(LATEST_TICK,EXCHANGE) ts=eval(THIS::load_ticks_helper_query)")
+NODE_3_EP_PARAMETERS_FLAG = 0
+NODE_3_SOURCE =  NODE_6
+NODE_3_TICK_TYPE = TRD
+NODE_3_X = 1144
+NODE_3_Y = 846
+NODE_5 = PER_TICK_SCRIPT(SCRIPT="long main()\
+{\
+	string STRING_FOR_EXCHANGE = get_string_fron_exchange(FIND(STATE::ts,\"EXCH_ID\",-1));\
+}\
+\
+string get_string_fron_exchange(long exch_id)\
+{\
+	string LOCAL::EXCH_STR = \"\";\
+	switch (exch_id)\
+	{\
+		case 1:\
+		{\
+			LOCAL::EXCH_STR = \"First exchange\";\
+			break;\
+		}\
+		case 2:\
+		{\
+			LOCAL::EXCH_STR = \"Second exchange\";\
+			break;\
+		}\
+		case 3:\
+		{\
+			LOCAL::EXCH_STR = \"Third exchange\";\
+			break;\
+		}\
+		case 4:\
+		{\
+			LOCAL::EXCH_STR = \"Fourth exchange\";\
+			break;\
+		}\
+		default:\
+		{\
+			LOCAL::EXCH_STR = \"Unknown exchange\";\
+			break;\
+		}\
+	}\
+	return LOCAL::EXCH_STR;\
+}")
+NODE_5_EP_PARAMETERS_FLAG = 0
+NODE_5_SOURCE =  NODE_3
+NODE_5_X = 1146
+NODE_5_Y = 1048
+NODE_6 = CSV_FILE_QUERY(FILE_CONTENTS="#EXCHANGE, SYMBOL_NAME\
+A,S\
+B,S\
+C,S\
+D,S\
+E,S")
+NODE_6_EP_PARAMETERS_FLAG = 0
+NODE_6_TICK_TYPE = TRD
+NODE_6_X = 1144
+NODE_6_Y = 554
+one_to_many_symbol_mapping = 0
+QUERY_BATCH_SIZE = 0
+ROOT = PASSTHROUGH
+ROOT_EP_PARAMETERS_FLAG = 0
+ROOT_SOURCE =  NODE_5
+ROOT_X = 1142
+ROOT_Y = 1236
+SECURITY = DEMO_L1::S 0
+SHOW_TEMPLATE = 
+TYPE = GRAPH
+
+[function_example]
+COMMENT = 
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST = 
+graph_reuse = 0
+NODE_1 = TICK_GENERATOR(BUCKET_INTERVAL=0,FIELDS="DUMMY_FIELD=1")
+NODE_1_EP_PARAMETERS_FLAG = 0
+NODE_1_TICK_TYPE = TRD
+NODE_1_X = 1122
+NODE_1_Y = 162
+NODE_3 = DECLARE_STATE_VARIABLES(VARIABLES="TICK_SET(LATEST_TICK,EXCHANGE) ts=eval(THIS::load_ticks_helper_query);TICK_LIST tl=eval(THIS::get_all_exchanges_helper_query)")
+NODE_3_EP_PARAMETERS_FLAG = 0
+NODE_3_SOURCE =  NODE_1
+NODE_3_TICK_TYPE = TRD
+NODE_3_X = 1124
+NODE_3_Y = 362
+NODE_5 = PER_TICK_SCRIPT(SCRIPT="/*\
+ * For all exchanges in the TickSet compute PRICE * SIZE value\
+ */\
+\
+double get_volume_for_exchange(string exchange_param)\
+{\
+	string LOCAL::EXCHANGE = exchange_param;\
+\
+	/* Get PRICE and SIZE for given exchange*/\
+	double LOCAL::price_for_exchange = FIND(STATE::ts, \"PRICE\", 0.0, LOCAL::EXCHANGE);\
+	long LOCAL::size_for_exchange = FIND(STATE::ts, \"SIZE\", 0, LOCAL::EXCHANGE);\
+\
+	return LOCAL::price_for_exchange * LOCAL::size_for_exchange;\
+}\
+\
+long main()\
+{\
+	string EXCHANGE = \"\";\
+	double VOL = 0.0;\
+\
+	long LOCAL::NUM_EXCHANGES = 0;\
+\
+	for (TICK_LIST_TICK LOCAL::t1 : STATE::tl) {\
+		LOCAL::NUM_EXCHANGES += 1;\
+		/* Get value of size field for the tick from tick-list */\
+		EXCHANGE = LOCAL::t1.GET_STRING_VALUE(\"EXCHANGE\");\
+		VOL = get_volume_for_exchange(EXCHANGE);\
+\
+		/* After EXCHANGE and VOL field values are set, propagate current tick */\
+		PROPAGATE_TICK();		\
+	}\
+\
+	/* will skip the tick (as the same tick has already been propagated in loop) */\
+	return LOCAL::NUM_EXCHANGES == 0;\
+}")
+NODE_5_EP_PARAMETERS_FLAG = 0
+NODE_5_SOURCE =  NODE_3
+NODE_5_X = 1126
+NODE_5_Y = 564
+one_to_many_symbol_mapping = 0
+QUERY_BATCH_SIZE = 0
+ROOT = PASSTHROUGH
+ROOT_EP_PARAMETERS_FLAG = 0
+ROOT_SOURCE =  NODE_5
+ROOT_X = 1122
+ROOT_Y = 752
+SECURITY = DEMO_L1:: 0
+SHOW_TEMPLATE = 
+TYPE = GRAPH
+
+[imported_functions]
+COMMENT = 
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST = 
+graph_reuse = 0
+one_to_many_symbol_mapping = 0
+PER_TICK_SCRIPT = long add_longs(long x, long y)\
+{\
+	return x + y;\
+}\
+\
+long get_tick_num()\
+{\
+	static long LOCAL::N = 0;\
+	LOCAL::N += 1;\
+	return LOCAL::N;\
+}\
+\
+long main()\
+{\
+}
+QUERY_BATCH_SIZE = 0
+SECURITY = DEMO_L1::AAA 0
+SHOW_TEMPLATE = 
+TICK_TYPE = TRD
+TYPE = PER_TICK_SCRIPT
+
+[import_example]
+COMMENT = 
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST = 
+graph_reuse = 0
+NODE_1 = PASSTHROUGH
+NODE_1_EP_PARAMETERS_FLAG = 0
+NODE_1_X = 1124
+NODE_1_Y = 200
+one_to_many_symbol_mapping = 0
+QUERY_BATCH_SIZE = 0
+ROOT = PER_TICK_SCRIPT(SCRIPT="import \"THIS::imported_functions\" as f;\
+\
+long main()\
+{\
+	long L = f.add_longs(1, 123);\
+	long TICK_NUM = f.get_tick_num();\
+}")
+ROOT_EP_PARAMETERS_FLAG = 0
+ROOT_SOURCE =  NODE_1
+ROOT_TICK_TYPE = TRD
+ROOT_X = 1122
+ROOT_Y = 410
+SECURITY = DEMO_L1::AA 0
+SECURITY = DEMO_L1::A 0
+SECURITY = DEMO_L1::AAA 0
+SHOW_TEMPLATE = 
+TYPE = GRAPH
+
+[copy_ticks_to_list_example]
+COMMENT = 
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST = 
+graph_reuse = 0
+NODE_10 = PER_TICK_SCRIPT(SCRIPT="for (TICK_SET_TICK LOCAL::t1 : STATE::ts)\
+{\
+	STATE::tl.PUSH_BACK(LOCAL::t1);\
+}\
+\
+\
+/* with ERASE member function we can remove a tick from tick-list*/\
+for (TICK_LIST_TICK LOCAL::t2 : STATE::tl)\
+{\
+	if (LOCAL::t2.GET_STRING_VALUE(\"EXCHANGE\") == \"B\")\
+	{\
+		STATE::tl.ERASE(LOCAL::t2);\
+	}\
+}")
+NODE_10_EP_PARAMETERS_FLAG = 0
+NODE_10_SOURCE =  NODE_8
+NODE_10_X = 1070
+NODE_10_Y = 674
+NODE_8 = DECLARE_STATE_VARIABLES(VARIABLES="TICK_SET(LATEST_TICK,EXCHANGE) ts=eval(THIS::load_ticks_helper_query);TICK_LIST tl")
+NODE_8_EP_PARAMETERS_FLAG = 0
+NODE_8_SOURCE =  NODE_9
+NODE_8_TICK_TYPE = TRD
+NODE_8_X = 1068
+NODE_8_Y = 522
+NODE_9 = TICK_GENERATOR(BUCKET_INTERVAL=0,FIELDS="DUMMY_FIELD=1")
+NODE_9_EP_PARAMETERS_FLAG = 0
+NODE_9_TICK_TYPE = TRD
+NODE_9_X = 1068
+NODE_9_Y = 308
+one_to_many_symbol_mapping = 0
+QUERY_BATCH_SIZE = 0
+ROOT = DUMP_TICK_LIST(TICK_LIST="STATE::tl")
+ROOT_EP_PARAMETERS_FLAG = 0
+ROOT_SOURCE =  NODE_10
+ROOT_X = 1068
+ROOT_Y = 954
+SECURITY = DEMO_L1:: 0
+SHOW_TEMPLATE = 
+TYPE = GRAPH
+
+[tick_set_find_example]
+COMMENT = 
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST = 
+graph_reuse = 0
+NODE_11 = CSV_FILE_QUERY(FILE_CONTENTS="#EXCHANGE_TO_SEARCH,SYMBOL_NAME\
+A,S1\
+X,S1")
+NODE_11_EP_PARAMETERS_FLAG = 0
+NODE_11_X = 1068
+NODE_11_Y = 196
+NODE_8 = DECLARE_STATE_VARIABLES(VARIABLES="TICK_SET(LATEST_TICK,EXCHANGE) ts=eval(THIS::load_ticks_helper_query);TICK_LIST tl")
+NODE_8_EP_PARAMETERS_FLAG = 0
+NODE_8_SOURCE =  NODE_11
+NODE_8_TICK_TYPE = TRD
+NODE_8_X = 1068
+NODE_8_Y = 522
+one_to_many_symbol_mapping = 0
+QUERY_BATCH_SIZE = 0
+ROOT = PER_TICK_SCRIPT(SCRIPT="long main()\
+{\
+	FILTER_FIELDS(1,\"SYMBOL_NAME\");\
+	long SIZE = -1;\
+	double PRICE = -1.0;\
+	string EXCHANGE = \"-\";\
+\
+	long EXCH_ID_FROM_TICK_SET = -1;\
+\
+\
+	static TICK_SET_TICK LOCAL::t;\
+\
+	double FOUND_FLAG = FIND(STATE::ts, LOCAL::t, EXCHANGE_TO_SEARCH);\
+\
+	if (FOUND_FLAG > 0)\
+	{\
+		EXCH_ID_FROM_TICK_SET=LOCAL::t.GET_LONG_VALUE(\"EXCH_ID\");\
+		COPY_TICK(LOCAL::t);\
+	}\
+}")
+ROOT_EP_PARAMETERS_FLAG = 0
+ROOT_SOURCE =  NODE_8
+ROOT_X = 1070
+ROOT_Y = 674
+SECURITY = DEMO_L1::S1 0
+SHOW_TEMPLATE = 
+TYPE = GRAPH
+
+[tick_deque_example_1]
+COMMENT = 
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST = 
+graph_reuse = 0
+one_to_many_symbol_mapping = 0
+QUERY_BATCH_SIZE = 0
+ROOT = PER_TICK_SCRIPT(SCRIPT="/*\
+ * Calculate VWAP running aggregation \
+ * This is very inefficient way of calculating VWAP, it just shows TICK_DEQUE\
+ * container usage\
+ */\
+\
+FILTER_FIELDS(0,\"PRICE\",\"SIZE\");\
+\
+static TICK_DEQUE LOCAL::all_prev_ticks;\
+static TICK_DEQUE_TICK LOCAL::t;\
+\
+double AGGR_VALUE = 0.0;\
+\
+long LOCAL::all_sizes = 0;\
+long LOCAL::tmp_size = 0;\
+double LOCAL::tmp_price = 0.0;\
+long LOCAL::num_ticks = 0;\
+long LOCAL::I = 0;\
+\
+\
+LOCAL::all_prev_ticks.PUSH_BACK(LOCAL::INPUT_TICK); /* add current input tick to the deque*/\
+\
+LOCAL::num_ticks = LOCAL::all_prev_ticks.GET_SIZE();\
+\
+\
+for (; LOCAL::I < LOCAL::num_ticks; LOCAL::I += 1)\
+{\
+	LOCAL::all_prev_ticks.GET_TICK(LOCAL::I, LOCAL::t);\
+	LOCAL::tmp_size = LOCAL::t.GET_LONG_VALUE(\"SIZE\");\
+	LOCAL::tmp_price = LOCAL::t.GET_DOUBLE_VALUE(\"PRICE\");\
+\
+	AGGR_VALUE += LOCAL::tmp_size * LOCAL::tmp_price;\
+	LOCAL::all_sizes += LOCAL::tmp_size;\
+}\
+\
+AGGR_VALUE /= LOCAL::all_sizes;")
+ROOT_EP_PARAMETERS_FLAG = 0
+ROOT_TICK_TYPE = TRD
+ROOT_X = 1330
+ROOT_Y = 610
+SECURITY = DEMO_L1::AAA 0
+SHOW_TEMPLATE = 
+TYPE = GRAPH
+
+[load_ticks_helper_query]
+COMMENT = 
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST = 
+graph_reuse = 0
+one_to_many_symbol_mapping = 0
+QUERY_BATCH_SIZE = 0
+ROOT = CSV_FILE_QUERY(FILE_CONTENTS="#double PRICE,long SIZE,EXCHANGE,long EXCH_ID,SYMBOL_NAME\
+1.0,1,A,1,S\
+2.0,2,B,2,S\
+3.0,3,C,3,S\
+3.5,3,C,3,S\
+4.0,4,D,4,S\
+5.0,5,E,5,S\
+5.0,6,A,1,S")
+ROOT_EP_PARAMETERS_FLAG = 0
+ROOT_TICK_TYPE = TRD
+ROOT_X = 1214
+ROOT_Y = 420
+SECURITY = LOCAL::S 0
+SHOW_TEMPLATE = 
+TYPE = GRAPH
+
+[get_all_exchanges_helper_query]
+COMMENT = 
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST = 
+graph_reuse = 0
+NODE_1 = TICK_GENERATOR(BUCKET_INTERVAL=0,FIELDS="DUMMY_FIELD=1")
+NODE_1_EP_PARAMETERS_FLAG = 0
+NODE_1_TICK_TYPE = TRD
+NODE_1_X = 1122
+NODE_1_Y = 162
+NODE_3 = DECLARE_STATE_VARIABLES(VARIABLES="TICK_SET(LATEST_TICK,EXCHANGE) ts=eval(THIS::load_ticks_helper_query)")
+NODE_3_EP_PARAMETERS_FLAG = 0
+NODE_3_SOURCE =  NODE_1
+NODE_3_TICK_TYPE = TRD
+NODE_3_X = 1124
+NODE_3_Y = 362
+NODE_7 = DUMP_TICK_SET(TICK_SET="STATE::ts")
+NODE_7_EP_PARAMETERS_FLAG = 0
+NODE_7_SOURCE =  NODE_3
+NODE_7_X = 1124
+NODE_7_Y = 538
+one_to_many_symbol_mapping = 0
+QUERY_BATCH_SIZE = 0
+ROOT = PASSTHROUGH(FIELDS=EXCHANGE)
+ROOT_EP_PARAMETERS_FLAG = 0
+ROOT_SOURCE =  NODE_7
+ROOT_X = 1124
+ROOT_Y = 688
+SECURITY = DEMO_L1:: 0
+SHOW_TEMPLATE = 
+TYPE = GRAPH
+
+[input_tick_descritor_fields_example]
+COMMENT = 
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST = 
+graph_reuse = 0
+one_to_many_symbol_mapping = 0
+PER_TICK_SCRIPT = FILTER_FIELDS(0);\
+\
+string FIELD_NAME="";\
+\
+for (TICK_DESCRIPTOR_FIELD LOCAL::f : LOCAL::INPUT_TICK_DESCRIPTOR_FIELDS)\
+{\
+    FIELD_NAME = LOCAL::f.GET_FIELD_NAME();\
+    PROPAGATE_TICK();\
+}\
+\
+return false;
+QUERY_BATCH_SIZE = 0
+SECURITY = FULL_DEMO_L1::AAA 0
+SHOW_TEMPLATE = 
+TICK_TYPE = TRD
+TYPE = PER_TICK_SCRIPT
+
+[eval_per_tick_script_func_1]
+COMMENT = 
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST = 
+graph_reuse = 0
+one_to_many_symbol_mapping = 0
+QUERY_BATCH_SIZE = 0
+ROOT = ADD_FIELDS(FIELDS="N = EVAL_PER_TICK_SCRIPT_FUNC(\"THIS::imported_functions\",\"\",\"get_tick_num\"),S = EVAL_PER_TICK_SCRIPT_FUNC(\"THIS::imported_functions\",\"\",\"add_longs\",3,4),SIZE_PLUS_3 = EVAL_PER_TICK_SCRIPT_FUNC(\"THIS::imported_functions_1\",\"\",\"get_size_plus_x\",3)")
+ROOT_EP_PARAMETERS_FLAG = 0
+ROOT_TICK_TYPE = TRD
+ROOT_X = 1110
+ROOT_Y = 354
+SECURITY = FULL_DEMO_L1::AA 0
+SHOW_TEMPLATE = 
+TYPE = GRAPH
+
+[imported_functions_1]
+COMMENT = 
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST = 
+graph_reuse = 0
+one_to_many_symbol_mapping = 0
+PER_TICK_SCRIPT = long add_longs(long x, long y)\
+{\
+	return x + y;\
+}\
+\
+long get_tick_num()\
+{\
+	static long LOCAL::N = 0;\
+	LOCAL::N += 1;\
+	return LOCAL::N;\
+}\
+\
+long get_size_plus_x(long x)\
+{\
+	return SIZE + x;\
+}\
+\
+long main()\
+{\
+}
+QUERY_BATCH_SIZE = 0
+SECURITY = DEMO_L1::AAA 0
+SHOW_TEMPLATE = 
+TICK_TYPE = TRD
+TYPE = PER_TICK_SCRIPT
+
+[dynamic_tick_to_tick_list]
+COMMENT = 
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST = 
+graph_reuse = 0
+NODE_1 = LAST_TICK
+NODE_1_EP_PARAMETERS_FLAG = -2
+NODE_1_SOURCE =  NODE_2
+NODE_1_X = 1048
+NODE_1_Y = 984
+NODE_2 = PER_TICK_SCRIPT(SCRIPT="long main ()\
+{\
+	static DYNAMIC_TICK LOCAL::t;\
+\
+	_ONCE\
+	{\
+		LOCAL::t.ADD_FIELD(\"EXCH\",\"string\",\"0123\");	\
+		LOCAL::t.ADD_FIELD(\"SIZE\",\"long\",30);\
+		LOCAL::t.ADD_FIELD(\"PRICE\",\"double\",1.123);\
+	}\
+\
+	LOCAL::t.SET_LONG_VALUE(\"SIZE\", LOCAL::t.GET_LONG_VALUE(\"SIZE\") + 10);\
+\
+	STATE::list.PUSH_BACK(LOCAL::t);\
+}")
+NODE_2_EP_PARAMETERS_FLAG = 0
+NODE_2_SOURCE =  NODE_3
+NODE_2_X = 1080
+NODE_2_Y = 714
+NODE_3 = DECLARE_STATE_VARIABLES(VARIABLES="TICK_LIST list")
+NODE_3_EP_PARAMETERS_FLAG = 0
+NODE_3_SOURCE =  NODE_4
+NODE_3_X = 1050
+NODE_3_Y = 520
+NODE_4 = TICK_GENERATOR(BUCKET_INTERVAL=0,NUM_TICKS_PER_TIMESTAMP=3,FIELDS="DDD = 123")
+NODE_4_EP_PARAMETERS_FLAG = 0
+NODE_4_TICK_TYPE = TRD
+NODE_4_X = 1050
+NODE_4_Y = 294
+one_to_many_symbol_mapping = 0
+QUERY_BATCH_SIZE = 0
+ROOT = DUMP_TICK_LIST(TICK_LIST="STATE::list")
+ROOT_EP_PARAMETERS_FLAG = 0
+ROOT_SOURCE =  NODE_1
+ROOT_X = 1050
+ROOT_Y = 1182
+SECURITY = DEMO_L1::AAA 0
+SHOW_TEMPLATE = 
+TYPE = GRAPH
+
+[_meta]
+app_version = OneTick Display Build tag:  1.8.0 Build timestamp : 20180703152650
+ApplyTimesDaily = 0
+end = 20031201210000000
+file_version = 1.0
+RunningQuery = 0
+start = 20031201090000000
+SYMBOL_DATE = 
+TZ = GMT
+USER_NAME = USER

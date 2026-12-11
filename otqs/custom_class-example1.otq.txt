@@ -1,0 +1,122 @@
+custom_class-example1.otq converted to TXT
+
+[simple_custom_matrix1]
+COMMENT = an example of use of custom classes.\
+\
+Class OMD::SimpleMatrix was generated using generate_udf.pl (see docs/udf_generator.html) from examples/cplusplus/ud_class_descriptions.txt and linked with code in examples/cplusplus/ud_classes.cpp
+CPU_NUMBER = 1
+graph_reuse = 0
+NODE_10 = EXECUTE_EXPRESSIONS(EXPRESSIONS="STATE::matrix2.fill(100)")
+NODE_10_COMMENT = populate matrix2 with value 100 in each cell, upon getting initial tick
+NODE_10_SOURCE =  NODE_9..IF
+NODE_10_X = 758
+NODE_10_Y = 1104
+NODE_11 = MERGE
+NODE_11_SOURCE =  NODE_9..ELSE NODE_10
+NODE_11_X = 1092
+NODE_11_Y = 1194
+NODE_15 = EXECUTE_EXPRESSIONS(EXPRESSIONS="STATE::matrix1.set_value(DIV(COUNTER,$NUM_COLUMNS),MOD(COUNTER,$NUM_COLUMNS),COUNTER)")
+NODE_15_COMMENT = set value of each cell in matrix1 to the value of the counter in the tick which makes a given cell populated
+NODE_15_SOURCE =  NODE_11
+NODE_15_X = 926
+NODE_15_Y = 1454
+NODE_16 = EXECUTE_EXPRESSIONS(EXPRESSIONS="STATE::matrix1.add(STATE::matrix2)")
+NODE_16_COMMENT = add matrix1 and matrix2, do it when matrix1 was fully populated (num_rows*num_colums cells got their values)
+NODE_16_SOURCE =  NODE_18..IF
+NODE_16_X = 678
+NODE_16_Y = 1888
+NODE_17 = UPDATE_FIELD(FIELD=COUNTER,VALUE="COUNTER-1")
+NODE_17_COMMENT = make counter 0-based
+NODE_17_SOURCE =  NODE_8
+NODE_17_X = 1024
+NODE_17_Y = 714
+NODE_18 = VALUE_COMPARE(FIELD=COUNTER,VALUE="expr($NUM_ROWS*$NUM_COLUMNS-1)",RELATIONSHIP_TO_CONST=EQ)
+NODE_18_SOURCE =  NODE_15
+NODE_18_X = 968
+NODE_18_Y = 1676
+NODE_19 = DECLARE_STATE_VARIABLES(VARIABLES="TICK_SET(LATEST_TICK,OUTPUT_TICK_COUNTER) generated_ticks=eval(\"THIS::generate_ticks\",\"NUM_TICKS=expr(20),COUNTER=OUTPUT_TICK_COUNTER\")")
+NODE_19_COMMENT = generate enough ticks to output all cells from the matrix (num_rows * num_columns)
+NODE_19_SOURCE =  NODE_16
+NODE_19_X = 902
+NODE_19_Y = 2106
+NODE_2 = DECLARE_STATE_VARIABLES(SCOPE=ALL_OUTPUTS,VARIABLES="OMD.SimpleMatrix matrix1($NUM_ROWS,$NUM_COLUMNS);OMD.SimpleMatrix matrix2($NUM_ROWS,$NUM_COLUMNS)")
+NODE_20 = DUMP_TICK_SET(TICK_SET="STATE::generated_ticks")
+NODE_20_COMMENT = propagate generated ticks. This is equivalent to a for loop, for iterating over all cells of a matrix
+NODE_20_SOURCE =  NODE_19
+NODE_20_X = 818
+NODE_20_Y = 2284
+NODE_22 = ADD_FIELD(FIELD=CURRENT_VALUE,VALUE="STATE::matrix1.get_value(DIV(OUTPUT_TICK_COUNTER,$NUM_COLUMNS),MOD(OUTPUT_TICK_COUNTER,$NUM_COLUMNS))")
+NODE_22_COMMENT = extract value of cells of matrix1, one cell per tick
+NODE_22_SOURCE =  NODE_20
+NODE_22_X = 1014
+NODE_22_Y = 2512
+NODE_2_COMMENT = create matrix1 and matrix2
+NODE_2_SOURCE =  NODE_7
+NODE_2_X = 926
+NODE_2_Y = 370
+NODE_7 = TICK_GENERATOR(BUCKET_INTERVAL=0,NUM_TICKS_PER_TIMESTAMP="expr($NUM_ROWS*$NUM_COLUMNS)",FIELDS="double VALUE=0")
+NODE_7_COMMENT = generate num_rows*num_columns ticks, so that we fill a matrix by writing one tick at a time to it
+NODE_7_TICK_TYPE = TRD
+NODE_7_X = 926
+NODE_7_Y = 132
+NODE_8 = NUM_TICKS(IS_RUNNING_AGGR=true,OUTPUT_FIELD_NAME=COUNTER)
+NODE_8_COMMENT = add value of counter for each tick, counter srarts with 1
+NODE_8_SOURCE =  NODE_2
+NODE_8_X = 976
+NODE_8_Y = 546
+NODE_9 = VALUE_COMPARE(FIELD=COUNTER,VALUE=0,RELATIONSHIP_TO_CONST=EQ)
+NODE_9_SOURCE =  NODE_17
+NODE_9_X = 996
+NODE_9_Y = 902
+one_to_many_symbol_mapping = 0
+PARAMETER = NUM_COLUMNS 4
+PARAMETER = NUM_ROWS 5
+QUERY_BATCH_SIZE = 0
+ROOT = ADD_FIELDS(FIELDS="int NUM_ROWS=STATE::matrix1.rows(),int NUM_COLUMNS=STATE::matrix1.cols()")
+ROOT_COMMENT = add fields that will contain number of rows and number of columns in a matrix
+ROOT_SOURCE =  NODE_22
+ROOT_X = 1040
+ROOT_Y = 2812
+SECURITY = DEMO_L1::dummy 0
+SHOW_TEMPLATE = 
+TYPE = GRAPH
+
+[generate_ticks]
+COMMENT = 
+CPU_NUMBER = 1
+graph_reuse = 0
+NODE_1 = DECLARE_STATE_VARIABLES(VARIABLES="int COUNTER=0")
+NODE_1_SOURCE =  NODE_4
+NODE_1_X = 714
+NODE_1_Y = 576
+NODE_4 = TICK_GENERATOR(BUCKET_INTERVAL=0,NUM_TICKS_PER_TIMESTAMP="$NUM_TICKS",FIELDS="$COUNTER=0")
+NODE_4_TICK_TYPE = TRD
+NODE_4_X = 726
+NODE_4_Y = 350
+NODE_5 = UPDATE_FIELD(FIELD="$COUNTER",VALUE="STATE::COUNTER")
+NODE_5_SOURCE =  NODE_1
+NODE_5_X = 722
+NODE_5_Y = 808
+one_to_many_symbol_mapping = 0
+PARAMETER = NUM_TICKS 5
+PARAMETER = COUNTER COUNTER
+QUERY_BATCH_SIZE = 0
+ROOT = UPDATE_FIELD(FIELD="STATE::COUNTER",VALUE="STATE::COUNTER+1")
+ROOT_COMMENT = zero based counter, we add 1 after assigning value to $COUNTER field
+ROOT_SOURCE =  NODE_5
+ROOT_X = 742
+ROOT_Y = 1060
+SECURITY = LOCAL:: 0
+SHOW_TEMPLATE = 
+TYPE = GRAPH
+
+[_meta]
+app_version = OneTick Display Build tag:  1.8.0 Build timestamp : 20130930182658
+ApplyTimesDaily = 0
+end = 20031201180000000
+file_version = 1.0
+RunningQuery = 0
+start = 20031201100000000
+SYMBOL_DATE = 
+TZ = UTC
+USER_NAME = developer

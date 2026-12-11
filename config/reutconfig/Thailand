@@ -1,0 +1,48 @@
+# FID1709=158
+# SET
+# The Stock Exchange of Thailand
+# http://www.set.or.th/en/index.html
+
+date 0 99999999
+
+#___________ QUOTE ______________________________        
+temp wAskPrice        double      = ( get 25 )  # F64                
+temp wAskSize         long        = ( get 31 )  # F64   
+temp wBidPrice        double      = ( get 22 )  # F64
+temp wBidSize         long        = ( get 30 )  # F64
+#----------------CLS---------------------
+temp wClosingPrice     double      = ( get 70 )
+
+type[i] LULD = ( nonzero 75 76 )
+field UPLIMIT double = ( getone 75 )
+field LOLIMIT double = ( getone 76 )
+field exch_time timeoffset = ( timeoffset ( get 5 ) )
+
+
+type[i] QTE = ( exists 25 31 22 30 )
+
+field BID_PRICE       double     1 = ( temp wBidPrice  )
+field ASK_PRICE       double     2 = ( temp wAskPrice  )
+field BID_SIZE        long            3 = ( temp wBidSize   )
+field ASK_SIZE        long            4 = ( temp wAskSize   )
+field exch_time timeoffset = ( timeoffset ( get 5 ) )
+include bits/_omdseq
+
+type[i] TRD = ( nonzero 6 178 )
+
+field price 	double 			1 = ( get 6 )
+field size 	long 			2 = ( get 178 )
+field action_flag string[1] 		3 = ( get 975 )
+include bits/_omdseq
+include bits/_acc_volume
+include bits/_num_trades
+
+field deleted_time msectime 2 = ( const 0 )
+field tick_status int 2 = ( const 0 )
+field exch_time timeoffset = ( timeoffset ( getone 1067 379 5 ) )
+
+type CLS = ( exists 288 70 )
+
+field closing_date int = ( date ( get 288 ) )
+field closing_price double = ( temp wClosingPrice )
+include bits/_omdseq

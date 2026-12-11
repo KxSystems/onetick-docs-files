@@ -1,0 +1,37 @@
+#https://www.tradinghours.com/markets/omxh-helsinki
+20240101	# New Year's Day
+20240329	# Good Friday
+20240401	# Easter
+20240501	# Labour Day
+20240509	# Ascension Day
+20240621	# Midsummer Day
+20241206	# Independence Day
+20241224	# Christmas
+20241225	# Christmas
+20241226	# St. Stephen's Day
+20241231	# New Year's Day
+
+#https://www.tradinghours.com/markets/omxh-helsinki
+20250101	# New Year's Day
+20250106	# Epiphany
+20250418	# Good Friday
+20250421	# Easter
+20250501	# Labor Day
+20250529	# Ascension Day
+20250620	# Midsummer Day
+20251224	# Christmas (observed)
+20251225	# Christmas
+20251226	# St. Stephen's Day
+20251231	# New Year's Day
+
+#https://www.tradinghours.com/markets/omxh-helsinki
+20260101	# New Year's Day
+20260106	# Epiphany
+20260403	# Good Friday
+20260406	# Easter
+20260501	# Labor Day
+20260514	# Ascension Day
+20260619	# Midsummer Day
+20261224	# Christmas
+20261225	# Christmas
+20261231	# New Year's Day

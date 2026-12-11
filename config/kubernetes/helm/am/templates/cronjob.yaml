@@ -1,0 +1,55 @@
+{{- range $podKey, $pod := .Values.pods }}
+{{- $ctx := dict }}
+{{- range $containerKey, $container := $pod.containers }}
+{{- if eq $container.schedule "cron" }}{{- $_ := set $ctx "hasCron" true }}{{- end }}
+{{- if $container.configs }}{{- $_ := set $ctx "hasConfigs" true }}{{- end }}
+{{- if $container.secrets }}{{- $_ := set $ctx "hasSecrets" true }}{{- end }}
+{{- end }}
+{{- if get $ctx "hasCron" }}
+{{- range $containerKey, $container := $pod.containers }}
+{{- if eq $container.schedule "cron" }}
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: {{ $.Release.Name }}-{{ $container.name }}-cronjob
+  namespace: {{ $.Release.Namespace }}
+  {{- with $pod.labels }}
+  labels:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  {{- with $pod.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  schedule: {{ $container.cronExpression | quote }}
+  jobTemplate:
+    spec:
+      template:
+        metadata:
+          {{- with $pod.labels }}
+          labels:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          annotations:
+            {{- with $pod.annotations }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+            {{- if get $ctx "hasConfigs" }}
+            checksum/configs: {{ include (print (dir $.Template.Name) "/configmap.yaml") $ | sha256sum }}
+            {{- end }}
+            {{- if get $ctx "hasSecrets" }}
+            checksum/secrets: {{ include (print (dir $.Template.Name) "/secret.yaml") $ | sha256sum }}
+            {{- end }}
+        spec:
+          serviceAccountName: {{ $.Release.Name }}-{{ $pod.serviceAccount }}
+          containers:
+            {{- include "onetick-am.containerSpec" (dict "container" $container "pod" $pod "root" $) | nindent 12 }}
+          restartPolicy: Never
+          volumes:
+            {{- include "onetick-am.containerVolumes" (dict "container" $container "pod" $pod "root" $) | nindent 12 }}
+{{- end }}
+{{- end }}
+{{- end }}
+{{- end }}

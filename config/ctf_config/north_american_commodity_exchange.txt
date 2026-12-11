@@ -1,0 +1,70 @@
+date 0 99999999
+
+temp	ASK_PRICE		double		= ( get 10 )
+temp	ASK_SIZE		int		= ( get 11 )
+temp	BID_PRICE		double		= ( get 12 )
+temp	BID_SIZE		int		= ( get 13 )
+
+after	TRADE_VOL		int		= ( if ( exists 18 447 ) ( get 22 ) nul )
+
+# ******************************************************************************
+#type[i] TEST = ( printif ( const 1 ) "*****************************************\n" ( msgtext ) )
+
+# ******************************************************************************
+include bits/_ignore_refresh_24
+# *********** OPEN_INT *********************************************************
+type[i] INT = ( exists 369 )
+
+field OPEN_INT	 		int		= ( get 369 )
+field EXCH_TIME			msectime	= ( time ( get 20 ) "%#" EST5EDT )
+include bits/_omdseq
+
+
+# *********** QUOTE ************************************************************
+type QTE = ( exists 10 11 12 13 ) # ASK_PRICE ASK_SIZE BID_PRICE BID_SIZE
+
+field ASK_PRICE			double		= ( temp ASK_PRICE )
+field ASK_SIZE			int		= ( temp ASK_SIZE )
+field BID_PRICE			double		= ( temp BID_PRICE )
+field BID_SIZE			int		= ( temp BID_SIZE )
+field EXCH_TIME			msectime	= ( time ( get 20 ) "%#" EST5EDT )
+field BID_PART_SIZE		int		= ( get 30 )
+field BID_PART_PRICE		double		= ( get 32 )
+field ASK_LEVEL			double		= ( get 278 )
+field BID_LEVEL			double		= ( get 279 )
+field BID_LEVEL_SIZE		int		= ( get 609 )
+field BID_LEVEL_COUNT		int		= ( get 616 )
+field ASK_LEVEL_COUNT		int		= ( get 617 )
+include bits/_omdseq
+
+# *********** TRADE ************************************************************
+type TRD = ( exists 18 447 ) # TRADE_DATETIME
+
+field PRICE			double		= ( getone 8 250 )
+field SIZE			int		= ( getone 9 251 )
+field TRADE_DATE		int		= ( get 17 )
+field EXCH_TIME			msectime	= ( time ( get 18 ) "%#" EST5EDT )
+field VOLUME_DIFF		int	    1   = ( - ( get 22 ) ( temp TRADE_VOL ) )
+field EXCH_SEQ			int		= ( get 28 )
+#field EXPIRATION_DATE		int		= ( get 292 )
+field OPEN_INT	 		int		= ( get 369 )
+#field STRIKE_PRICE		double		= ( get 423 )
+#field RECORD_DEL		int		= ( get 431 )
+field CORRECTION_TRADE_SEQ	int		= ( get 5038 )
+include bits/_omdseq
+
+cancel = ( exists 5038 )
+insert = ( or ( exists 251 ) ( exists 253 ) )
+matchmethod multi_field_compare EXCH_SEQ CORRECTION_TRADE_SEQ
+
+# ******************************************************************************
+include bits/_refresh_ignore
+
+# ******************************************************************************
+# This will ignore ticks that contain only the mentioned FIDs 
+# 407=YEST.TRADE.CLOSE; 417=SETTLE.DATE; 670=FRACTIONAL.IND; 5061=RNR.END.EXCH.SEQ
+# 361=NET_CHANGE; 362=PCT_CHANGE; 14=CURR_PRICE
+type IGNORE = ( fields_belong_to_set 3 4 5 16 269 280 407 417 670 5061 361 362 14 )
+
+# ******************************************************************************
+include bits/_alerts

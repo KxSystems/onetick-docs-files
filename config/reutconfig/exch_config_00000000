@@ -1,0 +1,302 @@
+exch_def ( if ( and ( empty_or_spaces 4 ) ( empty_or_spaces 1709 ) ) missing nul )
+exch_def ( if ( and ( value_eq 259 22 ) ( value_eq 4 82 ) ) indices_CET nul )
+exch_def  ( if ( value_eq 259 22 38 54 70 86 102 118 134 150 166 182 198 214 246 ) ( switch ( get 1709 ) indices
+ 10 indices_TSX
+ 82 indices_CET
+ 202 ( if ( strlike ".TRXFLD%" ( symbol ) ) indices indices_CET )
+ 261 indices_CET
+ 335 indices_CET
+ 411 indices_CET
+ 418 indices_CET
+ )
+ nul )
+exch_def ( if ( and (  value_eq  4 0 ) ( value_eq 259 241 )  ( strlike "%DEPO%" ( get 1000 ) )  ) Deposit_rates nul )
+
+exch_def ( if ( and ( value_eq 1709 0 ) ( or ( strlike "%Inflation Target%" ( get 995 ) ) ( strlike "%CPI Target%" ( get 995 ) ) ) ) Inflation_CPI_Target nul  )
+
+exch_def ( if ( not ( any ( get 1709 ) ) ) ( get 4 ) nul )
+exch_def ( switch ( get 1709 ) nul
+##############################################################
+#*********A m e r i c a**********
+#--------1-	American Stock Exchange (ASE)
+#--------2-	New York Stock Exchange (NYS)
+#--------3-   	Boston Stock Exchange (BOS),
+#--------4-   	National Stock Exchange (formerly Cincinnati Stock Exchange) (CIN),
+#--------5-   	NYSE Arca (PSE),
+#--------6-   	Philadelphia Stock Exchange (XPH),
+#--------7-   	Third Market Stock (THM),
+#--------8-   	Chicago Stock Exchange (MID),
+#--------9-	Consolidated Issue, listed by NYSE
+#--------10-	Toronto Stock Exchange (TOR)
+#--------19-	Consolidated Issue, listed by American Stock Exchange (ASQ)
+#--------21-    CME:International Monetary Market
+#--------22-	CME:Index and Options Market (IOM)
+#--------23-	Chicago Board of Trade (CBT)
+#--------26-	Minneapolis Grain Exchange (MGE)
+#--------31-	CEI:New York Mercantile (NYM)
+#--------36-	New York Futures Exchange (NYF)
+#--------39-	NASDAQ Stock Market Exchange Large Cap (formally known as NASDAQ NATIONAL MARKET SYSTEM)(NMS)
+#--------43-	NASDAQ Capital Market (from NASDAQ SmallCap)(NAS)
+#--------50-	Kansas City Board of Trade (KBT)
+#--------168-	Mexico SE Principal Market (MEX)
+#--------176-	ICE Futures (IPE)
+#--------221- 	NASD OTC Bulletin Board Market (OBB)
+#--------500-   NY Close Money Rates (NY$)
+#--------513-   Columbia Stock Exchange
+#--------559-   Nasdaq Stock Exchange Consolidated Capital Market (NAQ)
+#--------560-   NASDAQ Stock Market Exchange Consolidated Large Cap (NMQ)
+#--------609-	CONSOLIDATED ISSUE LISTED BY NYSE Arca (PCQ)
+#--------644-  Nasdaq Stock Exchange Global Select Market     (NSM)
+#--------646-   Consolidated Issue Listed on Nasdaq Global Select (NSQ)
+
+
+ 1   AMEX
+ 2   NYSE
+ 3   US_equity
+ 4   US_equity
+ 5   US_equity 
+ 6   US_equity
+ 7   US_equity
+ 8   US_equity
+ 9   NYSE_Cons_Issue
+ 10 Toronto
+ 19  AMEX_Cons_Issue
+ 20  CME
+ 21  CME
+ 22  CME
+ 23  CBOT
+ 26  Minneapolis_Grain
+ 31  NYMEX
+ 36  NY_Futures
+ 39  NASDAQ_Large_Cap
+ 43  NASDAQ_Small_Cap
+ 50  Kansas_Board_Trade
+ 137 Canada_composite
+ 168  Mexico_Principal
+ 176 ICE_Futures
+ 221 NASDAQ_OTC
+ 355 CME
+ 500 ( if ( strlike "%SPOT" ( get 1003 ) ) NY_Close_Money_Rates_spot NY_Close_Money_Rates )
+ 513 Columbia
+ 559 Consolidated
+ 560 Consolidated
+ 609 NYSE_Arca_Cons_Issues
+ 644 NASDAQ_Global
+ 646 Consolidated
+ 759 Intercontinental_US
+ 
+#*********E u r o p e*************
+#---------64-	London Stock Exchange
+#---------66-   LIFFE
+#---------68-	Copenhagen Stock Exchange
+#---------70-	Stockholmsborsen - cash (was Stockholm Stock Exchange) (STO)
+#---------73-	Brussels Stock Exchange
+#---------99-	London Metals Exchange
+#---------134-  Warsaw Stock Exchange (WSE )
+#---------133-	Helsinki Exchange
+#---------189-	Stockholmsborsen - fixed income (was Penningsmarknads Information AB)
+#---------190-	SIBE - Mercado continuo Espanol (MCE)
+#---------199-	Deutsche Terminboerse
+#---------202-  Xetra Level 1(GER)
+#---------227- Budapest Stock Exchange(BUD)
+#---------335-	Swiss Exchange (Elektronische Boersen Schwiez)
+#---------341-  Ljubljana Stock Exchange (LJU)
+#---------368-	Iceland Stock Exchange
+#---------373-  Riga Stock Exchange
+#---------374-  Vilnus Stock Exchange
+#---------375-  NASDAQ OMX Baltic Equity & Fixed Income
+#---------418-  EUREX
+#---------464-	European Energy Exchange
+#---------496-	Virt-X
+#---------692- BOAT - MIFID Aggregator Feed (BDS)
+#---------727-  Turquoise (TRQ) 
+#---------764-  BATS Traded Europe
+#-----------Chi-X------------------------------------------
+#---------71 	CMA   Madrid SE - Chi-X     
+#---------89 	CSM   Sibe Mercado Espanola - Chi-X     
+#---------90 	CML   Milan SE - Chi-X     
+#---------95 	CCH   Copenhagen SE - Chi-X     
+#---------96 	CXE   Xetra - Chi-X     
+#---------97 	CAM   Amsterdam SE - Chi-X     
+#---------98 	CBS   Brussels SE - Chi-X     
+#---------100	CLB   Lisbon SE - Chi-X     
+#---------102	CPA   Paris SE - Chi-X     
+#---------103 	CFR   Frankfurt SE - Chi-X     
+#---------104 	CLO   London SE - Chi-X     
+#---------109 	CHJ NII JAPAN - CHI-X Niigata Stock Exchange   
+#---------119 	COK   Osaka Mercantile SE - Chi-X     
+#---------121 	CSS   Swiss SE - Chi-X     
+#---------122 	CHE   Helsinki SE - Chi-X     
+#---------123 	CVX   Virt-X - Chi-X     
+#---------177 	CVI   Vienna SE - Chi-X     
+#---------178 	CIR   Irish SE - Chi-X     
+#---------179 	CLU   Luxemburg SE - Chi-X     
+#---------185 	CLT   Latino / America Market in Spain - Chi-X     
+#---------191 	CVA   Valencia SE - Chi-X     
+#---------201 	CBA   Barcelona SE - Chi-X     
+#---------230 	COX   OFEX - Chi-X     
+#---------239 	CBE   Berlin SE - Chi-X     
+#---------248 	CBU   Budapest SE - Chi-X     
+#---------253 	CMU   Munich SE - Chi-X     
+#---------256 	COO   Oslo SE - Chi-X     
+#---------265 	CPL   Plus Market Group - Chi-X     
+#---------266 	CPR   Prague SE - Chi-X     
+#---------267 	CWS   Warsaw SE - Chi-X     
+#---------268 	CST   Stockholm SE - Chi-X     
+#---------269 	CAT   Athens SE - Chi-X     
+#---------714 	CXC   Instinet Chi-X Canada- Canadian ATS 
+#---------758         IEU  Intercontinental Exchange Europe 
+#---------823 	CIX   Chi-X Exchange     
+#---------951 	CHA   AUSTRALIA - CHI-X     
+#---------1023	CHC   CHINA - CHI-X     
+#---------1024 	CHH   HONGKONG - CHI-X     
+#---------1025 	HPX CHJ Hungarian Power Exchange JAPAN - CHI-X   
+#---------1026 	CHK   KOREA - CHI-X     
+#---------1027 	CHS   SINGAPORE - CHI-X     
+#---------1028 	CXI   INDIA - CHI-X
+ 64  LSE
+ 66  LIFFE
+ 68  Nordic
+ 70  Nordic
+ 73  Brussels
+ 88  Milan
+ 99  LME							  
+ 133 Nordic
+ 134 Warsaw
+ 189 PmI_Stockholm
+ 190 SIBE
+ 199 Deutsche_Terminborse
+ 202 Xetra_L1
+ 227 Budapest
+ 335 Swiss
+ 341 Ljubljana
+ 368 Nordic
+ 373 Nordic
+ 374 Nordic
+ 375 Nordic
+ 418 EUREX
+ 464 EEX
+ 496 Virt-X
+ 692 BOAT
+ 727 Turquoise
+ 758 LIFFE
+ 764 BATS_Traded_Europe
+ 47  Chi-X
+ 71  Chi-X     
+ 89  Chi-X     
+ 90  Chi-X     
+ 95  Chi-X     
+ 96  Chi-X     
+ 97  Chi-X     
+ 98  Chi-X     
+ 100 Chi-X     
+ 102 Chi-X     
+ 103 Chi-X     
+ 104 Chi-X     
+ 109 Chi-X   
+ 119 Chi-X     
+ 121 Chi-X     
+ 122 Chi-X     
+ 123 Chi-X     
+ 177 Chi-X     
+ 178 Chi-X     
+ 179 Chi-X     
+ 185 Chi-X     
+ 191 Chi-X     
+ 201 Chi-X     
+ 230 Chi-X     
+ 239 Chi-X     
+ 248 Chi-X     
+ 253 Chi-X     
+ 256 Chi-X     
+ 265 Chi-X     
+ 266 Chi-X     
+ 267 Chi-X     
+ 268 Chi-X     
+ 269 Chi-X     
+ 714 Chi-X     
+ 823 Chi-X      
+ 951 Chi-X     
+ 1023 Chi-X     
+ 1024 Chi-X     
+ 1025 Chi-X   
+ 1026 Chi-X     
+ 1027 Chi-X     
+ 1028 Chi-X 
+ 1289 BATS_Chi_x
+ 791  MIFID_bbo
+#*********A s i a*****************
+#---------56-	Tokyo Commodity Exchange
+#---------57-   Tokyo Financial Futures
+#---------92-   Stock Exchange of Hong Kong Limited (HKG)
+#---------93-   Singapore Exchange Derivatives Trading (SIM)
+#---------106-	Tokyo Stock Exchange
+#---------113-  Osaka Stock Exchange  (OSE )
+#---------114-	Hong Kong Futures Exchange Limited (HFE)
+#---------145- Bombay Stock Exchange (BSE)
+#---------155- Singapore Exchange Securities Trading Ltd (SES)
+#---------156- Korea Exchange (KSE)
+#---------158-  The Stock Exchange of Thailand (SET)
+#---------175-  Taiwan Stock Exchange (TAI)
+#---------187-  Australian Stock Exchange - SEATS  (ASX)
+#---------243-  Colombo Stock Exchange
+#---------264-  Namibian Stock Exchange
+#---------370- Central Japan Commodity Exchange
+#---------390-  GreTai Securities Market
+#---------429-	Korea Exchange - KOFEX
+#---------514-	Korea Exchange - Korean SE Bonds
+#---------523-	Bursa Malaysia Derivatives Data
+#---------607-	National Commodity and Derivatives Exchange of India
+#---------686-  Australian Consolidated RIC
+#---------919-  CROSS-MARKET CONSOLIDATED ASIA
+#---------1287- Indian Consolidated RIC's
+
+ 56  Tokyo_Commodity
+ 57  Tokyo_Financial_Futures
+ 92  Hong_Kong_Exchange
+ 93  Singapore_Derivatives
+ 106 Japan
+ 107 Japan
+ 108 Japan
+ 112 Japan
+ 113 Osaka
+ 114 Hong_Kong_Futures
+ 145 Bombay
+ 155 Singapore_Securities
+ 156 Korea
+ 158 Thailand
+ 175 Taiwan
+ 187  Australia
+ 243 Colombo
+ 370 Central_Japan_Commodity
+ 390 GreTai_Securities_Market
+ 429 KOFEX
+ 514 Korean_Bonds
+ 523 Malaysia_Derivatives
+ 607 NCDEX
+ 622 Hanoi
+ 686 Australia_Consolidated
+ 919  Asia_Consolidated
+ 1287 Asia_Consolidated
+
+#*********S o u t h A m e r i c a*
+#---------165-	Sao Paolo Stock Exchange
+
+ 165 ( if ( strlike "%.SAp" ( symbol ) ) PRL_generic Sao_Paolo )
+
+#*********A f r i c a*************
+#---------252-	South African Futures Exchange
+
+ 252 South_African_Futures
+
+#**********************************************
+ )
+
+#####################################################################
+
+exch_def ( if ( and ( exists 291 740 741 742 743 ) ( is_null ( strsearch ( strcat ( get 291 ) ( get 740 ) ( get 741 ) ( get 742 ) ( get 743 ) ) "." ) ) ) PRL_nummmkr_generic nul )
+
+exch_def ( if ( exists -12001 ) RFA_OMM_L2 nul )
+exch_def ( get 1709 ) 
+
+

@@ -1,0 +1,15 @@
+{{- if "" -}}
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  namespace: {{ .Release.Namespace | quote }}
+  name: memloader-sc
+  labels:
+    {{- include "omd.labels" . | nindent 4 }}
+  annotations:
+    {{- include "omd.annotations" . | nindent 4 }} 
+provisioner: {{ .Values.persistentStorageType }} 
+volumeBindingMode: WaitForFirstConsumer
+allowVolumeExpansion: true
+reclaimPolicy: Delete
+{{- end -}}

@@ -1,0 +1,145 @@
+date 0 99999999
+
+temp ASK_PRICE	double		= ( get 10 )
+temp ASK_SIZE		int		= ( get 11 )
+temp BID_PRICE	double		= ( get 12 )
+temp BID_SIZE		int		= ( get 13 )
+
+temp instrument_code string = ( substr ( get 5 ) 0 1 )
+
+
+# * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+type IGNORE = ( if ( exists 24 ) ( const 1 ) nul )
+#type REFRESH = ( exists 24 )
+
+#field ASK_PRICE			    double	    = ( get 10 )
+#field ASK_SIZE			    int		    = ( get 11 )
+#field BID_PRICE			    double	    = ( get 12 )
+#field BID_SIZE			    int		    = ( get 13 )
+#field CURRENT_PRICE	        double	    = ( get 14 )
+#field ACTIVITY_DATETIME	    msectime	= ( time ( get 16 ) "%#" GMT )
+#field QUOTE_DATETIME		msectime	= ( time ( get 18 ) "%#" GMT )
+#field TRADE_TIME		    msectime	= ( time ( get 20 ) "%#" GMT )
+#field TRADE_VOL			    int		    = ( get 22 )
+#field SESSION_VOL		    int		    = ( get 23 )
+#field BID_CLOSE			    double		= ( get 218 )
+#field BID_HIGH			    double		= ( get 220 )
+#field BID_LOW			    double		= ( get 221 )
+#field BID_CHG			    double		= ( get 224 )
+#field DELAY_MINS		    int		    = ( get 269 )
+#field TRADE_HIGH		    double		= ( get 388 )
+#field TRADE_LOW			    double		= ( get 394 )
+#field TRADE_OPEN		    double		= ( get 400 )
+#field TRADE_BLOCK_COUNT	    int		    = ( get 440 )
+#field TRADE_BLOCK_VOL		int		    = ( get 441 )
+#field VWAP			        double	    = ( get 474 )
+#field QUOTE_COND		    int		    = ( get 2000 )
+#field STRIKE_PRICE          double      = ( get 423 )
+#field SETTLE_PRICE          double      = ( get 418 )
+#field OPEN_INT	 		    int		    = ( get 369 )
+
+
+# * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+include bits/_alert_high_low 
+
+# * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+type[i] INT = ( exists 369 )
+
+field OPEN_INT	int		 = ( get 369 )
+field EXCH_TIME	msectime = ( time ( get 20 ) "%#" JST-9 )
+include bits/_omdseq
+
+
+# * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+type[i] DAY = ( exists 407 451 473 423 418 665 )
+
+field YEST_TRADE_CLOSE double	= ( get 407 )
+field PREV_TRADE_DATE  msectime = ( time ( get 451 ) "%#" JST-9 )
+field YEST_TRADE_VOL   int      = ( get 473 )
+field STRIKE_PRICE     double   = ( get 423 )
+field SETTLE_PRICE     double   = ( get 418 )
+field CLOSE_FLAG       int      = ( get 665 )
+
+include bits/_omdseq
+
+
+# * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+type STAT = ( eq ( temp instrument_code ) S )
+
+field PRICE		        double	  = ( get 8 )
+field SIZE		        int       = ( get 9 )
+
+field ACTIVITY_DATETIME msectime  = ( time ( get 16 ) "%#" JST-9 )
+include bits/_acc_volume
+field NET_CHANGE        double	  = ( get 361 )
+field PCT_CHANGE        double	  = ( get 362 )
+field TRADE_HIGH		double    = ( get 388 )
+field TRADE.LOW         double    = ( get 394 )
+field TRADE.OPEN		double    = ( get 400 )
+
+
+# * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+type[i] QTE = ( and ( exists 10 11 12 13 ) ( and ( neq ( temp instrument_code ) I ) ( neq ( temp instrument_code ) S ) ) )
+
+field ASK_PRICE			double   1 = ( temp ASK_PRICE )
+field ASK_SIZE			int		   = ( temp ASK_SIZE )
+field BID_PRICE			double	   = ( temp BID_PRICE )
+field BID_SIZE			int		   = ( temp BID_SIZE )
+field EXCH_TIME			msectime   = ( time ( get 20 ) "%#" JST-9 )
+include bits/_omdseq
+
+
+# * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+type TRD = ( and ( exists 8 9 18 252 253 ) ( and ( neq ( temp instrument_code ) I ) ( neq ( temp instrument_code ) S ) ) )
+
+field PRICE		    double	  1 = ( getone 8 252 )
+field SIZE		    int         = ( getone 9 253 )
+field EXCH_TIME		msectime    = ( time ( get 18 ) "%#" JST-9 )
+
+include bits/_acc_volume
+field MKT_PHASE     int	      1 = ( get 351 )
+include bits/_vwap
+field COND_CODE		int		    = ( get 2500 )
+
+include bits/_omdseq
+
+
+# * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+# This is being ignored, because they were captured in QTE type above
+type IGNORE = ( and ( exists 10 11 12 13 ) ( and ( neq ( temp instrument_code ) I ) ( neq ( temp instrument_code ) S ) ) )
+
+
+# * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+type IDX = ( eq ( temp instrument_code ) I )
+
+field PRICE		 double	  = ( get 8 )
+field EXCH_TIME	 msectime = ( time ( get 18 ) "%#" JST-9 )
+
+field MKT_PHASE  int   	  = ( get 351 )
+field NET_CHANGE double	  = ( get 361 )
+
+
+# * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+type MKT = ( exists 351 )
+
+field MKT_PHASE     int    1 = ( get 351 )
+field CURR_PRICE    double   = ( get 14 )
+field SETTLE_PRICE  double   = ( get 418 )
+field OFFICIAL_VWAP	double   = ( get 49 )
+field COND_CODE		int		 = ( get 2500 )
+
+
+# * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+#Ignore messages that contain only Record Reset (416) field
+type IGNORE = ( fields_belong_to_set 0 1 2 3 4 5 416 )
+
+
+# * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *
+# Ignore DAY messages that have already been captured
+type IGNORE = ( exists 407 451 473 423 418 665 )
+
+
+#******************************************************************************
+include bits/_unhandled_tick_type
+#********************************************
+include bits/_err_tick_type

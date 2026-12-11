@@ -1,0 +1,49 @@
+
+date 0 99999999
+#--------------------RECORD TYPE----------------
+temp wRecordType	int	= ( get 259 )
+temp wRecordDetails	int	= ( get 104 )
+temp wRecord_241_0	int	= ( and ( eq ( temp wRecordType ) ( const 241 ) ) ( eq ( temp wRecordDetails ) ( const 0 ) ) )
+
+#___________ QUOTE ______________________________        
+temp wAskPrice        double      = ( get 25 )  # F64                
+temp wAskSize         int         = ( get 31 )  # F64   
+temp wBidPrice        double      = ( get 22 )  # F64
+temp wBidSize         int         = ( get 30 )  # F64
+
+# -----241-0-----------------------
+# fixing(libor) and swaps FID(259)=241 FID(104)=0 bid=ask=FID393
+ 
+type QTE = ( and ( temp wRecord_241_0 ) ( nonzero 393 ) )
+
+field bid_price       double      2 = ( get 393  )
+field ask_price       double      1 = ( get 393  )
+field update_date int 3	= ( date ( get 875 ) )
+field exch_time timeoffset = ( timeoffset ( get 1010 ) )
+include bits/_omdseq
+
+type DIS = ( temp wRecord_241_0 )
+
+type QTE = ( exists 25 31 22 30 )
+
+field BID_PRICE       double     1 = ( temp wBidPrice  )
+field ASK_PRICE       double     2 = ( temp wAskPrice  )
+field BID_SIZE        int        3 = ( temp wBidSize   )
+field ASK_SIZE        int        4 = ( temp wAskSize   )
+field exch_time timeoffset = ( timeoffset ( getone 1025 1067 379 5 ) )
+include bits/_omdseq
+
+type TRD = ( nonzero 6 178 )
+
+field price double 1 = ( get 6 )
+field size int = ( get 178 )
+field deleted_time msectime 2 = ( const 0 )
+field tick_status int 2 = ( const 0 )
+field exch_time timeoffset = ( timeoffset ( getone 1067 379 5 ) )
+include bits/_omdseq
+
+type CLS = ( exists 393 )
+
+field closing_date int = ( date ( get 875 ) )
+field closing_price double = ( get 393 )
+include bits/_omdseq

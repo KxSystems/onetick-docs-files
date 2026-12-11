@@ -1,0 +1,38 @@
+
+# 
+# Generated using
+# sftp://cmeconfig:<password>@sftpng.cmegroup.com/MSGW/Production/Templates/ilinkbinary.xml - 2/27/2020
+# https://www.cmegroup.com/confluence/display/EPICSANDBOX/iLink+3+Quote+Cancel
+#
+###
+### Values, which come from message header we get from temp fields, because we generate the tick only from repeating group entry (-1=4).
+### Values, which are present inside repeating gruup we get from the field itself, without temps.
+###
+field SeqNum                int         = ( temp tmp_SeqNum )
+field QuoteID               long        = ( temp tmp_QuoteID )
+field QuoteCancelType       string[30]  = ( temp tmp_QuoteCancelType )
+field SendingTimeEpoch      nsectime    = ( temp tmp_SendingTimeEpoch )
+field PartyDetailsListReqID long        = ( temp tmp_PartyDetailsListReqID )
+field ManualOrderIndicator  string[12]  = ( temp tmp_ManualOrderIndicator ) 
+field SenderID              string[20]  = ( temp tmp_SenderID )
+field Location              string[5]   = ( temp tmp_Location )
+field LiquidityFlag         short       = ( temp tmp_LiquidityFlag )
+field SecurityGroup         string[6]   = ( get SecurityGroup )
+field SecurityID            int         = ( get SecurityID )
+field SecurityName          string[20]  = ( temp tmp_SecurityName )
+
+#
+# <group name="NoQuoteEntries" 
+#            <field name="SecurityGroup" 
+#            <field name="SecurityID" id="48" 
+#        </group>
+#        <group name="NoQuoteSets" id="296" 
+#            <field name="BidSize" id="134" 
+#            <field name="OfferSize" id="135" 
+#            <field name="QuoteSetID" id="302" 
+#        </group>
+#
+field BidSize               int         = ( get BidSize )
+field OfferSize             int         = ( get OfferSize )
+field QuoteSetID            int         = ( get QuoteSetID )
+

@@ -1,0 +1,9 @@
+temp temp_IS_OFFBOOK                   int     = ( and ( bit_and ( get QuotationContentMask ) ( const 8192 ) ) ( const 1 ) )
+temp   tmp_INT_LA_TIME                            long     = ( get InternalLastAuctionTimestamp )
+temp   tmp_TS                                     int     = ( get TradingStatus    )
+
+temp   tmp_LA_PRICE                               double         = ( if ( value_eq LastAuctionPrice ? )   nul ( get LastAuctionPrice  ) )
+temp   tmp_LA_VOLUME                              double         = ( if ( value_eq LastAuctionVolume  ? ) nul ( get LastAuctionVolume ) )
+temp   tmp_IMB_VOL                                double         = ( if ( value_eq LastAuctionImbalanceVolume  ? ) nul ( get LastAuctionImbalanceVolume ) )
+temp   tmp_IMB                                    string         = ( get LastAuctionImbalanceSide )
+

@@ -1,0 +1,222 @@
+PROJECT_ROOT_DIR=../..
+
+LIB_DIR=$(PROJECT_ROOT_DIR)/lib
+SCRIPT_DIR=$(PROJECT_ROOT_DIR)/script
+LOCAL_HEADER_ROOT_DIR=$(PROJECT_ROOT_DIR)/include
+
+OBJDIR =
+
+USELIBS=  $(LIB_DIR)/libonetick.lib
+
+CEPLIBS= $(LIB_DIR)/librtcep.lib
+
+SOLACE_INCLUDE=
+
+INCFLAGS = /I. /I.. /I$(LIB_DIR)/../gen_src/cpp_include/client_lib /I$(LOCAL_HEADER_ROOT_DIR) /I$(SOLACE_INCLUDE) 
+
+CFLAGS = -DWIN32 /MD /Zi /EHsc /GR /Fd"$(BUILD_DIR)vc.pdb" $(INCFLAGS) -D__USE_XOPEN2K8 
+
+_VC_MANIFEST_EMBED_EXE=mt.exe -manifest $@.manifest -outputresource:"$@;1"
+_VC_MANIFEST_EMBED_DLL=mt.exe -manifest $@.manifest -outputresource:"$@;2"
+
+NT_OBJ_FILES=
+
+TARG = \
+       $(BUILD_DIR)api_test.exe \
+       $(BUILD_DIR)backtesting_exchange_simulator.dll \
+       $(BUILD_DIR)CEPInputExample.exe \
+       $(BUILD_DIR)ChainQueryExample.exe \
+       $(BUILD_DIR)Custom_entitlements.dll \
+       $(BUILD_DIR)Custom_log_module.dll \
+	   $(BUILD_DIR)custom_partitioner.dll \
+       $(BUILD_DIR)custom_authentication_sample.dll \
+       $(BUILD_DIR)dynamic_tick_memory_loader.exe \
+       $(BUILD_DIR)fid_value_dump_writer.exe \
+       $(BUILD_DIR)GraphQueryExample.exe \
+       $(BUILD_DIR)get_meta_info_for_db.exe \
+       $(BUILD_DIR)get_symbols_for_db.exe \
+       $(BUILD_DIR)native_multi_collector.exe \
+       $(BUILD_DIR)nativeadapter_collector.exe \
+       $(BUILD_DIR)nativeadapter_normhandler.dll \
+       $(BUILD_DIR)OtqQueryExample.exe \
+       $(BUILD_DIR)optimizer_sample.dll \
+       $(BUILD_DIR)otq_query_normhandler.dll \
+       $(BUILD_DIR)page_viewer.exe \
+       $(BUILD_DIR)parallel_query_tool.exe \
+       $(BUILD_DIR)rt_multi_collector.exe \
+	   $(BUILD_DIR)rt_msg_to_ticks_converter.dll \
+       $(BUILD_DIR)rtadapter_collector.exe \
+       $(BUILD_DIR)rtadapter_normhandler.dll \
+       $(BUILD_DIR)test_request_server.dll \
+       $(BUILD_DIR)tick_archive_loader.exe \
+       $(BUILD_DIR)tick_dump_writer.exe \
+       $(BUILD_DIR)tick_dump_writer_for_books.exe \
+       $(BUILD_DIR)tick_memory_loader.exe \
+       $(BUILD_DIR)tr_news_reader.exe \
+       $(BUILD_DIR)udf.dll \
+       $(BUILD_DIR)ud_classes.dll \
+       $(BUILD_DIR)varstrings_archive_loader_sample.exe \
+       $(BUILD_DIR)varstrings_memory_loader_sample.exe
+
+LIBS=$(USELIBS) WS2_32.lib User32.lib Iphlpapi.lib
+
+all: $(NT_OBJ_FILES) $(TARG)
+
+$(BUILD_DIR)parallel_query_tool.exe:  $(NT_OBJ_FILES) $(BUILD_DIR)parallel_query_tool.obj $(BUILD_DIR)InfoCallback.obj $(BUILD_DIR)ExampleUtil.obj
+	$(CC)  $(CFLAGS)  $(BUILD_DIR)InfoCallback.obj $(BUILD_DIR)ExampleUtil.obj $(BUILD_DIR)parallel_query_tool.obj  $(NT_OBJ_FILES) $(LIBS) /link /out:$@  /fixed:no /incremental:no 
+
+$(BUILD_DIR)varstrings_archive_loader_sample.exe:  $(NT_OBJ_FILES) $(BUILD_DIR)varstrings_archive_loader_sample.obj $(BUILD_DIR)InfoCallback.obj $(BUILD_DIR)ExampleUtil.obj
+	$(CC)  $(CFLAGS)  $(BUILD_DIR)InfoCallback.obj $(BUILD_DIR)ExampleUtil.obj $(BUILD_DIR)varstrings_archive_loader_sample.obj  $(NT_OBJ_FILES) $(LIBS) /link /out:$@  /fixed:no /incremental:no 
+
+$(BUILD_DIR)varstrings_memory_loader_sample.exe:  $(NT_OBJ_FILES) $(BUILD_DIR)varstrings_memory_loader_sample.obj $(BUILD_DIR)ExampleUtil.obj
+	$(CC)  $(CFLAGS)  $(BUILD_DIR)ExampleUtil.obj $(BUILD_DIR)varstrings_memory_loader_sample.obj  $(NT_OBJ_FILES) $(LIBS) /link /out:$@  /fixed:no /incremental:no
+
+$(BUILD_DIR)tick_memory_loader.exe:  $(NT_OBJ_FILES) $(BUILD_DIR)tick_memory_loader.obj
+	$(CC)  $(CFLAGS) $(BUILD_DIR)tick_memory_loader.obj  $(NT_OBJ_FILES) $(LIBS) /link /out:$@  /fixed:no /incremental:no
+
+$(BUILD_DIR)dynamic_tick_memory_loader.exe:  $(NT_OBJ_FILES) $(BUILD_DIR)dynamic_tick_memory_loader.obj
+	$(CC)  $(CFLAGS) $(BUILD_DIR)dynamic_tick_memory_loader.obj  $(NT_OBJ_FILES) $(LIBS) /link /out:$@  /fixed:no /incremental:no
+
+$(BUILD_DIR)fid_value_image_creator.exe:  $(NT_OBJ_FILES) $(BUILD_DIR)fid_value_image_creator.obj
+	$(CC)  $(CFLAGS) $(BUILD_DIR)fid_value_image_creator.obj  $(NT_OBJ_FILES) $(LIBS) /link /out:$@  /fixed:no /incremental:no 
+
+$(BUILD_DIR)tick_archive_loader.exe:  $(NT_OBJ_FILES) $(BUILD_DIR)tick_archive_loader.obj $(BUILD_DIR)ExampleUtil.obj
+	$(CC)  $(CFLAGS) $(BUILD_DIR)tick_archive_loader.obj $(BUILD_DIR)ExampleUtil.obj $(NT_OBJ_FILES) $(LIBS) /link /out:$@  /fixed:no /incremental:no 
+
+$(BUILD_DIR)order_tick_archive_loader.exe:  $(NT_OBJ_FILES) $(BUILD_DIR)order_tick_archive_loader.obj
+	$(CC)  $(CFLAGS) $(BUILD_DIR)order_tick_archive_loader.obj  $(NT_OBJ_FILES) $(LIBS) /link /out:$@  /fixed:no /incremental:no 
+
+$(BUILD_DIR)api_test.exe: $(NT_OBJ_FILES) $(BUILD_DIR)api_test.obj
+	$(CC)  $(CFLAGS) $(BUILD_DIR)api_test.obj  $(NT_OBJ_FILES) $(LIBS) /link /out:$@  /fixed:no /incremental:no 
+
+$(BUILD_DIR)get_symbols_for_db.exe: $(NT_OBJ_FILES) $(BUILD_DIR)get_symbols_for_db.obj
+	$(CC)  $(CFLAGS) $(BUILD_DIR)get_symbols_for_db.obj  $(NT_OBJ_FILES) $(LIBS) /link /out:$@  /fixed:no /incremental:no 
+
+$(BUILD_DIR)get_meta_info_for_db.exe: $(NT_OBJ_FILES) $(BUILD_DIR)get_meta_info_for_db.obj
+	$(CC)  $(CFLAGS) $(BUILD_DIR)get_meta_info_for_db.obj  $(NT_OBJ_FILES) $(LIBS) /link /out:$@  /fixed:no /incremental:no 
+
+$(BUILD_DIR)fid_value_dump_writer.exe: $(NT_OBJ_FILES) $(BUILD_DIR)fid_value_dump_writer.obj
+	$(CC)  $(CFLAGS) $(BUILD_DIR)fid_value_dump_writer.obj  $(NT_OBJ_FILES) $(LIBS) /link /out:$@  /fixed:no /incremental:no 
+
+$(BUILD_DIR)tick_dump_writer_for_books.exe: $(NT_OBJ_FILES) $(BUILD_DIR)tick_dump_writer_for_books.obj
+	$(CC)  $(CFLAGS) $(BUILD_DIR)tick_dump_writer_for_books.obj  $(NT_OBJ_FILES) $(LIBS) /link /out:$@  /fixed:no /incremental:no 
+
+$(BUILD_DIR)tick_dump_writer.exe: $(NT_OBJ_FILES) $(BUILD_DIR)tick_dump_writer.obj
+	$(CC)  $(CFLAGS) $(BUILD_DIR)tick_dump_writer.obj  $(NT_OBJ_FILES) $(LIBS) /link /out:$@  /fixed:no /incremental:no 
+
+$(BUILD_DIR)OtqQueryExample.exe: $(NT_OBJ_FILES) $(BUILD_DIR)OtqQueryExample.obj $(BUILD_DIR)InfoCallback.obj $(BUILD_DIR)ExampleUtil.obj
+	$(CC)  $(CFLAGS) $(BUILD_DIR)OtqQueryExample.obj $(BUILD_DIR)InfoCallback.obj $(BUILD_DIR)ExampleUtil.obj $(NT_OBJ_FILES) $(LIBS) /link /out:$@  /fixed:no /incremental:no 
+
+$(BUILD_DIR)GraphQueryExample.exe: $(NT_OBJ_FILES) $(BUILD_DIR)GraphQueryExample.obj $(BUILD_DIR)InfoCallback.obj $(BUILD_DIR)ExampleUtil.obj
+	$(CC)  $(CFLAGS) $(BUILD_DIR)GraphQueryExample.obj $(BUILD_DIR)InfoCallback.obj $(BUILD_DIR)ExampleUtil.obj $(NT_OBJ_FILES) $(LIBS) /link /out:$@  /fixed:no /incremental:no 
+
+$(BUILD_DIR)ChainQueryExample.exe: $(NT_OBJ_FILES) $(BUILD_DIR)ChainQueryExample.obj $(BUILD_DIR)InfoCallback.obj $(BUILD_DIR)ExampleUtil.obj
+	$(CC)  $(CFLAGS) $(BUILD_DIR)ChainQueryExample.obj $(BUILD_DIR)InfoCallback.obj $(BUILD_DIR)ExampleUtil.obj $(NT_OBJ_FILES) $(LIBS) /link /out:$@  /fixed:no /incremental:no 
+	
+$(BUILD_DIR)CEPInputExample.exe: $(NT_OBJ_FILES) $(BUILD_DIR)CEPInputExample.obj $(BUILD_DIR)InfoCallback.obj $(BUILD_DIR)ExampleUtil.obj
+	$(CC)  $(CFLAGS) $(BUILD_DIR)CEPInputExample.obj $(BUILD_DIR)InfoCallback.obj $(BUILD_DIR)ExampleUtil.obj $(NT_OBJ_FILES) $(LIBS) /link /out:$@  /fixed:no /incremental:no 
+
+$(BUILD_DIR)page_viewer.exe: $(NT_OBJ_FILES) $(BUILD_DIR)page_viewer.obj $(BUILD_DIR)PageInfoCallback.obj $(BUILD_DIR)ExampleUtil.obj
+	$(CC)  $(CFLAGS) $(BUILD_DIR)page_viewer.obj $(BUILD_DIR)PageInfoCallback.obj $(BUILD_DIR)ExampleUtil.obj $(NT_OBJ_FILES) $(LIBS) /link /out:$@  /fixed:no /incremental:no /manifest
+	$(_VC_MANIFEST_EMBED_EXE)
+
+$(BUILD_DIR)otq_query_normhandler.dll: $(NT_OBJ_FILES) $(BUILD_DIR)otq_query_normhandler.obj
+	LINK $(BUILD_DIR)otq_query_normhandler.obj $(NT_OBJ_FILES) $(LIBS) /DLL /DEBUG /SUBSYSTEM:WINDOWS /fixed:no /incremental:no /out:$@ 
+
+$(BUILD_DIR)udf.dll: $(NT_OBJ_FILES) $(BUILD_DIR)udf.obj 
+	LINK $(BUILD_DIR)udf.obj $(NT_OBJ_FILES) $(LIBS) /DLL /DEBUG /SUBSYSTEM:WINDOWS /fixed:no /incremental:no /out:$@ 
+
+$(BUILD_DIR)ud_classes.dll: $(NT_OBJ_FILES) $(BUILD_DIR)ud_classes.obj $(BUILD_DIR)ud_classes_generated.obj 
+	LINK $(BUILD_DIR)ud_classes.obj $(BUILD_DIR)ud_classes_generated.obj $(NT_OBJ_FILES) $(LIBS) /DLL /DEBUG /SUBSYSTEM:WINDOWS /fixed:no /incremental:no /out:$@ 
+
+$(BUILD_DIR)udfJoinMultiple.dll: $(NT_OBJ_FILES) $(BUILD_DIR)udfJoinMultiple.obj
+	LINK $(BUILD_DIR)udfJoinMultiple.obj $(NT_OBJ_FILES) $(LIBS) /DLL /SUBSYSTEM:WINDOWS /fixed:no /incremental:no /out:$@ 
+
+$(BUILD_DIR)custom_authentication_sample.dll: $(NT_OBJ_FILES) $(BUILD_DIR)custom_authentication_sample.obj
+	LINK $(BUILD_DIR)custom_authentication_sample.obj $(NT_OBJ_FILES) $(LIBS) /DLL /DEBUG /SUBSYSTEM:WINDOWS /fixed:no /incremental:no /out:$@ 
+
+$(BUILD_DIR)Custom_entitlements.dll: $(NT_OBJ_FILES) $(BUILD_DIR)Custom_entitlements.obj
+	LINK $(BUILD_DIR)Custom_entitlements.obj $(NT_OBJ_FILES) $(LIBS) /DLL /DEBUG /SUBSYSTEM:WINDOWS /fixed:no /incremental:no /out:$@ 
+	
+$(BUILD_DIR)Custom_log_module.dll: $(NT_OBJ_FILES) $(BUILD_DIR)Custom_log_module.obj
+	LINK $(BUILD_DIR)Custom_log_module.obj $(NT_OBJ_FILES) $(LIBS) /DLL /DEBUG /SUBSYSTEM:WINDOWS /fixed:no /incremental:no /out:$@ 
+	
+$(BUILD_DIR)custom_partitioner.dll: $(NT_OBJ_FILES) $(BUILD_DIR)custom_partitioner.obj
+	LINK $(BUILD_DIR)custom_partitioner.obj $(NT_OBJ_FILES) $(LIBS) /DLL /DEBUG /SUBSYSTEM:WINDOWS /fixed:no /incremental:no /out:$@ 
+
+$(BUILD_DIR)nativeadapter_collector.exe:  $(NT_OBJ_FILES) $(BUILD_DIR)nativeadapter_collector.obj $(BUILD_DIR)NativeAdapterExample.obj $(BUILD_DIR)ExampleUtil.obj $(DEPLIBS)
+	$(CC) $(CFLAGS) $(BUILD_DIR)nativeadapter_collector.obj $(BUILD_DIR)NativeAdapterExample.obj $(BUILD_DIR)ExampleUtil.obj $(NT_OBJ_FILES) $(LIBS) /link /out:$@ /fixed:no /incremental:no 
+
+$(BUILD_DIR)native_multi_collector.exe:  $(NT_OBJ_FILES) $(BUILD_DIR)native_multi_collector.obj $(BUILD_DIR)NativeAdapterExample.obj $(BUILD_DIR)ExampleUtil.obj $(DEPLIBS)
+	$(CC) $(CFLAGS) $(BUILD_DIR)native_multi_collector.obj $(BUILD_DIR)NativeAdapterExample.obj $(BUILD_DIR)ExampleUtil.obj $(NT_OBJ_FILES) $(LIBS) /link /out:$@ /fixed:no /incremental:no 
+
+$(BUILD_DIR)nativeadapter_normhandler.dll: $(NT_OBJ_FILES) $(BUILD_DIR)nativeadapter_normhandler.obj $(BUILD_DIR)NativeAdapterExample.obj $(DEPLIBS)
+	LINK $(BUILD_DIR)nativeadapter_normhandler.obj $(BUILD_DIR)NativeAdapterExample.obj $(NT_OBJ_FILES) $(LIBS) /DLL /DEBUG /SUBSYSTEM:WINDOWS /fixed:no /incremental:no /out:$@ 
+
+$(BUILD_DIR)rtadapter_collector.exe:  $(NT_OBJ_FILES) $(BUILD_DIR)rtadapter_collector.obj $(BUILD_DIR)RTAdapterExample.obj $(BUILD_DIR)ExampleUtil.obj $(DEPLIBS)
+	$(CC) $(CFLAGS) $(BUILD_DIR)rtadapter_collector.obj $(BUILD_DIR)RTAdapterExample.obj $(BUILD_DIR)ExampleUtil.obj $(NT_OBJ_FILES) $(LIBS) /link /out:$@ /fixed:no /incremental:no 
+
+$(BUILD_DIR)rt_multi_collector.exe:  $(NT_OBJ_FILES) $(BUILD_DIR)rt_multi_collector.obj $(BUILD_DIR)RTAdapterExample.obj $(BUILD_DIR)ExampleUtil.obj $(DEPLIBS)
+	$(CC) $(CFLAGS) $(BUILD_DIR)rt_multi_collector.obj $(BUILD_DIR)RTAdapterExample.obj $(BUILD_DIR)ExampleUtil.obj $(NT_OBJ_FILES) $(LIBS) /link /out:$@ /fixed:no /incremental:no 
+
+$(BUILD_DIR)rtadapter_normhandler.dll: $(NT_OBJ_FILES) $(BUILD_DIR)rtadapter_normhandler.obj $(BUILD_DIR)RTAdapterExample.obj $(DEPLIBS)
+	LINK $(BUILD_DIR)rtadapter_normhandler.obj $(BUILD_DIR)RTAdapterExample.obj $(NT_OBJ_FILES) $(LIBS) /DLL /DEBUG /SUBSYSTEM:WINDOWS /fixed:no /incremental:no /out:$@ 
+	
+$(BUILD_DIR)backtesting_exchange_simulator.dll: $(NT_OBJ_FILES) $(BUILD_DIR)backtesting_exchange_simulator.obj
+	LINK $(BUILD_DIR)backtesting_exchange_simulator.obj $(NT_OBJ_FILES) $(LIBS) /DLL /DEBUG /SUBSYSTEM:WINDOWS /fixed:no /incremental:no /out:$@ 
+	
+$(BUILD_DIR)optimizer_sample.dll: $(NT_OBJ_FILES) $(BUILD_DIR)basic_optimizer.obj
+	LINK $(BUILD_DIR)basic_optimizer.obj $(NT_OBJ_FILES) $(LIBS) /DLL /DEBUG /SUBSYSTEM:WINDOWS /fixed:no /incremental:no /out:$@ 
+
+$(BUILD_DIR)solace_consumer.exe:  $(NT_OBJ_FILES) $(BUILD_DIR)solace_consumer.obj $(DEPLIBS)
+	$(CC) $(CFLAGS) $(BUILD_DIR)solace_consumer.obj $(NT_OBJ_FILES) $(LIBS) /link /out:$@ /fixed:no /incremental:no 
+
+	
+ODBCLIB=  Advapi32.lib odbccp32.lib  odbc32.lib
+
+odbc:	$(BUILD_DIR)omd_odbc_test.exe 
+
+solace: $(BUILD_DIR)solace_consumer.exe
+
+$(BUILD_DIR)omd_odbc_test.exe: $(BUILD_DIR)omd_odbc_test.obj
+	$(CC) $(CFLAGS) $(BUILD_DIR)omd_odbc_test.obj $(LIBS) $(ODBCLIB) /link /out:$@ /fixed:no /incremental:no 
+
+$(BUILD_DIR)test_request_server.dll: $(NT_OBJ_FILES) $(BUILD_DIR)test_request_server.obj $(BUILD_DIR)InfoCallback.obj $(BUILD_DIR)ExampleUtil.obj $(DEPLIBS)
+	LINK $(BUILD_DIR)test_request_server.obj $(BUILD_DIR)InfoCallback.obj $(BUILD_DIR)ExampleUtil.obj $(NT_OBJ_FILES) $(LIBS) /DLL /DEBUG /SUBSYSTEM:WINDOWS /fixed:no /incremental:no /out:$@ 
+
+$(BUILD_DIR)tr_news_reader.exe: $(NT_OBJ_FILES) $(BUILD_DIR)tr_news_reader.obj $(BUILD_DIR)ExampleUtil.obj
+	$(CC)  $(CFLAGS) $(BUILD_DIR)tr_news_reader.obj $(BUILD_DIR)ExampleUtil.obj $(NT_OBJ_FILES) $(LIBS) /link /out:$@  /fixed:no /incremental:no /manifest
+	$(_VC_MANIFEST_EMBED_EXE)
+	
+	
+$(BUILD_DIR)rt_msg_to_ticks_converter.dll: $(NT_OBJ_FILES) $(BUILD_DIR)rt_msg_to_ticks_converter.obj $(DEPLIBS)
+	LINK $(BUILD_DIR)rt_msg_to_ticks_converter.obj $(NT_OBJ_FILES) $(LIBS) /DLL /DEBUG /SUBSYSTEM:WINDOWS /fixed:no /incremental:no /out:$@ 
+
+generate_src:
+	perl $(SCRIPT_DIR)/generate_udf.pl  ud_class_descriptions.txt ud_classes_generated.cpp
+
+clobber: clean
+	-del $(BUILD_DIR)*.pdb
+	-del $(BUILD_DIR)*.ilk
+	-del $(BUILD_DIR)*.lib
+	-del $(BUILD_DIR)*.exe
+	-del $(BUILD_DIR)*.RES
+	-del $(BUILD_DIR)*.dll
+	-del $(BUILD_DIR)*.manifest
+	-del $(BUILD_DIR)*.exp
+	
+clean:
+	-del $(BUILD_DIR)*.obj
+	-del $(BUILD_DIR)*.o
+
+#.o.obj:
+#	$(CC) $(CFLAGS) /c $(*).cpp
+
+.cpp{$(BUILD_DIR)}.obj:
+	$(CC) $(CFLAGS) /c $< /Fo$@
+
+#.cpp.o:
+#	echo "" >> $(OBJDIR)$@
+
+.SUFFIXES: 
+.SUFFIXES: .obj .cpp

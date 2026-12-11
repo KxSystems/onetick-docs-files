@@ -1,0 +1,4 @@
+message_entries=anonymous_root(symbol=envelopeVersion,time=ot_timestamp+distributionTimestamp,arrays=payload.newsItem.contentMeta.subject;payload.newsItem.contentMeta.audience;payload.newsItem.contentMeta.headline;payload.newsItem.contentSet.inlineData)
+timezone=GMT
+time_format_spec=%Y-%m-%dT%H:%M:%S.%J
+

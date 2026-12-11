@@ -1,0 +1,39 @@
+{{- define "omd.memloaderPersistentStorageTemplate" }}
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  namespace: {{ include "omd.namespace" . }}  
+{{- if .Values.persistentStorage.storageClassName }}
+  name: {{ .Values.persistentStorage.storageClassName }}{{ .omdFtSuffix }}
+{{- else }}
+  name: {{ include "omd.fullname" . }}{{ .omdFtSuffix }}
+{{- end }}
+  labels:
+    {{- include "omd.labels" . | nindent 4 }}      
+  annotations:
+    {{- include "omd.annotations" . | nindent 4 }} 
+  {{- with .Values.persistentStorage.annotations }}
+    {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 4 }}
+  {{- end }}
+{{- with .Values.persistentStorage.provisioner}} 
+provisioner: {{ include "omd.tpl" (dict "val" . "vars" $) }}
+{{- end}}
+{{- with .Values.persistentStorage.parameters}} 
+parameters:
+  {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 2 }} 
+{{- end}}
+volumeBindingMode: WaitForFirstConsumer #TODO make as param with default values
+allowVolumeExpansion: true #TODO make as param with default values
+{{- with .Values.persistentStorage.reclaimPolicy}} 
+reclaimPolicy: {{ include "omd.tpl" (dict "val" . "vars" $) }}
+{{- end}}
+
+#we do not need to have topology params for SC because kubernetes will use pod scheduling constraints for volume too
+#https://docs.vmware.com/en/VMware-vSphere-Container-Storage-Plug-in/3.0/vmware-vsphere-csp-getting-started/GUID-EF6898A5-BB97-4C00-9241-B79D1F8E7132.html
+---
+{{- end}}
+
+{{- if .Values.persistentStorage.provisioner }}
+{{- include "copyForFtResources" (dict "keyToBeFiltered" "persistentStorage" "globals" $ "templateName" "omd.memloaderPersistentStorageTemplate") }}
+{{- end }}
+---

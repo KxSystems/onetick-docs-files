@@ -1,0 +1,65 @@
+#Osaka Stock Exchange  ( Fid 1709=113 )
+# Bond futures
+#
+
+date 0 99999999
+
+#seqnum
+temp 0 int = ( incrtemp 0 1 )
+
+#----------------QTE-------------------------
+#ask, bid, asksize, bidsize, askyield, bidyield
+temp wBidPrice double = ( get 22 )
+temp wAskPrice double = ( get 25 )
+temp wBidSize int = ( get 30 )
+temp wAskSize int = ( get 31 )
+temp wShortSale string = ( get 806 )
+#attn asize, attn bsize
+temp t_attn_asize double  = ( get 909 ) 
+temp t_attn_bsize double  = ( get 908 )
+
+temp t_ask_time string = ( get 267 )
+temp t_bid_time string = ( get 266 ) 
+
+#-------------------TRD--------------------------------
+#price, size
+temp wPrice double = ( get 6 )
+temp wSize int = ( get 178 )
+
+#------------------CLS---------------------------
+temp wDate string = ( getone 288 1051 )
+temp wTime string = ( get 1704 )
+temp wCLS string = ( get 344 )
+
+
+#type[i] CLS = ( or ( value_eq 344 C ) ( exists 70 ) )
+type[i] CLS = ( exists 288 )
+field closing_price double 1 = ( if ( exists 70 ) ( get 70 ) ( temp wPrice ) )
+field trade_tone string[1] = ( temp wCLS )
+field closing_date int = ( if ( exists 288 ) ( date ( get 288 ) ) ( date ( temp wDate ) ) )
+field snap_cls_yield double = ( if ( nonzero 1424 )  ( get 1424 ) ( nan )  )
+field exch_time timeoffset = ( if ( exists 1067 1707 768 ) ( timeoffset ( getone 1067  1704  768 ) ) ( timeoffset  ( temp wTime ) ) )
+
+type[i] TRD = ( nonzero 6 178 )
+
+include bits/_omdseq
+field price double 1 = ( temp wPrice )
+field size int 2 = ( temp wSize )
+field deleted_time msectime 2 = ( const 0 )
+field tick_status int 2 = ( const 0 )
+field exch_time timeoffset = ( timeoffset ( getone 1067  1704 18 ) )
+
+type[i] QTE = ( nonzero 30 31 22 25 )
+
+field bid_price		double		1 = ( temp wBidPrice )
+field ask_price		double		2 = ( temp wAskPrice )
+field bid_size		int 		4 = ( temp wBidSize )
+field ask_size		int 		3 = ( temp wAskSize )
+field attn_bsize	double 		6 = ( temp t_attn_bsize )
+field attn_asize	double 		5 = ( temp t_attn_asize )
+field bid_time		timeoffset 	  = ( timeoffset ( temp t_bid_time ) )
+field ask_time		timeoffset 	  = ( timeoffset ( temp t_ask_time ) )
+field short_sale 	string[1] 	  = ( temp wShortSale )
+include bits/_omdseq
+
+ 

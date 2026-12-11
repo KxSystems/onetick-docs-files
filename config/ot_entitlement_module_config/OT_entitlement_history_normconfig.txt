@@ -1,0 +1,17 @@
+
+date 0 99999999
+
+type TRD = ( const 1 )
+
+field user_roles string[100]     1 = ( get 10 )
+field username string[100]       2 = ( get 2 )
+field user_ip_address string[15] 3 = ( get 8 )
+field permissioned_flag byte     4 = ( get 4 )
+field database_name string[100]  5 = ( get 9 )
+field tick_type string[50]       6 = ( get 11 )
+field symbol_name string[100]    7 = ( get 3 )
+field current_time msectime      8 = ( * ( get 5 ) 1000 )
+field query_start_time msectime  9 = ( * ( get 7 ) 1000 )
+field query_end_time msectime   10 = ( * ( get 6 ) 1000 )
+
+symbol = ( const SYMBOL_LIMITS )

@@ -1,0 +1,13 @@
+
+# MarketByOrder provides access to full order books.
+#*******************************************************************************
+type PRL_ORDER = ( and ( exists -12000 ) ( exists -12004 ) )
+field[k] ORDER_ID    string[16]  = ( get -12004 )
+field[k] PRICE       double    1 = ( get 3427 )
+field BUY_SELL_FLAG  int       2 = ( value_eq 3428 2 )
+field SIZE           int         = ( get 3429 )
+field RECORD_TYPE    string[1] 2 = ( get -12000 )
+field TICK_STATUS    int       2 = ( get -12001 )
+field DELETED_TIME   msectime  2 = ( const 0 )
+
+

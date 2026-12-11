@@ -1,0 +1,58 @@
+
+[graph_stage1]
+COMMENT = find all symbols in DEMO_L1
+CPU_NUMBER = 1
+SHOW_TEMPLATE = 
+QUERY_BATCH_SIZE = 0
+PROCESS_DBS_CONCURENTLY = 0
+TYPE = GRAPH
+ROOT = FIND_DB_SYMBOLS(PATTERN="%")
+ROOT_TICK_TYPE = TRD
+ROOT_X = 866
+ROOT_Y = 540
+SECURITY = DEMO_L1:: 0
+
+[graph_stage2]
+COMMENT = from the symbols returned by graph_stage1, return those that had 1000 TRD ticks or more within queried interval.
+CPU_NUMBER = 1
+SHOW_TEMPLATE = 
+QUERY_BATCH_SIZE = 0
+PROCESS_DBS_CONCURENTLY = 0
+TYPE = GRAPH
+ROOT = VALUE_COMPARE(FIELD=VALUE,VALUE=1000)
+ROOT_X = 622
+ROOT_Y = 658
+ROOT_SOURCE = NODE_4
+NODE_4 = MERGE
+NODE_4_BIND_SECURITY = eval("THIS::graph_stage1") 0
+NODE_4_X = 646
+NODE_4_Y = 466
+NODE_4_SOURCE = NODE_2
+NODE_2 = NUM_TICKS
+NODE_2_TICK_TYPE = TRD
+NODE_2_X = 662
+NODE_2_Y = 322
+
+[graph_stage3]
+COMMENT = find average price for all symbols returned by graph_stage2
+CPU_NUMBER = 1
+SHOW_TEMPLATE = 
+QUERY_BATCH_SIZE = 0
+PROCESS_DBS_CONCURENTLY = 0
+TYPE = GRAPH
+ROOT = AVERAGE
+ROOT_TICK_TYPE = TRD
+ROOT_X = 890
+ROOT_Y = 256
+SECURITY = eval("THIS::graph_stage2") 0
+
+[_meta]
+TZ = America/New_York
+start = 20031201093000000
+end = 20031201160000000
+COMMENT = compute portfolio price across days
+ApplyTimesDaily = 0
+RunningQuery = 0
+SYMBOL_DATE = 
+app_version = OneTick Display Release: 1.5.0 Build timestamp : Jul-24-2010  05:17:54
+file_version = 1.0

@@ -1,0 +1,188 @@
+
+
+date 0 99999999
+
+temp is_PRL_tick   int        = ( or ( value_eq 2 MY ) ( value_eq 2 MA ) )
+
+#*******************************************************************************
+#$ISIN,$DATETIME$TIME,$MESSAGE_TYPE,$TRADE_DATE,$SYMBOL,
+#$TRADE_ORIGIN,$TRADE_MODE,$LIMIT_CHANGE,
+#$BID1_PRICE,$BID1_SIZE,$BID1_NUM,$ASK1_PRICE,$ASK1_SIZE,$ASK1_NUM,
+#$BID2_PRICE,$BID2_SIZE,$BID2_NUM,$ASK2_PRICE,$ASK2_SIZE,$ASK2_NUM,
+#$BID3_PRICE,$BID3_SIZE,$BID3_NUM,$ASK3_PRICE,$ASK3_SIZE,$ASK3_NUM,
+#$BID4_PRICE,$BID4_SIZE,$BID4_NUM,$ASK4_PRICE,$ASK4_SIZE,$ASK4_NUM,
+#$BID5_PRICE,$BID5_SIZE,$BID5_NUM,$ASK5_PRICE,$ASK5_SIZE,$ASK5_NUM,
+#CME008400541,20090216165749517,MA,20090217,MAQMH9,B,0,111110,
+#8       9           10  11    12          13    
+#14    15          16    17    18          19    
+#20    21          22    23    24          25    
+#26    27          28    29    30          31    
+#32    33          34    35    36          37
+#37000,000000000001,0001,37275,000000000001,0001,
+#36775,000000000001,0001,37300,000000000001,0001,
+#36750,000000000001,0001,37400,000000000001,0001,
+#36575,000000000002,0001,37750,000000000001,0001,
+#36550,000000000002,0002,37775,000000000001,0001
+#CME008400541,20090216170000660,MA,20090217,MAQMH9,
+#B,2,000110,
+#36750,000000000001,0001,37450,000000000020,0001,
+#36575,000000000002,0001,37750,000000000001,0001,
+#,,,,,,
+#,,,,,,
+#,,,,,
+
+# PRL vars
+temp new_bid1 double = ( if ( temp is_PRL_tick ) ( get 8 ) nul )
+temp new_bid2 double = ( if ( temp is_PRL_tick ) ( get 14 ) nul )
+temp new_bid3 double = ( if ( temp is_PRL_tick ) ( get 20 ) nul )
+temp new_bid4 double = ( if ( temp is_PRL_tick ) ( get 26 ) nul )
+temp new_bid5 double = ( if ( temp is_PRL_tick ) ( get 32 ) nul )
+
+temp new_ask1 double = ( if ( temp is_PRL_tick ) ( get 11 ) nul )
+temp new_ask2 double = ( if ( temp is_PRL_tick ) ( get 17 ) nul )
+temp new_ask3 double = ( if ( temp is_PRL_tick ) ( get 23 ) nul )
+temp new_ask4 double = ( if ( temp is_PRL_tick ) ( get 29 ) nul )
+temp new_ask5 double = ( if ( temp is_PRL_tick ) ( get 35 ) nul )
+
+temp new_bidsize1 int = ( if ( temp is_PRL_tick ) ( get 9 ) nul )
+temp new_bidsize2 int = ( if ( temp is_PRL_tick ) ( get 15 ) nul )
+temp new_bidsize3 int = ( if ( temp is_PRL_tick ) ( get 21 ) nul )
+temp new_bidsize4 int = ( if ( temp is_PRL_tick ) ( get 27 ) nul )
+temp new_bidsize5 int = ( if ( temp is_PRL_tick ) ( get 33 ) nul )
+
+temp new_asksize1 int = ( if ( temp is_PRL_tick ) ( get 12 ) nul )
+temp new_asksize2 int = ( if ( temp is_PRL_tick ) ( get 18 ) nul )
+temp new_asksize3 int = ( if ( temp is_PRL_tick ) ( get 24 ) nul )
+temp new_asksize4 int = ( if ( temp is_PRL_tick ) ( get 30 ) nul )
+temp new_asksize5 int = ( if ( temp is_PRL_tick ) ( get 36 ) nul )
+
+temp new_bidnumparts1  int = ( if ( temp is_PRL_tick ) ( get 10 ) ( const 0 ) )
+temp new_bidnumparts2  int = ( if ( temp is_PRL_tick ) ( get 16 ) ( const 0 ) )
+temp new_bidnumparts3  int = ( if ( temp is_PRL_tick ) ( get 22 ) ( const 0 ) )
+temp new_bidnumparts4  int = ( if ( temp is_PRL_tick ) ( get 28 ) ( const 0 ) )
+temp new_bidnumparts5  int = ( if ( temp is_PRL_tick ) ( get 34 ) ( const 0 ) )
+
+temp new_asknumparts1  int = ( if ( temp is_PRL_tick ) ( get 13 ) ( const 0 ) )
+temp new_asknumparts2  int = ( if ( temp is_PRL_tick ) ( get 19 ) ( const 0 ) )
+temp new_asknumparts3  int = ( if ( temp is_PRL_tick ) ( get 25 ) ( const 0 ) )
+temp new_asknumparts4  int = ( if ( temp is_PRL_tick ) ( get 31 ) ( const 0 ) )
+temp new_asknumparts5  int = ( if ( temp is_PRL_tick ) ( get 37 ) ( const 0 ) )
+
+temp bidtime1 long = ( const nul )
+temp bidtime2 long = ( const nul )
+temp bidtime3 long = ( const nul )
+temp bidtime4 long = ( const nul )
+temp bidtime5 long = ( const nul )
+
+temp asktime1 long = ( const nul )
+temp asktime2 long = ( const nul )
+temp asktime3 long = ( const nul )
+temp asktime4 long = ( const nul )
+temp asktime5 long = ( const nul )
+
+temp stamp int = ( const nul )
+
+temp is_book_good int = ( and ( temp is_PRL_tick ) ( check_temp_book 1 ) )
+
+after old_bid1 double = ( if ( temp is_book_good ) ( temp new_bid1 ) ( const nul ) )
+after old_bid2 double = ( if ( temp is_book_good ) ( temp new_bid2 ) ( const nul ) )
+after old_bid3 double = ( if ( temp is_book_good ) ( temp new_bid3 ) ( const nul ) )
+after old_bid4 double = ( if ( temp is_book_good ) ( temp new_bid4 ) ( const nul ) )
+after old_bid5 double = ( if ( temp is_book_good ) ( temp new_bid5 ) ( const nul ) )
+
+after old_ask1 double = ( if ( temp is_book_good ) ( temp new_ask1 ) ( const nul ) )
+after old_ask2 double = ( if ( temp is_book_good ) ( temp new_ask2 ) ( const nul ) )
+after old_ask3 double = ( if ( temp is_book_good ) ( temp new_ask3 ) ( const nul ) )
+after old_ask4 double = ( if ( temp is_book_good ) ( temp new_ask4 ) ( const nul ) )
+after old_ask5 double = ( if ( temp is_book_good ) ( temp new_ask5 ) ( const nul ) )
+
+after old_bidsize1 int = ( if ( temp is_book_good ) ( temp new_bidsize1 ) ( const nul ) )
+after old_bidsize2 int = ( if ( temp is_book_good ) ( temp new_bidsize2 ) ( const nul ) )
+after old_bidsize3 int = ( if ( temp is_book_good ) ( temp new_bidsize3 ) ( const nul ) )
+after old_bidsize4 int = ( if ( temp is_book_good ) ( temp new_bidsize4 ) ( const nul ) )
+after old_bidsize5 int = ( if ( temp is_book_good ) ( temp new_bidsize5 ) ( const nul ) )
+
+after old_asksize1 int = ( if ( temp is_book_good ) ( temp new_asksize1 ) ( const nul ) )
+after old_asksize2 int = ( if ( temp is_book_good ) ( temp new_asksize2 ) ( const nul ) )
+after old_asksize3 int = ( if ( temp is_book_good ) ( temp new_asksize3 ) ( const nul ) )
+after old_asksize4 int = ( if ( temp is_book_good ) ( temp new_asksize4 ) ( const nul ) )
+after old_asksize5 int = ( if ( temp is_book_good ) ( temp new_asksize5 ) ( const nul ) )
+
+after old_asknumparts1 int = ( if ( temp is_book_good ) ( temp new_asknumparts1 ) ( const nul ) )
+after old_asknumparts2 int = ( if ( temp is_book_good ) ( temp new_asknumparts2 ) ( const nul ) )
+after old_asknumparts3 int = ( if ( temp is_book_good ) ( temp new_asknumparts3 ) ( const nul ) )
+after old_asknumparts4 int = ( if ( temp is_book_good ) ( temp new_asknumparts4 ) ( const nul ) )
+after old_asknumparts5 int = ( if ( temp is_book_good ) ( temp new_asknumparts5 ) ( const nul ) )
+
+after old_bidnumparts1 int = ( if ( temp is_book_good ) ( temp new_bidnumparts1 ) ( const nul ) )
+after old_bidnumparts2 int = ( if ( temp is_book_good ) ( temp new_bidnumparts2 ) ( const nul ) )
+after old_bidnumparts3 int = ( if ( temp is_book_good ) ( temp new_bidnumparts3 ) ( const nul ) )
+after old_bidnumparts4 int = ( if ( temp is_book_good ) ( temp new_bidnumparts4 ) ( const nul ) )
+after old_bidnumparts5 int = ( if ( temp is_book_good ) ( temp new_bidnumparts5 ) ( const nul ) )
+
+#after old_time long = ( msg_timestamp )
+#type[i] time_check = ( printif ( cmp gt ( temp old_time ) ( msg_timestamp ) ) ( current_input_line ) ": out of seq for symbol " ( symbol ) " : " ( msg_timestamp ) " after " ( temp old_time ) )
+
+type[i] ign = ( printif ( and ( temp is_PRL_tick ) ( not ( temp is_book_good ) ) ) "Bad book at line " ( current_input_line ) ( msgtext ) "\n" ( get_temps ) )
+
+#type IGNORE = ( not ( temp is_book_good ) )
+
+#*******************************************************************************
+type[pZ] PRL = ( and ( temp is_PRL_tick ) ( temp is_book_good ) )
+
+symbol = ( substr ( get 4 ) 2 )
+
+field[k] SOURCE             string[2]      = ( get 2 )
+field  TRADING_MODE         string[1]    1 = ( get 6 )
+field  MATCHING_TYPE        string[1]    1 = ( get 5 )
+
+type IGNORE = ( temp is_PRL_tick )
+
+# M0 Records *******************************************************************
+#$ISIN,$DATETIME$TIME,$MESSAGE_TYPE,$TRADE_DATE,$SYMBOL,
+#$LAST_PRICE,$LAST_PRICE_TYPE,$HIGH_PRICE,$HIGH_PRICE_TYPE,$LOW_PRICE,$LOW_PRICE_TYPE,
+#$TRADE_MODE,$NET_CHANGE,$ACTUAL_CHANGE,$TRADE_DIR
+
+#*********** Trades ************************************************************
+#ISIN_12,TIME_4+1,DATETIME_12,+2,IGN_2,MESSAGE_TYPE_2,SEQ_NUM_6,TRADE_DATE_8,SYMBOL_20,TRADE_SIZE_12,TRADE_PRICE_19,
+#IGNORE_16,ACC_VOLUME_12,NET_CHANGE_1,NET_CHANGE_19,HIGH_PRICE_19,LOW_PRICE_19,TRADE_FLAG_2,TRADE_TYPE_1,
+#LAST_TRADE_IND_1,TRADE_ORIGIN_1,PRICE_VAR_1,IGNORE_16
+
+type TRD = ( value_eq 2 M6 M5 )
+
+field OPEN_TRADE            int       1 = ( value_eq 2 M5 )
+field SEQ_NUM               int         = ( get 5 )
+field SIZE                  int         = ( get 6 )
+field PRICE                 double    2 = ( get 7 )
+field ACC_VOLUME            int       0 = ( get 8 )
+field NET_CHG               double    2 = ( get 9 )
+field HIGH_PRICE            double      = ( get 10 )
+field LOW_PRICE             double      = ( get 11 )
+field TRADE_TREND						string[2] 1 = ( get 12 )
+field TRADE_TYPE            int       1 = ( get 13 )
+field LAST_TRADE_SAME_PRICE int       1 = ( get 14 )
+field TRADE_ORIGIN          string[1] 1 = ( get 15 )
+field TICK                  string[1] 1 = ( get 16 )
+
+field DELETED_TIME          msectime 2	= ( const 0 )
+field TICK_STATUS           byte     2	= ( const 0 )
+
+
+type BEST = ( value_eq 2 M0 )
+
+field PRICE                 double    2 = ( get 5 )
+field PRICE_TYPE				    string[1] 1 = ( get 6 )
+field HIGH_PRICE            double    3 = ( get 7 )
+field HIGH_PRICE_TYPE       string[1] 1 = ( get 8 )
+field LOW_PRICE             double    3 = ( get 9 )
+field LOW_PRICE_TYPE        string[1] 1 = ( get 10 )
+field LAST_SIZE             int         = ( get 11 )
+field TRADING_MODE          string[1] 1 = ( get 12 )
+field NET_CHG               double    2 = ( get 13 )
+
+#*******************************************************************************
+type ERR = ( const 1 )
+
+field MESSAGE_TYPE string[2]      = ( get 2 )
+field message     string[1024] 0 = ( msgtext )
+

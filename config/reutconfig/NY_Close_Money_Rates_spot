@@ -1,0 +1,25 @@
+#Fid1709=500
+#NY Close Money Rates Spots
+date 0 99999999
+
+ 
+temp wAskPrice        double      = ( frac 25 )  # F64                
+temp wBidPrice        double      = ( frac 22 )  # F64
+temp wDLG_CODE1       string  = ( get 826 )
+temp wCTBTR_1         string  = ( get 831 )
+temp wCTB_LOC1        string  = ( get 836 ) 
+temp wCTB_PAGE1       string  = ( get 841 ) 
+
+
+
+type[i] QTE = ( exists 22 25 )
+field BID_PRICE       double     2 = ( temp wBidPrice  )
+field ASK_PRICE       double     1 = ( temp wAskPrice  )
+field DLG_CODE        string[6]   =  ( temp wDLG_CODE1 )      # dealing code
+field CTBTR_NAME      string[12]  =  ( temp wCTBTR_1 )
+field CTBTR_LOCATION  string[3]   =  ( temp wCTB_LOC1 )
+field CTBTR_PAGE      string[4]   =  ( temp wCTB_PAGE1 )
+field exch_time timeoffset = ( timeoffset ( getone 375 1025 5 1067 379  ) )
+include bits/_omdseq
+
+

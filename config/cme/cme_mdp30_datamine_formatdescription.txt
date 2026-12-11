@@ -1,0 +1,8 @@
+symbol_index=1
+time_index=0
+config=cme_mdp30_normalization
+delimiter=,
+ignore_first_line=1
+time_format_spec=%Y%m%d%H%M%S%J
+timezone=GMT
+stop_on_new_date=0

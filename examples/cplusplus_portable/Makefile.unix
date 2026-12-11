@@ -1,0 +1,142 @@
+#detect OS in a way that will work for both Solaris and Linux make
+OS_NAME=$(shell uname)
+OS_NAME:sh=uname
+
+INSTALL_DIR=$(shell dirname $(word 1,$(MAKEFILE_LIST)) )
+CC=g++
+ifeq ($(OS_NAME),Darwin)
+	LINKER_OPTION_SHARED =-dynamiclib -headerpad_max_install_names -install_name @executable_path/$(notdir $@)
+	SHLIB_EXT=dylib
+else
+	LINKER_OPTION_SHARED =-shared
+	SHLIB_EXT=so
+endif
+
+MAKEFILE_BUILD_UNIX_DIR=$(INSTALL_DIR)
+include $(MAKEFILE_BUILD_UNIX_DIR)/Makefile.build.unix
+PROJECT_ROOT_DIR=$(INSTALL_DIR)/../..
+LIB_DIR=$(PROJECT_ROOT_DIR)/bin
+SCRIPT_DIR=$(PROJECT_ROOT_DIR)/script
+LOCAL_HEADER_ROOT_DIR=$(PROJECT_ROOT_DIR)/include
+
+
+USELIBS=  -L$(LIB_DIR) -lonetick -lrtcep -L$(PROJECT_ROOT_DIR)/lib
+DEPLIBS=  $(LIB_DIR)/libonetick.$(SHLIB_EXT)
+
+ifneq ($(OS_NAME),SunOS)
+ifneq ($(OS_NAME),Linux)
+ifneq ($(OS_NAME),Darwin)
+OS_NAME=cygwin
+USELIBS=  -L$(LIB_DIR) -lonetick
+endif
+endif
+endif
+
+
+OBJDIR =
+
+
+LIBS_SunOS=$(USELIBS) -lnsl -lsocket -ldl -L/opt/csw/lib -R '$$ORIGIN' -R . -R $(LIB_DIR) -L $(LIB_DIR)
+LIBS_Linux=$(USELIBS) -ldl -Wl,"-R '$$ORIGIN'" -Wl,"-R ." -Wl,"-R $(LIB_DIR)" -L $(LIB_DIR)
+LIBS_Darwin=$(USELIBS) -ldl -R,'$$ORIGIN' -R,. -R,$(LIB_DIR)
+LIBS_cygwin=$(USELIBS) -L $(LIB_DIR)
+
+omd_odbc_test.exe: USELIBS=
+
+
+INCFLAGS = -I$(INSTALL_DIR) -I$(INSTALL_DIR)/.. -I$(LIB_DIR)/../gen_src/cpp_include -I$(LOCAL_HEADER_ROOT_DIR)
+
+CFLAGS = $(SRC_COMPILE_EXTRA_FLAGS) -g -std=c++11 -DCROSS_COMPILER_IF -D_REENTRANT -D_POSIX_PTHREAD_SEMANTICS $(INCFLAGS) 
+
+LDFLAGS = $(SRC_LINK_EXTRA_FLAGS)
+
+OBJ_FILES = $(COMMON_OBJ_FILES) 
+
+TARG = $(BUILD_DIR)parallel_query_tool.exe \
+ $(BUILD_DIR)tick_memory_loader.exe \
+ $(BUILD_DIR)dynamic_tick_memory_loader.exe \
+ $(BUILD_DIR)api_test.exe \
+ $(BUILD_DIR)fid_value_dump_writer.exe \
+ $(BUILD_DIR)tick_dump_writer.exe \
+ $(BUILD_DIR)ChainQueryExample.exe \
+ $(BUILD_DIR)GraphQueryExample.exe \
+ $(BUILD_DIR)OtqQueryExample.exe \
+ $(BUILD_DIR)get_meta_info_for_db.exe \
+ $(BUILD_DIR)udf.$(SHLIB_EXT) \
+ $(BUILD_DIR)nativeadapter_collector.exe \
+ $(BUILD_DIR)nativeadapter_normhandler.$(SHLIB_EXT) \
+ $(BUILD_DIR)rtadapter_collector.exe \
+ $(BUILD_DIR)rtadapter_normhandler.$(SHLIB_EXT) \
+ $(BUILD_DIR)backtesting_exchange_simulator.$(SHLIB_EXT) \
+ $(BUILD_DIR)optimizer_sample.$(SHLIB_EXT) \
+ $(BUILD_DIR)rt_msg_to_ticks_converter.$(SHLIB_EXT)
+
+
+all: $(OBJ_FILES) $(TARG)
+
+$(BUILD_DIR)parallel_query_tool.exe: $(OBJ_FILES) $(BUILD_DIR)parallel_query_tool.o  $(DEPLIBS)
+	$(CC)  $(LDFLAGS) $(OBJ_FILES) $(BUILD_DIR)parallel_query_tool.o $(LIBS_$(OS_NAME))  -o $@
+
+$(BUILD_DIR)tick_memory_loader.exe: $(OBJ_FILES) $(BUILD_DIR)tick_memory_loader.o  $(DEPLIBS)
+	$(CC)  $(LDFLAGS) $(OBJ_FILES) $(BUILD_DIR)tick_memory_loader.o $(LIBS_$(OS_NAME))  -o $@
+
+$(BUILD_DIR)dynamic_tick_memory_loader.exe: $(OBJ_FILES) $(BUILD_DIR)dynamic_tick_memory_loader.o  $(DEPLIBS)
+	$(CC)  $(LDFLAGS) $(OBJ_FILES) $(BUILD_DIR)dynamic_tick_memory_loader.o $(LIBS_$(OS_NAME))  -o $@
+
+$(BUILD_DIR)api_test.exe: $(OBJ_FILES) $(BUILD_DIR)api_test.o  $(DEPLIBS)
+	$(CC)  $(LDFLAGS) $(OBJ_FILES) $(BUILD_DIR)api_test.o $(LIBS_$(OS_NAME)) -o $@
+
+$(BUILD_DIR)get_meta_info_for_db.exe: $(OBJ_FILES) $(BUILD_DIR)get_meta_info_for_db.o  $(DEPLIBS)
+	$(CC)  $(LDFLAGS) $(OBJ_FILES) $(BUILD_DIR)get_meta_info_for_db.o $(LIBS_$(OS_NAME)) -o $@
+
+$(BUILD_DIR)fid_value_dump_writer.exe: $(OBJ_FILES) $(BUILD_DIR)fid_value_dump_writer.o  $(DEPLIBS)
+	$(CC)  $(LDFLAGS) $(OBJ_FILES) $(BUILD_DIR)fid_value_dump_writer.o $(LIBS_$(OS_NAME)) -o $@
+
+$(BUILD_DIR)tick_dump_writer.exe: $(OBJ_FILES) $(BUILD_DIR)tick_dump_writer.o $(DEPLIBS)
+	$(CC)  $(LDFLAGS) $(OBJ_FILES) $(BUILD_DIR)tick_dump_writer.o $(LIBS_$(OS_NAME)) -o $@
+
+$(BUILD_DIR)OtqQueryExample.exe: $(OBJ_FILES) $(BUILD_DIR)OtqQueryExample.o $(BUILD_DIR)InfoCallback.o $(BUILD_DIR)ExampleUtil.o
+	$(CC) $(LDFLAGS) $(OBJ_FILES) $(BUILD_DIR)OtqQueryExample.o $(BUILD_DIR)InfoCallback.o $(BUILD_DIR)ExampleUtil.o $(LIBS_$(OS_NAME)) -o $@
+
+$(BUILD_DIR)ChainQueryExample.exe: $(OBJ_FILES) $(BUILD_DIR)ChainQueryExample.o $(BUILD_DIR)InfoCallback.o $(BUILD_DIR)ExampleUtil.o
+	$(CC) $(LDFLAGS) $(OBJ_FILES) $(BUILD_DIR)ChainQueryExample.o $(BUILD_DIR)InfoCallback.o $(BUILD_DIR)ExampleUtil.o $(LIBS_$(OS_NAME)) -o $@
+
+$(BUILD_DIR)GraphQueryExample.exe: $(OBJ_FILES) $(BUILD_DIR)GraphQueryExample.o $(BUILD_DIR)InfoCallback.o $(BUILD_DIR)ExampleUtil.o
+	$(CC) $(LDFLAGS) $(OBJ_FILES) $(BUILD_DIR)GraphQueryExample.o $(BUILD_DIR)InfoCallback.o $(BUILD_DIR)ExampleUtil.o $(LIBS_$(OS_NAME)) -o $@
+
+$(BUILD_DIR)udf.$(SHLIB_EXT): $(OBJ_FILES) $(BUILD_DIR)udf.o $(DEPLIBS)
+	$(CC) $(BUILD_DIR)udf.o $(OBJ_FILES) $(SRC_DYNAMIC_LINK_EXTRA_FLAGS) $(USELIBS) $(LINKER_OPTION_SHARED) -o $@
+
+$(BUILD_DIR)nativeadapter_collector.exe: $(OBJ_FILES) $(BUILD_DIR)nativeadapter_collector.o $(BUILD_DIR)NativeAdapterExample.o $(BUILD_DIR)ExampleUtil.o $(DEPLIBS)
+	$(CC)  $(LDFLAGS) $(OBJ_FILES) $(BUILD_DIR)nativeadapter_collector.o $(BUILD_DIR)NativeAdapterExample.o $(BUILD_DIR)ExampleUtil.o $(LIBS_$(OS_NAME)) -o $@
+
+$(BUILD_DIR)nativeadapter_normhandler.$(SHLIB_EXT): $(OBJ_FILES) $(BUILD_DIR)nativeadapter_normhandler.o $(BUILD_DIR)NativeAdapterExample.o $(DEPLIBS)
+	$(CC) $(BUILD_DIR)nativeadapter_normhandler.o $(BUILD_DIR)NativeAdapterExample.o $(OBJ_FILES) $(SRC_DYNAMIC_LINK_EXTRA_FLAGS) $(USELIBS) $(LINKER_OPTION_SHARED) -o $@
+
+$(BUILD_DIR)rtadapter_collector.exe: $(OBJ_FILES) $(BUILD_DIR)rtadapter_collector.o $(BUILD_DIR)RTAdapterExample.o $(BUILD_DIR)ExampleUtil.o $(DEPLIBS)
+	$(CC)  $(LDFLAGS) $(OBJ_FILES) $(BUILD_DIR)rtadapter_collector.o $(BUILD_DIR)RTAdapterExample.o $(BUILD_DIR)ExampleUtil.o $(LIBS_$(OS_NAME)) -o $@
+
+$(BUILD_DIR)rtadapter_normhandler.$(SHLIB_EXT): $(OBJ_FILES) $(BUILD_DIR)rtadapter_normhandler.o $(BUILD_DIR)RTAdapterExample.o $(DEPLIBS)
+	$(CC) $(BUILD_DIR)rtadapter_normhandler.o $(BUILD_DIR)RTAdapterExample.o $(OBJ_FILES) $(SRC_DYNAMIC_LINK_EXTRA_FLAGS) $(USELIBS) $(LINKER_OPTION_SHARED) -o $@
+	
+$(BUILD_DIR)backtesting_exchange_simulator.$(SHLIB_EXT): $(OBJ_FILES) $(BUILD_DIR)backtesting_exchange_simulator.o $(DEPLIBS)
+	$(CC) $(BUILD_DIR)backtesting_exchange_simulator.o $(OBJ_FILES) $(SRC_DYNAMIC_LINK_EXTRA_FLAGS) $(USELIBS) $(LINKER_OPTION_SHARED) -o $@
+	
+$(BUILD_DIR)optimizer_sample.$(SHLIB_EXT): $(OBJ_FILES) $(BUILD_DIR)basic_optimizer.o $(DEPLIBS)
+	$(CC) $(BUILD_DIR)basic_optimizer.o $(OBJ_FILES) $(SRC_DYNAMIC_LINK_EXTRA_FLAGS) $(USELIBS) $(LINKER_OPTION_SHARED) -o $@
+	
+$(BUILD_DIR)rt_msg_to_ticks_converter.$(SHLIB_EXT): $(OBJ_FILES) $(BUILD_DIR)rt_msg_to_ticks_converter.o $(DEPLIBS)
+	$(CC) $(BUILD_DIR)rt_msg_to_ticks_converter.o $(OBJ_FILES) $(SRC_DYNAMIC_LINK_EXTRA_FLAGS) $(USELIBS) $(LINKER_OPTION_SHARED) -o $@
+
+clobber: clean
+	-rm -f $(BUILD_DIR)*.a
+	-rm -f $(BUILD_DIR)*.exe
+
+clean:
+	-rm -f $(BUILD_DIR)*.o
+
+$(BUILD_DIR)%.o : $(INSTALL_DIR)/%.cpp
+	$(CC) $(CFLAGS) -c $(INSTALL_DIR)/$(*).cpp -o $(BUILD_DIR)$(*).o
+
+.SUFFIXES: 
+.SUFFIXES: .o .c .cpp

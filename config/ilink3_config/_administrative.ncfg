@@ -1,0 +1,106 @@
+
+#----------Heartbeat Tick Type----------
+type ADMIN_HEARTBEAT_Msg_0 = ( eq ( temp tmp_MsgType ) 0 )
+field SenderCompID  string[10]  = ( temp tmp_SenderCompID )
+field TargetCompID  string[10]  = ( temp tmp_TargetCompID )
+field MsgSeqNum         int     = ( temp tmp_MsgSeqNum )
+field    TestReqID   string[24]  = ( get TestReqID )
+
+#----------Logon Tick Type----------
+type ADMIN_LOGON_Msg_A = ( eq ( temp tmp_MsgType ) A )
+field SenderCompID  string[10]  = ( temp tmp_SenderCompID )
+field TargetCompID  string[10]  = ( temp tmp_TargetCompID )
+field MsgSeqNum         int     = ( temp tmp_MsgSeqNum ) 
+field    EncryptMethod   string[11]      = ( switch ( get EncryptMethod ) ( get EncryptMethod ) 
+    0 NONE
+    1 PKCS
+    2 DES
+    3 PKCS_DES
+    4 PGP_DES
+    5 PGP_DES_MD5
+    6 PEM_DES_MD5
+ )
+field HeartBtInt            int  = ( get HeartBtInt )
+field RawData               string[24]   = ( get RawData )
+field RawDataLength         int  = ( get RawDataLength )
+field ResetSeqNumFlag       string[3]    = ( switch ( get ResetSeqNumFlag ) ( get ResetSeqNumFlag ) 
+    N NO
+    Y YES
+ )
+field ApplicationSystemName     string[30] = ( get ApplicationSystemName )
+field TradingSystemVersion      string[10] = ( get TradingSystemVersion )
+field ApplicationSystemVendor   string[10] = ( get ApplicationSystemVendor )
+
+ 
+type ADMIN_RESENDREQUEST_Msg_2 = ( eq ( temp tmp_MsgType ) 2 )
+field SenderCompID  string[10]  = ( temp tmp_SenderCompID )
+field TargetCompID  string[10]  = ( temp tmp_TargetCompID )
+field MsgSeqNum         int     = ( temp tmp_MsgSeqNum )
+field BeginSeqNo            int  = ( get BeginSeqNo )
+field EndSeqNo              int  = ( get EndSeqNo )
+
+
+#----------Reject Tick Type----------
+type ADMIN_REJECT_Msg_3 = ( eq ( temp tmp_MsgType ) 3 )
+field SenderCompID  string[10]  = ( temp tmp_SenderCompID )
+field TargetCompID  string[10]  = ( temp tmp_TargetCompID )
+field MsgSeqNum         int     = ( temp tmp_MsgSeqNum )
+field RefSeqNum                 int          = ( get RefSeqNum )
+field Text                      string[150]  = ( get Text )
+field RefMsgType                string[2]    = ( get RefMsgType )
+field RefTagID                  string[24]   = ( get RefTagID )
+field BusinessRejectRefID       string[32]   = ( get BusinessRejectRefID )
+field BusinessRejectReason      string[50]   = ( switch ( get SessionRejectReason ) ( get SessionRejectReason )
+    0 OTHER
+    1 UNKNOWN_ID
+    2 UNKNOWN_SECURITY
+    3 UNSUPPORTED_MESSAGE_TYPE
+    4 APLLICATION_NOT_AVAILABLE
+    5 CONDITIONALLY_REQUIRED_FIELD_MISSING
+    6 NOT_AUTHORIZED
+    7 DELIVERY_TO_FIRM_NOT_AVAILABLE_AT_THIS_TIME
+ )
+field SessionRejectReason       string[37]   = ( switch ( get SessionRejectReason ) ( get SessionRejectReason ) 
+    70 MASS_QUOTE_MESSAGE_VIOLATIONS
+    71 MASS_QUOTE_ENTRY_VIOLATIONS
+    72 VOLUME_CONTROL_MESSAGE_VIOLATIONS
+    73 VOLUME_CONTROL_CANCEL_VIOLATIONS
+ )
+field ManualOrderIndicator      string[12] = ( switch ( get ManualOrderIndicator ) ( get ManualOrderIndicator ) 
+    N AUTOMATED
+    Y MANUAL
+ )
+field CustOrderHandlingInst     string[50] = ( switch ( get CustOrderHandlingInst ) ( get CustOrderHandlingInst )
+    A PHONE_SIMPLE
+    B PHONE_COMPLEX
+    C FCM_PROVIDED_SCREEN
+    D OTHER_PROVIDED_SCREEN
+    E CLIENT_PROVIDED_PLATFORM_CONTROLLED_BY_FCM
+    F CLIENT_PROVIDED_PLATFORM_DIRECT_TO_EXCHANGE
+    G FCM_API_OR_FIX
+    H ALGO_ENGINE
+    J PRICE_AT_EXECUTION
+    W DESK_ELECTRONIC
+    X DESK_PIT
+    Y CLIENT_ELECTRONIC
+    Z = CLIENT_PIT
+ )
+
+#----------SequenceReset Tick Type----------
+type ADMIN_SEQUENCERESET_Msg_4 = ( eq ( temp tmp_MsgType ) 4 ) 
+field SenderCompID  string[10]  = ( temp tmp_SenderCompID )
+field TargetCompID  string[10]  = ( temp tmp_TargetCompID )
+field MsgSeqNum         int     = ( temp tmp_MsgSeqNum )
+field NewSeqNo          int  = ( get NewSeqNo )
+field GapFillFlag       string[3]    = ( switch ( get GapFillFlag ) ( get GapFillFlag ) 
+    N NO
+    Y YES
+ )
+
+#----------Logout Tick Type----------
+type ADMIN_LOGOUT_Msg_5 = ( eq ( temp tmp_MsgType ) 5 )
+field SenderCompID  string[10]  = ( temp tmp_SenderCompID )
+field TargetCompID  string[10]  = ( temp tmp_TargetCompID )
+field MsgSeqNum         int     = ( temp tmp_MsgSeqNum )
+field Text                      string[150]  = ( get Text )
+field NextExpectedMsgSeqNum     int = ( get NextExpectedMsgSeqNum )

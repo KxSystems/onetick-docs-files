@@ -1,0 +1,146 @@
+#
+# Index futures
+#
+#
+# Index futures
+#
+
+date 0 20160814
+#-------------------CLS---------------------------------
+temp wClosingPrice     double      = ( get 70 )
+#-------------------QTE---------------------------------
+temp wBidPrice		double	= ( if ( and ( not ( is_image ) ) ( not  ( value_eq 133 12 16 ) ) ) ( get 22 ) nul )
+temp wAskPrice		double	= ( if ( and ( not ( is_image ) )  ( not ( value_eq 133 12 16 ) ) ) ( get 25 ) nul )
+temp wBidSize		int		= ( if ( and ( not ( is_image ) )  ( not ( value_eq 133 12 16 ) ) ) ( get 30 ) nul  )
+temp wAskSize		int		= ( if ( and ( not ( is_image ) )  (  not ( value_eq 133 12 16 ) ) ) ( get 31 ) nul )
+#after oldBidPrice	double     = ( get 22 )
+#after oldBidSize	int	   = ( get 30 )
+#after oldAskPrice	double	   = ( get 25 )
+#after oldAskSize        int        = ( get 31 )
+
+
+#suspended ticks
+type IGNORE = ( value_eq 388 4 ) 
+
+type[i] BBO = ( value_eq 133 16 )
+
+field bid_price double = ( get 22 )
+field ask_price double = ( get 25 )
+field bid_size int = ( get 30 )
+field ask_size int = ( get 31 )
+field exch_time timeoffset = ( timeoffset ( get 379 ) )
+field seq_num long = ( get 1021 )
+include bits/_omdseq
+
+type[i] IND = ( value_eq 133 12 )
+
+field bid_price double = ( if ( exists 22 )  ( get 22 ) ( nan ) )
+field ask_price double = ( if ( exists 25 ) ( get 25 )  ( nan ) )
+field bid_size int = ( get 30 )
+field ask_size int = ( get 31 )
+include bits/_omdseq
+
+
+type[i] QTE = ( and ( not ( value_eq 133 12 16 ) ) ( nonzero 22 25 30 31 ) )
+
+include bits/_omdseq
+field bid_price double 1 = ( if ( cmp eq  ( temp wBidPrice ) ( const 0 ) ) ( nan ) ( temp wBidPrice )  )
+field ask_price double 1 = ( if ( cmp eq ( temp wAskPrice ) ( const 0 ) ) ( nan )  ( temp wAskPrice )  )
+field bid_size int = ( temp wBidSize )
+field ask_size int = ( temp wAskSize )
+field seq_num long = ( get 1021 )
+field exch_time timeoffset = ( timeoffset ( get 379 ) )
+
+type TRD = ( nonzero 6 )
+
+field price double 1 = ( get 6 )
+field size int = ( get 178 )
+include bits/_omdseq
+include bits/_num_trades
+include bits/_acc_volume
+include bits/_net_chg
+field uptick int 1 = ( get 14 )
+field act_type1 int 1 = ( get 270 )
+field sec_act_type1 int 1 = ( get 280 )
+field prim_act1 double 1 = ( get 393 )
+field second_activity1 double 1 = ( get 275 )
+field exch_time timeoffset = ( timeoffset ( get 379 ) )
+
+include _prl_nummkr_10_newbookdiff
+
+type CLS = ( exists 288 )
+
+field closing_date int = ( date ( get 288 ) )
+field closing_price double = ( temp wClosingPrice )
+include bits/_omdseq
+
+date 20160814  99999999
+#Fix for DN086386; DN086655
+#-------------------CLS---------------------------------
+temp wClosingPrice     double      = ( frac 70 )
+#-------------------QTE---------------------------------
+temp wBidPrice		double	= ( if ( or ( not ( is_image ) )  ( not ( value_eq 133 12 )  )  ) ( frac 22 ) nul )
+temp wAskPrice		double	= ( if ( or ( not ( is_image ) )  ( not ( value_eq 133 12 )  )  ) ( frac 25 ) nul )
+temp wBidSize		int		= ( if ( or ( not ( is_image ) )  ( not ( value_eq 133 12 )  )  ) ( get 30 ) nul )
+temp wAskSize		int		= ( if ( or ( not ( is_image ) )  ( not ( value_eq 133 12 )  )  ) ( get 31 ) nul )
+
+
+#suspended ticks
+type IGNORE = ( value_eq 388 4 ) 
+
+#type[i] BBO = ( value_eq 133 16 )      fix done 07.08.2016:  BBO tick combine with QTE tick type
+
+#field bid_price double = ( get 22 )
+#field ask_price double = ( get 25 )
+#field bid_size int = ( get 30 )
+#field ask_size int = ( get 31 )
+#field exch_time timeoffset = ( timeoffset ( get 379 ) )
+#field seq_num long = ( get 1021 )
+#include bits/_omdseq
+
+type[i] IND = ( value_eq 133 12 )
+
+field bid_price double = ( if ( exists 22 )  ( frac 22 ) ( nan ) )
+field ask_price double = ( if ( exists 25 ) ( frac 25 )  ( nan ) )
+field bid_size int = ( get 30 )
+field ask_size int = ( get 31 )
+include bits/_omdseq
+
+
+type[i] QTE = ( and ( not ( value_eq 133 12 ) ) ( nonzero 22 25 30 31 ) )
+
+include bits/_omdseq
+field bid_price double 1 = ( if ( cmp eq  ( temp wBidPrice ) ( const 0 ) ) ( nan ) ( temp wBidPrice )  )
+field ask_price double 1 = ( if ( cmp eq ( temp wAskPrice ) ( const 0 ) ) ( nan )  ( temp wAskPrice )  )
+field bid_size int = ( temp wBidSize )
+field ask_size int = ( temp wAskSize )
+field seq_num long = ( get 1021 )
+field exch_time  msectime = ( if ( exists 3855  )  ( wombat_time ( token ( get 3855 ) 0 . ) )  ( wombat_time ( getone 379 1697 1025 ) ) )
+
+type TRD = ( nonzero 6 )
+
+field price double 1 = ( frac 6 )
+field size int = ( get 178 )
+include bits/_omdseq
+include bits/_num_trades
+include bits/_acc_volume
+include bits/_net_chg
+field uptick int 1 = ( get 14 )
+field act_type1 int 1 = ( get 270 )
+field sec_act_type1 int 1 = ( get 280 )
+field prim_act1 double 1 = ( get 393 )
+field second_activity1 double 1 = ( get 275 )
+field exch_time msectime = ( if ( exists 3854 )  ( wombat_time ( token ( get 3854 ) 0 . ) )  ( wombat_time ( get 379 ) ) )
+
+include _prl_nummkr_10_newbookdiff
+
+type CLS = ( exists 288 )
+
+field closing_date int = ( date ( get 288 ) )
+field closing_price double = ( temp wClosingPrice )
+field closing_type int = ( get 6513 )
+field act_type1 int 1 = ( get 270 )
+field sec_act_type1 int 1 = ( get 280 )
+field exch_time msectime = ( if ( exists 6730 )  ( wombat_time ( token ( get 6730 ) 0 . ) )  ( wombat_time ( getone 379 5 ) ) )
+include bits/_omdseq
+

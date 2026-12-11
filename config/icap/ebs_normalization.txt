@@ -1,0 +1,21 @@
+
+date 0 99999999
+
+
+#*******************************************************************************
+type SNAP = ( exists 2 )
+
+field EVENT_TYPE  string[1] = ( get 3 )
+field BID_PRICE		double		= ( if ( value_eq 4 " " ) ( const nul ) ( get 4 ) )
+field ASK_PRICE		double		= ( if ( value_eq 5 " " ) ( const nul ) ( get 5 ) )
+field BID_SIZE		int       = ( get 6 )
+field ASK_SIZE		int       = ( get 7 )
+
+#*******************************************************************************
+type ERR = ( const 1 )
+
+field EVENT_TYPE  string[1] = ( get 3 )
+field BID_PRICE		double		= ( if ( value_eq 4 " " ) ( const nul ) ( get 4 ) )
+field ASK_PRICE		double		= ( if ( value_eq 5 " " ) ( const nul ) ( get 5 ) )
+field BID_SIZE		int       = ( get 6 )
+field ASK_SIZE		int       = ( get 7 )

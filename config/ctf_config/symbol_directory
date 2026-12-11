@@ -1,0 +1,37 @@
+date 0 99999999
+
+#___________ SYM_DIR _______________________________
+type[s] SYM_DIR = ( const 1 )
+
+field ASK_PRICE			double		= ( get 10 )
+field BID_PRICE			double		= ( get 12 )
+field ACTIVITY_DATETIME		msectime	= ( time ( get 16 ) "%#" EST5EDT )
+field REFRESH			int		= ( get 24 )
+field DISPLAY_PRECISION		string[5]	= ( get 280 )
+field OPEN_INT	 		int		= ( get 369 )
+field TRADE_HIGH		double		= ( get 388 )
+field TRADE_LOW			double		= ( get 394 )
+field CURRENT_DATETIME		msectime	= ( time ( get 437 ) "%#" EST5EDT )
+field QUOTE_COND		int		= ( get 2000 )
+field MSG_COUNT			int		= ( get 13193 )
+field ENUM_CURRENCY		int		= ( get 270 )
+field CONTRACT_SIZE		int		= ( get 3015 )
+field ENUM_CONTRACT_UNITS	int		= ( get 3016 )
+field INSTR_LOCAL_TYPE		string[29]	= ( get 3042 )
+field SYMBOL_UNDERLYING_TICKER	string[20]	= ( get 3083 )
+field ISIN			string[12]	= ( get 3125 )
+field SEDOL			string[8]	= ( get 3126 )
+field ENUM_SRC_PRIMARY_ID	int		= ( get 3129 )
+field ENUM_SRC_UNDERLYING_ID	int		= ( get 3130 )
+field ENUM_INSTR_TYPE		int		= ( get 3133 )
+field FUND_LOCAL_IND_SECTOR	string[29]	= ( get 3134 )
+field FUND_INDEX_MEMBERSHIP	string[29]	= ( get 3137 )
+field LOCAL_CODE		string[29]	= ( get 3170 )
+field SYMBOL_EXCH_TICKER	string[32]	= ( get 3172 )
+field INSTR_NAME2		string[160]  0	= ( get 3177 )
+field MIC_CODE			string[4]	= ( get 3240 )
+field FUND_RECORD_STATUS	string[10]	= ( get 3666 )
+field ENUM_MKT_SUB_ID		int		= ( get 3668 )
+
+include bits/_omdseq
+

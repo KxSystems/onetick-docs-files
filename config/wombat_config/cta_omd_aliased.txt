@@ -1,0 +1,92 @@
+
+# This config is only picked up when there's a source alias mapping specified to the collector
+# which maps something to "cta". If the collector does not use a source alias mapping, then
+# dispatch is based on the value of fid 4 as defined by exch_config. The reason this case is handled
+# specially is backward compatibility (previously fid4 was used directly and source alias mapping could
+# map to this config).
+
+date 0 99999999
+
+
+temp  wPrimExch       string      = ( get 645 )  # STRING 
+
+#___________ QUOTE ______________________________
+temp wAskPartId       string      = ( get 108 )  # STRING         
+temp wAskPrice        double      = ( get 109 )  # F64                
+temp wAskSize         int         = ( get 110 )  # F64   
+temp wBidPartId       string      = ( get 236 )  # STRING
+temp wBidPrice        double      = ( get 237 )  # F64
+temp wBidSize         int         = ( get 238 )  # F64
+
+
+
+type QTE = ( exists 109 110 237 238 )  #  wAskPrice wAskSize wBidPrice wBidSize
+
+field ASK_PRICE       double     1 = ( temp wAskPrice  )
+field BID_PRICE       double     2 = ( temp wBidPrice  )
+field ASK_SIZE        int        3 = ( temp wAskSize   )
+field BID_SIZE        int        4 = ( temp wBidSize   )
+field ASK_PART_ID     string[4]  5 = ( temp wAskPartId )           
+field BID_PART_ID     string[4]  5 = ( temp wBidPartId )  
+field SEQ_NUM         int         = ( get    441 )        # I32      wQuoteSeqNum
+field EXCH_TIME       msectime    = ( wombat_time  ( get 442 ) )        # F64      wQuoteTime
+field COND string[1] 6 = ( get  243 )        # CHAR wCondition          
+field QUOTE_TYPE string[8] 6 = ( get  440 )        # STRING wQuoteQualifier
+field SEC_STATUS string[8] 6 = ( get  451 )        # STRING wSecurityStatus
+
+#  field MdMsgStatus     int       1 = ( get    2 )        # U8
+#  field MamaAppMsgType  int       1 = ( get   18 )        # U8
+#  field MamaSenderId    long        = ( get   20 )        # U64
+#  field wIssueSymbol    string[8]   = ( get  305 )        # STRING
+#  field wEntitleCode    int       1 = ( get  496 )        # I32
+#  field wQuoteCount     int         = ( get 1034 )        # I32
+
+
+#___________ TRADE _______________________________
+type TRD = ( nonzero 300 301 481 420 ) # wIrregPrice wIrregSize wTradePrice wOrigPrice
+
+field PRICE           double    1  = ( getone 481 300 248 ) # wTradePrice or wIrregPrice or wCorrPrice 
+field SIZE            long      2   = ( getone 488 301 251 ) #wTradeVolume or wIrregSize or wCorrSize
+field TRADE_TYPE      string[16] 3 = ( getone  482 249 ) # wTradeQualifier or wCorrQualifier
+field COND string[6] 3 = ( getone  901 246 )        # CHAR wSaleCondition or CorrCondition         
+field SEQ_NUM         int         = ( getone    483 423 )          # I32    wTradeSeqNum or wOrigSeqNum 
+field EXCH_TIME      msectime    = ( wombat_time  ( getone 485 302 647 ) )        # F64      wTradeTime or wIrregTime or wCorrTime
+field CORR_SEQ_NUM int 4 = ( get 423 ) # wOrigSeqNum
+field DELETED_TIME msectime 4 = ( const 0 )
+field TICK_STATUS int 4 = ( const 0 )
+
+insert = ( exists 647 ) #wCorrTime 
+cancel = ( exists 646 ) #wCancelTime 
+matchmethod findseqnum SEQ_NUM CORR_SEQ_NUM
+
+#field ACC_VOLUME      long        = ( get    475 )          # I64    wTotalVolume  
+#field ACC_VALUE       double      = ( get    474 )          # F64    wTotalValue
+#field Md_Seq_Num      int         = ( get     10 )          # U32    Md_Seq_Num             
+#field Src_Time        msectime    = ( wombat_time  ( get 465 ) )          # F64    wSrcTime
+#field Line_Time       msectime    = ( wombat_time ( get 1174 ) )          # F64    wLineTime
+#field Mama_Send_Time  msectime    = ( wombat_time  ( get 16 ) )          # F64    MamaSendTime 
+
+#  field wSellersSaleDays     int        = ( get  452 ) # I32                 
+#  field wHeldTradeIndicator  string[1]  = ( get  275 ) # CHAR                  
+#  field wStopStockIndicator  string[1]  = ( get  467 ) # CHAR                
+#  field wIsIrregular         int        = ( get  304 ) # BOOLEAN             
+#  field wIrregPartId         string[1]  = ( get  299 ) # STRING              
+#  field wTradeCount          int        = ( get  901 ) # I32                
+#  field wVwap                double     = ( get  494 ) # F64 
+#  field MdMsgStatus          int        = ( get    2 ) # U8    	           
+#  field MamaAppMsgType       int        = ( get   18 ) # U8                  
+#  field MamaSenderId         long       = ( get   20 ) # U64                 
+#  field wIssueSymbol         string[8]  = ( get  305 ) # STRING              
+#  field wEntitleCode         int        = ( get  496 ) # I32                 
+
+#  insert = ( value_eq XXXXX X )    
+#  cancel = ( value_eq YYYYY Y )  
+#  matchmethod findseqnum seq_num seq_num
+
+
+type IDX = ( nonzero 295 ) # wIndexValue
+
+field PRICE           double    1  = ( get 295 ) # wIndexValue  
+field SEQ_NUM         int         = ( get    292 )  # I32 wIndexSeqNum  
+field EXCH_TIME       msectime    = ( wombat_time  ( get 294 ) )   # F64 wIndexTime
+

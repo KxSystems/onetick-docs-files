@@ -1,0 +1,433 @@
+# 99
+# LME futures
+#
+
+
+date 0 20100927
+
+
+#___________ QUOTE ______________________________        
+temp wAskPrice        double      = ( get 25 )  # F64                
+temp wAskSize         int         = ( get 31 )  # F64   
+temp wBidPrice        double      = ( get 22 )  # F64
+temp wBidSize         int         = ( get 30 )  # F64
+#------------Record Type -------------------------
+# Fixed Reuters( date 20101201) issue for symbol MNI3 where record type changed from 162 ( futures ) to 172 ( swaps )
+temp wRecordType	int	= ( if ( eq ( symbol ) ( const MNI3 ) ) ( const 162 ) ( get 259 ) )
+#temp wRecordType	int	= ( get 259 )
+temp wRecordDetails	int	= ( get 104 )
+temp wRecord_162_0	int	= ( and ( eq ( temp wRecordType ) ( const 162 ) ) ( eq ( temp wRecordDetails ) ( const 0 ) ) )
+temp wRecord_162_1	int	= ( and ( eq ( temp wRecordType ) ( const 162 ) ) ( eq ( temp wRecordDetails ) ( const 1 ) ) )
+temp wRecord_209_211	int	= ( and ( eq ( temp wRecordType ) ( const 209 ) ) ( eq ( temp wRecordDetails ) ( const 211 ) ) )
+temp wLMEforwards	int	= ( and ( temp wRecord_162_0 ) ( exists 875 ) )
+
+# -------209-211---------------
+# Stock size in tons
+# Base Metal FID(259)=209 FID(104)=211 stock_size=FID393
+
+type STOCK = ( and ( temp wRecord_209_211 ) ( exists 393 ) )
+
+field stock_size int    1 = ( get 393 )
+field stock_date int	2 = ( date ( get 875 ) )
+field exch_time timeoffset = ( timeoffset ( get 1010 ) )
+include bits/_omdseq
+
+type DIS = ( temp wRecord_209_211 )
+
+#--------162-0-------------------
+#LMEmini forwards closing price
+#RIC example MALF8 - Aluminum forward January 2008
+
+type CLS =  ( temp wLMEforwards )
+
+field closing_price double 1 = ( get 275 )
+field closing_date int 1 = ( date ( get 875 ) )
+field exch_time timeoffset = ( timeoffset ( get 1010 ) )
+include bits/_omdseq
+
+type DIS = ( temp wLMEforwards )
+
+# -------162-1---------------
+# LME Cash contracts
+# RIC examples: MAL0 - today's Aluminum cash contract; MAL3 - 3 month Aluminum cash contract
+
+
+type[i] QTE = ( and ( temp wRecord_162_1 ) ( exists 22 25 ) )
+
+field bid_price       double     1 = ( temp wBidPrice  )
+field ask_price       double     2 = ( temp wAskPrice  )
+field exch_time timeoffset = ( timeoffset ( get 1010 ) )
+include bits/_omdseq
+
+type TRD = ( and ( temp wRecord_162_1 ) ( nonzero 6 ) )
+field price double 		1 = ( get 6 )
+field act_flag string[2] 	2 = ( get 975 )
+field brkg_ref string[10] 	3 = ( get 967 )
+field exch_time timeoffset = ( timeoffset ( get 1010 ) )
+include bits/_omdseq
+
+# 3 month and 15 month contracts do not have settle price
+# RIC examples: MAL0 - today's Aluminum cash contract
+
+type CLS = ( and ( temp wRecord_162_1 ) ( exists 70 ) )
+
+field settle_price double 1 = ( get 70 )
+field settle_date int 1 = ( date ( get 288 ) )
+
+field exch_time timeoffset = ( timeoffset ( get 1010 ) )
+include bits/_omdseq
+
+# Stock size in tons
+
+type STOCK = ( and ( temp wRecord_162_1 ) ( exists 77 ) )
+
+field stock_size int    1 = ( get 77 )
+field stock_date int	2 = ( date ( get 875 ) )
+field exch_time timeoffset = ( timeoffset ( get 1010 ) )
+include bits/_omdseq
+
+ 
+type DIS = ( temp wRecord_162_1 ) 
+
+#--------------generic-------------
+
+
+
+type QTE = ( exists 25 31 22 30 )
+
+field BID_PRICE       double     1 = ( temp wBidPrice  )
+field ASK_PRICE       double     2 = ( temp wAskPrice  )
+field BID_SIZE        int        3 = ( temp wBidSize   )
+field ASK_SIZE        int        4 = ( temp wAskSize   )
+include bits/_omdseq
+field exch_time timeoffset = ( timeoffset ( getone 1025 1067 379 5 ) )
+
+type TRD = ( nonzero 6 178 )
+
+field price double 1 = ( get 6 )
+field size int = ( get 178 )
+include bits/_omdseq
+include bits/_num_trades
+
+field deleted_time msectime 2 = ( const 0 )
+field tick_status int 2 = ( const 0 )
+field exch_time timeoffset = ( timeoffset ( getone 1067 379 5 18 ) )
+
+
+type CLS = ( exists 70 )
+
+field closing_date int = ( date ( get 288 ) )
+field closing_price double = ( get 70 )
+include bits/_omdseq
+# 99
+# LME futures
+#
+
+
+date 20100927 20200706
+
+
+#___________ QUOTE ______________________________        
+temp wAskPrice        double      = ( if ( nonzero 25 ) ( get 25 ) nul )  # F64                
+temp wAskSize         int         = ( if ( nonzero 31 ) ( get 31 ) nul ) # F64   
+temp wBidPrice        double      =  ( if ( nonzero 22 ) ( get 22 ) nul )  # F64
+temp wBidSize         int         = ( if ( nonzero 30 ) ( get 30 ) nul ) # F64
+temp wAskMMID	string = ( get 296 )
+temp wBidMMID        string = ( get 293 )
+#------------Record Type -------------------------
+# Fixed Reuters( date 20101201) issue for symbol MNI3 where record type changed from 162 ( futures ) to 172 ( swaps )
+temp wRecordType	int	= ( if ( eq ( symbol ) ( const MNI3 ) ) ( const 162 ) ( get 259 ) )
+#temp wRecordType	int	= ( get 259 )
+temp wRecordDetails	int	= ( get 104 )
+temp wRecord_162_0	int	= ( and ( eq ( temp wRecordType ) ( const 162 ) ) ( eq ( temp wRecordDetails ) ( const 0 ) ) )
+temp wRecord_162_1	int	= ( and ( eq ( temp wRecordType ) ( const 162 ) ) ( eq ( temp wRecordDetails ) ( const 1 ) ) )
+temp wRecord_209_211	int	= ( and ( eq ( temp wRecordType ) ( const 209 ) ) ( eq ( temp wRecordDetails ) ( const 211 ) ) )
+temp wRecord_162_50	int	= ( and ( eq ( temp wRecordType ) ( const 162 ) ) ( eq ( temp wRecordDetails ) ( const 50 ) ) )
+temp wRecord_172_0	int   =  ( and ( eq ( temp wRecordType ) ( const 172 ) ) ( eq ( temp wRecordDetails ) ( const 0 ) ) )
+temp wLMEForwardsOrSyntheticFutrues	int	= ( or ( temp wRecord_162_0 )  ( temp wRecord_162_50  )  )
+
+# -------209-211---------------
+# Stock size in tons
+# Base Metal FID(259)=209 FID(104)=211 stock_size=FID393
+
+type STOCK = ( and ( temp wRecord_209_211 ) ( exists 393 ) )
+
+field stock_size int    1 = ( get 393 )
+field stock_date int	2 = ( date ( get 875 ) )
+field exch_time timeoffset = ( timeoffset ( get 1010 ) )
+include bits/_omdseq
+
+type DIS = ( temp wRecord_209_211 )
+
+#--------162-0--and -162-50----------------
+#LMEmini forwards  Final evening evaluation price
+#LMESyntheticFutures  Final evening evaluation price
+#RIC example MALF8 - Aluminum forward January 2008
+
+type CLS =  ( and ( and ( nonzero 50  ) ( temp  wLMEForwardsOrSyntheticFutrues )  ) ( value_eq 1041 F ) )
+
+field closing_price  double 1 = ( get 50 )
+field closing_date int 1 =  ( date ( getone 79 875 1028  ) )
+ 
+ type QTE = ( and ( nonzero 25 31 22 30 ) ( temp  wLMEForwardsOrSyntheticFutrues )  )
+ 
+ field BID_PRICE       double     1 = ( temp wBidPrice  )
+ field ASK_PRICE       double     2 = ( temp wAskPrice  )
+ field BID_SIZE        int        3 = ( temp wBidSize   )
+ field ASK_SIZE        int        4 = ( temp wAskSize   )
+ field ASK_MMID        string[4]  3 =  ( temp wAskMMID )
+ field BID_MMID        string[4]  4 =  ( temp wBidMMID )
+ include bits/_omdseq
+ field exch_time timeoffset = ( timeoffset ( getone 1025 1067 379 5  266 267 ) )
+ 
+ type TRD = ( and ( nonzero 6 178 )  ( temp wLMEForwardsOrSyntheticFutrues )  )
+ 
+ field price double 1 = ( get 6 )
+ field size int = ( get 178 )
+include bits/_omdseq 
+include bits/_num_trades
+ 
+ field deleted_time msectime 2 = ( const 0 )
+ field tick_status int 2 = ( const 0 )
+field exch_time timeoffset = ( timeoffset ( getone 1067 379 5 18 ) )
+
+type DIS = ( temp wLMEForwardsOrSyntheticFutrues )
+
+# -------162-1---------------
+# LME Cash contracts
+# RIC examples: MAL0 - today's Aluminum cash contract; MAL3 - 3 month Aluminum cash contract
+
+
+type[i] QTE = ( and ( temp wRecord_162_1 ) ( exists 22 25 ) )
+
+field bid_price       double     1 = ( temp wBidPrice  )
+field ask_price       double     2 = ( temp wAskPrice  )
+field exch_time timeoffset = ( timeoffset ( get 1010 ) )
+include bits/_omdseq
+
+type TRD = ( and ( temp wRecord_162_1 ) ( nonzero 6 ) )
+field price double 		1 = ( get 6 )
+field act_flag string[2] 	2 = ( get 975 )
+field brkg_ref string[10] 	3 = ( get 967 )
+field exch_time timeoffset = ( timeoffset ( get 1010 ) )
+include bits/_omdseq
+
+#type CLS = ( and ( temp wRecord_162_1 ) ( exists 70  ) )
+type CLS = ( and ( temp wRecord_162_1 ) ( nonzero 70 3372 ) )
+
+#field settle_price double 1 = ( get 70  )
+field settle_price double 1 = ( getone 70 3372  )
+
+field settle_date int 1 = ( date ( get 288 ) )
+
+field exch_time timeoffset = ( timeoffset ( get 1010 ) )
+include bits/_omdseq
+
+# Stock size in tons
+
+type STOCK = ( and ( temp wRecord_162_1 ) ( exists 77 ) )
+
+field stock_size int    1 = ( get 77 )
+field stock_date int	2 = ( date ( get 875 ) )
+field exch_time timeoffset = ( timeoffset ( get 1010 ) )
+include bits/_omdseq 
+ 
+type DIS = ( temp wRecord_162_1 ) 
+
+#-----------172-0-----------------------------
+#Pit RIC sample RC_ALUF_15_PIT
+
+type CLS =  ( and  ( exists 3372 ) ( temp  wRecord_172_0 )  )
+
+field closing_price  double 1 = ( get 3372 )
+field exch_time timeoffset  =  ( timeoffset ( get 1010 ) )
+include bits/_omdseq
+
+type DIS = ( temp wRecord_172_0 ) 
+
+
+#--------------generic-------------
+
+
+
+type QTE = ( exists 25 31 22 30 )
+
+field BID_PRICE       double     1 = ( temp wBidPrice  )
+field ASK_PRICE       double     2 = ( temp wAskPrice  )
+field BID_SIZE        int        3 = ( temp wBidSize   )
+field ASK_SIZE        int        4 = ( temp wAskSize   )
+include bits/_omdseq
+field exch_time timeoffset = ( timeoffset ( getone 1025 1067 379 5 ) )
+
+type TRD = ( nonzero 6 178 )
+
+field price double 1 = ( get 6 )
+field size int = ( get 178 )
+include bits/_omdseq
+include bits/_num_trades
+
+field deleted_time msectime 2 = ( const 0 )
+field tick_status int 2 = ( const 0 )
+field exch_time timeoffset = ( timeoffset ( getone 1067 379 5 18 ) )
+
+
+#type CLS = ( printif ( exists 70 )  " GEN: symbol  \n " ( symbol )  "\n"  ( msgtext )  )
+type CLS = ( exists 70 )
+
+field closing_date int = ( date ( get 288 ) )
+field closing_price double = ( get 70 )
+include bits/_omdseq
+
+date 20200706 99999999
+
+#DN108199 for cash instruments settlement price
+#___________ QUOTE ______________________________        
+temp wAskPrice        double      = ( if ( nonzero 25 ) ( get 25 ) nul )  # F64                
+temp wAskSize         int         = ( if ( nonzero 31 ) ( get 31 ) nul ) # F64   
+temp wBidPrice        double      =  ( if ( nonzero 22 ) ( get 22 ) nul )  # F64
+temp wBidSize         int         = ( if ( nonzero 30 ) ( get 30 ) nul ) # F64
+temp wAskMMID	string = ( get 296 )
+temp wBidMMID        string = ( get 293 )
+#------------Record Type -------------------------
+# Fixed Reuters( date 20101201) issue for symbol MNI3 where record type changed from 162 ( futures ) to 172 ( swaps )
+temp wRecordType	int	= ( if ( eq ( symbol ) ( const MNI3 ) ) ( const 162 ) ( get 259 ) )
+#temp wRecordType	int	= ( get 259 )
+temp wRecordDetails	int	= ( get 104 )
+temp wRecord_162_0	int	= ( and ( eq ( temp wRecordType ) ( const 162 ) ) ( eq ( temp wRecordDetails ) ( const 0 ) ) )
+temp wRecord_162_1	int	= ( and ( eq ( temp wRecordType ) ( const 162 ) ) ( eq ( temp wRecordDetails ) ( const 1 ) ) )
+temp wRecord_209_211	int	= ( and ( eq ( temp wRecordType ) ( const 209 ) ) ( eq ( temp wRecordDetails ) ( const 211 ) ) )
+temp wRecord_162_50	int	= ( and ( eq ( temp wRecordType ) ( const 162 ) ) ( eq ( temp wRecordDetails ) ( const 50 ) ) )
+temp wRecord_172_0	int   =  ( and ( eq ( temp wRecordType ) ( const 172 ) ) ( eq ( temp wRecordDetails ) ( const 0 ) ) )
+temp wLMEForwardsOrSyntheticFutrues	int	= ( or ( temp wRecord_162_0 )  ( temp wRecord_162_50  )  )
+
+# -------209-211---------------
+# Stock size in tons
+# Base Metal FID(259)=209 FID(104)=211 stock_size=FID393
+
+type STOCK = ( and ( temp wRecord_209_211 ) ( exists 393 ) )
+
+field stock_size int    1 = ( get 393 )
+field stock_date int	2 = ( date ( get 875 ) )
+field exch_time timeoffset = ( timeoffset ( get 1010 ) )
+include bits/_omdseq
+
+type DIS = ( temp wRecord_209_211 )
+
+#--------162-0--and -162-50----------------
+#LMEmini forwards  Final evening evaluation price
+#LMESyntheticFutures  Final evening evaluation price
+#RIC example MALF8 - Aluminum forward January 2008
+
+type CLS =  ( and ( and ( nonzero 50  ) ( temp  wLMEForwardsOrSyntheticFutrues )  ) ( value_eq 1041 F ) )
+
+field closing_price  double 1 = ( get 50 )
+field closing_date int 1 =  ( date ( getone 79 875 1028  ) )
+ 
+ type QTE = ( and ( nonzero 25 31 22 30 ) ( temp  wLMEForwardsOrSyntheticFutrues )  )
+ 
+ field BID_PRICE       double     1 = ( temp wBidPrice  )
+ field ASK_PRICE       double     2 = ( temp wAskPrice  )
+ field BID_SIZE        int        3 = ( temp wBidSize   )
+ field ASK_SIZE        int        4 = ( temp wAskSize   )
+ field ASK_MMID        string[4]  3 =  ( temp wAskMMID )
+ field BID_MMID        string[4]  4 =  ( temp wBidMMID )
+ include bits/_omdseq
+ field exch_time timeoffset = ( timeoffset ( getone 1025 1067 379 5  266 267 ) )
+ 
+ type TRD = ( and ( nonzero 6 178 )  ( temp wLMEForwardsOrSyntheticFutrues )  )
+ 
+ field price double 1 = ( get 6 )
+ field size int = ( get 178 )
+include bits/_omdseq 
+include bits/_num_trades
+ 
+ field deleted_time msectime 2 = ( const 0 )
+ field tick_status int 2 = ( const 0 )
+field exch_time timeoffset = ( timeoffset ( getone 1067 379 5 18 ) )
+
+type DIS = ( temp wLMEForwardsOrSyntheticFutrues )
+
+# -------162-1---------------
+# LME Cash contracts
+# RIC examples: MAL0 - today's Aluminum cash contract; MAL3 - 3 month Aluminum cash contract
+
+
+type[i] QTE = ( and ( temp wRecord_162_1 ) ( exists 22 25 ) )
+
+field bid_price       double     1 = ( temp wBidPrice  )
+field ask_price       double     2 = ( temp wAskPrice  )
+field exch_time timeoffset = ( timeoffset ( get 1010 ) )
+include bits/_omdseq
+
+type TRD = ( and ( temp wRecord_162_1 ) ( nonzero 6 ) )
+field price double 		1 = ( get 6 )
+field act_flag string[2] 	2 = ( get 975 )
+field brkg_ref string[10] 	3 = ( get 967 )
+field exch_time timeoffset = ( timeoffset ( get 1010 ) )
+include bits/_omdseq
+
+#type CLS = ( and ( temp wRecord_162_1 ) ( exists 70  ) )
+type CLS = ( and ( temp wRecord_162_1 ) ( nonzero 9889 9236 ) )
+
+#field settle_price double 1 = ( get 70  )
+field settle_price double 1 = ( get 9889  )
+
+field settle_date int 1 =  ( if ( regex_matches \d{4}-\d{2}-\d{2} ( get 9236 ) ) ( date ( get 9236 ) "%Y-%m-%d" )  ( date ( get 9236 ) ) )
+
+field exch_time timeoffset = ( timeoffset ( get 1010 ) )
+include bits/_omdseq
+
+# Stock size in tons
+
+type STOCK = ( and ( temp wRecord_162_1 ) ( exists 77 ) )
+
+field stock_size int    1 = ( get 77 )
+field stock_date int	2 = ( date ( get 875 ) )
+field exch_time timeoffset = ( timeoffset ( get 1010 ) )
+include bits/_omdseq 
+ 
+type DIS = ( temp wRecord_162_1 ) 
+
+#-----------172-0-----------------------------
+#Pit RIC sample RC_ALUF_15_PIT
+
+type CLS =  ( and  ( exists 3372 ) ( temp  wRecord_172_0 )  )
+
+field closing_price  double 1 = ( get 3372 )
+field exch_time timeoffset  =  ( timeoffset ( get 1010 ) )
+include bits/_omdseq
+
+type DIS = ( temp wRecord_172_0 ) 
+
+
+#--------------generic-------------
+
+
+
+type QTE = ( exists 25 31 22 30 )
+
+field BID_PRICE       double     1 = ( temp wBidPrice  )
+field ASK_PRICE       double     2 = ( temp wAskPrice  )
+field BID_SIZE        int        3 = ( temp wBidSize   )
+field ASK_SIZE        int        4 = ( temp wAskSize   )
+include bits/_omdseq
+field exch_time timeoffset = ( timeoffset ( getone 1025 1067 379 5 ) )
+
+type TRD = ( nonzero 6 178 )
+
+field price double 1 = ( get 6 )
+field size int = ( get 178 )
+include bits/_omdseq
+include bits/_num_trades
+
+field deleted_time msectime 2 = ( const 0 )
+field tick_status int 2 = ( const 0 )
+field exch_time timeoffset = ( timeoffset ( getone 1067 379 5 18 ) )
+
+
+#type CLS = ( printif ( exists 70 )  " GEN: symbol  \n " ( symbol )  "\n"  ( msgtext )  )
+type CLS = ( exists 70 )
+
+field closing_date int = ( date ( get 288 ) )
+field closing_price double = ( get 70 )
+include bits/_omdseq

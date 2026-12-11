@@ -1,0 +1,285 @@
+20051226        # Christmas December 25, 2005
+20051227        # Boxing Day December 27, 2005
+
+20060102        # New Year's Day - January 2, 2006
+20060414        # Good Friday April 14, 2006
+20060522        # Victoria Day May 22, 2006
+20060703        # Canada Day July 3, 2006 ***For July 1st Holiday
+20060807        # Civic Holiday August 7, 2006
+20060904        # Labour Day September 4, 2006
+20061009        # Thanksgiving Day October 9, 2006
+20061225        # Christmas December 25, 2006
+20061226        # Boxing Day December 26, 2006
+
+20070101        # New Year's Day - January 1, 2007
+20070406        # Good Friday - April 6, 2007
+20070521        # Victoria Day - May 21, 2007
+20070702        # Canada Day - July 2, 2007 (for July 1 holiday)
+20070806        # Civic Day - August 6, 2007
+20070903        # Labour Day - September 3, 2007
+20071008        # Thanksgiving Day - October 8, 2007
+20071225        # Christmas Day - December 25, 2007
+20071226        # Boxing Day - December 26, 2007
+
+20080101        # New Year's Day - January 1, 2008
+20080218        # Family Day - February 18, 2008
+20080321        # Good Friday - March 21, 2008
+20080519        # Victoria Day - May 19, 2008
+20080701        # Canada Day - July 1, 2008
+20080804        # Civic Day - August 4, 2008
+20080901        # Labour Day - September 1, 2008
+20081013        # Thanksgiving Day - October 13, 2008
+20081225        # Christmas Day - December 25, 2008
+20081226        # Boxing Day - December 26, 2008
+
+20090101        # New Year's Day - January 1, 2009
+20090216        # Family Day - February 16, 2009
+20090410        # Good Friday - April 10, 2009
+20090518        # Victoria Day - May 18, 2009
+20090701        # Canada Day - July 1, 2009
+20090803        # Civic Day - August 3, 2009
+20090907        # Labour Day - September 7, 2009
+20091012        # Thanksgiving Day - October 12, 2009
+20091225        # Christmas Day - December 25, 2009
+20091228        # Boxing Day - December 28, 2009 (in lieu of December 26)
+
+#http://www.tmx.com/en/about_tsx/market_hours.html
+20100101        # New Year's Day - January 1, 2010
+20100215        # Family Day - February 15, 2010
+20100402        # Good Friday - April 02, 2010
+20100524        # Victoria Day - May 24, 2010
+20100701        # Canada Day - July 1, 2010
+20100802        # Civic Day - August 2, 2010
+20100906        # Labour Day - September 6, 2010
+20101011        # Thanksgiving Day - October 11, 2010
+20101227        # Christmas Day - December 27, 2010 (in lieu of December 25)
+20101228        # Boxing Day - December 28, 2010 (in lieu of December 26)
+
+#http://www.tmx.com/en/about_tsx/market_hours.html
+20110103        # New Year's Day - January 3, 2011
+20110221        # Family Day - February 21, 2011
+20110422        # Good Friday - April 22, 2011
+20110523        # Victoria Day - May 23, 2011
+20110701        # Canada Day - July 1, 2011
+20110801        # Civic Day - August 1, 2011
+20110905        # Labour Day - September 5, 2011
+20111010        # Thanksgiving Day - October 10, 2011
+20111226        # Christmas Day - December 26, 2011 (in lieu of December 25)
+20111227        # Boxing Day - December 27, 2011 (in lieu of December 26)
+
+#http://www.tmx.com/en/about_tsx/market_hours.html
+20120102	#New Year's Day - January 2, 2012 (In lieu of January 1)
+20120220	#Family Day - February 20, 2012
+20120406	#Good Friday - April 6, 2012
+20120521	#Victoria Day - May 21, 2012
+20120702	#Canada Day - July 2, 2012 (In lieu of July 1)
+20120806	#Civic Holiday - August 6, 2012
+20120903	#Labour Day - September 3, 2012
+20121008	#Thanksgiving Day - October 8, 2012
+20121225	#Christmas Day - December 25, 2012
+20121226	#Boxing Day - December 26, 2012
+
+#http://www.tmx.com/en/about_tsx/market_hours.html
+
+20130101	#New Year's Day - January 1, 2013
+20130218	#Family Day - February 18, 2013
+20130329	#Good Friday - March 29, 2013
+20130520	#Victoria Day - May 20, 2013
+20130701	#Canada Day - July 1, 2013
+20130805	#Civic Holiday - August 5, 2013
+20130902	#Labour Day - September 2, 2013
+20131014	#Thanksgiving Day - October 14, 2013
+20131225	#Christmas Day - December 25, 2013
+20131226	#Boxing Day - December 26, 2013
+
+#http://www.tmx.com/en/about_tsx/market_hours.html
+
+20140101	#New Year's Day - January 1, 2014
+20140217	#Family Day - February 17, 2014
+20140418	#Good Friday - April 18, 2014
+20140519	#Victoria Day - May 19, 2014
+20140701	#Canada Day - July 1, 2014
+20140804	#Civic Holiday - August 4, 2014
+20140901	#Labour Day - September 1, 2014
+20141013	#Thanksgiving Day - October 13, 2014
+20141225	#Christmas Day - December 25, 2014
+20141226	#Boxing Day - December 26, 2014
+
+#http://www.tmxmoney.com/en/market_activity/market_hours.html
+
+20150101	#New Year's Day - January 1, 2015
+20150216	#Family Day - February 16, 2015
+20150403	#Good Friday - April 3, 2015
+20150518	#Victoria Day - May 18, 2015
+20150701	#Canada Day - July 1, 2015
+20150803	#Civic Holiday - August 3, 2015
+20150907	#Labour Day - September 7, 2015
+20151012	#Thanksgiving Day - October 12, 2015
+20151225	#Christmas Day - December 25, 2015
+20151228	#Boxing Day - December 28, 2014
+
+#http://www.tsx.com/trading/calendars-and-trading-hours/calendar-and-events
+
+20160101 	# January - 1, New Year's Day
+20160215	# February – 15, Monday Family Day 
+20160325	# March – 25, Friday Good Friday 
+20160523	# May – 23, Monday Victoria Day 
+20160701	# July – 1, Friday Canada Day 
+20160801	# August – 1, Monday Civic Holiday 
+20160905	# September – 5, Monday Labor Day 
+20161010	# October – 10, Monday Thanksgiving Day 
+20161226	# December – 26, Monday Christmas
+20161227	# December – 27, Tuesday Boxing Day
+
+#http://www.tsx.com/trading/calendars-and-trading-hours/calendar-and-events
+20170102	# New Year's Day
+20170220	# Family Day
+20170414	# Good Friday
+20170522	# Victoria Day
+20170703	# Canada Day
+20170807	# Civic Holiday
+20170904	# Labour Day
+20171009	# Thanksgiving Day
+20171225	# Christmas Day
+20171226	# Boxing Day
+
+#http://www.tsx.com/trading/calendars-and-trading-hours/calendar-and-events
+20180101	# New Year's Day
+20180219	# Family Day
+20180330	# Good Friday
+20180521	# Victoria Day
+20180702	# Canada Day
+20180806	# Civic Holiday 
+20180903	# Labour Day
+20181008	# Thanksgiving
+20181225	# Christmas Day 
+20181226	# Boxing Day
+
+#http://www.tsx.com/trading/calendars-and-trading-hours/calendar-and-events
+20190101	# New Year's Day
+20190218	# Family Day
+20190419	# Good Friday
+20190520	# Victoria Day
+20190701	# Canada Day
+20190805	# Civic Holiday 
+20190902	# Labour Day
+20191014	# Thanksgiving
+20191225	# Christmas Day 
+20191226	# Boxing Day
+
+#http://www.tsx.com/trading/calendars-and-trading-hours/calendar-and-events
+20200101	# New Year's Day
+20200217	# Family Day
+20200410	# Good Friday
+20200518	# Victoria Day
+20200701	# Canada Day
+20200803	# Civic Holiday 
+20200907	# Labour Day
+20201012	# Thanksgiving
+20201225	# Christmas Day 
+20201228	# In Lieu of Boxing Day
+
+#https://www.tsx.com/trading/calendars-and-trading-hours/calendar
+20210101	# New Year's Day
+20210215	# Family Day
+20210402	# Good Friday
+20210524	# Victoria Day
+20210701	# Canada Day
+20210802	# Civic Holiday
+20210906	# Labour Day
+20211011	# Thanksgiving Day
+20211227	# In Lieu of Christmas Day
+20211228	# In Lieu of Boxing Day
+# Markets will close at 1:00pm on December 24th, 2021 subject to Board Approval
+
+#https://www.tsx.com/trading/calendars-and-trading-hours/calendar
+20220103	# In Lieu of New Year's Day
+20220221	# Family Day
+20220415	# Good Friday
+20220523	# Victoria Day
+20220701	# Canada Day
+20220801	# Civic Holiday
+20220905	# Labour Day
+20221010	# Thanksgiving Day
+20221226	# In Lieu of Christmas Day
+20221227	# In Lieu of Boxing Day
+
+#https://www.tsx.com/trading/calendars-and-trading-hours/calendar
+20230102	# In Lieu of New Year's Day
+20230220	# Family Day
+20230407	# Good Friday
+20230522	# Victoria Day
+20230703	# Canada Day
+20230807	# Civic Holiday
+20230904	# Labour Day
+20231009	# Thanksgiving Day
+20231225	# Christmas Day
+20231226	# Boxing Day
+# U.S. Holidays with Special Settlement for Issues trading in USD
+#Martin Luther King, Jr. Day - Monday, January 16, 2023
+#Memorial Day - Monday, May 29, 2023
+#Juneteenth National Independence Day - Monday, June 19, 2023
+#Independence Day - Tuesday, July 4, 2023
+#Thanksgiving Day - Thursday, November 23, 2023
+
+#https://www.tsx.com/trading/calendars-and-trading-hours/calendar
+20240101	# In Lieu of New Year's Day
+20240219	# Family Day
+20240329	# Good Friday
+20240520	# Victoria Day
+20240701	# Canada Day
+20240805	# Civic Holiday
+20240902	# Labour Day
+20241014	# Thanksgiving Day
+20241225	# Christmas Day
+20241226	# Boxing Day
+# U.S. Holidays with Special Settlement for Issues trading in USD
+#Martin Luther King, Jr. Day - Monday, January 15, 2024
+#Memorial Day - Monday, May 27, 2024
+#Juneteenth National Independence Day - Wednesday, June 19, 2024
+#Independence Day - Thursday, July 4, 2024
+#Thanksgiving Day - Thursday, November 28, 2024
+
+#https://www.tsx.com/trading/calendars-and-trading-hours/calendar
+20250101	# New Year's Day
+20250217	# Family Day
+20250418	# Good Friday
+20250519	# Victoria Day
+20250701	# Canada Day
+20250804	# Civic Holiday
+20250901	# Labour Day
+20251013	# Thanksgiving Day
+#20251224	# Christmas Eve*
+20251225	# Christmas Day
+20251226	# Boxing Day
+
+#* Closing at 1:00 PM (TSX/TSXV) and 1:30 (ALPHA/ALPHA X/DRK)
+
+#U.S. Holidays with Special Settlement for Issues trading in USD
+#Martin Luther King, Jr. Day - Monday, January 20, 2025
+#Memorial Day - Monday, May 26, 2025
+#Juneteenth National Independence Day - Thursday, June 19, 2025
+#Independence Day - Friday, July 4, 2025
+#Thanksgiving Day - Thursday, November 27, 2025
+
+#https://www.tsx.com/trading/calendars-and-trading-hours/calendar
+20260101	# New Year's Day
+20260216	# Family Day
+20260403	# Good Friday
+20260518	# Victoria Day
+20260701	# Canada Day
+20260803	# Civic Holiday
+20260907	# Labour Day
+20261012	# Thanksgiving Day
+#20261224	# Christmas Eve*
+20261225	# Christmas Day
+20261228	# In Lieu of Boxing Day
+
+#*Closing at 1:00 PM (TSX/TSXV) and 1:30 (ALPHA/ALPHA X/DRK)
+
+#U.S. Holidays with Special Settlement for Issues trading in USD
+#Martin Luther King, Jr. Day - Monday, January 19, 2026
+#Memorial Day - Monday, May 25, 2026
+#Juneteenth National Independence Day - Thursday, June 19, 2026
+#In Lieu of Independence Day - Friday, July 3, 2026
+#Thanksgiving Day - Thursday, November 26, 2026

@@ -1,0 +1,19 @@
+{{- range $saKey, $sa := .Values.serviceAccounts }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: {{ $.Release.Name }}-{{ $sa.name }}-role
+  namespace: {{ $.Release.Namespace }}
+rules:
+- apiGroups: [""]
+  resources: ["namespaces"]
+  resourceNames: [{{ $.Release.Namespace | quote }}]
+  verbs: ["get"]
+- apiGroups: [""]
+  resources: ["pods"]
+  verbs: ["get","watch","list"]
+- apiGroups: [""]
+  resources: ["resourcequotas"]
+  verbs: ["get","watch","list"]
+{{- end }}

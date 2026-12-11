@@ -1,0 +1,42 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "omd.serviceName" . }}
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "omd.labels" . | nindent 4 }}
+  annotations:
+  {{- with (.Values.service).annotations }}
+    {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 4 }}
+  {{- end }}
+  {{- include "omd.annotations" . | nindent 4 }} 
+spec:
+  type: {{ include "omd.serviceType" . }}
+  {{- with .Values.service.clusterIP }}
+  clusterIP: {{- include "omd.tpl" (dict "val" . "vars" $) }}
+  {{- end }}
+  {{- with .Values.service.sessionAffinity }}
+  sessionAffinity: {{- include "omd.tpl" (dict "val" . "vars" $) }}
+  {{- end }}
+  {{- with .Values.service.sessionAffinityConfig }}
+  sessionAffinityConfig: {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 4 }}
+  {{- end }}
+  {{- with .Values.service.externalTrafficPolicy }}
+  externalTrafficPolicy: {{- include "omd.tpl" (dict "val" . "vars" $) | quote }}
+  {{- end }}
+  {{- with .Values.service.loadBalancerSourceRanges }}
+  loadBalancerSourceRanges: {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 4 }}
+  {{- end }}
+  {{- with .Values.service.loadBalancerIP }}
+  loadBalancerIP: {{- include "omd.tpl" (dict "val" . "vars" $) }}
+  {{- end }}
+  ports:
+    - port: {{ include "omd.tickServicePort" .}}
+      targetPort: tick-server
+      protocol: TCP
+      name: tick-server
+    {{- with .Values.service.extraPorts }}
+    {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 4 }}
+    {{- end }}
+  selector:
+    {{- include "omd.selectorLabels" (dict "suffix" "" "vars" $) | nindent 4 }}

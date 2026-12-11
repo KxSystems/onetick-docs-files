@@ -1,0 +1,567 @@
+#----------normalization for FIX----------
+date 0 99999999
+
+#temp tmp_SenderCompID      string  = ( get SenderCompID )
+#temp tmp_TargetCompID      string  = ( get TargetCompID )
+temp tmp_MsgType            string  = ( get MsgType )
+
+temp ReceivedMessageType_ int = ( get ReceivedMessageType )
+temp tmp_TransactTime long  =  ( nsectime ( get TransactTime ) "%N" GMT )
+temp tmp_SendingTimeEpoch long  =  ( nsectime ( get SendingTimeEpoch ) "%N" GMT )
+
+temp tmp_IsDropCopy int = ( exists PartyID PartyIDSource PartyRole )
+
+#-------temps required for handling nested groups-------
+###changed Y/N to 1/0 and added other MsgTypes
+temp tmp_ManualOrderIndicator       string = ( 
+    if ( and ( exists MsgType ) ( or ( eq ( temp tmp_MsgType ) b ) ( eq ( temp tmp_MsgType ) d ) ( eq ( temp tmp_MsgType ) c ) ( eq ( temp tmp_MsgType ) s ) ( eq ( temp tmp_MsgType ) i ) ( eq ( temp tmp_MsgType ) 8 ) ) )   
+    ( 
+        if ( exists ManualOrderIndicator )
+        ( 
+            switch ( get ManualOrderIndicator ) ( get ManualOrderIndicator ) 
+                1 AUTOMATED
+                0 MANUAL
+        )
+        ( const nul )
+    )
+    nul
+ )
+temp tmp_SecurityReqID              long = ( get SecurityReqID )
+temp tmp_SecurityReqType            int  = ( get SecurityReqType )
+temp tmp_SecuritySubType            string = ( 
+    if ( and ( exists MsgType ) ( eq ( temp tmp_MsgType ) c ) )
+    (
+        if ( exists SecuritySubType ) 
+        ( 
+            get SecuritySubType 
+        )
+            ( const nul )
+    )
+        nul
+ )
+ 
+temp tmp_SecurityIDsource           string = (
+    if ( and ( exists MsgType ) ( or ( eq ( temp tmp_MsgType ) d )  ( eq ( temp tmp_MsgType ) s ) ) )
+    (
+        if ( exists SecurityIDsource ) 
+        ( 
+            switch ( get SecurityIDsource ) ( get SecurityIDsource ) 
+                8 EXCHANGE_SYMBOL
+        )
+            ( const nul )
+    )
+        nul
+ )
+#redefined below 
+#temp tmp_OrdType                   string = (
+#   if ( and ( eq ( temp tmp_MsgType ) s ) ( exists MsgType ) )
+#   (
+#       if ( exists OrdType ) 
+#       ( 
+#           switch ( get OrdType ) ( get OrdType ) 
+#               1 MARKET
+#               2 LIMIT
+#               3 STOP
+#               4 STOP_LIMIT
+#               K MARKET_LIMIT
+#       )
+#           ( const nul )
+#   )
+#       nul
+# )
+#added MsgType=8
+temp tmp_Price                      double = (
+    if ( and ( exists MsgType ) ( or ( eq ( temp tmp_MsgType ) s ) ( eq ( temp tmp_MsgType ) 8 ) ) )                                      
+    (
+        if ( exists Price ) 
+        ( 
+            get Price
+        )
+            ( const nul )
+    )
+        ( temp tmp_Price )
+ )
+#added MsgType=8
+temp tmp_SecurityID                 int = (
+    if ( and ( exists MsgType ) ( or ( eq ( temp tmp_MsgType ) d )  ( eq ( temp tmp_MsgType ) s ) ( eq ( temp tmp_MsgType ) 8 ) ) )     
+    (
+        if ( exists SecurityID ) 
+        ( 
+            get SecurityID
+        )
+            ( const nul )
+    )
+        nul
+ )
+temp tmp_SecurityName                string = (
+    if ( exists SecurityID ) 
+    ( 
+        map_using_file security_id_mapping.txt ( get SecurityID ) 0 
+    )
+    ( const nul )
+ )
+temp tmp_LegSecurityName             string = (
+    if ( exists LegSecurityID ) 
+    ( 
+        map_using_file security_id_mapping.txt ( get LegSecurityID ) 0 
+    )
+    ( const nul )
+ )
+temp tmp_Symbol                     string = (
+    if ( and ( exists MsgType ) ( or ( eq ( temp tmp_MsgType ) d )  ( eq ( temp tmp_MsgType ) s ) ) )
+    (
+        if ( exists Symbol ) 
+        ( 
+            get Symbol
+        )
+            ( const nul )
+    )
+        nul
+ )
+temp tmp_SecurityType               string = (
+    if ( and ( exists MsgType ) ( or ( eq ( temp tmp_MsgType ) d ) ( eq ( temp tmp_MsgType ) s ) ) )
+    (
+        if ( exists SecurityType ) 
+        ( 
+            switch ( get SecurityType ) ( get SecurityType ) 
+                FUT FUTURE
+                OPT OPTION
+        )
+            ( const nul )
+    )
+        nul
+ )
+temp tmp_CrossID                    string = (
+    if ( and ( exists MsgType ) ( or ( eq ( temp tmp_MsgType ) s ) ( eq ( temp tmp_MsgType ) 8 ) ) )                          #Added MsgType=8
+    (
+        if ( exists CrossID ) 
+        ( 
+            get CrossID
+        )
+            ( const nul )
+    )
+        nul
+ )
+# 
+#redefined below
+#temp tmp_CrossType                 string = (
+#   if ( and ( exists MsgType ) ( eq ( temp tmp_MsgType ) s ) )
+#   (
+#       if ( exists CrossType ) 
+#       ( 
+#           switch ( get CrossType ) ( get CrossType ) 
+#               3 CROSS_TRADE_EXECUTED_WITH_EXISTING_ORDERS
+#       )
+#           ( const nul )
+#   )
+#       nul
+# )
+temp tmp_CrossPrioritization        string = (
+    if ( and ( exists MsgType ) ( eq ( temp tmp_MsgType ) s ) )
+    (
+        if ( exists CrossPrioritization ) 
+        ( 
+            switch ( get CrossPrioritization ) ( get CrossPrioritization ) 
+                0 NONE
+        )
+            ( const nul )
+    )
+        nul
+ )
+temp tmp_TransBkdTime               long = (
+    if ( and ( exists MsgType ) ( eq ( temp tmp_MsgType ) s ) )
+    (
+        if ( exists TransBkdTime ) 
+        ( 
+            nsectime ( get TransBkdTime ) "%N" GMT
+        )
+            ( const nul )
+    )
+        nul
+ )
+ 
+temp tmp_QuoteReqID                 long = (
+    if ( and ( exists MsgType ) ( or ( eq ( temp tmp_MsgType ) b ) ( eq ( temp tmp_MsgType ) i ) ( eq ( temp tmp_MsgType ) j ) ) )
+    (
+        if ( exists QuoteReqID ) 
+        ( 
+            get QuoteReqID
+        )
+            ( const nul )
+    )
+        nul
+ )
+temp tmp_QuoteID                    long = (
+    if ( and ( exists MsgType ) ( or ( eq ( temp tmp_MsgType ) Z ) ( eq ( temp tmp_MsgType ) i ) ( eq ( temp tmp_MsgType ) b ) ) )
+    (
+        if ( exists QuoteID ) 
+        ( 
+            get QuoteID
+        )
+            ( const nul )
+    )
+    nul
+ )
+temp tmp_CustOrderHandlingInst      string = (
+    if ( and ( exists MsgType ) ( or ( eq ( temp tmp_MsgType ) b ) ( eq ( temp tmp_MsgType ) i ) ) )
+    (
+        if ( exists CustOrderHandlingInst ) 
+        ( 
+            switch ( get CustOrderHandlingInst ) ( get CustOrderHandlingInst ) 
+                A PHONE_SIMPLE
+                B PHONE_COMPLEX
+                C FCM_PROVIDED_SCREEN
+                D OTHER_PROVIDED_SCREEN
+                E CLIENT_PROVIDED_PLATFORM_CONTROLLED_BY_FCM
+                F CLIENT_PROVIDED_PLATFORM_DIRECT_TO_EXCHANGE
+                G FCM_API_OR_FIX
+                H ALGO_ENGINE
+                J PRICE_AT_EXECUTION
+                W DESK_ELECTRONIC
+                X DESK_PIT
+                Y CLIENT_ELECTRONIC
+                Z = CLIENT_PIT
+        )
+            ( const nul )
+    )
+        nul
+ )
+temp tmp_MMProtectionReset          int = (
+    if ( and ( exists MsgType ) ( or ( eq ( temp tmp_MsgType ) b ) ( eq ( temp tmp_MsgType ) i ) ) )   ### modified to include message type b
+    (
+        if ( exists MMProtectionReset ) 
+        ( 
+            get MMProtectionReset
+        )
+            ( const nul )
+    )
+        nul
+ )
+temp tmp_QuoteSetID                 string = (
+    if ( and ( or ( eq ( temp tmp_MsgType ) b ) ( eq ( temp tmp_MsgType ) i ) ) ( eq ( get ReceivedMessageType ) 4 ) ( eq ( get GroupDepthInMessage ) 1 ) )
+    (
+        if ( exists QuoteSetID ) 
+        ( 
+            get QuoteSetID
+        )
+            ( const nul )
+    )
+        nul
+ )
+temp tmp_UnderlyingSecurityDesc     string = (
+    if ( and ( eq ( temp tmp_MsgType ) i ) ( eq ( get ReceivedMessageType ) 4 ) ( eq ( get GroupDepthInMessage ) 1 ) )
+    (
+        if ( exists UnderlyingSecurityDesc ) 
+        ( 
+            get UnderlyingSecurityDesc
+        )
+            ( const nul )
+    )
+        nul
+ )
+#temp tmp_TotQuoteEntries           int    = (
+#   if ( and ( or ( eq ( temp tmp_MsgType ) b ) ( eq ( temp tmp_MsgType ) i ) ) ( eq ( get ReceivedMessageType ) 4 ) ( eq ( get GroupDepthInMessage ) 1 ) )
+#   (
+#       if ( exists TotQuoteEntries ) 
+#       ( 
+#           get TotQuoteEntries
+#       )
+#           ( const nul )
+#   )
+#       nul
+# )
+temp tmp_QuoteCancelType            string = (
+    if ( and ( exists MsgType ) ( eq ( temp tmp_MsgType ) Z ) )
+    (
+        if ( exists QuoteCancelType ) 
+        ( 
+            switch ( get QuoteCancelType ) ( get QuoteCancelType ) 
+                1 CANCEL_PER_INSTRUMENT
+                3 CACNEL_PER_INSTRUMENT_GROUP
+                4 CACNEL_ALL_QUOTES
+        )
+            ( const nul )
+    )
+        nul
+ )
+temp tmp_Currency                   string = (
+    if ( and ( exists MsgType ) ( eq ( temp tmp_MsgType ) d ) )
+    (
+        if ( exists Currency ) 
+        ( 
+            get Currency
+        )
+            ( const nul )
+    )
+        nul
+ )
+temp tmp_Text                       string = (
+    if ( and ( exists MsgType ) ( or ( eq ( temp tmp_MsgType ) b ) ( eq ( temp tmp_MsgType ) d ) ) )
+    (
+        if ( exists Text ) 
+        ( 
+            get Text
+        )
+        ( const nul )
+    )
+    nul
+ )
+temp tmp_MaturityMonthYear          string = (
+    if ( and ( exists MsgType ) ( eq ( temp tmp_MsgType ) d ) )
+    (
+        if ( exists MaturityMonthYear ) 
+        ( 
+            get MaturityMonthYear
+        )
+            ( const nul )
+    )
+        nul
+ )
+temp tmp_SecurityResponseID         string = (
+    if ( and ( exists MsgType ) ( eq ( temp tmp_MsgType ) d ) )
+    (
+        if ( exists SecurityResponseID ) 
+        ( 
+            get SecurityResponseID
+        )
+            ( const nul )
+    )
+        nul
+ )
+temp tmp_ExpirationCycle            string = (
+    if ( and ( exists MsgType ) ( eq ( temp tmp_MsgType ) d ) )
+    (
+        if ( exists ExpirationCycle ) 
+        ( 
+            get ExpirationCycle
+        )
+            ( const nul )
+    )
+        nul
+ )
+temp tmp_AutoQuoteRequest           string = (
+    if ( and ( exists MsgType ) ( eq ( temp tmp_MsgType ) d ) )
+    (
+        if ( exists AutoQuoteRequest ) 
+        ( 
+            switch ( get AutoQuoteRequest ) ( get AutoQuoteRequest ) 
+                Y QUOTE_REQUEST_GENERATED_AT_UDS_CREATION
+        )
+            ( const nul )
+    )
+        nul
+ )
+temp tmp_QuoteAckStatus             string = (
+    if ( and ( exists MsgType ) ( eq ( temp tmp_MsgType ) b ) )
+    (
+        if ( exists QuoteAckStatus ) 
+        ( 
+            switch ( get QuoteAckStatus ) ( get QuoteAckStatus ) 
+                0 ACCEPTED
+                5 REJECTED
+        )
+            ( const nul )
+    )
+        nul
+ )
+temp tmp_ExchangeQuoteReqID         string = (
+    if ( and ( exists MsgType ) ( eq ( temp tmp_MsgType ) v ) )
+    (
+        if ( exists ExchangeQuoteReqID ) 
+        ( 
+            get ExchangeQuoteReqID
+        )
+            ( const nul )
+    )
+        nul
+ )
+temp tmp_QuoteRejectReason      string = (
+    if ( and ( exists MsgType ) ( eq ( temp tmp_MsgType ) b ) )
+    (
+        if ( exists QuoteRejectReason ) 
+        ( 
+            switch ( get QuoteRejectReason ) ( get QuoteRejectReason ) 
+                1 UNKWON_SYMBOL
+                2 EXHCANGE_CLOSED
+                3 QUOTE_EXCEEDS_LIMIT
+                5 UNKNOWN_QUOTE
+                6 DUPLICATE_QUOTE
+                7 INVALID_BID_ASK_SPREAD
+                8 INVALID_PRICE
+                9 NOT_AUTHORIZED_TO_QUOTE_SECURITY
+                20 TOO_MANY_REJECTS_AND_CANCEL_INSTRUMENT_GROUP
+                98 MARKET_MAKER_PROTECTION
+                99 MISSING_ACCOUNT_NUMBER_OR_OTHER_REASON
+        )
+            ( const nul )
+    )
+        nul
+ )
+temp tmp_SelfMatchPreventionID      string = (
+    if ( and ( exists MsgType ) ( eq ( temp tmp_MsgType ) b ) )
+    (
+        if ( exists SelfMatchPreventionID ) 
+        ( 
+            get SelfMatchPreventionID
+        )
+            ( const nul )
+    )
+        nul
+ )
+temp tmp_QuoteEntryRejectReason     string = (
+    if ( and ( exists MsgType ) ( eq ( temp tmp_MsgType ) b ) )
+    (
+        if ( exists QuoteEntryRejectReason ) 
+        ( 
+            switch ( get QuoteEntryRejectReason ) ( get QuoteEntryRejectReason ) 
+                1 UNKWON_SYMBOL
+                2 EXHCANGE_CLOSED
+                3 QUOTE_EXCEEDS_LIMIT
+                5 UNKNOWN_QUOTE
+                6 DUPLICATE_QUOTE
+                7 INVALID_BID_ASK_SPREAD
+                8 INVALID_PRICE
+                9 NOT_AUTHORIZED_TO_QUOTE_SECURITY
+                51 UNKNOWN_SYMBOL_AND_CACNEL_RESTING_QUOTE
+                52 EXCHANGE_CLOSED_AND_CANCEL_RESTING_QUOTE
+                53 QUOTE_EXCEEDS_LIMIT_AND_CANCEL_RESTING_QUOTE
+                54 TOO_LATE_TO_ENTER_AND_CANCEL_RESTING_QUOTE
+                55 UNKOWN_QUOTE_AND_CANCEL_RESTING_QUOTE
+                56 DUPLICATE_QUOTE_AND__CANCEL_RESTING_QUOTE
+                57 INVALID_BID_ASK_SPREAD_AND_CANCEL_RESTING_QUOTE
+                58 INVALID_PRICE_AND_CANCEL_RESTING_QUOTE
+                59 NOT_AUTHORIZED_TO_QUOTE_SECURITY_AND_CANCEL_RESTING_QUOTE
+                98 MASS_QUOTE_PROTECTION
+                99 OTHER
+                101 ORDER_QUANTITY_IS_OUTSIDE_THE_ALLOWABLE_RANGE
+                2137 ORDER_PRICE_IS_OUTSIDE_DAILY_LIMIT
+                2179 ORDER_PRICE_IS_OUTSIDE_BANDS
+        )
+            ( const nul )
+    )
+        nul
+ )
+temp tmp_CancelledSymbol        string = (
+    if ( and ( exists MsgType ) ( eq ( temp tmp_MsgType ) b ) )
+    (
+        if ( exists CancelledSymbol ) 
+        ( 
+            get CancelledSymbol
+        )
+            ( const nul )
+    )
+        nul
+ )
+temp tmp_NoProcessedEntries     int = (
+    if ( and ( exists MsgType ) ( eq ( temp tmp_MsgType ) b ) )
+    (
+        if ( exists NoProcessedEntries ) 
+        ( 
+            get NoProcessedEntries
+        )
+            ( const nul )
+    )
+        nul
+ )
+ 
+ temp tmp_UnsolicitedCancelType     string = (
+    if ( and ( exists MsgType ) ( eq ( temp tmp_MsgType ) b ) )
+    (
+        if ( exists UnsolicitedCancelType    ) 
+        ( 
+            get UnsolicitedCancelType   
+        )
+            ( const nul )
+    )
+        nul
+ )
+ 
+ temp tmp_NoRelatedSym      int =  (
+    if ( and ( exists MsgType ) ( eq ( temp tmp_MsgType ) j ) )
+    (
+        if ( exists NoRelatedSym ) 
+        ( 
+            get NoRelatedSym    
+        )
+            ( const nul )
+    )
+        nul
+ )
+ 
+ temp tmp_SecurityIDSource      int =  ( get SecurityIDSource )
+ 
+ ###
+ ###
+ ###Added to get the values when generating tick from repeating group message.
+ ###
+ temp tmp_SeqNum                        int     = ( get SeqNum ) 
+ temp tmp_SenderID                      string  = ( get SenderID ) 
+ temp tmp_UUID                          long    = ( get UUID )
+ temp tmp_ExecID                        string  = ( get ExecID )
+ temp tmp_ClOrdID                       string  = ( get ClOrdID )
+ temp tmp_PartyDetailsListReqID         long    = ( get PartyDetailsListReqID ) 
+                                                
+ temp tmp_Location                      string  = ( get Location )
+ temp tmp_LiquidityFlag                 int     = ( get LiquidityFlag )
+ temp tmp_QuoteStatus                   int     = ( get QuoteStatus )
+                                                
+ temp tmp_RequestTime                   string  = ( get RequestTime )
+ temp tmp_DelayDuration                 int     = ( get DelayDuration )
+ temp tmp_SplitMsg                      int     = ( get SplitMsg )
+ temp tmp_TotNoQuoteEntries             int     = ( get TotNoQuoteEntries )
+ temp tmp_PossRetransFlag               int     = ( get PossRetransFlag )
+ temp tmp_DelayToTime                   long    = ( get DelayToTime )
+                                                
+ temp tmp_LastPx                        double  = ( get LastPx )
+ temp tmp_OrderID                       long    = ( get OrderID )
+ temp tmp_StopPx                        double  = ( get StopPx )
+ temp tmp_OrderRequestID                long    = ( get OrderRequestID )
+
+ temp tmp_SecExecID                     long    = ( get SecExecID )
+ temp tmp_HostCrossID                   long    = ( get HostCrossID )
+ temp tmp_OrderQty                      int     = ( get OrderQty )
+ 
+ temp tmp_LastQty                       int     = ( get LastQty )
+    
+ temp tmp_CumQty                        int     = ( get CumQty )
+ temp tmp_MinQty                        int     = ( get MinQty )
+ temp tmp_DisplayQty                    int     = ( get DisplayQty )
+    
+ temp tmp_MDTradeEntryID                int     = ( get MDTradeEntryID )
+ temp tmp_SideTradeID                   int     = ( get SideTradeID )
+ temp tmp_TradeLinkID                   int     = ( get TradeLinkID )
+ temp tmp_LeavesQty                     int     = ( get LeavesQty )
+ 
+ temp tmp_TradeDate                     int     = ( get TradeDate )
+ temp tmp_ExpireDate                    int     = ( get ExpireDate )
+ temp tmp_OrdStatus                     string  = ( get OrdStatus ) 
+ temp tmp_ExecType                      string  = ( get ExecType )
+ temp tmp_OrdType                       int     = ( get OrdType ) 
+ 
+ temp tmp_Side                          int     = ( get Side )
+ temp tmp_TimeInForce                   int     = ( get TimeInForce )
+
+ temp tmp_AggressorIndicator            int     = ( get AggressorIndicator )
+ temp tmp_CrossType                     int     = ( get CrossType )
+ temp tmp_ExecInst                      int     = ( get ExecInst )
+ temp tmp_ExecutionMode                 string  = ( get ExecutionMode )
+ temp tmp_ManagedOrder                  int     = ( get ManagedOrder )
+ temp tmp_Ownership                     int     = ( get Ownership ) 
+ temp tmp_ShortSaleType                 int     = ( get ShortSaleType )
+ temp tmp_Reserved                      string  = ( get Reserved )
+ 
+ temp tmp_NoQuoteEntries                int     = ( get NoQuoteEntries )
+ 
+ temp tmp_StartDate                     int     = ( get StartDate )
+ temp tmp_EndDate                       int     = ( get EndDate )
+ temp tmp_MaxNoOfSubstitutions          int     = ( get MaxNoOfSubstitutions )
+ temp tmp_SourceRepoID                  int     = ( get SourceRepoID )
+ 
+ temp tmp_FinancialInstrumentFullName   string  = ( get FinancialInstrumentFullName )
+ temp tmp_SecurityGroup                 string  = ( get SecurityGroup )
+ temp tmp_TerminationType               string  = ( get TerminationType )
+ temp tmp_SecurityResponseType          int     = ( get SecurityResponseType )
+ temp tmp_UserDefinedInstrument         string  = ( get UserDefinedInstrument )
+ 
+ 
+ 

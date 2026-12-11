@@ -1,0 +1,46 @@
+date 0 20110911
+# ****************************************** Temp
+include _temp_trd
+include _temp_prl
+include _temp_qte
+
+#****************************************** Quotes
+include _qte
+
+#****************************************** Trades
+include _trd
+
+field TRADE_NUM	long 		4 = ( get MARKET_OMX_NORDIC_NumberOfTrades )
+field ORDER_REFERENCE 	long 	5 = ( get MARKET_OMX_NORDIC_OrderReferenceNumber )
+field CROSS_TYPE 	int 			4 = ( get MARKET_OMX_NORDIC_CrossType )
+field TRADE_TYPE	string[2] 	5 = ( get MARKET_OMX_NORDIC_TradeType )
+field BUYER string[5]				5 = ( get Buyer )
+field SELLER string[5]				5 = ( get Seller )
+#**************************************************************Index levels
+include _idx
+#**************************************************************PRL
+include _prl
+
+date 20110912 99999999
+# ****************************************** Temp
+include _temp_trd
+include _temp_prl
+
+#****************************************** Quotes
+include _qte
+
+#****************************************** Trades
+include _trd
+field AGGRESSOR_SIDE    string[1]    3 = ( get AggressorSide )
+field TRADE_NUM         long         4 = ( get MARKET_OMX_NORDIC_NumberOfTrades )
+field ORDER_REFERENCE   long         5 = ( get MARKET_OMX_NORDIC_OrderReferenceNumber )
+field CROSS_TYPE        string[1]    5 = ( get MARKET_OMX_NORDIC_CrossType )
+field TRADE_TYPE        string[1]    5 = ( get MARKET_OMX_NORDIC_TradeType )
+field REPORT_TRADE_TYPE string[2]    5 = ( get MARKET_OMX_NORDIC_ReportedTradeType  )
+field BUYER             string[5]    5 = ( get Buyer )
+field SELLER            string[5]    5 = ( get Seller )
+#**************************************************************Index levels
+include _idx
+#**************************************************************PRL
+include _prl
+

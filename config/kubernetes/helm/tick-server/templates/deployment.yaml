@@ -1,0 +1,98 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "omd.fullname" . }}
+  namespace: {{ .Release.Namespace | quote }}
+  labels:
+    {{- include "omd.labels" . | nindent 4 }}      
+  annotations:
+    {{- include "omd.annotations" . | nindent 4 }} 
+spec:
+  {{- if not .Values.autoscaling.enabled }}
+  replicas: {{ include "omd.tpl" (dict "val" .Values.replicaCount "vars" $) }}
+  {{- end }}
+  {{- with .Values.revisionHistoryLimit }}
+  revisionHistoryLimit: {{ include "omd.tpl" (dict "val" . "vars" $) }}
+  {{- end }}
+  {{- with .Values.updateStrategy }}
+  strategy: {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 4 }}
+  {{- end }}
+  selector:
+    matchLabels:
+      {{- include "omd.selectorLabels" (dict "suffix" "" "vars" $) | nindent 6 }}
+  template:
+    metadata:
+      {{- with .Values.podAnnotations }} 
+      annotations:
+        {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 8 }}
+      {{- end }}
+      labels:
+        {{- include "omd.selectorLabels" (dict "suffix" "" "vars" $) | nindent 8 }}
+        {{- with .Values.podLabels}}
+        {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 8 }}
+        {{- end }}
+    spec:
+      {{- include "omd.podParams" $ | nindent 6}}
+      serviceAccountName: {{ include "omd.serviceAccountName" . }}
+
+      containers:
+        {{- with .Values.extraContainers }}
+          {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 8 }}
+        {{- end }} 
+        - name: {{ .Chart.Name }}
+          {{- include "omd.containerParams" $ | nindent 10}}
+          {{- if (.Values.diagnosticMode).enabled }}
+          {{- with .Values.diagnosticMode.command }}
+          command:
+            {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 12 }}
+          {{- end }}
+          {{- with .Values.diagnosticMode.args }}
+          args:
+            {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 12 }}
+          {{- end }}
+          {{- else }}
+          {{- with .Values.command }}
+          command:
+            {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 12 }}
+          {{- end }}
+          {{- with .Values.args }}
+          args:
+            {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 12 }}
+          {{- end }}
+          {{- end }}
+          {{- with .Values.volumeMounts }}
+          volumeMounts: {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 12 }}
+          {{- end }}
+          {{- with .Values.lifecycleHooks }}
+          lifecycle:
+            {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 12 }}
+          {{- end }}
+          #TODO add           
+          # lifecycle:
+          #   preStop:
+          #     exec:
+          #       command: ["kube_deregister_pod.sh"]
+
+
+          ports:
+            - name: tick-server
+              containerPort: {{ include "omd.containerPort" .}}
+              protocol: TCP
+            {{- with .Values.extraContainerPorts }}
+              {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 12 }}
+            {{- end }}
+          #startupProbe: TODO
+          # livenessProbe:
+          #   httpGet:
+          #     path: /
+          #     port: http
+          # readinessProbe:
+          #   httpGet:
+          #     path: /
+          #     port: http
+
+      {{- with .Values.volumes }}
+      volumes:
+        {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 8 }}
+      {{- end }}
+

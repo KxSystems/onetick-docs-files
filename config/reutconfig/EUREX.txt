@@ -1,0 +1,81 @@
+#EUREX
+# Fid1709=418
+#
+
+date 0 20120220
+        
+
+# bid, ask, bidsize, asksize
+temp wBidPrice double         = ( get 22 )
+temp wAskPrice double         = ( get 25 )
+temp wBidSize int            = ( get 30 )
+temp wAskSize int            = ( get 31 )
+temp t_exch_time long = ( const nul )
+
+type[i] TRD = ( nonzero 6 178 )
+
+include bits/_omdseq
+field price double          1 = ( get 6 )
+field size int              2 = ( get 178 )
+#field exch_time timeoffset   = ( timeoffset ( getone 1067 379 5 ) )
+field exch_time msectime      = ( offset_time_tz  t_exch_time  ::CET-1CEST::CET ( getone 1067 379 5 ) )
+field act_flag string[1]    1 = ( get 975 )
+field deleted_time msectime 3 = ( const 0 )
+field tick_status int       3 = ( const 0 )
+
+
+type[i] QTE = ( exists 22 25 30 31 )
+
+field bid_price double 1 = ( temp wBidPrice )
+field ask_price double 2 = ( temp wAskPrice )
+field bid_size int 3     = ( temp wBidSize )
+field ask_size int 4     = ( temp wAskSize )
+include bits/_omdseq
+
+#------------------CLS-----------------
+ 
+
+type CLS = ( nonzero 70 )
+
+field closing_date int     1 = ( date ( get 288 ) )
+field closing_price double 1 = ( get 70 )
+include bits/_omdseq
+
+date 20120220 99999999
+# Fixed - DN057350: FID Change: Eurex - Introduction of new Trading Status Flags and a New Trade Timestamp        
+
+# bid, ask, bidsize, asksize
+temp wBidPrice double         = ( get 22 )
+temp wAskPrice double         = ( get 25 )
+temp wBidSize int            = ( get 30 )
+temp wAskSize int            = ( get 31 )
+
+type[i] TRD = ( nonzero 6 178 )
+
+include bits/_omdseq
+field price double          1 = ( get 6 )
+field size int              2 = ( get 178 )
+field exch_time msectime      =   ( wombat_time ( token ( get 3853 ) 0 . ) )
+field seqnum   long         3 = ( get 1021 )
+field act_flag string[1]    1 = ( get 975 )
+field deleted_time msectime 3 = ( const 0 )
+field tick_status int       3 = ( const 0 )
+
+
+type[i] QTE = ( nonzero 22 25 30 31 )
+
+field bid_price double 1 = ( temp wBidPrice )
+field ask_price double 2 = ( temp wAskPrice )
+field bid_size int 3     = ( temp wBidSize )
+field ask_size int 4     = ( temp wAskSize )
+
+include bits/_omdseq
+
+#------------------CLS-----------------
+ 
+
+type CLS = ( nonzero 70 )
+
+field closing_date int     1 = ( date ( get 288 ) )
+field closing_price double 1 = ( get 70 )
+include bits/_omdseq

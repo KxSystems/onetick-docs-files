@@ -1,0 +1,185 @@
+# FID 1709 = 9
+# FID 1709 = 19
+# FID 1709 = 609
+# FID 1709 = 1011
+
+date 20170724 20171009
+
+temp wShortSale string = ( getone 1044 6577 )
+temp wLuldInd int	= ( getone 3132 8936 )
+
+#---------------------------------------------------------------------------------------------
+
+
+type LULD =   ( nonzero  999 998 75 76 )
+ 
+field UPLIMIT double = ( getone 75 998 )
+field LOLIMIT double = ( getone 76 999 )
+field LULD_IND int = ( temp wLuldInd )
+field exch_time_ms  msectime = ( wombat_time ( get 9060 ) )
+
+type QTE =  ( nonzero 22 25 30 31 )
+
+include bits/_omdseq
+field bid_price double 1 = ( get 22 )
+field ask_price double 1 = ( get 25 )
+field bid_size int = ( get 30 )
+field ask_size int = ( get 31 )
+field short_sale string[1] = ( temp wShortSale )
+field bid_cond string[1] = ( get 6579 )
+field ask_cond string[1] = ( get 6580 )
+field nBBO_indicator int = ( get 12783 )
+field QTE_IND string[1] = ( trim ( get 1000 ) ) # comes with quotes ; has D, H values
+field QTE_IND_1 int = ( get 8937 ) # Indicator of the changes is status of trade limits and its effects on the trading status of posted quotes, provides additional details.
+field price_code int 2 = ( getone 118 3264 )
+field exch_time msectime = ( if ( exists 3855 )  ( wombat_time ( token ( get 3855 ) 0 . ) )  ( wombat_time ( get 1025 ) ) )
+
+
+
+type TRD = ( nonzero 6 376 372 )
+
+field price double 1 = ( getone 6 376 372 )
+field size int = ( getone 178 377 373 )
+include bits/_net_chg
+field uptick int 1 = ( get 14 )
+include bits/_acc_volume
+include bits/_pct_chg
+include bits/_num_trades
+field cts_qual int = ( get 40 )
+field seqnum int 0 = ( get 1021 )
+field trade_exch int = ( getone 44 1018 )
+include bits/_volxprice
+field irg_price_type int 2 = ( getone 374 378 )
+field short_sale string[1] = ( temp wShortSale )
+
+field TRD_STATUS 	int = ( get 6614 ) # always empty in the samples
+field price_code_2 	int = ( get 131 ) # comes with trades; values 142, 59, 120, 147
+field corr_seqnum int 2 = ( get 1023 )
+field deleted_time msectime 2 = ( const 0 )
+field tick_status int 2 = ( const 0 )
+field exch_time msectime = ( if ( exists 3854 3853 3856 )  ( wombat_time ( token ( getone 3854 3853 3856 ) 0 . ) )  ( wombat_time ( getone 1067 379 375 ) ) )
+include bits/_omdseq
+
+insert = ( exists 376 )
+cancel =  ( value_eq 4761 2 )  
+
+matchmethod findseqnum seqnum corr_seqnum
+
+
+type CLS = ( nonzero 6762 3372 )
+
+field closing_date int = ( date ( get 6762 ) )
+field closing_price double = ( get 3372 )
+include bits/_omdseq
+
+type MKT = ( exists 8927 3852 8647 )
+
+field trade_period string[3] = ( get 8927 )
+field period_code  string[4] = ( get 3852 )
+field STATUS int = ( get 40 )
+field STATUS_REASON int =  ( getone 118 3264 )
+
+
+date 20171009 99999999
+#DN090931 and DN090933
+
+temp wShortSale string = ( getone 1044 6577 )
+temp wLuldInd int	= ( getone 3132 8936 )
+
+#---------------------------------------------------------------------------------------------
+
+type LULD =   ( nonzero  999 998 75 76 )
+ 
+field UPLIMIT double = ( getone 75 998 )
+field LOLIMIT double = ( getone 76 999 )
+field LULD_IND int = ( temp wLuldInd )
+field exch_time_ms  msectime = ( wombat_time ( get 9060 ) )
+
+type QTE =  ( nonzero 22 25 30 31 )
+
+include bits/_omdseq
+field bid_price double 1 = ( get 22 )
+field ask_price double 1 = ( get 25 )
+field bid_size int 2 = ( get 30 )
+field ask_size int 2 = ( get 31 )
+field short_sale string[1] = ( temp wShortSale )
+field bid_cond string[1] = ( get 6579 )
+field ask_cond string[1] = ( get 6580 )
+field nBBO_indicator int = ( get 12783 )
+field QTE_IND string[1] = ( trim ( get 1000 ) ) # comes with quotes ; has D, H values
+field QTE_IND_1 int = ( get 8937 ) # Indicator of the changes is status of trade limits and its effects on the trading status of posted quotes, provides additional details.
+field price_code int 2 = ( getone 118 3264 )
+
+field exch_time msectime = ( if ( exists 3855 )  ( wombat_time ( token ( get 3855 ) 0 . ) )  ( wombat_time ( get 1025 ) ) )
+
+type CLS = ( nonzero 6762 3372 )
+
+field closing_date int = ( date ( get 6762 ) )
+field closing_price double = ( get 3372 )
+include bits/_omdseq
+
+type TRD = ( nonzero 6 376 372 )
+
+field price double 1 = ( getone 6 376 372 )
+field size int 2 = ( getone 178 377 373 )
+include bits/_net_chg
+field uptick int 1 = ( get 14 )
+include bits/_acc_volume
+include bits/_pct_chg
+include bits/_num_trades
+field cts_qual int 3 = ( get 40 )
+field trade_exch int 3 = ( getone 44 1018 )
+field trade_id string[24] = ( getone 3900 5520 )
+include bits/_volxprice
+field irg_price_type int 3 = ( getone 374 378 )
+field short_sale string[1] 3 = ( temp wShortSale )
+field prev_trade_cond string[10] 3 = ( getone 8551 6586 )
+field prev_trade_indic string[1] 3 = ( getone 8412 8410 )
+
+
+field price_code_2 	int 4 = ( get 131 ) # comes with trades; values 142, 59, 120, 147
+field deleted_time msectime 5 = ( const 0 )
+field tick_status int 5 = ( const 0 )
+field corr_trade_id string[24] = ( get 6587 )
+field exch_time msectime = ( if ( exists 3854 3853 3856 )  ( wombat_time ( token ( getone 3854 3853 3856 ) 0 . ) )  ( wombat_time ( getone 1067 379 375 ) ) )
+include bits/_omdseq
+
+insert = ( exists 376 )
+ 
+cancel = ( exists 6587 )
+matchmethod multi_field_compare trade_id corr_trade_id
+
+# Reuters specific ticks for these exchanges
+#type TRD = ( nonzero 3880 6583 )
+
+#field price double 1 = ( getone 3880 6583 )
+#field size int 2 = ( getone 3881 6584 )
+#include bits/_net_chg
+#field uptick int 1 = ( get 14 )
+#include bits/_acc_volume
+#include bits/_pct_chg
+#include bits/_num_trades
+#field cts_qual int 3 = ( get 40 )
+#field trade_exch int 3 = ( getone 44 1018 )
+#field trade_id string[24] = ( getone 8644 6587 )
+#include bits/_volxprice
+#field irg_price_type int 3 = ( getone 374 378 )
+#field short_sale string[1] 3 = ( temp wShortSale )
+#field prev_trade_cond string[10] 3 = ( getone 8551 6586 )
+#field prev_trade_indic string[1] 3 = ( getone 8412 8410 )
+
+
+#field price_code_2 	int 4 = ( get 131 ) # comes with trades; values 142, 59, 120, 147
+#field deleted_time msectime 5 = ( const 0 )
+#field tick_status int 5 = ( const 0 )
+#field corr_trade_id string[24] = ( get 6587 )
+#field exch_time msectime = ( if ( exists 14213 6625 ) ( time ( strcat ( getone 3882 6775 ) ( const " " ) ( getone 14213 6625 ) ) "%d %b %Y %H:%M:%S:%q" GMT ) ( time ( strcat ( getone 3882 6775 ) ( const " 00:00:00:000" ) ) "%d %b %Y %H:%M:%S:%q" GMT ) )
+#include bits/_omdseq
+
+type MKT = ( nonzero 8927 3852 8647 )
+
+field trade_period string[3] = ( get 8927 )
+field period_code  string[4] = ( get 3852 )
+field STATUS int = ( get 40 )
+field STATUS_REASON int =  ( getone 118 3264 )
+field halt_STATUS 	int = ( get 6614 ) # always empty in the samples

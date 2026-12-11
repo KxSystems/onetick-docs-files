@@ -1,0 +1,239 @@
+
+
+memoryLoader:
+  #containerSecurityContext: #TODO maybe it will be good to rename this name 
+
+  command: ["/bin/bash"]
+  args: ["-c", "cp /var/run/onetick.com/metadata-cm/start_mem_loader.bash /home/omd/start_mem_loader.bash && chmod +x /home/omd/start_mem_loader.bash && /home/omd/start_mem_loader.bash"]
+
+tickServer:
+  containerPort: 40001
+  command: ["/bin/sh"]
+  args: ["-c", "local_license_getter.exe -features COLL,LOAD && tick_server.exe -port 40001 -context SERVER"]
+
+
+cmlPod:
+  affinity:
+     podAntiAffinity:
+       requiredDuringSchedulingIgnoredDuringExecution:
+       - labelSelector:
+           matchExpressions:
+           - key: app.kubernetes.io/name
+             operator: In
+             values:
+             - "cluster-memory-loader-cml"
+         topologyKey: kubernetes.io/hostname
+  # affinity:
+  #   nodeAffinity:
+  #     requiredDuringSchedulingIgnoredDuringExecution:
+  #       nodeSelectorTerms:
+  #       - matchExpressions:
+  #         - key: kubernetes.io/hostname
+  #           operator: In
+  #           values:
+  #           - "ip-192-168-57-238.us-west-1.compute.internal"
+  replicaCount: 2
+  restartPolicy: Always
+  env: 
+  - name: OMD_KUBE_STATEFUL_SET_NAMES
+    value: '{{- include "copyForFtResources" (dict "keyToBeFiltered" "" "globals" $ "templateName" "omd.generateStatefulSetName") }}'
+  command: ["/bin/sh"]  
+  #args: ["-c", "local_license_getter.exe && sed -i 's/mirrorlist/#mirrorlist/g' /etc/yum.repos.d/CentOS-* && sed -i 's|#baseurl=http://mirror.centos.org|baseurl=http://vault.centos.org|g' /etc/yum.repos.d/CentOS-* && LD_LIBRARY_PATH=\"\" yum install sysstat gdb dstat strace -y && strace cluster_memory_loader.exe -context DEFAULT -dbname TEST -lock_file_dir ${OMD_KUBE_VOLUME_SHARED_DISK}"]
+  args: ["-c", "local_license_getter.exe && cluster_memory_loader.exe -context DEFAULT -dbname TEST -lock_file_dir ${OMD_KUBE_VOLUME_SHARED_DISK}"]
+
+sdmpPod:
+  restartPolicy: OnFailure
+  command: ["/bin/sh"]
+  # affinity:
+  #   nodeAffinity:
+  #     requiredDuringSchedulingIgnoredDuringExecution:
+  #       nodeSelectorTerms:
+  #       - matchExpressions:
+  #         - key: kubernetes.io/hostname
+  #           operator: In
+  #           values:
+  #           - "ip-192-168-57-238.us-west-1.compute.internal"
+
+
+
+testPod:
+  # affinity:
+  #   nodeAffinity:
+  #     requiredDuringSchedulingIgnoredDuringExecution:
+  #       nodeSelectorTerms:
+  #       - matchExpressions:
+  #         - key: kubernetes.io/hostname
+  #           operator: In
+  #           values:
+  #           - "ip-192-168-57-238.us-west-1.compute.internal"
+  restartPolicy: Never
+  command: #TODO determine why its throwing error if I use {{include "omd.fullname" .}} instead of {{ .omd.fullname }}
+    - '/bin/bash' 
+    - "-c"
+    - | 
+      set -x
+      mkdir -p /tmp/omd
+
+      #sed -i 's/mirrorlist/#mirrorlist/g' /etc/yum.repos.d/CentOS-*
+      #sed -i 's|#baseurl=http://mirror.centos.org|baseurl=http://vault.centos.org|g' /etc/yum.repos.d/CentOS-*
+      #LD_LIBRARY_PATH="" yum install sysstat gdb dstat strace -y
+
+      mkdir -p /home/omd/shared_disk/$HOSTNAME
+
+      local_license_getter.exe 
+
+      cat $ONE_TICK_CONFIG
+      cat ${OMD_KUBE_VOLUME_CONFIG}/locator.client
+
+      export USE_GRANT_LICENSE_MODE=1
+
+      cat <<EOF > /tmp/omd/db_content.otq
+      [MAIN]
+      COMMENT = All securities are gotten by a Stage 3 that looks at the DB for all of the symbols
+      CPU_NUMBER = 1
+      DB_HINT_FOR_PROCESSING_HOST = 
+      graph_reuse = 0
+      NESTED_OTQS_USE_ONLY_SINKS_FOR_OUTPUT = FALSE
+      one_to_many_symbol_mapping = 0
+      QUERY =  PASSTHROUGH, SHOW_HIDDEN_TICKS , ADD_FIELD(FIELD=TICKTIME,VALUE=TIMESTAMP)
+      QUERY_ALIAS = MAIN
+      QUERY_BATCH_SIZE = 0
+      QUERY_ENTRY_FLAG =  1 1 1
+      SECURITY = DISTRIBUTED_LOADING_INFO::TEST 0
+      SHOW_TEMPLATE = 
+      TICK_TYPE = \$TICK_TYPE_NAME
+      TYPE = CHAIN
+
+      [_meta]
+      app_version = OneTick Display Build tag: dev_build Build timestamp : 20220407091903
+      ApplyTimesDaily = 0
+      end = 20241201160000000
+      execute_based_on_query_structure = 1
+      file_version = 1.0
+      RunningQuery = 0
+      start = 20031201093000000
+      SYMBOL_DATE = 
+      TZ = EST5EDT
+      USER_NAME = Vahan
+
+      EOF
+      
+
+      tickdb_query.exe -otq_file /tmp/omd/db_content.otq::MAIN -s 20000101000000 -e 20270101000000 -otq_params TICK_TYPE_NAME=SYMBOL_TO_GROUP_MAPPING -timezone gmt
+      tickdb_query.exe -otq_file /tmp/omd/db_content.otq::MAIN -s 20000101000000 -e 20270101000000 -otq_params TICK_TYPE_NAME=SYMBOL_GROUP_TO_DISK_GROUP_NUMBER_MAPPING -timezone gmt
+      tickdb_query.exe -otq_file /tmp/omd/db_content.otq::MAIN -s 20000101000000 -e 20270101000000 -otq_params TICK_TYPE_NAME=DISK_GROUP_NUMBER_TO_ATTACHED_DISK_MAPPING -timezone gmt
+      tickdb_query.exe -otq_file /tmp/omd/db_content.otq::MAIN -s 20000101000000 -e 20270101000000 -otq_params TICK_TYPE_NAME=ATTACHED_DISK_TO_TICK_SERVER_ADDR_MAPPING -timezone gmt
+      
+
+
+      
+      printf "b2Zmc2V0IDEgbWVzc2FnZSB0eXBlIFJFQ09SRF9GSUxFX0hFQURFUiBzaXplIDE4Cm9mZnNldCAyMSBtZXNzYWdlIHR5cGUgUkVDT1JEX1RJQ0tfREVTQ1JJUFRPUiBzaXplIDExMQpUaWNrIGRlc2NyaXB0b3IgMQpTRVFOVU0JSU5UMzIJNAkKVEVTVF9GSUVMRAlJTlQzMgk0CQoKb2Zmc2V0IDEzNCBtZXNzYWdlIHR5cGUgUkVDT1JEX1RJQ0tfREVTQ1JJUFRPUlNfRU5EIHNpemUgOApvZmZzZXQgMTQ0IG1lc3NhZ2UgdHlwZSBSRUNPUkRfVElDS19CVUZGRVIgc2l6ZSAzMApUaWNrIGZvciBzeW1ib2wgQUEtVFJEIGRlc2NyaXB0b3IgaWQgMSB0aW1lc3RhbXBfc2VjIFRJTUVTVEFNUF9UT19SRVBMQUNFIHRpbWVzdGFtcF91c2VjIDAKU0VRTlVNCTEKVEVTVF9GSUVMRAlGSUVMRF9UT19SRVBMQUNFCg==" | base64 -d > /tmp/omd/dump.txt
+
+
+      SYMBOL_NAME=`tr -dc A-Za-z </dev/urandom | head -c 8; echo`
+      #SYMBOL_NAME=AA
+
+
+      let TIME=`date +%s`
+      sed "s/TIMESTAMP_TO_REPLACE/$((TIME-12))/g;s/FIELD_TO_REPLACE/0/g;s/AA/$SYMBOL_NAME/g" /tmp/omd/dump.txt > /tmp/omd/new_tick.txt
+      #strace 
+      native_text2raw.exe  -filename /tmp/omd/new_tick.txt -dbname TEST  -mount "mount1" &> /tmp/omd/0.log  #/home/omd/shared_disk/$HOSTNAME/0.log
+      cat /tmp/omd/0.log 
+
+      sleep 20 #waiting memloader to load data
+
+      #TODO does not work when start_expression = $((TIME-11))000
+
+
+      for ITER in {1..5} 
+      do
+        let TIME=`date +%s`
+        sed "s/TIMESTAMP_TO_REPLACE/$((TIME))/g;s/FIELD_TO_REPLACE/$ITER/g;s/AA/$SYMBOL_NAME/g" /tmp/omd/dump.txt > /tmp/omd/new_tick.txt
+        #strace 
+        native_text2raw.exe  -filename /tmp/omd/new_tick.txt -dbname TEST  -mount "mount1" &> /tmp/omd/$ITER.log #/home/omd/shared_disk/$HOSTNAME/$ITER.log
+        cat /tmp/omd/$ITER.log #| grep "Created raw data fil"
+        sleep 1
+      done 
+      #TODO make async
+
+      cat <<EOF > /tmp/omd/query.otq
+
+      [TEST__A]
+      COMMENT = 
+      CPU_NUMBER = 1
+      DB_HINT_FOR_PROCESSING_HOST = 
+      graph_reuse = 0
+      one_to_many_symbol_mapping = 0
+      QUERY =  PASSTHROUGH(FIELDS="SEQNUM,TEST_FIELD") , ADD_FIELD(FIELD=HOST,VALUE="GETHOSTNAME()")
+      QUERY_ALIAS = TEST__A
+      QUERY_BATCH_SIZE = 0
+      QUERY_ENTRY_FLAG =  1 1
+      SECURITY = TEST::$SYMBOL_NAME 0
+      SHOW_TEMPLATE = 
+      TICK_TYPE = TRD
+      TYPE = CHAIN
+
+      [_meta]
+      app_version = OneTick Display Build tag: BUILD_update1_20191112120000 Build timestamp : 20191112120000
+      ApplyTimesDaily = 0
+      end = 20250101235959000
+      end_expression = NOW()+1000*60
+      file_version = 1.0
+      RunningQuery = 0
+      start = 20230101235959000
+
+      SYMBOL_DATE = 
+      TZ = GMT
+      USER_NAME = developer
+
+      EOF
+
+      cat /tmp/omd/query.otq
+
+
+      #strace 
+      tickdb_query.exe -otq_file /tmp/omd/query.otq -context CLIENT -timezone gmt > /tmp/omd/query_output.txt
+
+      cat <<EOF | sha1sum > /tmp/omd/etalon_shasum.txt
+      1,0,{{ .omd.fullname }}-test-connection,TEST::$SYMBOL_NAME,TEST__A
+      1,1,{{ .omd.fullname }}-test-connection,TEST::$SYMBOL_NAME,TEST__A
+      1,2,{{ .omd.fullname }}-test-connection,TEST::$SYMBOL_NAME,TEST__A
+      1,3,{{ .omd.fullname }}-test-connection,TEST::$SYMBOL_NAME,TEST__A
+      1,4,{{ .omd.fullname }}-test-connection,TEST::$SYMBOL_NAME,TEST__A
+      1,5,{{ .omd.fullname }}-test-connection,TEST::$SYMBOL_NAME,TEST__A
+      EOF
+
+      QUERY_SHASUM=`cat /tmp/omd/query_output.txt | grep {{ .omd.fullname }}-test-connection | cut -f 2- -d ',' | sha1sum`
+      ETALON_SHA_SUM=`cat /tmp/omd/etalon_shasum.txt`
+      if [ "$QUERY_SHASUM" != "$ETALON_SHA_SUM" ]
+      then
+        echo "Got wrong query output"
+        cat /tmp/omd/query_output.txt
+        sleep 100000
+        exit 1
+      fi
+      
+      #delete that symbol at the end of test
+  
+persistentStorage:
+  reclaimPolicy: Delete
+  allowVolumeExpansion: true
+  annotations:
+    onetick.com/volume-type: "resizable"
+
+env: 
+  - name: USE_GRANT_LICENSE_MODE
+    value: "1"
+
+# throw such error 
+# statefulset-controller  create Pod cml-a36ba237-primary-0 in StatefulSet cml-a36ba237-primary failed error: pods "cml-a36ba237-primary-0" is forbidden: PodSecurityPolicy: unable to admit pod: [pod.spec.securityContext.sysctls[0]: Forbidden: unsafe sysctl "vm.dirty_ratio" is not allowed pod.spec.securityContext.sysctls[1]
+# and should be enabled by using kubelet
+# https://kubernetes.io/docs/tasks/administer-cluster/sysctl-cluster/#enabling-unsafe-sysctls
+# podSecurityContext: 
+#   sysctls:
+#     - name: vm.dirty_ratio
+#       value: "50"
+#     - name: vm.dirty_expire_centisecs
+#       value: "100000"
+#     - name: vm.dirty_background_ratio
+#       value: "30"

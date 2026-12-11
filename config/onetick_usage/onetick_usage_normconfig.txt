@@ -1,0 +1,14 @@
+date 0 99999999
+
+type USAGE = ( const 1 )
+
+field START_TIME    long            = ( get 2 )
+field END_TIME      long            = ( get 3 )
+field QUERY_TIME    long            = ( get 4 )
+field NUM_REQUESTS  int             = ( get 5 )
+field NUM_SYMBOLS   int             = ( get 6 )
+field CLIENT_HOST   string[64] 2    = ( get 7 )
+field SERVER_HOST   string[64] 1    = ( get 8 )
+field SERVER_PORT   int        1    = ( get 9 )
+field QUERY_STATUS  int        1    = ( get 10 )
+

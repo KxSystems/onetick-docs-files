@@ -1,0 +1,86 @@
+
+{{- define "omd.cmlVolumeMounts" }}
+- mountPath: /var/run/onetick.com/metadata-cm #TODO change dir path
+  name: omd-metadata-cm
+
+{{ if .Values.omdGenerateTemplateForCli }}
+{{`{{- with .Values.hostMountPath }}`}}
+- mountPath: {{`{{.}}`}}
+  name: omd-host-path
+{{`{{- end }}`}}
+{{ end }}
+
+{{- end}}
+
+
+
+{{- define "omd.cmlTemplate" }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "omd.fullname" . }}-cml
+  namespace: {{ include "omd.namespace" . }}     
+  labels:
+    {{- include "omd.labels" . | nindent 4 }}      
+  annotations:
+    {{- include "omd.annotations" . | nindent 4 }} 
+spec:
+  {{- with .Values.replicaCount }}
+  replicas: {{ include "omd.tpl" (dict "val" . "vars" $) }}
+  {{- end }}
+  {{- with .Values.revisionHistoryLimit }}
+  revisionHistoryLimit: {{ include "omd.tpl" (dict "val" . "vars" $) }}
+  {{- end }}
+  {{- with .Values.updateStrategy }}
+  strategy: {{ include "omd.tpl" (dict "val" . "vars" $) | nindent 4 }}
+  {{- end }}
+  selector:
+    matchLabels:
+      {{- include "omd.selectorLabels" (dict "suffix" "-cml" "vars" .) | nindent 6 }} 
+  template:
+    metadata:
+      {{- with .Values.podAnnotations }} 
+      annotations:
+        {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 8 }}
+      {{- end }}
+      labels:
+        {{- include "omd.selectorLabels" (dict "suffix" "-cml" "vars" .) | nindent 8 }} 
+        {{- with .Values.podLabels}}
+        {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 8 }}
+        {{- end }}
+    spec:
+      serviceAccountName: {{ include "omd.serviceAccountName" . }}
+      {{- include "omd.podParams" $ | nindent 6}}
+
+      containers:
+        {{- with .Values.extraContainers }}
+          {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 10 }}
+        {{- end }} 
+        {{ include "omd.variableMerger" (dict "key" $.Values.cmlPod "globals" $ "func" "omd.memloaderStatefulSetContainerTemplate" "omdContainerName" "cml"  "omdAdditionalVolumeMounts" "omd.cmlVolumeMounts" ) | nindent 8 }}
+
+      volumes:
+        - name: omd-metadata-cm
+          configMap:
+            name: "{{ include "omd.fullname" $ }}-cm"
+      {{- with .Values.volumes }}
+        {{- include "omd.tpl" (dict "val" . "vars" $) | nindent 8 }}
+      {{- end }}
+      {{ if .Values.omdGenerateTemplateForCli }}
+        {{`{{- with .Values.hostPath }}`}}
+        - name: omd-host-path
+          hostPath:
+            path: {{`{{.}}`}}
+            type: DirectoryOrCreate
+        {{`{{- end }}`}}
+      {{ end }}
+{{- end}}
+
+{{ if not .Values.omdGenerateTemplateForCli }}
+
+{{ include "omd.variableMerger" (dict "key" $.Values.cmlPod "globals" $ "func" "omd.cmlTemplate" ) }}
+
+{{ end }}
+
+---
+
+

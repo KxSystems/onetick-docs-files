@@ -1,0 +1,47 @@
+#Turquoise
+#FID1709=727
+#TRQ
+#.TQ
+#http://www.tradeturquoise.com/
+
+date 0 99999999
+
+#___________ QUOTE ______________________________        
+temp wAskPrice        double      = ( frac 25 )  # F64                
+temp wAskSize         int         = ( get 31 )  # F64   
+temp wBidPrice        double      = ( frac 22 )  # F64
+temp wBidSize         int         = ( get 30 )  # F64
+#temp wQteTime	      string      = ( get 1025 )
+temp wExchTime string = ( if ( exists 3855 )  ( wombat_time ( token ( get 3855 ) 0 . ) )  ( wombat_time ( get 1025 ) ) )
+#----------------CLS---------------------
+temp wClosingPrice     double      = ( frac 70 )
+
+
+type[i] QTE = ( exists 25 31 22 30 )
+
+field BID_PRICE       double     1 = ( temp wBidPrice  )
+field ASK_PRICE       double     2 = ( temp wAskPrice  )
+field BID_SIZE        int        3 = ( temp wBidSize   )
+field ASK_SIZE        int        4 = ( temp wAskSize   )
+#field exch_time_old timeoffset = ( timeoffset ( temp wQteTime ) )
+field exch_time msectime = ( wombat_time ( temp wExchTime ) )
+include bits/_omdseq
+
+type[i] TRD = ( nonzero 6 178 )
+
+field price double 1 = ( frac 6 )
+field size int = ( get 178 )
+field act_flag string[1] 2 = ( get 975 )
+include bits/_omdseq
+include bits/_acc_volume
+include bits/_num_trades
+field deleted_time msectime 2 = ( const 0 )
+field tick_status int 2 = ( const 0 )
+#field exch_time_old timeoffset = ( timeoffset ( getone 379 ) )
+field EXCH_TIME  msectime = ( if ( exists 3854 3853 3856 )  ( wombat_time ( token ( getone 3854 3853 3856 ) 0 . ) )  ( wombat_time ( get 379 ) ) )
+
+type CLS = ( nonzero 288 70 )
+
+field closing_date int = ( date ( get 288 ) )
+field closing_price double = ( temp wClosingPrice )
+include bits/_omdseq

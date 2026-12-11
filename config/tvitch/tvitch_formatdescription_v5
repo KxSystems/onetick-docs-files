@@ -1,0 +1,9 @@
+symbol_index=4
+time_index=3
+config=tvitch_normalization_v5
+delimiter=|
+ignore_first_line=0
+time_format_spec=%~
+timezone=EST5EDT
+stop_on_new_date=0
+#use_missing_time_lines=1

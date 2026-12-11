@@ -1,0 +1,41 @@
+date 0 99999999
+
+temp	ASK_PRICE		double		= ( get 10 )
+temp	BID_PRICE		double		= ( get 12 )	
+temp	CITY_ID			int		= ( get 810 )
+temp	REGION_ID		int		= ( get 811 )
+
+include bits/_ignore_refresh_24
+
+
+#___________ QUOTE _______________________________
+type[i] QTE = ( nonzero 10 12 )
+
+
+field ASK_PRICE			double		= ( temp ASK_PRICE )
+field BID_PRICE			double		= ( temp BID_PRICE )
+field EXCH_TIME			msectime	= ( time ( get 20 ) "%#" EST5EDT )
+field CONTRIBUTOR_ID		string[5]	= ( get 248 )
+field CITY_ID			int		= ( temp CITY_ID )
+field REGION_ID			int		= ( temp REGION_ID )
+
+include bits/_omdseq
+
+#___________ TRD _______________________________
+type[i] TRD = ( nonzero 8 )
+field TRADE_PRICE		double		= ( get 8 )
+field EXCH_TIME			msectime	= ( time ( get 18 ) "%#" EST5EDT )
+field CONTRIBUTOR_ID		string[5]	= ( get 248 )
+field CITY_ID			int		= ( temp CITY_ID )
+field REGION_ID			int		= ( temp REGION_ID )
+
+include bits/_omdseq
+
+#___________ OPN _______________________________
+type[i] OPN = ( nonzero 400 )
+field TRADE_OPEN		double		= ( get 400 )
+
+include bits/_alert_high_low
+include bits/_refresh_ignore
+
+include bits/_alerts

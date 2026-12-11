@@ -1,0 +1,9 @@
+
+symbol_index=2
+time_index=0
+config=taq_nbbo_normalization
+delimiter=,
+ignore_first_line=0
+time_format_spec=%H%M%S%q
+timezone=EST5EDT
+stop_on_new_date=0

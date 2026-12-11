@@ -1,0 +1,7 @@
+date 0 99999999
+
+#******************************************************************************* Handling Error
+type ERR = ( exists Admin.Error.Message )
+
+field ERR_TEXT           string[100]   = ( get Admin.Error.Text )
+field ADMIN_TIME         msectime      = ( get Admin.Time )

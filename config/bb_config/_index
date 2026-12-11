@@ -1,0 +1,15 @@
+
+#*****************************************
+# Generating IDX only for following UpdateType-s
+#   INTRADAY   =0
+# Skipping IDX for
+#   CLOSE      =1
+#   PREOPEN    =2
+#   REFRESH    =3
+#   RETRANS    =4
+#   UNASSIGNED =5
+
+type IDX = ( and ( exists Summary.Message ) ( value_eq Summary.UpdateType 0 4 ) ( exists Summary.Price.Last Summary.Discount.Last Summary.Spread.Last Summary.Yield.Last ) )
+field PRICE         double     = ( getone Summary.Price.Last Summary.Discount.Last Summary.Spread.Last Summary.Yield.Last )
+field EXCH_TIME     msectime   = ( getone Summary.Price.Last.Time Summary.Discount.Last.Time Summary.Spread.Last.Time Summary.Yield.Last.Time   )
+field SEQ_NUM       long       = ( get MD.Bloomberg.Sequence )

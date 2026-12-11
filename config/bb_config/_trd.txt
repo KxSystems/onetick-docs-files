@@ -1,0 +1,71 @@
+
+# Correctons will be added later.
+
+#******************************************************************************* Trade Messages No Cancel
+type TRD = ( and ( temp tmp_EXISTS_TRD ) ( not ( value_eq Trade.Action  2 ) ) )
+
+field  EXCH_TIME                    msectime      = ( get Trade.Time )
+
+field  PRICE                        double      1 = ( if ( and ( value_eq Trade.Value.NotAvailable 1 ) ( cmp le tmp_TRD_PRICE_VALUE 0 ) ) ( nan ) ( temp tmp_TRD_PRICE_VALUE ) )
+field  SIZE                         int         2 = ( get Trade.Size )
+
+field  SOURCE                       string[10]  3 = ( get Trade.LocalSource )
+field  BB_CONDCODE                  string[32]  3 = ( get Trade.ConditionCode.Bloomberg )
+field  SOURCE_CONDCODE              string[32]  3 = ( get Trade.ConditionCode.Source )
+
+field  ACTION                       int         3 = ( get Trade.Action )
+field  UPDATE_ACTION                int         3 = ( get Trade.UpdateActions )
+
+field  TRADE_ID                     int         4 = ( getone Trade.ID.Correction.Bloomberg Trade.ID.Bloomberg )
+field  ORIG_TRADE_ID                int         4 = ( get Trade.ID.Bloomberg )
+
+field  TICK_STATUS                  int         3 = ( const 0 )
+field  DELETED_TIME                 msectime    3 = ( const 0 )
+
+#******************************************************************************* Trade Messages Cancel and Trade Id exists
+type TRD = ( and ( temp tmp_EXISTS_TRD ) ( value_eq Trade.Action 2 ) ( exists Trade.ID.Correction.Bloomberg ) ( exists Trade.ID.Bloomberg ) )
+
+field  EXCH_TIME                    msectime      = ( get Trade.Time )
+
+field  PRICE                        double      1 = ( if ( and ( value_eq Trade.Value.NotAvailable 1 ) ( cmp le tmp_TRD_PRICE_VALUE 0 ) ) ( nan ) ( temp tmp_TRD_PRICE_VALUE ) )
+field  SIZE                         int         2 = ( get Trade.Size )
+
+field  SOURCE                       string[10]  3 = ( get Trade.LocalSource )
+field  BB_CONDCODE                  string[32]  3 = ( get Trade.ConditionCode.Bloomberg )
+field  SOURCE_CONDCODE              string[32]  3 = ( get Trade.ConditionCode.Source )
+
+field  ACTION                       int         3 = ( get Trade.Action )
+field  UPDATE_ACTION                int         3 = ( get Trade.UpdateActions )
+
+field  TRADE_ID                     int         4 = ( getone Trade.ID.Correction.Bloomberg Trade.ID.Bloomberg )
+field  ORIG_TRADE_ID                int         4 = ( get Trade.ID.Bloomberg )
+
+field  TICK_STATUS                  int         3 = ( const 0 )
+field  DELETED_TIME                 msectime    3 = ( const 0 )
+
+cancel  = ( const 1 )
+matchmethod multi_field_compare TRADE_ID ORIG_TRADE_ID
+
+#******************************************************************************* Trade Messages Cancel No Trade ID
+type TRD = ( and ( temp tmp_EXISTS_TRD ) ( value_eq Trade.Action 2 ) )
+
+field  EXCH_TIME                    msectime      = ( getone Trade.Received.Time Trade.Time )
+
+field  PRICE                        double      1 = ( if ( and ( value_eq Trade.Value.NotAvailable 1 ) ( cmp le tmp_TRD_PRICE_VALUE 0 ) ) ( nan ) ( temp tmp_TRD_PRICE_VALUE ) )
+field  SIZE                         int         2 = ( get Trade.Size )
+
+field  SOURCE                       string[10]   3 = ( get Trade.LocalSource )
+field  BB_CONDCODE                  string[32]  3 = ( get Trade.ConditionCode.Bloomberg )
+field  SOURCE_CONDCODE              string[32]  3 = ( get Trade.ConditionCode.Source )
+
+field  ACTION                       int         3 = ( get Trade.Action )
+field  UPDATE_ACTION                int         3 = ( get Trade.UpdateActions )
+
+field  TRADE_ID                     int         4 = ( getone Trade.ID.Correction.Bloomberg Trade.ID.Bloomberg )
+field  ORIG_TRADE_ID                int         4 = ( get Trade.ID.Bloomberg )
+
+field  TICK_STATUS                  int         3 = ( const 0 )
+field  DELETED_TIME                 msectime    3 = ( const 0 )
+
+cancel  = ( const 1 )
+matchmethod multi_field_compare PRICE PRICE EXCH_TIME EXCH_TIME

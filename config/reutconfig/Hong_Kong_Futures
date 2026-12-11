@@ -1,0 +1,54 @@
+# 114
+# Hong Kong Futures 
+# http://www.hkex.com.hk/eng/ddp/ddp_index.asp
+
+date 0 99999999
+
+#___________ QUOTE ______________________________        
+temp wAskPrice        double      = ( frac 25 )  # F64                
+temp wAskSize         int         = ( get 31 )  # F64   
+temp wBidPrice        double      = ( frac 22 )  # F64
+temp wBidSize         int         = ( get 30 )  # F64
+
+#___________ TRD ______________________________
+temp wPrice	      double	  = ( frac 6 )
+temp wSize	      int	  = ( get 178 )
+temp wLastTime	      string	  = ( get 379 )	
+#----------------CLS---------------------
+temp wClosingPrice     double      = ( frac 70 )
+
+
+type[i] QTE = ( exists 25 31 22 30 )
+
+field BID_PRICE       	double     	2 = ( temp wBidPrice  )
+field ASK_PRICE       	double     	1 = ( temp wAskPrice  )
+field BID_SIZE        	int        	4 = ( temp wBidSize   )
+field ASK_SIZE        	int        	3 = ( temp wAskSize   )
+field qte_cond_bid 	string[1]  	4 = ( get 345 )
+field qte_cond_ask 	string[1]  	3 = ( get 346 )
+include bits/_omdseq
+
+
+type[i] TRD = ( nonzero 6 178 )
+
+field price 		double 		1 = ( temp wPrice )
+field size 		int    		2 = ( temp wSize )
+field act_flag 		string[1] 	2 = ( get 975 )
+include bits/_acc_volume
+include bits/_num_trades
+include bits/_vwap
+field deleted_time 	msectime 	2 = ( const 0 )
+field tick_status 	int 		2 = ( const 0 )
+field exch_time 	timeoffset 	  = ( timeoffset ( temp wLastTime ) )
+include bits/_omdseq
+
+type[i] DAY = ( nonzero 77 )
+field num_trd_contract 	int 		 = ( get 1380 )
+field num_trd_combo    	int 		 = ( get 1381 )
+field num_trd           int          = ( get 77 )
+
+type CLS = ( nonzero 288 70 )
+
+field closing_date 	int 		  = ( date ( get 288 ) )
+field closing_price 	double 		1 = ( temp wClosingPrice )
+include bits/_omdseq

@@ -1,0 +1,19 @@
+{{- range $podKey, $pod := .Values.pods }}
+{{- $podFilesDir := $pod.filesDirectory | default $pod.name }}
+{{- range $containerKey, $container := $pod.containers }}
+{{- $containerFilesDir := $container.filesDirectory | default $container.name }}
+{{- if $container.configs }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ $.Release.Name }}-{{ $container.name }}-cfg
+  namespace: {{ $.Release.Namespace }}
+data:
+  {{- range $container.configs }}
+  {{ .name }}: |
+    {{- $.Files.Get (printf "files/%s/%s/%s" $podFilesDir $containerFilesDir .name) | nindent 4 }}
+  {{- end }}
+{{- end }}
+{{- end }}
+{{- end }}

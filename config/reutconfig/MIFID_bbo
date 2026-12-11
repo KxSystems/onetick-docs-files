@@ -1,0 +1,69 @@
+# FID1709=791
+# MiFID Cross Market Best Bid/Offer Service
+ 
+
+date 0 99999999
+
+#___________ QUOTE ______________________________        
+temp wAskPrice        double      = ( frac 25 )  # F64                
+temp wAskSize         int         = ( get 31 )  # F64   
+temp wBidPrice        double      = ( frac 22 )  # F64
+temp wBidSize         int         = ( get 30 )  # F64
+#temp wExchTime        string      = ( getone 1025 1067 379 5 )
+#temp wExchTime string = ( if ( exists 3855 )  ( wombat_time ( token ( get 3855 ) 0 . ) )  ( wombat_time ( getone 1025 1067 379 5 ) ) )
+temp wExchTime string = ( if ( and ( exists 3855 ) ( not ( is_image ) ) ) ( token ( get 3855 ) 0 . )  
+							( if ( not ( is_image ) ) 
+							           ( if ( and ( exists 1025 ) ( not ( value_eq 1025 "  :  :  " ) ) )   ( get 1025 ) 
+                                           ( if ( and ( exists 1067 ) ( not ( value_eq 1067 "  :  :  " ) ) ) ( get 1067 ) 
+								             ( if ( and ( exists 379 ) ( not ( value_eq 379 "  :  :  " ) ) ) ( get  379 ) 
+								               ( if ( and ( exists 5 ) ( not ( value_eq 5 "  :  " ) ) )     ( get    5 )
+											   nul 
+										) 
+								  ) ) )
+							      nul 
+							) )
+temp wBuyer           string      = ( get 162 )
+temp wSeller          string      =  ( get 163 )
+temp wPrice_code_2    int         =  ( get 131 )
+temp winstr_stat      int         = ( get 6614 )
+temp winstr_phase     int         = ( get 8927 )
+
+
+type[s] DAY = ( exists 15 )
+
+field currency     string[3]     = ( get 15 )
+
+type[i] MKT = ( exists 6614 8927 )
+
+field INSTR_STATUS int 2 = ( temp winstr_stat )
+field instr_phase int 2 = ( temp winstr_phase )
+
+type[i] QTE = ( nonzero  25 31 22 30 162 163 )
+
+field bid_price       double     1 = ( temp wBidPrice  )
+field ask_price       double     2 = ( temp wAskPrice  )
+field bid_size        int        4 = ( temp wBidSize   )
+field ask_size        int        3 = ( temp wAskSize   )
+include bits/_omdseq
+#field exch_time_old       timeoffset   = ( timeoffset ( temp wExchTime ) )
+field exch_time msectime = ( wombat_time ( temp wExchTime ) )
+field buyer_id        string[4] 5 = ( temp wBuyer  )
+field seller_id       string[4] 5 = ( temp wSeller   )
+
+
+type TRD = ( nonzero 6 178 372 373 )
+
+field price 			double 6 = ( getone 6 372 )
+field size  			int    7 = ( getone 178 373 )
+field irg_price_type 	int    8 = ( get 374 )           #Irregular price type
+field price_code		int      = ( temp wPrice_code_2 )  #price_code2
+field update_date 		int      = ( date ( get 16 ) ) #trade_date
+field TRADE_EXCH		string[6] = ( get 1035 )
+include bits/_omdseq
+include bits/_acc_volume
+include bits/_num_trades
+field deleted_time      msectime   = ( const 0 )
+field tick_status       int        = ( const 0 )
+#field exch_time         timeoffset = ( timeoffset ( getone 1067 379 5 18 ) )
+field EXCH_TIME msectime = ( if ( nonzero 3854 3853 3856 ) ( wombat_time ( token ( getone 3854 3853 3856 ) 0 . ) ) ( wombat_time ( getone 1067 379 375 ) ) )
+field seqnum            int    =  ( getone 1021 8643 )

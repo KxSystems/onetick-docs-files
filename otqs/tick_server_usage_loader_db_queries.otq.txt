@@ -1,0 +1,99 @@
+tick_server_usage_loader_db_queries.otq converted to TXT
+
+[FIND_QUERIES_RUNNING_AT_SPECIFIED_TIME]
+COMMENT = This query will show all queries that were running at time specified by $INSTANCE_OF_TIME parameter.
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST = 
+graph_reuse = 0
+NODE_2 = PASSTHROUGH
+NODE_2_TICK_TYPE = QUERIES
+NODE_2_X = 972
+NODE_2_Y = 252
+one_to_many_symbol_mapping = 0
+PARAMETER = INSTANCE_OF_TIME "2013/10/08 21:35:50"
+QUERY_BATCH_SIZE = 0
+ROOT = WHERE_CLAUSE(WHERE="QUERY_START_TIME_ <=  PARSE_TIME(\"%Y/%m/%d %H:%M:%S\",$INSTANCE_OF_TIME, \"GMT\")  AND QUERY_START_TIME_ != 0 AND TIMESTAMP >PARSE_TIME(\"%Y/%m/%d %H:%M:%S\",$INSTANCE_OF_TIME, \"GMT\")")
+ROOT_SOURCE =  NODE_2
+ROOT_X = 972
+ROOT_Y = 498
+SECURITY = eval(THIS::FIND_DB_SYMBOLS) 0
+SHOW_TEMPLATE = 
+TYPE = GRAPH
+
+[MAX_BYTES_OVER_SOCKET_FROM_SERVER_TO_CLIENT]
+COMMENT = This query will show the queries that have receive the largest number of bytes by socket(from server to client) in decreasing order
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST = 
+graph_reuse = 0
+NODE_1 = PASSTHROUGH
+NODE_1_TICK_TYPE = QUERIES
+NODE_1_X = 996
+NODE_1_Y = 92
+NODE_4 = WHERE_CLAUSE(WHERE="IS_ACTIVE_=0")
+NODE_4_SOURCE =  NODE_1
+NODE_4_X = 996
+NODE_4_Y = 300
+NODE_7 = WHERE_CLAUSE(WHERE="QUERY_START_TIME_ >=  PARSE_TIME(\"%Y/%m/%d %H:%M:%S\",\"$DATE 00:00:00\", \"GMT\") AND QUERY_START_TIME_ != 0 AND TIMESTAMP < PARSE_TIME(\"%Y/%m/%d %H:%M:%S\",\"$DATE 24:00:00\", \"GMT\")")
+NODE_7_SOURCE =  NODE_4..IF
+NODE_7_X = 994
+NODE_7_Y = 532
+one_to_many_symbol_mapping = 0
+PARAMETER = DATE 2013/10/08
+QUERY_BATCH_SIZE = 0
+ROOT = ORDER_BY(ORDER_BY=BYTES_TRANSFERRED_FROM_SERVER_TO_CLIENT_)
+ROOT_SOURCE =  NODE_7..IF
+ROOT_X = 994
+ROOT_Y = 746
+SECURITY = eval(THIS::FIND_DB_SYMBOLS) 0
+SHOW_TEMPLATE = 
+TYPE = GRAPH
+
+[ORDER_USERS_BY_CPU_USAGE_TIME]
+COMMENT = This query will show how much CPU time has been used by each USER, in decreasing order.
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST = 
+graph_reuse = 0
+NODE_8 = SUM(OUTPUT_FIELD_NAME=TOTAL_CPU_USE_TIME,GROUP_BY=USERNAME_,INPUT_FIELD_NAME=CPU_USE_TIME_)
+NODE_8_SOURCE =  NODE_9..IF
+NODE_8_TICK_TYPE = QUERIES
+NODE_8_X = 996
+NODE_8_Y = 454
+NODE_9 = WHERE_CLAUSE(WHERE="IS_ACTIVE_=0")
+NODE_9_X = 994
+NODE_9_Y = 140
+one_to_many_symbol_mapping = 0
+QUERY_BATCH_SIZE = 0
+ROOT = ORDER_BY(ORDER_BY=TOTAL_CPU_USE_TIME)
+ROOT_COMMENTED_OUT = 1
+ROOT_SOURCE =  NODE_8
+ROOT_X = 996
+ROOT_Y = 746
+SECURITY = eval(THIS::FIND_DB_SYMBOLS) 0
+SHOW_TEMPLATE = 
+TYPE = GRAPH
+
+[FIND_DB_SYMBOLS]
+COMMENT = Finds all symbol names in the database loaded by tick_server_usage_loader.exe.
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST = 
+graph_reuse = 0
+one_to_many_symbol_mapping = 0
+QUERY_BATCH_SIZE = 0
+ROOT = FIND_DB_SYMBOLS(PATTERN="%")
+ROOT_TICK_TYPE = QUERIES
+ROOT_X = 1006
+ROOT_Y = 436
+SECURITY = $DBNAME:: 0
+SHOW_TEMPLATE = 
+TYPE = GRAPH
+
+[_meta]
+app_version = OneTick Display Build tag: BUILD_20140326084307 Build timestamp : 20140326084307
+ApplyTimesDaily = 0
+end = 20131009000000000
+file_version = 1.0
+RunningQuery = 0
+start = 20131008000000000
+SYMBOL_DATE = 
+TZ = GMT
+USER_NAME = aleksg

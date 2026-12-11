@@ -1,0 +1,53 @@
+#https://www.tradinghours.com/markets/myx#holidays-2023
+20240101	# New Year's Day
+20240125	# Thaipusam
+20240201	# Federal Holiday
+20240209	# Chinese New Year*
+20240212	# Chinese New Year
+20240328	# Nuzul Al'Quran
+20240409	# Eid al-Fitr*
+20240410	# Eid al-Fitr
+20240411	# Eid al-Fitr
+20240501	# Workers' Day
+20240522	# Vesak Day
+20240530	# Harvest Festival*
+20240531	# Harvest Festival*
+20240603	# Yang Dipertuan Agong's Birthday
+20240617	# Eid al-Adha
+20240708	# Islamic New Year
+20240916	# Malaysia Day
+20241031	# Diwali
+20241225	# Christmas
+#*Market is open at 9:00am - 12:30pm
+
+#https://www.tradinghours.com/markets/myx#holidays-2023
+#20250128	# Chinese New Year*
+20250129	# Chinese New Year
+20250130	# Chinese New Year
+20250331	# Eid al-Fitr
+20250401	# Eid al-Fitr
+20250501	# Workers' Day
+20250602	# Yang Dipertuan Agong's Birthday
+20250627	# Islamic New Year
+20250901	# National Day (observed)
+20250905	# Mawlid
+20250916	# Malaysia Day
+20251225	# Christmas
+#*Market is open at 9:00am - 12:30pm
+
+
+#https://www.tradinghours.com/markets/myx#holidays-2023
+20260101	# New Year's Day
+20260202	# Thaipusam (observed)
+20260217	# Chinese New Year
+20260218	# Chinese New Year
+20260323	# Eid al-Fitr
+20260501	# Workers' Day
+20260527	# Eid al-Adha
+20260601	# Yang Dipertuan Agong's Birthday
+20260617	# Islamic New Year
+20260825	# Mawlid
+20260831	# National Day
+20260916	# Malaysia Day
+20261109	# Diwali (observed)
+20261225	# Christmas

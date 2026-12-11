@@ -1,0 +1,79 @@
+date 0 99999999
+
+temp	ASK_PRICE		double		= ( get 10 )
+temp	ASK_SIZE		int		= ( get 11 )
+temp	BID_PRICE		double		= ( get 12 )
+temp	BID_SIZE		int		= ( get 13 )
+
+
+include bits/_ignore_refresh_24
+#******************************************************************************
+
+#___________ QUOTE _______________________________
+type QTE = ( exists 10 11 12 13 ) # ASK_PRICE ASK_SIZE BID_PRICE BID_SIZE
+
+field ASK_PRICE			double		1 = ( temp ASK_PRICE )
+field ASK_SIZE			int		2 = ( temp ASK_SIZE )
+field BID_PRICE			double		3 = ( temp BID_PRICE )
+field BID_SIZE			int		4 = ( temp BID_SIZE )
+field EXCH_TIME			msectime	  = ( time ( get 20 ) 	%#%'	EST5EDT )
+include bits/_omdseq
+
+include bits/_printif_TRD_cancel
+#************************************************************************
+type IND = ( nonzero 331 )
+field TRADE.INDIC.PRICE		double		1 = ( get 331 )
+field TRADE.INDIC.SIZE		int		2 = ( get 43 )
+field COND_CODE			int		4 = ( get 2500 )
+field EXCH_TIME			msectime	  = ( time ( get 16 ) 	%#%'	EST5EDT )
+
+#************************************************************************
+#___________ TRADE _______________________________
+type TRD = ( nonzero 8 250 702 )  # TRADE_DATETIME
+
+field PRICE			double		1 = ( getone 8 250 702 )
+field SIZE			int		2 = ( getone 9 249 701 )
+field REGIONAL_EXCH		string[12]	4 = ( if ( exists 702 ) Xetra Frankfurt )
+field EXCH_TIME			msectime	  = ( time ( getone 18 16 )	%#%'	EST5EDT )
+field TRADE_UID			long      	3 = ( get 461 ) 
+include bits/_acc_volume
+field DELETED_TIME   		msectime 	4 = ( const 0 )
+field TICK_STATUS    		int      	4 = ( const 0 )
+field COND_CODE			int		4 = ( get 2500 )
+
+
+cancel = ( exists 252 251 )
+insert = ( exists 250 249 )
+matchmethod multi_field_compare TRADE_UID TRADE_UID
+
+include bits/_omdseq
+
+#**********************************************************************
+include bits/_alert_high_low   
+#************************************************************************
+# ******************************************************************************
+# This will ignore ticks that contain only the mentioned FIDs 
+type IGNORE = ( fields_belong_to_set 3 4 5 622 )
+# 622=Reference price, like yesterday close price
+
+#************************************************************************
+type[i] OPN = ( nonzero 400 )
+
+field OPEN_PRICE		double	  	1 = ( get 400 )
+field OPEN_DATE			msectime  	1 = ( time ( get 437 ) 	%#%'	EST5EDT )
+#************************************************************************
+
+type[i] CLS = ( nonzero 418 )
+
+field CLOSE_PRICE		double		1 = ( get 418 )
+field CLOSE_DATE		msectime  	1 = ( time ( get 417 ) 	%#%'	EST5EDT )
+
+#************************************************************************
+#Ignore all messages that have been captured above
+type IGNORE = ( or ( or ( exists 10 11 12 13 18 ) ( nonzero 400 ) ) ( nonzero 418 ) )
+
+#************************************************************************
+
+include bits/_unhandled_tick_type
+#********************************************
+include bits/_err_tick_type

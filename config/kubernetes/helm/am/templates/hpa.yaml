@@ -1,0 +1,54 @@
+{{- range $podKey, $pod := .Values.pods }}
+{{- $ctx := dict }}
+{{- range $containerKey, $container := $pod.containers }}
+{{- if eq $container.schedule "daemon" }}{{- $_ := set $ctx "hasDaemons" true }}{{- end }}
+{{- end }}
+{{- if and (get $ctx "hasDaemons") (($pod.autoscaling).enabled) }}
+---
+apiVersion: {{ if semverCompare "<1.22-0" $.Capabilities.KubeVersion.Version }}autoscaling/v2beta1{{ else }}autoscaling/v2{{ end }}
+kind: HorizontalPodAutoscaler
+metadata:
+  name: {{ $.Release.Name }}-{{ $pod.name }}
+  namespace: {{ $.Release.Namespace }}
+  {{- with $pod.labels }}
+  labels:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  {{- with $pod.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: StatefulSet
+    name: {{ $.Release.Name }}-{{ $pod.name }}
+  minReplicas: {{ $pod.autoscaling.minReplicas }}
+  maxReplicas: {{ $pod.autoscaling.maxReplicas }}
+  metrics:
+    {{- with $pod.autoscaling.targetCPU }}
+    - type: Resource
+      resource:
+        name: cpu
+        {{- if semverCompare "<1.22-0" $.Capabilities.KubeVersion.Version }}
+        targetAverageUtilization: {{ . }}
+        {{- else }}
+        target:
+          type: Utilization
+          averageUtilization: {{ . }}
+        {{- end }}
+    {{- end }}
+    {{- with $pod.autoscaling.targetMemory }}
+    - type: Resource
+      resource:
+        name: memory
+        {{- if semverCompare "<1.22-0" $.Capabilities.KubeVersion.Version }}
+        targetAverageUtilization: {{ . }}
+        {{- else }}
+        target:
+          type: Utilization
+          averageUtilization: {{ . }}
+        {{- end }}
+    {{- end }}
+{{- end }}
+{{- end }}

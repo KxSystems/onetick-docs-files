@@ -1,0 +1,129 @@
+PROJECT_ROOT_DIR=../..
+
+LIB_DIR=$(PROJECT_ROOT_DIR)/lib
+LOCAL_HEADER_ROOT_DIR=$(PROJECT_ROOT_DIR)/include
+
+OBJDIR =
+
+USELIBS=  $(LIB_DIR)/libonetick.lib
+
+INCFLAGS = /I. /I.. /I$(LIB_DIR)/../gen_src/cpp_include /I$(LOCAL_HEADER_ROOT_DIR)
+
+CFLAGS = -DWIN32 -DCROSS_COMPILER_IF /MDd /Zi /EHsc /GR $(INCFLAGS)
+LFLAGS = /out:$@ /fixed:no /incremental:no /manifest
+
+
+NT_OBJ_FILES=
+
+_VC_MANIFEST_EMBED_EXE=mt.exe -manifest $@.manifest -outputresource:"$@;1"
+_VC_MANIFEST_EMBED_DLL=mt.exe -manifest $@.manifest -outputresource:"$@;2"
+
+TARG = $(BUILD_DIR)parallel_query_tool.exe \
+ $(BUILD_DIR)tick_memory_loader.exe \
+ $(BUILD_DIR)dynamic_tick_memory_loader.exe \
+ $(BUILD_DIR)api_test.exe \
+ $(BUILD_DIR)fid_value_dump_writer.exe \
+ $(BUILD_DIR)tick_dump_writer.exe \
+ $(BUILD_DIR)CEPInputExample.exe \
+ $(BUILD_DIR)ChainQueryExample.exe \
+ $(BUILD_DIR)GraphQueryExample.exe \
+ $(BUILD_DIR)OtqQueryExample.exe \
+ $(BUILD_DIR)get_meta_info_for_db.exe \
+ $(BUILD_DIR)udf.dll \
+ $(BUILD_DIR)nativeadapter_collector.exe \
+ $(BUILD_DIR)nativeadapter_normhandler.dll \
+ $(BUILD_DIR)rtadapter_collector.exe \
+ $(BUILD_DIR)rtadapter_normhandler.dll \
+ $(BUILD_DIR)backtesting_exchange_simulator.dll \
+ $(BUILD_DIR)optimizer_sample.dll \
+ $(BUILD_DIR)rt_msg_to_ticks_converter.dll \
+ 
+
+LIBS=$(USELIBS) WS2_32.lib User32.lib Iphlpapi.lib
+
+all: $(NT_OBJ_FILES) $(TARG)
+
+$(BUILD_DIR)parallel_query_tool.exe:  $(NT_OBJ_FILES) $(BUILD_DIR)parallel_query_tool.obj
+	$(CC)  $(CFLAGS) $(BUILD_DIR)parallel_query_tool.obj  $(NT_OBJ_FILES) $(LIBS) /link $(LFLAGS)
+
+$(BUILD_DIR)tick_memory_loader.exe:  $(NT_OBJ_FILES) $(BUILD_DIR)tick_memory_loader.obj
+	$(CC)  $(CFLAGS) $(BUILD_DIR)tick_memory_loader.obj  $(NT_OBJ_FILES) $(LIBS) /link $(LFLAGS)
+
+$(BUILD_DIR)dynamic_tick_memory_loader.exe:  $(NT_OBJ_FILES) $(BUILD_DIR)dynamic_tick_memory_loader.obj
+	$(CC)  $(CFLAGS) $(BUILD_DIR)dynamic_tick_memory_loader.obj  $(NT_OBJ_FILES) $(LIBS) /link $(LFLAGS)
+
+$(BUILD_DIR)api_test.exe: $(NT_OBJ_FILES) $(BUILD_DIR)api_test.obj
+	$(CC)  $(CFLAGS) $(BUILD_DIR)api_test.obj  $(NT_OBJ_FILES) $(LIBS) /link $(LFLAGS)
+#	$(CC)  $(CFLAGS) $(OBJDIR)$*.obj  $(NT_OBJ_FILES) $(LIBS) /link /out:$@ /fixed:no /incremental:no
+
+$(BUILD_DIR)get_symbols_for_db.exe: $(NT_OBJ_FILES) $(BUILD_DIR)get_symbols_for_db.obj
+	$(CC)  $(CFLAGS) $(BUILD_DIR)get_symbols_for_db.obj  $(NT_OBJ_FILES) $(LIBS) /link $(LFLAGS)
+
+$(BUILD_DIR)get_meta_info_for_db.exe: $(NT_OBJ_FILES) $(BUILD_DIR)get_meta_info_for_db.obj
+	$(CC)  $(CFLAGS) $(BUILD_DIR)get_meta_info_for_db.obj  $(NT_OBJ_FILES) $(LIBS) /link $(LFLAGS)
+
+$(BUILD_DIR)fid_value_dump_writer.exe: $(NT_OBJ_FILES) $(BUILD_DIR)fid_value_dump_writer.obj
+	$(CC)  $(CFLAGS) $(BUILD_DIR)fid_value_dump_writer.obj  $(NT_OBJ_FILES) $(LIBS) /link $(LFLAGS)
+
+$(BUILD_DIR)tick_dump_writer.exe: $(NT_OBJ_FILES) $(BUILD_DIR)tick_dump_writer.obj
+	$(CC)  $(CFLAGS) $(BUILD_DIR)tick_dump_writer.obj  $(NT_OBJ_FILES) $(LIBS) /link $(LFLAGS)
+
+$(BUILD_DIR)OtqQueryExample.exe: $(NT_OBJ_FILES) $(BUILD_DIR)OtqQueryExample.obj $(BUILD_DIR)InfoCallback.obj $(BUILD_DIR)ExampleUtil.obj
+	$(CC)  $(CFLAGS) $(BUILD_DIR)OtqQueryExample.obj $(BUILD_DIR)InfoCallback.obj $(BUILD_DIR)ExampleUtil.obj $(NT_OBJ_FILES) $(LIBS) /link $(LFLAGS)
+
+$(BUILD_DIR)GraphQueryExample.exe: $(NT_OBJ_FILES) $(BUILD_DIR)GraphQueryExample.obj $(BUILD_DIR)InfoCallback.obj $(BUILD_DIR)ExampleUtil.obj
+	$(CC)  $(CFLAGS) $(BUILD_DIR)GraphQueryExample.obj $(BUILD_DIR)InfoCallback.obj $(BUILD_DIR)ExampleUtil.obj $(NT_OBJ_FILES) $(LIBS) /link $(LFLAGS)
+
+$(BUILD_DIR)ChainQueryExample.exe: $(NT_OBJ_FILES) $(BUILD_DIR)ChainQueryExample.obj $(BUILD_DIR)InfoCallback.obj $(BUILD_DIR)ExampleUtil.obj
+	$(CC)  $(CFLAGS) $(BUILD_DIR)ChainQueryExample.obj $(BUILD_DIR)InfoCallback.obj $(BUILD_DIR)ExampleUtil.obj $(NT_OBJ_FILES) $(LIBS) /link $(LFLAGS)
+	
+$(BUILD_DIR)CEPInputExample.exe: $(NT_OBJ_FILES) $(BUILD_DIR)CEPInputExample.obj $(BUILD_DIR)InfoCallback.obj $(BUILD_DIR)ExampleUtil.obj
+	$(CC)  $(CFLAGS) $(BUILD_DIR)CEPInputExample.obj $(BUILD_DIR)InfoCallback.obj $(BUILD_DIR)ExampleUtil.obj $(NT_OBJ_FILES) $(LIBS) /link $(LFLAGS)
+
+$(BUILD_DIR)udf.dll: $(NT_OBJ_FILES) $(BUILD_DIR)udf.obj
+	LINK $(BUILD_DIR)udf.obj $(NT_OBJ_FILES) $(LIBS) /DLL /SUBSYSTEM:WINDOWS $(LFLAGS)
+
+$(BUILD_DIR)nativeadapter_collector.exe:  $(NT_OBJ_FILES) $(BUILD_DIR)nativeadapter_collector.obj $(BUILD_DIR)NativeAdapterExample.obj $(BUILD_DIR)ExampleUtil.obj
+	$(CC) $(CFLAGS) $(BUILD_DIR)nativeadapter_collector.obj $(BUILD_DIR)NativeAdapterExample.obj $(BUILD_DIR)ExampleUtil.obj $(NT_OBJ_FILES) $(LIBS) /link $(LFLAGS)
+
+$(BUILD_DIR)nativeadapter_normhandler.dll: $(NT_OBJ_FILES) $(BUILD_DIR)nativeadapter_normhandler.obj $(BUILD_DIR)NativeAdapterExample.obj
+	LINK $(BUILD_DIR)nativeadapter_normhandler.obj $(BUILD_DIR)NativeAdapterExample.obj $(NT_OBJ_FILES) $(LIBS) /DLL /SUBSYSTEM:WINDOWS /DEBUG $(LFLAGS)
+
+$(BUILD_DIR)rtadapter_collector.exe:  $(NT_OBJ_FILES) $(BUILD_DIR)rtadapter_collector.obj $(BUILD_DIR)RTAdapterExample.obj $(BUILD_DIR)ExampleUtil.obj
+	$(CC) $(CFLAGS) $(BUILD_DIR)rtadapter_collector.obj $(BUILD_DIR)RTAdapterExample.obj $(BUILD_DIR)ExampleUtil.obj $(NT_OBJ_FILES) $(LIBS) /link $(LFLAGS)
+
+$(BUILD_DIR)rtadapter_normhandler.dll: $(NT_OBJ_FILES) $(BUILD_DIR)rtadapter_normhandler.obj $(BUILD_DIR)RTAdapterExample.obj
+	LINK $(BUILD_DIR)rtadapter_normhandler.obj $(BUILD_DIR)RTAdapterExample.obj $(NT_OBJ_FILES) $(LIBS) /DLL /SUBSYSTEM:WINDOWS /DEBUG $(LFLAGS)
+	
+$(BUILD_DIR)backtesting_exchange_simulator.dll: $(NT_OBJ_FILES) $(BUILD_DIR)backtesting_exchange_simulator.obj
+	LINK $(BUILD_DIR)backtesting_exchange_simulator.obj $(NT_OBJ_FILES) $(LIBS) /DLL /SUBSYSTEM:WINDOWS $(LFLAGS)
+	
+$(BUILD_DIR)optimizer_sample.dll: $(NT_OBJ_FILES) $(BUILD_DIR)basic_optimizer.obj
+	LINK $(BUILD_DIR)basic_optimizer.obj $(NT_OBJ_FILES) $(LIBS) /DLL /SUBSYSTEM:WINDOWS $(LFLAGS)
+	
+$(BUILD_DIR)rt_msg_to_ticks_converter.dll: $(NT_OBJ_FILES) $(BUILD_DIR)rt_msg_to_ticks_converter.obj
+	LINK $(BUILD_DIR)rt_msg_to_ticks_converter.obj $(NT_OBJ_FILES) $(LIBS) /DLL /SUBSYSTEM:WINDOWS $(LFLAGS)
+
+clobber: clean
+	-del $(BUILD_DIR)*.pdb
+	-del $(BUILD_DIR)*.ilk
+	-del $(BUILD_DIR)*.lib
+	-del $(BUILD_DIR)*.exe
+	-del $(BUILD_DIR)*.RES
+	-del $(BUILD_DIR)*.dll
+
+clean:
+	-del $(BUILD_DIR)*.obj
+	-del $(BUILD_DIR)*.o
+
+#.o.obj:
+#	$(CC) $(CFLAGS) /c $(*).cpp
+
+.cpp{$(BUILD_DIR)}.obj:
+	$(CC) $(CFLAGS) /c $< /Fo$@
+
+#.cpp.o:
+#	echo "" >> $(OBJDIR)$@
+
+.SUFFIXES: 
+.SUFFIXES: .obj .cpp

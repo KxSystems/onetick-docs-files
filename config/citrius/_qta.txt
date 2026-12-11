@@ -1,0 +1,12 @@
+
+#****************************************************************************************
+# This is for capturing QuoteAlert ticks.
+
+type QTA = ( value_eq 11 4 )
+
+field ALERT_TIMESTAMP	   msectime   	0 = ( wombat_time ( get 13 ) EST5EDT )
+field ALERT_TIMESTAMP_NANO long			0 = ( get 17 )
+field ALERT_CODE		   int	  	 	1 = ( get 35 )
+field ALERT_MESSAGE		   string[300]	2 = ( get 36 )
+field ALERT_SSRI		   int	 	    1 = ( get 37 )
+field SYMBOL_INDEX		   long           = ( get 38 )

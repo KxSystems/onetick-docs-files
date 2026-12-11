@@ -1,0 +1,2 @@
+temp file_date string = ( if ( eq ( temp file_date ) "" ) ( regex_extract \d\d\d\d\d\d\d\d ( current_input_file ) \0 ) nul )
+#temp pdate int  = ( printif ( const 1 ) ( temp file_date ) )

@@ -1,0 +1,457 @@
+#   2006
+20060109    #   Jan 9   Coming of Age Day
+20060211    #   Feb 11  National Foundation Day
+20060321    #   Mar 21  Vernal Equinox
+20060429    #   Apr 29  Greenery Day
+20060503    #   May 3   Constitution Memorial Day
+20060504    #   May 4   A National holiday
+20060505    #   May 5   Children's Day
+20060717    #   Jul 17  Ocean Day
+20060918    #   Sep 18  Respect for the Aged Day
+20060923    #   Sep 23  Autumn Equinox
+20061009    #   Oct 9   Health-Sports Day
+20061103    #   Nov 3   Culture Day
+20061123    #   Nov 23  Labor Thanksgiving Day
+20061223    #   Dec 23  Emperor's Birthday
+
+#   2007
+20070101    #   Jan. 1  New Year's Day
+20070108    #   Jan. 8  Coming of Age Day
+20070212    #   Feb. 12 National Foundation Day (Observed)
+20070321    #   Mar. 21 Vernal Equinox
+20070430    #   Apr. 30 Showa Day (Observed)
+20070503    #   May 3   Constitution Memorial Day
+20070504    #   May 4   Greenery Day
+20070716    #   Jul. 16 Ocean Day
+20070917    #   Sep. 17 Respect for the Aged Day
+20070924    #   Sep. 24 Autumn Equinox (Observed)
+20071008    #   Oct. 8  Health-Sports Day
+20071123    #   Nov. 23 Labor Thanksgiving Day
+20071224    #   Dec. 24 Emperor's Birthday (Observed)
+            #   Half-day trading on Jan. 4 & Dec. 28.
+        
+#   2008
+20080101    #   Jan. 1  New Year's Day
+20080114    #   Jan. 14 Coming of Age Day
+20080211    #   Feb. 11 National Foundation Day
+20080320    #   Mar. 20 Vernal Equinox
+20080429    #   Apr. 29 Showa Day
+20080505    #   May 5   Children's Day
+20080506    #   May 6   Children's Day (Observed)
+20080721    #   Jul. 21 Ocean Day
+20080915    #   Sep. 15 Respect for the Aged Day
+20080923    #   Sep. 23 Autumn Equinox
+20081013    #   Oct. 13 Health-Sports Day
+20081103    #   Nov. 3  Culture Day
+20081124    #   Nov. 24 Labor Thanksgiving Day (Observed)
+20081223    #   Dec. 23 Emperor's Birthday
+            #   Half-day trading on Jan. 4 & Dec. 28.
+
+#   2009
+20090101    #   Jan. 1  New Year's Day
+20090112    #   Jan. 12 Coming of Age Day
+20090211    #   Feb. 11 National Foundation Day
+20090320    #   Mar. 20 Vernal Equinox
+20090429    #   Apr. 29 Showa Day
+20090504    #   May 4   Greenery Day
+20090505    #   May 5   Children's Day
+20090506    #   May 6   Children's Day (Observed)
+20090720    #   Jul. 20 Ocean Day
+20090921    #   Sep. 21 Respect for the Aged Day
+20090922    #   Sep. 22 Holiday
+20090923    #   Sep. 23 Autumn Equinox
+20091012    #   Oct. 12 Health-Sports Day
+20091103    #   Nov. 3  Culture Day
+20091123    #   Nov. 23 Labor Thanksgiving Day
+20091223    #   Dec. 23 Emperor's Birthday
+            #   Half-day trading on Jan. 4 & Dec. 28.
+
+#   2010
+# http://www.tse.or.jp/english/about/calendar.html
+20100101    #   Jan. 1  New Year's Day
+20100102    #   note
+20100103    #   note
+20100111    #   Jan. 11 Coming of Age Day
+20100211    #   Feb. 11 National Foundation Day
+20100322    #   Mar. 22 Holiday
+20100429    #   Apr. 29 Shova Day
+20100503    #   May  3  Constitution Memorial Day
+20100504    #   May  4  Greenery Day
+20100505    #   May  5  Children's Day
+20100719    #   Jul. 19 Marin Day
+20100920    #   Sep. 20 Respect for the Aged Day
+20100923    #   Sep. 23 Autumn Equinox
+20101011    #   Oct. 11 Health-Sports Day
+20101103    #   Nov. 3  Culture Day
+20101123    #   Nov. 23 Labor Thanksgiving Day
+20101223    #   Dec. 23 Emperor's Birthday
+20101231    #   note
+
+#   2011
+# http://www.tse.or.jp/english/about/calendar.html
+20110101    #   Jan. 1  New Year's Day
+20110102    #   note
+20110103    #   note
+20110110    #   Jan. 10 Coming of Age Day
+20110211    #   Feb. 11 National Foundation Day
+20110321    #   Mar. 21 Vernal Equinox 
+20110429    #   Apr. 29 Shova Day
+20110503    #   May  3  Constitution Memorial Day
+20110504    #   May  4  Greenery Day
+20110505    #   May  5  Children's Day
+20110718    #   Jul. 18 Marin Day
+20110919    #   Sep. 19 Respect for the Aged Day
+20110923    #   Sep. 23 Autumn Equinox
+20111010    #   Oct. 10 Health-Sports Day
+20111103    #   Nov. 3  Culture Day
+20111123    #   Nov. 23 Labor Thanksgiving Day
+20111223    #   Dec. 23 Emperor's Birthday
+20111231    #   note
+
+#   2012
+# http://www.tse.or.jp/english/about/calendar.html
+20120101    #   Jan. 1  New Year's Day
+20120102    #   Jan. 2  Holiday
+20120103    #   Jan. 3  Exchange Calendar
+20120109    #   Jan. 10 Coming of Age Day
+20120211    #   Feb. 11 National Foundation Day
+20120320    #   Mar. 20 Vernal Equinox 
+20120429    #   Apr. 29 Showa Day
+20120430    #   Apr. 30 Holiday
+20120503    #   May  3  Constitution Memorial Day
+20120504    #   May  4  Greenery Day
+20120505    #   May  5  Children's Day
+20120716    #   Jul. 16 Marin Day
+20120917    #   Sep. 17 Respect for the Aged Day
+20120922    #   Sep. 22 Autumn Equinox
+20121008    #   Oct. 08 Health-Sports Day
+20121103    #   Nov. 3  Culture Day
+20121123    #   Nov. 23 Labor Thanksgiving Day
+20121223    #   Dec. 23 Emperor's Birthday
+20121224    #   Dec. 24 Holiday
+20121231    #   Dec. 31 Exchange Holiday
+
+
+#   2013
+# http://www.tse.or.jp/english/about/calendar.html
+20130101	#Jan. 1 New Year's Day 
+20130102	#Jan. 2, 3 Exchange Holiday 
+20130103
+20130114	#Jan. 14 Coming of Age Day 
+20130211	#Feb. 11 National Foundation Day 
+20130320	#Mar. 20 Vernal Equinox 
+20130429	#Apr. 29 Showa Day 
+20130503	#May 3 Constitution Memorial Day 
+20130504	#May 4 Greenery Day 
+20130505	#May 5 Children's Day 
+20130506	#May 6 Holiday 
+20130715	#Jul. 15 Marine Day 
+20130916	#Sep. 16 Respect for the Aged Day 
+20130923	#Sep. 23 Autumnal equinox 
+20131014	#Oct. 14 Health and Sports Day 
+20131103	#Nov. 3 Culture Day 
+20131104	#Nov. 4 Holiday 
+20131123	#Nov. 23 Labor Thanksgiving Day 
+20131223	#Dec. 23 Emperor's Birthday 
+20131231	#Dec. 31 Exchange Holiday 
+
+#   2014
+# http://www.tse.or.jp/english/about/calendar.html
+
+20140101	#Jan. 1 New Year's Day 
+20140102	#Jan. 2, 3 Exchange Holiday 
+20140103
+20140113	#Jan. 13 Coming of Age Day 
+20140211	#Feb. 11 National Foundation Day 
+20140321	#Mar. 21 Vernal Equinox 
+20140429	#Apr. 29 Showa Day 
+20140503	#May 3 Constitution Memorial Day 
+20140504	#May 4 Greenery Day 
+20140505	#May 5 Children's Day 
+20140506	#May 6 Holiday 
+20140721	#Jul. 21 Marine Day 
+20140915	#Sep. 15 Respect for the Aged Day 
+20140923	#Sep. 23 Autumnal equinox 
+20141013	#Oct. 13 Health and Sports Day 
+20141103	#Nov. 3 Culture Day 
+20141123	#Nov. 23 Labor Thanksgiving Day  
+20141124	#Nov. 24 Holiday
+20141223	#Dec. 23 Emperor's Birthday 
+20141231	#Dec. 31 Exchange Holiday 
+
+#   2015
+# http://www.tse.or.jp/english/about/calendar.html
+
+20150101	#Jan. 1 New Year's Day 
+20150102	#Jan. 2 Exchange Holiday 
+20150112	#Jan. 12 Coming of Age Day 
+20150211	#Feb. 11 National Foundation Day 
+20150321	#Mar. 21 Vernal Equinox 
+20150429	#Apr. 29 Showa Day 
+20150503	#May 3 Constitution Memorial Day 
+20150504	#May 4 Greenery Day 
+20150505	#May 5 Children's Day 
+20150506	#May 6 Holiday 
+20150720	#Jul. 20 Marine Day 
+20150921	#Sep. 21 Respect for the Aged Day 
+20150922	#Sep. 22 Holiday
+20150923	#Sep. 23 Autumnal equinox 
+20151012	#Oct. 12 Health and Sports Day 
+20151103	#Nov. 3 Culture Day 
+20151123	#Nov. 23 Labor Thanksgiving Day  
+20151223	#Dec. 23 Emperor's Birthday 
+20151231	#Dec. 31 Exchange Holiday 
+
+# 2016
+# http://www.jpx.co.jp/english/corporate/calendar/
+
+20160101	#Jan. 1 New Year's Day
+20160102	#Jan. 2 Exchange Holiday
+20160103	#Jan. 3 Exchange Holiday
+20160111	#Jan. 11 Coming of Age Day
+20160211	#Feb. 11 National Foundation Day
+20160320	#Mar. 20 Vernal equinox
+20160321	#Mar. 21 Holiday
+20160429	#Apr. 29 Showa Day 
+20160503	#May 3 Constitution Memorial Day 
+20160504	#May 4 Greenery Day 
+20160505	#May 5 Children's Day
+20160718	#Jul. 18 Marine Day
+20160811	#Aug. 11 Mountain Day
+20160919	#Sep. 19 Respect for the Aged Day
+20160922	#Sep. 22 Autumnal equinox
+20161010	#Oct. 10 Health and Sports Day
+20161103	#Nov. 3 Culture Day
+20161123	#Nov. 23 Labor Thanksgiving Day
+20161223	#Dec. 23 Emperor's Birthday
+20161231	#Dec. 31 Exchange Holiday
+
+# 2017
+# http://www.jpx.co.jp/english/corporate/calendar/
+20170101	#New Year's Day
+20170102	#Exchange Holiday
+20170103	#Exchange Holiday
+20170109	#Coming of Age Day
+20170211	#National Foundation Day
+20170320	#Vernal Equinox
+20170429	#Showa Day
+20170503	#Constitution Memorial Day
+20170504	#Greenery Day
+20170505	#Children's Day
+20170717	#Marine Day
+20170811	#Mountain Day
+20170918	#Respect for the Aged Day
+20170923	#Autumnal equinox
+20171009	#Health and Sports Day
+20171103	#Culture Day
+20171123	#Labor Thanksgiving Day
+20171223	#Emperor's Birthday
+20171231	#Exchange Holiday
+
+# 2018
+# http://www.jpx.co.jp/english/corporate/calendar/
+20180101	#New Year's Day
+20180102	#Exchange Holiday
+20180103	#Exchange Holiday
+20180108	#Coming of Age Day
+20180211	#National Foundation Day
+20180212	#Holiday
+20180321	#Vernal Equinox
+20180429	#Showa Day
+20180430	#Holiday
+20180503	#Constitution Memorial Day
+20180504	#Greenery Day
+20180505	#Children's Day
+20180616	#Marine Day
+20180811	#Mountain Day
+20180917	#Respect for the Aged Day
+20180923	#Autumnal Equinox
+20180924	#Holiday
+20181008	#Health and Sports Day
+20181103	#Culture Day
+20181123	#Labor Thanksgiving Day
+20181223	#Emperor's Birthday
+20181224	#Holiday
+20181231	#Exchange Holiday
+
+# 2019
+# https://www.jpx.co.jp/english/corporate/about-jpx/calendar/
+20190101	#New Year's Day
+20190102	#Market Holiday
+20190103	#Market Holiday
+20190114	#Coming of Age Day
+20190211	#National Foundation Day
+20190321	#Vernal Equinox
+20190429	#Showa Day
+20190503	#Constitution Memorial Day
+20190504	#Greenery Day
+20190506	#Children's Day (May 5) observed
+20190715	#Marine Day
+20190812	#Mountain Day (Aug. 11) observed
+20190916	#Respect for the Aged Day
+20190923	#Autumnal Equinox
+20191014	#Health and Sports Day
+20191104	#Culture Day (Nov. 3) observed
+20191123	#Labor Thanksgiving Day
+20191231	#Market Holiday
+
+# 2020
+# https://www.jpx.co.jp/english/corporate/about-jpx/calendar
+20200101	#New Year's Day
+20200102	#Market Holiday
+20200103	#Market Holiday
+20200113	#Coming of Age Day
+20200211	#National Foundation Day
+20200223	#Emperor's Birthday
+20200224	#Emperor's Birthday (Feb. 23) observed
+20200320	#Vernal Equinox
+20200429	#Showa Day
+20200503	#Constitution Memorial Day
+20200504	#Greenery Day
+20200505	#Children's Day
+20200506	#Constitution Memorial Day (May 3) observed
+20200723	#Marine Day
+20200724	#Health and Sports Day
+20200810	#Mountain Day
+20200921	#Respect for the Aged Day
+20200922	#Autumnal Equinox
+20201103	#Culture Day
+20201123	#Labor Thanksgiving Day
+20201231	#Market Holiday
+
+#https://www.jpx.co.jp/english/corporate/about-jpx/calendar/
+20210101	# New Year's Day
+20210102	# Market Holiday
+20210103	# Market Holiday
+20210111	# Coming of Age Day
+20210211	# National Foundation Day
+20210223	# Emperor's Birthday
+20210320	# Vernal Equinox
+20210429	# Showa Day
+20210503	# Constitution Memorial Day
+20210504	# Greenery Day
+20210505	# Children's Day
+20210722	# Marine Day
+20210723	# Sports Day
+20210808	# Mountain Day
+20210809	# Mountain Day (Aug. 8) observed
+20210920	# Respect for the Aged Day
+20210923	# Autumnal Equinox
+20211103	# Culture Day
+20211123	# Labor Thanksgiving Day
+20211231	# Market Holiday
+
+#https://www.jpx.co.jp/english/corporate/about-jpx/calendar/
+20220101	# New Year's Day
+20220102	# Market Holiday
+20220103	# Market Holiday
+20220110	# Coming of Age Day
+20220211	# National Foundation Day
+20220223	# Emperor's Birthday
+20220321	# Vernal Equinox
+20220429	# Showa Day
+20220503	# Constitution Memorial Day
+20220504	# Greenery Day
+20220505	# Children's Day
+20220718	# Marine Day
+20220811	# Mountain Day
+20220919	# Respect for the Aged Day
+20220923	# Autumnal Equinox
+20221010	# Sports Day
+20221103	# Culture Day
+20221123	# Labor Thanksgiving Day
+20221231	# Market Holiday
+
+#https://www.jpx.co.jp/english/corporate/about-jpx/calendar/
+20230101	# New Year's Day
+20230102	# New Year's Day (observed)
+20230103	# Market Holiday
+20230109	# Coming of Age Day
+20230211	# National Foundation Day
+20230223	# Emperor's Birthday
+20230321	# Vernal Equinox
+20230429	# Showa Day
+20230503	# Constitution Memorial Day
+20230504	# Greenery Day
+20230505	# Children's Day
+20230717	# Marine Day
+20230811	# Mountain Day
+20230918	# Respect for the Aged Day
+20230923	# Autumnal Equinox
+20231009	# Sports Day
+20231103	# Culture Day
+20231123	# Labor Thanksgiving Day
+20231231	# Market Holiday
+
+#https://www.jpx.co.jp/english/corporate/about-jpx/calendar/
+20240101	# New Year's Day
+20240102	# Market Holiday
+20240103	# Market Holiday
+20240108	# Coming of Age Day
+20240211	# National Foundation Day
+20240212	# National Foundation Day (observed)
+20240223	# Emperor's Birthday
+20240320	# Vernal Equinox
+20240429	# Showa Day
+20240503	# Constitution Memorial Day
+20240504	# Greenery Day
+20240505	# Children's Day
+20240506	# Children's Day (observed)
+20240715	# Marine Day
+20240811	# Mountain Day
+20240812	# Mountain Day (observed)
+20240916	# Respect for the Aged Day
+20240922	# Autumnal Equinox
+20240923	# Autumnal Equinox (observed)
+20241014	# Sports Day
+20241103	# Culture Day
+20241104	# Culture Day (observed)
+20241123	# Labor Thanksgiving Day
+20241231	# Market Holiday
+
+
+#https://www.jpx.co.jp/english/corporate/about-jpx/calendar/
+20250101	# New Year's Day
+20250102	# Market Holiday
+20250103	# Market Holiday
+20250113	# Coming of Age Day
+20250211	# National Foundation Day
+20250223	# Emperor's Birthday
+20250224	# Emperor's Birthday (observed)
+20250320	# Vernal Equinox
+20250429	# Showa Day
+20250503	# Constitution Memorial Day
+20250504	# Greenery Day
+20250505	# Children's Day
+20250506	# Greenery Day (May 4) (observed)
+20250721	# Marine Day
+20250811	# Mountain Day
+20250915	# Respect for the Aged Day
+20250923	# Autumnal Equinox
+20251013	# Sports Day
+20251103	# Culture Day
+20251123	# Labor Thanksgiving Day
+20251124	# Labor Thanksgiving Day (Nov. 23) (observed)
+20251231	# Market Holiday
+
+#https://www.jpx.co.jp/english/corporate/about-jpx/calendar/
+20260101	# New Year's Day
+20260102	# Market Holiday
+20260112	# Coming of Age Day
+20260211	# National Foundation Day
+20260223	# Emperor's Birthday
+20260320	# Vernal Equinox
+20260429	# Showa Day
+20260503	# Constitution Memorial Day
+20260504	# Greenery Day
+20260505	# Children's Day
+20260506	# Constitution Memorial Day (May 3) (observed)
+20260720	# Marine Day
+20260811	# Mountain Day
+20260921	# Respect for the Aged Day
+20260922	# Holiday
+20260923	# Autumnal Equinox
+20261012	# Sports Day
+20261103	# Culture Day
+20261123	# Labor Thanksgiving Day
+20261231	# Market Holiday

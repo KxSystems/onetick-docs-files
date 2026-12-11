@@ -1,0 +1,52 @@
+#Native fields for TRD and QTE tick types
+
+# QTE tick type
+tick_type	QTE
+
+field  EXCH_TIME  
+
+field  BID_PRICE
+field  BID_SIZE
+field  ASK_PRICE
+field  ASK_SIZE
+
+field  QUOTE_TYPE
+field  ZERO_PRICE
+
+field  ASK_BROKER
+field  BID_BROKER
+field  ASK_SOURCE
+field  BID_SOURCE
+
+field  NBBO_BID
+field  NBBO_ASK
+
+field  ASK_BB_CONDCODE
+field  BID_BB_CONDCODE
+field  ASK_SOURCE_CONDCODE
+field  BID_SOURCE_CONDCODE
+
+field OMDSEQ
+
+# TRD tick type and its fields.
+tick_type TRD
+
+field  EXCH_TIME
+
+field  PRICE
+field  SIZE
+
+field  SOURCE
+field  BB_CONDCODE
+field  SOURCE_CONDCODE
+
+field  ACTION
+field  UPDATE_ACTION
+
+field  TRADE_ID
+field  ORIG_TRADE_ID
+
+field  TICK_STATUS
+field  DELETED_TIME
+
+field  OMDSEQ

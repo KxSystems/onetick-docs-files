@@ -1,0 +1,102 @@
+
+[_meta]
+app_version = OneTick Display Release: 1.5.0 Build timestamp : Nov-29-2010  21:05:44
+ApplyTimesDaily = 0
+end = 20031201101000000
+file_version = 1.0
+RunningQuery = 0
+start = 20031201100000000
+SYMBOL_DATE = 
+TZ = America/New_York
+
+[R_AVG]
+COMMENT = Calculates the average SIZE within the bucket
+CPU_NUMBER = 1
+PROCESS_DBS_CONCURENTLY = 0
+QUERY = R(BUCKET_INTERVAL=3,BUCKET_INTERVAL_UNITS=TICKS,IS_RUNNING_AGGR=true,R_INITIALIZER="sum <- 0; count <- 0",INPUT="value = SIZE",R_CALCULATOR="result <- sum / count",OUTPUT="VALUE = result",R_ENTERING_TICK_HANDLER="sum <- sum + value; count <- count + 1",R_LEAVING_TICK_HANDLER="sum <- sum - value; count <- count - 1")
+QUERY_ALIAS = R_AVG
+QUERY_BATCH_SIZE = 0
+QUERY_ENTRY_FLAG = 1
+SECURITY = DEMO_L1::A 0
+SHOW_TEMPLATE = 
+TICK_TYPE = TRD
+TYPE = CHAIN
+
+[R_FILTER]
+COMMENT = Selects ticks SIZE of which is smaller than 1000
+CPU_NUMBER = 1
+PROCESS_DBS_CONCURENTLY = 0
+QUERY = R(BUCKET_INTERVAL=1,BUCKET_INTERVAL_UNITS=TICKS,INPUT="size=SIZE",R_CALCULATOR="if (size < 1000) result = size else result = c()",OUTPUT="SIZE=result")
+QUERY_ALIAS = R_FILTER
+QUERY_BATCH_SIZE = 0
+QUERY_ENTRY_FLAG = 1
+SECURITY = DEMO_L1::A 0
+SHOW_TEMPLATE = 
+TICK_TYPE = TRD
+TYPE = CHAIN
+
+[R_INPUT_MATRIX]
+COMMENT = Calculates the total SIZE within the bucket
+CPU_NUMBER = 1
+PROCESS_DBS_CONCURENTLY = 0
+QUERY = ADD_FIELD(FIELD=PRICE123,VALUE="PRICE + 1") , ADD_FIELD(FIELD=PRICE456,VALUE="PRICE + 2") , R(BUCKET_INTERVAL=30,INPUT="matrix p = PRICE%",R_CALCULATOR="p = 2 * p",OUTPUT="matrix VALUE = p")
+QUERY_ALIAS = R_INPUT_MATRIX
+QUERY_BATCH_SIZE = 0
+QUERY_ENTRY_FLAG = 1 1 1
+SECURITY = DEMO_L1::A 0
+SHOW_TEMPLATE = 
+TICK_TYPE = TRD
+TYPE = CHAIN
+
+[R_MATRIX]
+COMMENT = Calculates the total SIZE within the bucket
+CPU_NUMBER = 1
+PROCESS_DBS_CONCURENTLY = 0
+QUERY = R(BUCKET_INTERVAL=30,INPUT="size=SIZE, price=PRICE",R_CALCULATOR="input_matrix = matrix(c(price,size), length(size)); output_matrix = 2 * input_matrix",OUTPUT="VALUE[2] = output_matrix")
+QUERY_ALIAS = R_MATRIX
+QUERY_BATCH_SIZE = 0
+QUERY_ENTRY_FLAG = 1
+SECURITY = DEMO_L1::A 0
+SHOW_TEMPLATE = 
+TICK_TYPE = TRD
+TYPE = CHAIN
+
+[R_MATRIX_1]
+COMMENT = Calculates the total SIZE within the bucket
+CPU_NUMBER = 1
+PROCESS_DBS_CONCURENTLY = 0
+QUERY = R(BUCKET_INTERVAL=120,R_INITIALIZER="mdat <- matrix(c('one','two','three', 'four','five','six'), nrow = 2, ncol=3, byrow=TRUE, dimnames = list(c(\"row1\", \"row2\"), c(\"C.1\", \"C.2\", \"C.3\"))); qdat <- matrix(c(37, 38, 39, 40), nrow = 2, ncol=2, byrow=TRUE)",OUTPUT="matrix(string[32]) MATRIX1 = mdat, matrix MATRIX2 = qdat")
+QUERY_ALIAS = R_MATRIX_1
+QUERY_BATCH_SIZE = 0
+QUERY_ENTRY_FLAG = 1
+SECURITY = DEMO_L1::A 0
+SHOW_TEMPLATE = 
+TICK_TYPE = TRD
+TYPE = CHAIN
+
+[R_STRINGS]
+COMMENT = Calculates the total SIZE within the bucket
+CPU_NUMBER = 1
+PROCESS_DBS_CONCURENTLY = 0
+QUERY = ADD_FIELD(FIELD=SYMBOL_NAME,VALUE=_SYMBOL_NAME) , R(BUCKET_INTERVAL=30,INPUT="values=SYMBOL_NAME",R_CALCULATOR="result <- paste(values[1], \"xxx\", sep=\"-\")",OUTPUT="string[32] VALUE = result")
+QUERY_ALIAS = R_STRINGS
+QUERY_BATCH_SIZE = 0
+QUERY_ENTRY_FLAG = 1 1
+SECURITY = DEMO_L1::A 0
+SECURITY = DEMO_L1::AA 0
+SHOW_TEMPLATE = 
+TICK_TYPE = TRD
+TYPE = CHAIN
+
+[R_SUM]
+COMMENT = Calculates the total SIZE within the bucket
+CPU_NUMBER = 1
+PROCESS_DBS_CONCURENTLY = 0
+QUERY = R(BUCKET_INTERVAL=30,INPUT="values=SIZE",R_CALCULATOR="result <- sum(values)",OUTPUT="VALUE = result")
+QUERY_ALIAS = R_SUM
+QUERY_BATCH_SIZE = 0
+QUERY_ENTRY_FLAG = 1
+SECURITY = DEMO_L1::A 0
+SHOW_TEMPLATE = 
+TICK_TYPE = TRD
+TYPE = CHAIN

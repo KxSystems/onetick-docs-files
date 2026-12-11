@@ -1,0 +1,51 @@
+node_name_examples.otq converted to TXT
+
+[output_names]
+COMMENT = 
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST = 
+END = 20031201160000000
+graph_reuse = 0
+NODE_2 = PASSTHROUGH
+NODE_2_BIND_SECURITY = DEMO_L1::AA 0
+NODE_2_COMMENT = Pass the data to two average computation: one with 10-min buckets, the other with 5-min buckets.
+NODE_2_COMMENT_HEIGHT = 91.000
+NODE_2_COMMENT_WIDTH = 200.000
+NODE_2_NESTED_INPUT =  IN
+NODE_2_SHOW_COMMENT = 1
+NODE_2_SINK =  NODE_3
+NODE_2_TICK_TYPE = TRD
+NODE_2_X = 1323.240
+NODE_2_Y = 318
+NODE_3 = AVERAGE(BUCKET_INTERVAL=300)
+NODE_3_NAME = 5_min_avg
+NODE_3_NESTED_OUTPUT =  OUT_1
+NODE_3_X = 1765
+NODE_3_Y = 736
+one_to_many_symbol_mapping = 0
+QUERY_BATCH_SIZE = 0
+ROOT = AVERAGE(BUCKET_INTERVAL=600)
+ROOT_COMMENT = Node name allows distinguishing these two outputs in the query result - the result series gets an output label assigned. Empty node names would result in auto-generated output labels, based on EP name (AVERAGE, AVERAGE_1)
+ROOT_COMMENT_HEIGHT = 144.000
+ROOT_COMMENT_WIDTH = 220.000
+ROOT_NAME = 10_min_avg
+ROOT_NESTED_OUTPUT =  OUT
+ROOT_SHOW_COMMENT = 1
+ROOT_SOURCE =  NODE_2
+ROOT_X = 1069
+ROOT_Y = 738
+SHOW_TEMPLATE = 
+START = 20031130093000000
+TYPE = GRAPH
+TZ = America/New_York
+
+[_meta]
+app_version = Graph Editor
+ApplyTimesDaily = 0
+end = 20031201160000000
+file_version = 1.0
+RunningQuery = 0
+start = 20031130093000000
+SYMBOL_DATE = 
+TZ = America/New_York
+USER_NAME = Vahan

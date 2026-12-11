@@ -1,0 +1,10 @@
+# This is the output_format_file for Eurex regtest 
+# Used in text_reporter.exe
+
+
+label_name=all_data
+TICK_TYPE=EUREX_DATA
+output_file=temp_report_eurex.tmp
+#order=TRANS_TYPE,SERIES_ID,SYMBOL,CALL_PUT_FLAG,EXP_MONTH,EXERCISE_PRICE,VERSION,GENERATION,SIDE,COMB_IND,PRICE,INTV_START,INTV_END_STR,INTV_LENGTH,SIZE,NUM_PARTICIPANTS,AGGR_O_IND
+separator=,
+PRICE=%1G

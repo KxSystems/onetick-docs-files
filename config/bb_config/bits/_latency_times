@@ -1,0 +1,8 @@
+field ARR_TIME             long          = ( get -3 )
+field SUBMIT_TIME          msectime      = ( + ( * ( get -5 ) ( const 1000000 ) ) ( get -4  ) )
+field NORM_TIME            long          = ( - ( get_time_usec ) ( temp tmp_BEFORE_NORMCONFIG ) )
+field BB_PR_TIME		   long          = ( get -2 )
+
+# field BF_NORM              msectime      = ( temp tmp_BEFORE_NORMCONFIG )
+# field AF_TEMP              msectime      = ( temp tmp_AFTER_TEMP )
+# field AF_NORM              msectime      = ( get_time_usec )

@@ -1,0 +1,54 @@
+numpy_demo_script.otq converted to TXT
+
+[Graph_1]
+COMMENT = 
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST = 
+graph_reuse = 0
+NODE_11 = FIRST_TICK(BUCKET_INTERVAL=10,NUM_TICKS=10)
+NODE_11_SOURCE =  NODE_7
+NODE_11_X = 1564
+NODE_11_Y = 294
+NODE_3 = CREATE_MATRIX_FROM_TICKS(BUCKET_INTERVAL=10,BUCKET_INTERVAL_UNITS=TICKS,PARTIAL_BUCKET_HANDLING=DISCARD,OUTPUT_FIELD_NAMES="NUMPY_PRICE,MATRIX_PRICE(NUMPY_PRICE)")
+NODE_3_SOURCE =  NODE_9
+NODE_3_X = 1562
+NODE_3_Y = 680
+NODE_6 = NUMPY(NUMPY_INITIALIZER="self.var3=numpy.ndarray([1,1,1,1,1])",NUMPY_INPUT="var1=MATRIX_PRICE,var2=NUMPY_PRICE",NUMPY_CALCULATOR="self.var1=self.var1*2\
+self.var2=self.var1\
+self.x =numpy.array([[1, 2, 3],[4,5,6]], numpy.int32)\
+self.y = numpy.zeros([2,3,4])\
+for x in range(0, 2):\
+	self.var2=self.var2*2\
+self.polinom = numpy.polynomial.polynomial.polygrid3d(1, 2, 3, 4)",NUMPY_OUTPUT="double MAT_FIELD[1]=var1, double MAT_FIELD1[1]=var2, int32 x[2]=x, double y[3]=y, int32 var3[5]=var3, int32 polinom=polinom")
+NODE_6_SOURCE =  NODE_3
+NODE_6_X = 1568
+NODE_6_Y = 926
+NODE_7 = PASSTHROUGH(FIELDS=PRICE)
+NODE_7_TICK_TYPE = TRD
+NODE_7_X = 1564
+NODE_7_Y = 110
+NODE_9 = RENAME_FIELDS(RENAME_FIELDS="PRICE=NUMPY_PRICE")
+NODE_9_SOURCE =  NODE_11
+NODE_9_X = 1560
+NODE_9_Y = 476
+one_to_many_symbol_mapping = 0
+QUERY_BATCH_SIZE = 0
+ROOT = NUMPY(NUMPY_HELPER="import sys",NUMPY_INITIALIZER="var1=42",NUMPY_INPUT="var2=MAT_FIELD, var3=MAT_FIELD1",NUMPY_CALCULATOR="self.var2 = self.var2+ self.var3",NUMPY_OUTPUT="double MATRIX[1]=var2")
+ROOT_SOURCE =  NODE_6
+ROOT_X = 1564
+ROOT_Y = 1196
+SECURITY = DEMO_L1::A 0
+SECURITY = DEMO_L1::AA 0
+SHOW_TEMPLATE = 
+TYPE = GRAPH
+
+[_meta]
+app_version = OneTick Display Build tag:  1.8.0 Build timestamp : 20160503073414
+ApplyTimesDaily = 0
+end = 20031201100000000
+file_version = 1.0
+RunningQuery = 0
+start = 20031201093000000
+SYMBOL_DATE = 
+TZ = EST5EDT
+USER_NAME = LevonOg

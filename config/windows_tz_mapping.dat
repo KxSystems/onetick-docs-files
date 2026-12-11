@@ -1,0 +1,520 @@
+
+(UTC+04:30) Kabul               =  Asia/Kabul
+Afghanistan Daylight Time       =  Asia/Kabul
+Afghanistan Standard Time       =  Asia/Kabul
+
+(UTC-09:00) Alaska              =  America/Anchorage
+Alaskan Daylight Time           =  America/Anchorage
+Alaskan Standard Time           =  America/Anchorage
+
+(UTC+03:00) Kuwait, Riyadh      =  Asia/Riyadh
+Arab Daylight Time              =  Asia/Riyadh
+Arab Standard Time              =  Asia/Riyadh
+
+(UTC+04:00) Abu Dhabi, Muscat   =  Asia/Muscat
+Arabian Daylight Time           =  Asia/Muscat 
+Arabian Standard Time           =  Asia/Muscat
+
+(UTC+03:00) Baghdad             =  Asia/Baghdad
+Arabic Daylight Time            =  Asia/Baghdad
+Arabic Standard Time            =  Asia/Baghdad
+
+(UTC-04:00) Atlantic Time (Canada)  =  America/Halifax
+Atlantic Daylight Time              =  America/Halifax
+Atlantic Standard Time              =  America/Halifax
+
+AUS Central Standard Time       =  Australia/Darwin
+AUS Eastern Standard Time       =  Australia/Sydney
+
+(UTC+04:00) Baku                =  Asia/Baku
+Azerbaijan Daylight Time        =  Asia/Baku
+Azerbaijan Standard Time        =  Asia/Baku
+
+(UTC-01:00) Azores              =  Atlantic/Azores
+Azores Daylight Time            =  Atlantic/Azores
+Azores Standard Time            =  Atlantic/Azores
+
+(UTC-06:00) Saskatchewan        =  America/Regina
+Canada Central Daylight Time    =  America/Regina
+Canada Central Standard Time    =  America/Regina
+
+(UTC-01:00) Cape Verde Is.      =  Atlantic/Cape_Verde
+Cape Verde Daylight Time        =  Atlantic/Cape_Verde
+Cape Verde Standard Time        =  Atlantic/Cape_Verde
+
+(UTC-06:00) Central America     =  America/Guatemala
+Central America Daylight Time   =  America/Guatemala
+Central America Standard Time   =  America/Guatemala
+
+(UTC+06:00) Astana, Dhaka       =  Asia/Dhaka
+Central Asia Daylight Time      =  Asia/Dhaka
+Central Asia Standard Time      =  Asia/Dhaka
+
+(UTC-04:00) Manaus              =  America/Manaus
+Central Brazilian Daylight Time =  America/Manaus 
+Central Brazilian Standard Time =  America/Manaus
+
+(UTC+01:00) Belgrade, Bratislava, Budapest, Ljubljana, Prague  =  Europe/Prague
+Central Europe Daylight Time    =  Europe/Prague
+Central Europe Standard Time    =  Europe/Prague
+
+(UTC+01:00) Sarajevo, Skopje, Warsaw, Zagreb  =  Europe/Warsaw
+Central European Daylight Time  =  Europe/Warsaw
+Central European Standard Time  =  Europe/Warsaw
+
+(UTC-06:00) Central Time (US & Canada)  =  America/Chicago
+Central Daylight Time           =  America/Chicago
+Central Standard Time           =  America/Chicago
+
+(UTC-06:00) Guadalajara, Mexico City, Monterrey  =  America/Mexico_City
+Central Daylight Time (Mexico)  =  America/Mexico_City
+Central Standard Time (Mexico)  =  America/Mexico_City 
+Central Standard Time (Mexico)  =  America/Mexico_City
+
+(UTC+08:00) Beijing, Chongqing, Hong Kong, Urumqi  =  Asia/Shanghai
+China Daylight Time             =  Asia/Shanghai
+China Standard Time             =  Asia/Shanghai
+
+(UTC-12:00) International Date Line West  =  Pacific/Kwajalein
+Dateline Daylight Time          =  Pacific/Kwajalein
+Dateline Standard Time          =  Pacific/Kwajalein
+
+(UTC+03:00) Nairobi             =  Africa/Nairobi
+E. Africa Daylight Time         =  Africa/Nairobi
+E. Africa Standard Time         =  Africa/Nairobi
+
+
+
+(UTC-03:00) Brasilia            =  America/Sao_Paulo 
+E. South America Daylight Time  =  America/Sao_Paulo
+E. South America Standard Time  =  America/Sao_Paulo
+
+
+(UTC-05:00) Eastern Time (US & Canada)  =  America/New_York
+Eastern Daylight Time           =  America/New_York
+Eastern Standard Time           =  America/New_York
+
+(UTC+02:00) Cairo               =  Africa/Cairo
+Egypt Daylight Time             =  Africa/Cairo
+Egypt Standard Time             =  Africa/Cairo
+
+
+(UTC+02:00) Helsinki, Kyiv, Riga, Sofia, Tallinn, Vilnius  =  Europe/Helsinki
+FLE Daylight Time               =  Europe/Helsinki
+FLE Standard Time               =  Europe/Helsinki
+
+(UTC+03:00) Tbilisi             =  Asia/Tbilisi
+Georgian Daylight Time          =  Asia/Tbilisi
+Georgian Standard Time          =  Asia/Tbilisi
+
+(UTC) Dublin, Edinburgh, Lisbon, London  =  Europe/London
+GMT Daylight Time               =  Europe/London
+GMT Standard Time               =  Europe/London
+
+(UTC+02:00) Athens, Bucharest, Istanbul  =  Europe/Istanbul
+GTB Daylight Time               =  Europe/Istanbul
+GTB Standard Time               =  Europe/Istanbul
+GFT Standard Time               =  Europe/Athens
+
+(UTC-03:00) Greenland           =  America/Godthab
+Greenland Daylight Time         =  America/Godthab
+Greenland Standard Time         =  America/Godthab
+
+(UTC) Casablanca, Monrovia, Reykjavik =  GMT 
+Greenwich Daylight Time         =  GMT
+Greenwich Standard Time         =  GMT
+
+(UTC-10:00) Hawaii              =  Pacific/Honolulu
+Hawaiian Daylight Time          =  Pacific/Honolulu
+Hawaiian Standard Time          =  Pacific/Honolulu
+
+(UTC+05:30) Chennai, Kolkata, Mumbai, New Delhi =  Asia/Calcutta 
+India Daylight Time             =  Asia/Calcutta
+India Standard Time             =  Asia/Calcutta
+
+(UTC+03:30) Tehran              =  Asia/Tehran
+Iran Daylight Time              =  Asia/Tehran
+Iran Standard Time              =  Asia/Tehran
+
+Israel Standard Time            =  Asia/Tel_Aviv
+(UTC+02:00) Jerusalem           =  Asia/Jerusalem 
+Jerusalem Daylight Time         =  Asia/Jerusalem 
+Jerusalem Standard Time         =  Asia/Jerusalem 
+
+(UTC+02:00) Amman               =  Asia/Amman
+Jordan Daylight Time            =  Asia/Amman
+Jordan Standard Time            =  Asia/Amman
+
+(UTC+08:00) Kuala Lumpur, Singapore  =  Asia/Kuala_Lumpur
+Malay Peninsula Daylight Time   =  Asia/Kuala_Lumpur
+Malay Peninsula Standard Time   =  Asia/Kuala_Lumpur
+
+(UTC-02:00) Mid-Atlantic        =  Atlantic/South_Georgia
+Mid-Atlantic Daylight Time      =  Atlantic/South_Georgia
+Mid-Atlantic Standard Time      =  Atlantic/South_Georgia
+
+(UTC+02:00) Beirut              =  Asia/Beirut
+Middle East Daylight Time       =  Asia/Beirut
+Middle East Standard Time       =  Asia/Beirut
+
+(UTC-07:00) Mountain Time (US & Canada)  =  America/Denver
+Mountain Daylight Time          =  America/Denver  
+Mountain Standard Time          =  America/Denver
+
+(UTC-07:00) Chihuahua, La Paz, Mazatlan  =  America/Chihuahua
+Mountain Daylight Time (Mexico) =  America/Chihuahua 
+Mountain Standard Time (Mexico) =  America/Chihuahua
+
+(UTC+06:30) Yangon (Rangoon)    =  Asia/Rangoon
+Myanmar Daylight Time           =  Asia/Rangoon
+Myanmar Standard Time           =  Asia/Rangoon
+
+
+
+(UTC+02:00) Windhoek            =  Africa/Windhoek
+Namibia Daylight Time           =  Africa/Windhoek
+Namibia Standard Time           =  Africa/Windhoek
+
+(UTC+05:45) Kathmandu           =  Asia/Katmandu
+Nepal Daylight Time             =  Asia/Katmandu
+Nepal Standard Time             =  Asia/Katmandu
+
+(UTC-03:30) Newfoundland        =  America/St_Johns
+Newfoundland Daylight Time      =  America/St_Johns
+Newfoundland Standard Time      =  America/St_Johns
+
+
+
+
+(UTC-04:00) Santiago            =  America/Santiago 
+Pacific SA Daylight Time        =  America/Santiago
+Pacific SA Standard Time        =  America/Santiago
+
+(UTC-08:00) Pacific Time (US & Canada)  =  America/Los_Angeles
+Pacific Daylight Time           =  America/Los_Angeles
+Pacific Standard Time           =  America/Los_Angeles
+
+(UTC-08:00) Tijuana, Baja California  =  America/Tijuana
+Pacific Daylight Time (Mexico)  =  America/Tijuana
+Pacific Standard Time (Mexico)  =  America/Tijuana
+
+(UTC+01:00) Brussels, Copenhagen, Madrid, Paris =  Europe/Paris  
+Paris, Madrid                   = Europe/Paris
+Romance Daylight Time           =  Europe/Paris 
+Romance Standard Time           =  Europe/Paris
+
+(UTC-03:00) Buenos Aires, Georgetown  =  America/Buenos_Aires
+SA Eastern Daylight Time        =  America/Buenos_Aires
+SA Eastern Standard Time        =  America/Buenos_Aires
+
+(UTC-05:00) Bogota, Lima, Quito, Rio Branco  =  America/Bogota
+SA Pacific Daylight Time        =  America/Bogota
+SA Pacific Standard Time        =  America/Bogota
+
+(UTC-04:00) Caracas, La Paz     =  America/Caracas
+SA Western Daylight Time        =  America/Caracas
+SA Western Standard Time        =  America/Caracas
+
+(UTC-11:00) Midway Island, Samoa  =  Pacific/Apia
+Samoa Daylight Time             =  Pacific/Apia 
+Samoa Standard Time             =  Pacific/Apia
+
+(UTC+07:00) Bangkok, Hanoi, Jakarta  =  Asia/Bangkok
+SE Asia Daylight Time           =  Asia/Bangkok 
+SE Asia Standard Time           =  Asia/Bangkok
+
+(UTC+02:00) Harare, Pretoria    =  Africa/Harare
+South Africa Daylight Time      =  Africa/Harare
+South Africa Standard Time      =  Africa/Harare
+
+(UTC+05:30) Sri Jayawardenepura =  Asia/Colombo 
+Sri Lanka Daylight Time         =  Asia/Colombo
+Sri Lanka Standard Time         =  Asia/Colombo
+
+(UTC+08:00) Taipei              =  Asia/Taipei
+Taipei Daylight Time            =  Asia/Taipei
+Taipei Standard Time            =  Asia/Taipei
+
+(UTC-05:00) Indiana (East)      =  America/Indianapolis
+US Eastern Daylight Time        =  America/Indianapolis
+US Eastern Standard Time        =  America/Indianapolis
+
+(UTC-07:00) Arizona             =  America/Phoenix 
+US Mountain Daylight Time       =  America/Phoenix
+US Mountain Standard Time       =  America/Phoenix
+
+(UTC+01:00) West Central Africa =  Africa/Lagos 
+W. Central Africa Daylight Time =  Africa/Lagos  
+W. Central Africa Standard Time =  Africa/Lagos
+
+(UTC+01:00) Amsterdam, Berlin, Bern, Rome, Stockholm, Vienna   =  Europe/Berlin
+W. Europe Daylight Time         =  Europe/Berlin
+W. Europe Standard Time         =  Europe/Berlin
+
+(UTC+05:00) Islamabad, Karachi, Tashkent  =  Asia/Karachi
+West Asia Daylight Time         =  Asia/Karachi
+West Asia Standard Time         =  Asia/Karachi
+
+West Pacific Standard Time      =  Pacific/Guam
+Western Brazilian Standard Time =  America/Rio_Branco
+
+Tasmania Standard Time          =  Australia/Hobart
+Tokyo Standard Time             =  Asia/Tokyo
+Tonga Standard Time             =  Pacific/Tongatapu
+Sydney Standard Time            =  Australia/Sydney
+Saudi Arabia Standard Time      =  Asia/Riyadh
+Prague Bratislava               =  Europe/Prague
+New Zealand Standard Time       =  Pacific/Auckland
+Montevideo Standard Time        = America/Montevideo
+Mexico Standard Time            =  America/Mexico_City
+Mexico Standard Time 2          =  America/Chihuahua
+Korea Standard Time             =  Asia/Seoul
+Fiji Standard Time              =  Pacific/Fiji
+E. Australia Standard Time      =  Australia/Brisbane
+Central Pacific Standard Time   =  Pacific/Guadalcanal
+Armenian Standard Time          =  Asia/Yerevan
+Bangkok Standard Time           =  Asia/Bangkok
+Argentina Standard Time         =  America/Buenos_Aires
+Cen. Australia Standard Time    =  Australia/Adelaide
+Singapore Standard Time         =  Asia/Singapore
+Venezuela Standard Time         =  America/Caracas
+W. Australia Standard Time      =  Australia/Perth
+Alaska Standard Time            =  America/Juneau
+Alaska_Hawaii Standard Time     =  America/Anchorage
+Acre Standard Time              =  America/Rio_Branco
+Africa_Central Standard Time    =  Africa/Kigali
+Africa_Eastern Standard Time    =  Africa/Kampala
+Africa_FarWestern Standard Time =  Africa/El_Aaiun
+Africa_Southern Standard Time   =  Africa/Johannesburg
+Africa_Western Standard Time    =  Africa/Niamey
+Aktyubinsk Standard Time        =  Asia/Aqtobe
+Almaty Standard Time            =  Asia/Almaty
+Amazon Standard Time            =  America/Manaus
+America_Central Standard Time   =  America/Winnipeg
+America_Eastern Standard Time   =  America/Panama
+America_Mountain Standard Time  =  America/Edmonton
+America_Pacific Standard Time   =  America/Vancouver
+Aqtau Standard Time             =  Asia/Aqtau
+Aqtobe Standard Time            =  Asia/Aqtobe
+Argentina_Western Standard Time =  America/Mendoza
+Armenia Standard Time           =  Asia/Yerevan
+Ashkhabad Standard Time         =  Asia/Ashgabat
+Australia_Central Standard Time =  Australia/Adelaide
+Australia_CentralWestern Standard Time =  Australia/Eucla
+Australia_Eastern Standard Time =  Australia/Sydney
+Australia_Western Standard Time =  Australia/Perth
+Baku Standard Time              =  Asia/Baku
+Bangladesh Standard Time        =  Asia/Dhaka
+Bering Standard Time            =  America/Adak
+Bhutan Standard Time            =  Asia/Thimphu
+Bolivia Standard Time           =  America/La_Paz
+Borneo Standard Time            =  Asia/Kuching
+Brasilia Standard Time          =  America/Sao_Paulo
+British Standard Time           =  Europe/London
+Brunei Standard Time            =  Asia/Brunei
+Chamorro Standard Time          =  Pacific/Guam
+Changbai Standard Time          =  Asia/Harbin
+Chatham Standard Time           =  Pacific/Chatham
+Chile Standard Time             =  America/Santiago
+Choibalsan Standard Time        =  Asia/Choibalsan
+Christmas Standard Time         =  Indian/Christmas
+Cocos Standard Time             =  Indian/Cocos
+Colombia Standard Time          =  America/Bogota
+Cook Standard Time              =  Pacific/Rarotonga
+Cuba Standard Time              =  America/Havana
+Dacca Standard Time             =  Asia/Dhaka
+Davis Standard Time             =  Antarctica/Davis
+Dominican Standard Time         =  America/Santo_Domingo
+DumontDUrville Standard Time    =  Antarctica/DumontDUrville
+Dushanbe Standard Time          =  Asia/Dushanbe
+Dutch_Guiana Standard Time      =  America/Paramaribo
+East_Timor Standard Time        =  Asia/Dili
+Easter Standard Time            =  Pacific/Easter
+Ecuador Standard Time           =  America/Guayaquil
+Europe_Central Standard Time    =  Europe/Oslo
+Europe_Eastern Standard Time    =  Europe/Vilnius
+Europe_Western Standard Time    =  Atlantic/Canary
+Falkland Standard Time          =  Atlantic/Stanley
+French_Guiana Standard Time     =  America/Cayenne
+French_Southern Standard Time   =  Indian/Kerguelen
+Frunze Standard Time            =  Asia/Bishkek
+Galapagos Standard Time         =  Pacific/Galapagos
+Gambier Standard Time           =  Pacific/Gambier
+Georgia Standard Time           =  Asia/Tbilisi
+Gilbert_Islands Standard Time   =  Pacific/Tarawa
+Goose_Bay Standard Time         =  America/Goose_Bay
+Greenland_Central Standard Time =  America/Scoresbysund
+Greenland_Eastern Standard Time =  America/Scoresbysund
+Greenland_Western Standard Time =  America/Godthab
+Guam Standard Time              =  Pacific/Guam
+Gulf Standard Time              =  Asia/Muscat
+Guyana Standard Time            =  America/Guyana
+Hawaii_Aleutian Standard Time   =  Pacific/Honolulu
+Hong_Kong Standard Time         =  Asia/Hong_Kong
+Hovd Standard Time              =  Asia/Hovd
+Indian_Ocean Standard Time      =  Indian/Chagos
+Indochina Standard Time         =  Asia/Vientiane
+Indonesia_Central Standard Time =  Asia/Makassar
+Indonesia_Eastern Standard Time =  Asia/Jayapura
+Indonesia_Western Standard Time =  Asia/Jakarta
+Irish Standard Time             =  Europe/Dublin
+Japan Standard Time             =  Asia/Tokyo
+Kamchatka Standard Time         =  Asia/Kamchatka
+Karachi Standard Time           =  Asia/Karachi
+Kashgar Standard Time           =  Asia/Kashgar
+Kazakhstan_Eastern Standard Time=  Asia/Almaty
+Kazakhstan_Western Standard Time=  Asia/Aqtobe
+Kizilorda Standard Time         =  Asia/Qyzylorda
+Kosrae Standard Time            =  Pacific/Kosrae
+Kwajalein Standard Time         =  Pacific/Kwajalein
+Kyrgystan Standard Time         =  Asia/Bishkek
+Lanka Standard Time             =  Asia/Colombo
+Liberia Standard Time           =  Africa/Monrovia
+Line_Islands Standard Time      =  Pacific/Kiritimati
+Long_Shu Standard Time          =  Asia/Chongqing
+Lord_Howe Standard Time         =  Australia/Lord_Howe
+Macau Standard Time             =  Asia/Macau
+Malaya Standard Time            =  Asia/Kuala_Lumpur
+Malaysia Standard Time          =  Asia/Kuching
+Maldives Standard Time          =  Indian/Maldives
+Marquesas Standard Time         =  Pacific/Marquesas
+Marshall_Islands Standard Time  =  Pacific/Majuro
+Mauritius Standard Time         =  Indian/Mauritius
+Mawson Standard Time            =  Antarctica/Mawson
+Nauru Standard Time             =  Pacific/Nauru
+New_Caledonia Standard Time     =  Pacific/Noumea
+New_Zealand Standard Time       =  Pacific/Auckland
+Niue Standard Time              =  Pacific/Niue
+Norfolk Standard Time           =  Pacific/Norfolk
+Noronha Standard Time           =  America/Noronha
+North_Mariana Standard Time     =  Pacific/Saipan
+
+Omsk Standard Time              =  Asia/Omsk
+Oral Standard Time              =  Asia/Oral
+Pakistan Standard Time          =  Asia/Karachi
+Palau Standard Time             =  Pacific/Palau
+Papua_New_Guinea Standard Time  =  Pacific/Port_Moresby
+Paraguay Standard Time          =  America/Asuncion
+Peru Standard Time              =  America/Lima
+Philippines Standard Time       =  Asia/Manila
+Phoenix_Islands Standard Time   =  Pacific/Enderbury
+Pierre_Miquelon Standard Time   =  America/Miquelon
+Pitcairn Standard Time          =  Pacific/Pitcairn
+Ponape Standard Time            =  Pacific/Ponape
+Qyzylorda Standard Time         =  Asia/Qyzylorda
+Reunion Standard Time           =  Indian/Reunion
+Rothera Standard Time           =  Antarctica/Rothera
+Sakhalin Standard Time          =  Asia/Sakhalin
+Samarkand Standard Time         =  Asia/Samarkand
+Seychelles Standard Time        =  Indian/Mahe
+Shevchenko Standard Time        =  Asia/Aqtau
+Solomon Standard Time           =  Pacific/Guadalcanal
+South_Georgia Standard Time     =  Atlantic/South_Georgia
+Suriname Standard Time          =  America/Paramaribo
+Syowa Standard Time             =  Antarctica/Syowa
+Tahiti Standard Time            =  Pacific/Tahiti
+Tajikistan Standard Time        =  Asia/Dushanbe
+Tashkent Standard Time          =  Asia/Tashkent
+Tbilisi Standard Time           =  Asia/Tbilisi
+Tokelau Standard Time           =  Pacific/Fakaofo
+Truk Standard Time              =  Pacific/Truk
+Turkey Standard Time            =  Europe/Istanbul
+Turkmenistan Standard Time      =  Asia/Ashgabat
+Tuvalu Standard Time            =  Pacific/Funafuti
+Uralsk Standard Time            =  Asia/Oral
+Uruguay Standard Time           =  America/Montevideo
+Urumqi Standard Time            =  Asia/Urumqi
+Uzbekistan Standard Time        =  Asia/Tashkent
+Vanuatu Standard Time           =  Pacific/Efate
+Volgograd Standard Time         =  Europe/Volgograd
+Vostok Standard Time            =  Antarctica/Vostok
+Wake Standard Time              =  Pacific/Wake
+Wallis Standard Time            =  Pacific/Wallis
+Yukon Standard Time             =  America/Yakutat
+
+(UTC+04:00) Yerevan             =  Asia/Yerevan
+Caucasus Daylight Time          =  Asia/Yerevan
+Caucasus Standard Time          =  Asia/Yerevan
+Yerevan Standard Time           =  Asia/Yerevan
+
+Russia Time Zone 1                                    = Europe/Kaliningrad
+Russia TZ 1 Standard Time                             = Europe/Kaliningrad
+(UTC+02:00) Kaliningrad (RTZ 1)                       = Europe/Kaliningrad
+
+
+Russia Time Zone 2                                    = Europe/Moscow	
+Russia TZ 2 Standard Time                             = Europe/Moscow
+(UTC+03:00) Moscow, St. Petersburg, Volgograd (RTZ 2) = Europe/Moscow
+(UTC+03:00) Moscow, St. Petersburg, Volgograd         = Europe/Moscow
+Russian Daylight Time                                 = Europe/Moscow
+Russian Standard Time                                 = Europe/Moscow
+Moscow Standard Time                                  = Europe/Moscow
+
+Russia Time Zone 3                                    = Europe/Samara
+Russia TZ 3 Standard Time                             = Europe/Samara	
+(UTC+04:00) Izhevsk, Samara (RTZ 3)                   = Europe/Samara
+Kuybyshev Standard Time                               = Europe/Samara
+Samara Standard Time                                  = Europe/Samara
+
+Russia Time Zone 4                                    = Asia/Yekaterinburg	
+Russia TZ 4 Standard Time                             = Asia/Yekaterinburg
+(UTC+05:00) Ekaterinburg (RTZ 4)                      = Asia/Yekaterinburg	
+(UTC+05:00) Ekaterinburg                              = Asia/Yekaterinburg
+Ekaterinburg Daylight Time                            = Asia/Yekaterinburg
+Ekaterinburg Standard Time                            = Asia/Yekaterinburg
+Sverdlovsk Standard Time                              = Asia/Yekaterinburg
+Yekaterinburg Standard Time                           = Asia/Yekaterinburg
+
+Russia Time Zone 5                                    = Asia/Novosibirsk	
+Russia TZ 5 Standard Time                             = Asia/Novosibirsk
+(UTC+06:00) Novosibirsk (RTZ 5)	                      = Asia/Novosibirsk
+(UTC+06:00) Almaty, Novosibirsk                       = Asia/Novosibirsk 
+N. Central Asia Daylight Time                         = Asia/Novosibirsk
+N. Central Asia Standard Time                         = Asia/Novosibirsk
+Novosibirsk Standard Time                             = Asia/Novosibirsk
+
+Russia Time Zone 6                                    = Asia/Krasnoyarsk	
+Russia TZ 6 Standard Time                             = Asia/Krasnoyarsk
+(UTC+07:00) Krasnoyarsk (RTZ 6)	                      = Asia/Krasnoyarsk
+(UTC+07:00) Krasnoyarsk                               = Asia/Krasnoyarsk
+North Asia Daylight Time                              = Asia/Krasnoyarsk
+North Asia Standard Time                              = Asia/Krasnoyarsk
+Krasnoyarsk Standard Time                             = Asia/Krasnoyarsk
+
+Russia Time Zone 7                                    = Asia/Irkutsk
+Russia TZ 7 Standard Time                             = Asia/Irkutsk
+(UTC+08:00) Irkutsk (RTZ 7)                           = Asia/Irkutsk
+(UTC+08:00) Irkutsk, Ulaan Bataar                     = Asia/Ulaanbaatar
+North Asia East Daylight Time                         = Asia/Ulaanbaatar
+North Asia East Standard Time                         = Asia/Ulaanbaatar
+Irkutsk Standard Time                                 = Asia/Irkutsk
+Mongolia Standard Time                                = Asia/Ulaanbaatar
+
+Russia Time Zone 8                                    = Asia/Yakutsk	
+Russia TZ 8 Standard Time                             = Asia/Yakutsk
+(UTC+09:00) Yakutsk (RTZ 8)                           = Asia/Yakutsk
+Yakutsk Standard Time                                 = Asia/Yakutsk
+
+Russia Time Zone 9                                    = Asia/Vladivostok
+Russia TZ 9 Standard Time                             = Asia/Vladivostok	
+(UTC+10:00) Vladivostok, Magadan (RTZ 9)              = Asia/Vladivostok
+Vladivostok Standard Time                             = Asia/Vladivostok
+(UTC+11:00) Vladivostok                               = Asia/Vladivostok
+Magadan Standard Time                                 = Asia/Magadan
+(UTC+12:00) Magadan                                   = Asia/Magadan
+
+
+Russia Time Zone 10                                   = Asia/Chokurdakh	
+Russia TZ 10 Standard Time                            = Asia/Chokurdakh
+(UTC+11:00) Chokurdakh (RTZ 10)	                      = Asia/Chokurdakh
+
+Russia Time Zone 11                                   = Asia/Anadyr	
+Russia TZ 11 Standard Time                            = Asia/Anadyr
+(UTC+12:00) Anadyr, Petropavlovsk-Kamchatsky (RTZ 11) = Asia/Anadyr
+Anadyr Standard Time                                  = Asia/Anadyr
+
+Belarus Standard Time                                 = Europe/Minsk
+(UTC+03:00) Minsk                                     = Europe/Minsk
+(UTC+02:00) Minsk                                     = Europe/Minsk
+E. Europe Daylight Time                               = Europe/Minsk
+E. Europe Standard Time                               = Europe/Minsk

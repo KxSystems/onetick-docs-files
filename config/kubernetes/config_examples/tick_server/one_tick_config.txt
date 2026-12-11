@@ -1,0 +1,11 @@
+ONE_TICK_CONFIG.ALLOW_ENV_VARS=TRUE
+OMD_ROOT="/home/omd"
+DB_LOCATOR.DEFAULT = "${OMD_ROOT}/client_data/config/locator.default"
+SERVER_LOGGING_LEVEL = "3"
+SERVER_LOG_DIR = "${OMD_ROOT}/client_data/logs" 
+#remove SERVER_LOG_DIR to write logs into stderr and read them by running 'kubectl logs name_of_pod' 
+LICENSE_REPOSITORY_DIR = "${OMD_ROOT}/client_data/config/license_repository_dir"
+ONE_TICK_LICENSE_FILE = "${OMD_ROOT}/client_data/config/license.dat"
+LICENSE_TICK_SERVERS = "license-tick-server-deployment-0.license-tick-server:40001"
+LICENSE_FEATURES = "COLL,LOAD,QUERY"
+LICENSE_TYPE = "exported"

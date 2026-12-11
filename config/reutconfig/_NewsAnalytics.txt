@@ -1,0 +1,16 @@
+
+# NewsAnalytics domain contains Machine Readable News (MRN) data
+#*******************************************************************************
+
+type NEWS = ( exists -12020 )
+field MRN_SRC       varstring  = ( get 12215 )
+field GUID          varstring  = ( get 4271 )
+field STORY         varstring  = ( get -12020 )
+field AUDIENCES     varstring  = ( get -12021 )
+field SUBJECTS      varstring  = ( get -12022 )
+field TIMACT        timeoffset = ( get 4148 )
+field ACTIV_DATE    string[11] = ( get 17 )
+field MRN_TYPE      string[16] = ( get 8593 )
+field MRN_V_MAJ     string[4]  = ( get 8506 )
+field MRN_V_MIN     string[10] = ( get 11787 )
+

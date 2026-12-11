@@ -1,0 +1,120 @@
+#FID1709=92
+#Stock Exchange of Hong Kong Limited (HKG)
+#http://www.hkex.com.hk
+
+date 0 99999999
+
+#___________ QUOTE ______________________________        
+temp wAskPrice        double      = ( frac 25 )  # F64                
+temp wAskSize         int         = ( get 735 )  # F64   
+temp wBidPrice        double      = ( frac 22 )  # F64
+temp wBidSize         int         = ( get 730 )  # F64
+temp wAskQueue	      int	      = ( get 301 )
+temp wBidQueue	      int         = ( get 299 )
+temp wExchTime string = ( if ( exists 3855 )  ( wombat_time ( token ( get 3855 ) 0 . ) )  ( wombat_time ( get 1025 ) ) )
+#----------------CLS---------------------
+temp wClosingPrice     double      = ( frac 70 )
+
+
+type  TRD = ( nonzero 372 )
+
+field PRICE		    double 	  1 = ( get 372 )
+field SIZE		    int       2 = ( get 373 ) 
+field EXCH_TIME     msectime    = ( if ( exists 3854 3853 3856 )  ( wombat_time ( token ( getone 3854 3853 3856 ) 0 . ) )  ( wombat_time ( getone 1067 379 375 ) ) )
+field ACT_FLAG	    string[1] 3 = ( get 975 ) 
+field ELIGBL_TRD    int         = ( get 12840 )
+#field seq_num		int 		= ( get 1021 ) 
+#field Acc_volume	int 		= ( get 3132 )
+#field VWAP		    double 		= ( get 3404 )
+field deleted_time  msectime  3 = ( const 0  )
+field tick_status   int 	  3 = ( const 0 )
+include bits/_omdseq
+include bits/_acc_volume
+
+type[i] QTE = ( nonzero 25 22 730 735 ) 
+
+field BID_PRICE       double     1 = ( temp wBidPrice  )
+field ASK_PRICE       double     2 = ( temp wAskPrice  )
+field BID_SIZE        int        3 = ( temp wBidSize   )
+field ASK_SIZE        int        4 = ( temp wAskSize   )
+field BID_QUEUE	      int        5 = ( temp wBidQueue )
+field ASK_QUEUE       int        5 = ( temp wAskQueue )
+field exch_time msectime = ( wombat_time ( temp wExchTime ) )
+
+include bits/_omdseq
+ 
+
+custom type[si] PRL = ( const 1 )
+
+feature book_diff
+
+set levels 5
+set per_level_fields 'price' double 'size' int 'num_participants' int
+set generate = ( const 1 )
+
+set fast_diffing 1
+set optimize_expression_eval 1
+
+set bid price 1 = ( frac 22 )
+set bid price 2 = ( frac 437 )
+set bid price 3 = ( frac 438 )
+set bid price 4 = ( frac 439 )
+set bid price 5 = ( frac 440 )
+
+# all asks
+set ask price 1 = ( frac 25 )
+set ask price 2 = ( frac 442 )
+set ask price 3 = ( frac 443 )
+set ask price 4 = ( frac 444 )
+set ask price 5 = ( frac 445 )
+
+# all bids size
+
+set bid size 1 = ( get 730 )
+set bid size 2 = ( get 731 )
+set bid size 3 = ( get 732 )
+set bid size 4 = ( get 733 )
+set bid size 5 = ( get 734 )
+
+# all asks size
+
+set ask size 1 = ( get 735 )
+set ask size 2 = ( get 736 )
+set ask size 3 = ( get 737 )
+set ask size 4 = ( get 738 )
+set ask size 5 = ( get 739 )
+
+
+set bid num_participants 1 = ( get 299 )
+set bid num_participants 2 = ( get 300 )
+set bid num_participants 3 = ( get 1659 )
+set bid num_participants 4 = ( get 1660 )
+set bid num_participants 5 = ( get 1661 )
+
+set ask num_participants 1 = ( get 301 )
+set ask num_participants 2 = ( get 302 )
+set ask num_participants 3 = ( get 1662 )
+set ask num_participants 4 = ( get 1663 )
+set ask num_participants 5 = ( get 1664 )
+
+end
+
+include bits/_omdseq
+field exch_time msectime = ( wombat_time ( temp wExchTime ) )
+
+field[k] price double           = ( const nul )
+field num_participants int			= ( const nul )
+field size int                  = ( const nul )
+field buy_sell_flag int         1 = ( const nul )
+field deleted_time msectime     1 = ( const 0 )
+field tick_status int           1 = ( const 0 )
+field record_type  string[1]    1 = ( const nul )
+
+type CLS = ( nonzero 3372  )
+
+field closing_date int = ( date ( get 3580 ) )
+field closing_price double = ( get 3372 )
+field close_bid double = ( get 60 )
+field close_ask double = ( get 61 )
+field EXCH_TIME	timeoffset = ( timeoffset ( get 6377 ) )
+include bits/_omdseq

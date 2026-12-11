@@ -1,0 +1,227 @@
+
+#****************************************************************************************
+# Orders are not aggr by price
+# This is for capturing PRL ticks and having Order ID and MMID as keys (used in config_0_0)
+
+#****************************************************************************************
+# Submit Zero tick (Z tick will be inserted every time before the start of book rebuild)
+type[i] PRL = ( value_eq 11 9 )
+
+field SIZE              int          = ( const 0 )
+field PRICE				double       = ( const 0 )
+field[k] ORDER_ID       long       0 = ( const 0 )
+field EXCH_TIME         msectime   0 = ( wombat_time ( get 13 ) EST5EDT )
+field EXCH_TIME_NANO    long       0 = ( const 0 )
+field[k] BUY_SELL_FLAG	int        1 = ( const 0 )
+field MMID				string[5]  1 = ( const "" )
+field ORDER_PROPERTY    string[1]  1 = ( const "" )
+field IS_BBO            int        1 = ( const 0 )
+field IS_AGGR_PRICE     int        1 = ( const 0 )
+field RECORD_TYPE       string[1]  1 = ( const Z )
+field DELETED_TIME      msectime   2 = ( const 0 )
+field TICK_STATUS       int        2 = ( const 0 )
+field ORIGIN			string[1]  1 = ( const "" )
+field EXCHANGE_ORDER_ID		string[8] = ( const "" )
+field FEED_SPECIFIC_DATA	int		= ( const 0 )
+
+#****************************************************************************************
+# Submit Begin/End tick
+type PRL = ( value_eq 11 9 10 12 )
+
+field SIZE              int          = ( const 0 )
+field PRICE				double       = ( const 0 )
+field[k] ORDER_ID       long       0 = ( const 0 )
+field EXCH_TIME         msectime   0 = ( wombat_time ( get 13 ) EST5EDT )
+field EXCH_TIME_NANO    long       0 = ( const 0 )
+field[k] BUY_SELL_FLAG	int        1 = ( const 0 )
+field MMID				string[5]  1 = ( const "" )
+field ORDER_PROPERTY    string[1]  1 = ( const "" )
+field IS_BBO            int        1 = ( const 0 )
+field IS_AGGR_PRICE     int        1 = ( const 0 )
+field RECORD_TYPE       string[1]  1 = ( if ( value_eq 11 9 ) ( const B ) ( const E ) )
+field DELETED_TIME      msectime   2 = ( const 0 )
+field TICK_STATUS       int        2 = ( if ( value_eq 11 9 ) ( const 32 ) ( const 33 ) )
+field ORIGIN			string[1]	1 = ( const "" )
+field EXCHANGE_ORDER_ID		string[8] = ( const "" )
+field FEED_SPECIFIC_DATA	int		= ( const 0 )
+
+
+#****************************************************************************************
+# Submit book updates
+type PRL = ( value_eq 11 1 )
+
+field SIZE              int          = ( get 52 )
+field PRICE				double       = ( / ( get 53 ) ( switch ( get 54 ) 1 -1 10 -2 100 -3 1000 -4 10000 -5 100000 -6 1000000 ) )
+field[k] ORDER_ID       long       0 = ( get 51 )
+field EXCH_TIME         msectime   0 = ( wombat_time ( get 13 ) EST5EDT )
+field EXCH_TIME_NANO    long       0 = ( get 17 )
+field[k] BUY_SELL_FLAG	int        1 = ( not ( get 50 ) )
+field MMID				string[5]  1 = ( get 55 )
+field ORDER_PROPERTY    string[1]  1 =	( if ( exists 152 )
+											( get 56 )
+											( switch ( get 56 ) ""
+												32 " " 46 "."
+												48 "0" 49 "1" 50 "2" 51 "3" 52 "4"
+												53 "5" 54 "6" 55 "7" 56 "8" 57 "9"
+												64 "@"
+												65 "A" 66 "B" 67 "C" 68 "D" 69 "E" 70 "F"
+												71 "G" 72 "H" 73 "I" 74 "J" 75 "K" 76 "L"
+												77 "M" 78 "N" 79 "O" 80 "P" 81 "Q" 82 "R"
+												83 "S" 84 "T" 85 "U" 86 "V" 87 "W" 88 "X"
+												89 "Y" 90 "Z"
+											)
+										)
+field IS_BBO            int        1 = ( get 57 )
+field IS_AGGR_PRICE     int        1 = ( get 58 )
+field RECORD_TYPE       string[1]  1 = ( const R )
+field DELETED_TIME      msectime   2 = ( const 0 )
+field TICK_STATUS       int        2 = ( const 0 )
+field ORIGIN			string[1]	1 = ( const "Q" )
+field EXCHANGE_ORDER_ID		string[8] = ( get 153 )
+field FEED_SPECIFIC_DATA	int		= ( get 152 )
+
+#****************************************************************************************
+# Submit book updates
+type[i] PRL = ( value_eq 11 16 )
+
+field SIZE              int          = ( get 52 )
+field PRICE				double       = ( / ( get 53 ) ( switch ( get 54 ) 1 -1 10 -2 100 -3 1000 -4 10000 -5 100000 -6 1000000 ) )
+field[k] ORDER_ID       long       0 = ( get 51 )
+field EXCH_TIME         msectime   0 = ( wombat_time ( get 13 ) EST5EDT )
+field EXCH_TIME_NANO    long       0 = ( get 17 )
+field[k] BUY_SELL_FLAG	int        1 = ( not ( get 50 ) )
+field MMID				string[5]  1 = ( get 55 )
+field ORDER_PROPERTY    string[1]  1 =	( if ( exists 152 )
+											( get 56 )
+											( switch ( get 56 ) ""
+												32 " " 46 "."
+												48 "0" 49 "1" 50 "2" 51 "3" 52 "4"
+												53 "5" 54 "6" 55 "7" 56 "8" 57 "9"
+												64 "@"
+												65 "A" 66 "B" 67 "C" 68 "D" 69 "E" 70 "F"
+												71 "G" 72 "H" 73 "I" 74 "J" 75 "K" 76 "L"
+												77 "M" 78 "N" 79 "O" 80 "P" 81 "Q" 82 "R"
+												83 "S" 84 "T" 85 "U" 86 "V" 87 "W" 88 "X"
+												89 "Y" 90 "Z"
+											)
+										)
+field IS_BBO            int        1 = ( get 57 )
+field IS_AGGR_PRICE     int        1 = ( get 58 )
+field RECORD_TYPE       string[1]  1 = ( const R )
+field DELETED_TIME      msectime   2 = ( const 0 )
+field TICK_STATUS       int        2 = ( const 0 )
+field ORIGIN			string[1]	1 = ( const "M" )
+field EXCHANGE_ORDER_ID		string[8] = ( get 153 )
+field FEED_SPECIFIC_DATA	int		= ( get 152 )
+
+#****************************************************************************************
+# Submit atomic order cancel-updates
+# Submit Begin Block tick
+type[i] PRL = ( value_eq 11 14 )
+
+field SIZE              int          = ( const 0 )
+field PRICE				double       = ( const 0 )
+field[k] ORDER_ID       long       0 = ( const 0 )
+field EXCH_TIME         msectime   0 = ( wombat_time ( get 13 ) EST5EDT )
+field EXCH_TIME_NANO    long       0 = ( const 0 )
+field[k] BUY_SELL_FLAG	int        1 = ( const 0 )
+field MMID				string[5]  1 = ( const "" )
+field ORDER_PROPERTY    string[1]  1 = ( const "" )
+field IS_BBO            int        1 = ( const 0 )
+field IS_AGGR_PRICE     int        1 = ( const 0 )
+field RECORD_TYPE       string[1]  1 = ( const B )
+field DELETED_TIME      msectime   2 = ( const 0 )
+field TICK_STATUS       int        2 = ( const 32 )
+field ORIGIN			string[1]	1 = ( const "" )
+field EXCHANGE_ORDER_ID		string[8] = ( const "" )
+field FEED_SPECIFIC_DATA	int		= ( const 0 )
+
+#****************************************************************************************
+# Submit the update tick for cancelled order
+type[i] PRL = ( value_eq 11 14 )
+
+field SIZE              int          = ( get 52 )
+field PRICE				double       = ( / ( get 53 ) ( switch ( get 54 ) 1 -1 10 -2 100 -3 1000 -4 10000 -5 100000 -6 1000000 ) )
+field[k] ORDER_ID       long       0 = ( get 51 )
+field EXCH_TIME         msectime   0 = ( wombat_time ( get 13 ) EST5EDT )
+field EXCH_TIME_NANO    long       0 = ( get 17 )
+field[k] BUY_SELL_FLAG	int        1 = ( not ( get 50 ) )
+field MMID				string[5]  1 = ( get 55 )
+field ORDER_PROPERTY    string[1]  1 =	( if ( exists 152 )
+											( get 56 )
+											( switch ( get 56 ) ""
+												32 " " 46 "."
+												48 "0" 49 "1" 50 "2" 51 "3" 52 "4"
+												53 "5" 54 "6" 55 "7" 56 "8" 57 "9"
+												64 "@"
+												65 "A" 66 "B" 67 "C" 68 "D" 69 "E" 70 "F"
+												71 "G" 72 "H" 73 "I" 74 "J" 75 "K" 76 "L"
+												77 "M" 78 "N" 79 "O" 80 "P" 81 "Q" 82 "R"
+												83 "S" 84 "T" 85 "U" 86 "V" 87 "W" 88 "X"
+												89 "Y" 90 "Z"
+											)
+										)
+field IS_BBO            int        1 = ( get 57 )
+field IS_AGGR_PRICE     int        1 = ( get 58 )
+field RECORD_TYPE       string[1]  1 = ( const R )
+field DELETED_TIME      msectime   2 = ( const 0 )
+field TICK_STATUS       int        2 = ( const 0 )
+field ORIGIN			string[1]	1 = ( const "O" )
+field EXCHANGE_ORDER_ID		string[8] = ( get 153 )
+field FEED_SPECIFIC_DATA	int		= ( get 152 )
+
+#****************************************************************************************
+# Submit the Cancel order first
+type[i] PRL = ( value_eq 11 14 )
+
+field SIZE              int          = ( const 0 )
+field PRICE				double       = ( / ( get 63 ) ( switch ( get 64 ) 1 -1 10 -2 100 -3 1000 -4 10000 -5 100000 -6 1000000 ) )
+field[k] ORDER_ID       long       0 = ( get 61 )
+field EXCH_TIME         msectime   0 = ( wombat_time ( get 13 ) EST5EDT )
+field EXCH_TIME_NANO    long       0 = ( get 17 )
+field[k] BUY_SELL_FLAG	int        1 = ( not ( get 60 ) )
+field MMID				string[5]  1 = ( get 65 )
+field ORDER_PROPERTY    string[1]  1 =	( if ( exists 152 )
+											( get 66 )
+											( switch ( get 66 ) ""
+												32 " " 46 "."
+												48 "0" 49 "1" 50 "2" 51 "3" 52 "4"
+												53 "5" 54 "6" 55 "7" 56 "8" 57 "9"
+												64 "@"
+												65 "A" 66 "B" 67 "C" 68 "D" 69 "E" 70 "F"
+												71 "G" 72 "H" 73 "I" 74 "J" 75 "K" 76 "L"
+												77 "M" 78 "N" 79 "O" 80 "P" 81 "Q" 82 "R"
+												83 "S" 84 "T" 85 "U" 86 "V" 87 "W" 88 "X"
+												89 "Y" 90 "Z"
+											)
+										)
+field IS_BBO            int        1 = ( get 67 )
+field IS_AGGR_PRICE     int        1 = ( get 68 )
+field RECORD_TYPE       string[1]  1 = ( const R )
+field DELETED_TIME      msectime   2 = ( const 0 )
+field TICK_STATUS       int        2 = ( const 0 )
+field ORIGIN			string[1]	1 = ( const "O" )
+field EXCHANGE_ORDER_ID		string[8] = ( get 163 )
+field FEED_SPECIFIC_DATA	int		= ( get 162 )
+
+#****************************************************************************************
+# Submit End Block tick
+type PRL = ( value_eq 11 14 )
+
+field SIZE              int          = ( const 0 )
+field PRICE				double       = ( const 0 )
+field[k] ORDER_ID       long       0 = ( const 0 )
+field EXCH_TIME         msectime   0 = ( wombat_time ( get 13 ) EST5EDT )
+field EXCH_TIME_NANO    long       0 = ( const 0 )
+field[k] BUY_SELL_FLAG	int        1 = ( const 0 )
+field MMID				string[5]  1 = ( const "" )
+field ORDER_PROPERTY    string[1]  1 = ( const "" )
+field IS_BBO            int        1 = ( const 0 )
+field IS_AGGR_PRICE     int        1 = ( const 0 )
+field RECORD_TYPE       string[1]  1 = ( const E )
+field DELETED_TIME      msectime   2 = ( const 0 )
+field TICK_STATUS       int        2 = ( const 33 )
+field ORIGIN			string[1]	1 = ( const "" )
+field EXCHANGE_ORDER_ID		string[8] = ( const "" )
+field FEED_SPECIFIC_DATA	int		= ( const 0 )
+

@@ -1,0 +1,363 @@
+numReplicas: 1
+
+
+nameOverride: ""
+fullnameOverride: ""
+
+commonAnnotations: {}
+commonLabels: {}
+
+image:
+  #registry: 596723724731.dkr.ecr.us-west-1.amazonaws.com
+  repository: server
+  #pullPolicy: IfNotPresent
+  # Overrides the image tag whose default is 'latest_stable'
+  #release: rel_d80c8c54
+  #pullSecrets: []
+
+sdmpPod:
+  commonAnnotations: 
+  #   "helm.sh/hook-delete-policy": before-hook-creation,hook-failed,hook-succeeded
+     "helm.sh/hook" : pre-upgrade,post-install #pre-install
+  backoffLimit: 7
+  ttlSecondsAfterFinished: 10
+  schedule: "0 0 * * *" # every day at midnight
+  timeZone: "GMT"
+  #args: ["-c", "local_license_getter.exe && sed -i 's/mirrorlist/#mirrorlist/g' /etc/yum.repos.d/CentOS-* && sed -i 's|#baseurl=http://mirror.centos.org|baseurl=http://vault.centos.org|g' /etc/yum.repos.d/CentOS-* && LD_LIBRARY_PATH=\"\" yum install sysstat gdb dstat strace -y && strace  symbol_to_disk_mapping_populator.exe -all_logs true -db_name TEST -num_disks {{ .Values.numReplicas }} -disk_size 400 -disk_size_unit kb -date `date  +%Y%m%d`"] 
+  args: ["-c", "local_license_getter.exe && symbol_to_disk_mapping_populator.exe -all_logs true -db_name TEST -num_disks {{ .Values.numReplicas }} -disk_size 400 -disk_size_unit kb -date `date  +%Y%m%d`"]
+
+cmlPod:
+  replicaCount: 2
+
+#restartPolicy:  #TODO user should be able to specify separate pod params for cml,sdmp and memloader
+
+# add ability to rollout stateful set after upgrade of helm
+
+diagnosticMode:
+  enabled: false
+  appendToCommand: false #TODO implement
+  command:
+    - sleep
+  args:
+    - "infinity"
+
+volumes:
+  - name: shared-disk
+    persistentVolumeClaim:
+      claimName: "{{.omd.fullname}}-shared"
+  - name: config
+    configMap:
+      name: "{{.omd.fullname}}"
+  - name: onetick-dist
+    hostPath:
+      path: /var/local/onetick_dist/a36ba237/one_market_data
+      type: DirectoryOrCreate
+volumeMounts:
+  - mountPath: /home/omd/client_data/config
+    name: config
+    readOnly: true
+  - mountPath: /home/omd/shared_disk
+    name: shared-disk
+  - mountPath: /home/omd/one_market_data
+    name: onetick-dist
+
+
+persistentStorage:
+  #annotations:
+  #  "helm.sh/hook": post-delete
+  accessModes: [ "ReadWriteOnce" ]
+  provisioner: ebs.csi.aws.com
+  reclaimPolicy: Delete
+  disks:
+  - name: a
+    volumeSize: 70
+  - name: b
+    volumeSize: 60
+
+ft:
+  - name: primary
+    persistentStorage:
+      volumeSize: 80
+    # affinity:
+    #   nodeAffinity:
+    #     requiredDuringSchedulingIgnoredDuringExecution:
+    #       nodeSelectorTerms:
+    #       - matchExpressions:
+    #         - key: topology.kubernetes.io/zone
+    #           operator: In
+    #           values:
+    #           - us-west-1a
+  - name: backup
+    # affinity:
+    #   nodeAffinity:
+    #     requiredDuringSchedulingIgnoredDuringExecution:
+    #       nodeSelectorTerms:
+    #       - matchExpressions:
+    #         - key: topology.kubernetes.io/zone
+    #           operator: In
+    #           values:
+    #           - us-west-1b
+
+# resources:
+#   limits:
+#     cpu: 100m
+#     memory: 128Mi
+#   requests:
+#     cpu: 100m
+#     memory: 128Mi
+
+#podLabels: {}
+#podAnnotations: {}
+
+#nodeSelector: {}
+
+#tolerations: []
+
+# affinity:
+#   nodeAffinity:
+#     requiredDuringSchedulingIgnoredDuringExecution:
+#       nodeSelectorTerms:
+#       - matchExpressions:
+#         - key: kubernetes.io/hostname
+#           operator: In
+#           values:
+#           - "ip-192-168-57-238.us-west-1.compute.internal"
+
+# affinity:
+#   podAffinity:
+#     requiredDuringSchedulingIgnoredDuringExecution:
+#     - labelSelector:
+#         matchExpressions:
+#         - key: app.kubernetes.io/name
+#           operator: In
+#           values:
+#           - "cluster-memory-loader-cml"
+#       topologyKey: kubernetes.io/hostname 
+# affinity:
+#   podAntiAffinity:
+#     requiredDuringSchedulingIgnoredDuringExecution:
+#     - labelSelector:
+#         matchExpressions:
+#         - key: app.kubernetes.io/name
+#           operator: In
+#           values:
+#           - "{{ .omd.name }}"
+#         - key: app.kubernetes.io/instance
+#           operator: In
+#           values:
+#           - "{{ .Release.Name }}"
+#       topologyKey: kubernetes.io/hostname #can be changed to zone or region
+
+
+
+#containerSecurityContext: {}
+  # capabilities:
+  #   drop:
+  #   - ALL
+  # readOnlyRootFilesystem: true
+  # runAsNonRoot: true
+  # runAsUser: 1000
+
+
+# extraContainerPorts:
+#   - name: http-port
+#     containerPort: 80
+#     protocol: TCP
+
+service:
+  type: NodePort
+  port: 40001
+  externalTrafficPolicy: Local
+  nodePort: 30002
+  annotations: {}
+
+env: 
+  - name: ONE_TICK_CONFIG
+    value: $(OMD_KUBE_VOLUME_CONFIG)/one_tick_config.txt
+
+
+extraObjects:  
+# - apiVersion: storage.k8s.io/v1
+#   kind: StorageClass
+#   metadata:
+#     name: efs-sc
+#   provisioner: efs.csi.aws.com
+# - apiVersion: v1
+#   kind: PersistentVolume
+#   metadata:
+#     name: "{{.omd.fullname}}-shared"
+#   spec:
+#     capacity:
+#       storage: 10Gi
+#     volumeMode: Filesystem
+#     accessModes:
+#       - ReadWriteMany
+#     persistentVolumeReclaimPolicy: Retain
+#     storageClassName: efs-sc
+#     csi:
+#       driver: efs.csi.aws.com
+#       volumeHandle: "{{ .Values.sharedDiskAddress }}:/{{ .Values.sharedDiskRootPath }}"
+# - apiVersion: v1
+#   kind: PersistentVolumeClaim 
+#   metadata:
+#     name: "{{.omd.fullname}}-shared" 
+#   spec:
+#     volumeName: "{{.omd.fullname}}-shared"
+#     storageClassName: "efs-sc"
+#     accessModes:
+#     - ReadWriteMany      
+#     resources:
+#       requests:
+#         storage: 10Gi 
+- apiVersion: v1
+  kind: PersistentVolume
+  metadata:
+    name: "{{.omd.fullname}}-shared"
+  spec:
+    capacity:
+      storage: 10Gi
+    accessModes:
+      - ReadWriteMany 
+    persistentVolumeReclaimPolicy: Delete 
+    mountOptions:
+      - noac
+    nfs: 
+      path: "{{ .Values.sharedDiskRootPath }}"
+      server: "{{ .Values.sharedDiskAddress }}"
+      readOnly: false
+- apiVersion: v1
+  kind: PersistentVolumeClaim 
+  metadata:
+    name: "{{.omd.fullname}}-shared" 
+  spec:
+    volumeName: "{{.omd.fullname}}-shared"
+    storageClassName: ""
+    accessModes:
+    - ReadWriteMany      
+    resources:
+      requests:
+        storage: 10Gi 
+- apiVersion: v1
+  kind: ConfigMap
+  metadata:
+    name: "{{.omd.fullname}}"
+  data:
+    one_tick_config.txt: |
+      ONE_TICK_CONFIG.ALLOW_ENV_VARS=TRUE
+      DB_LOCATOR.DEFAULT = "${OMD_KUBE_VOLUME_CONFIG}/locator.memloader"
+      DB_LOCATOR.SERVER = "${OMD_KUBE_VOLUME_CONFIG}/locator.server"
+      DB_LOCATOR.CLIENT = "${OMD_KUBE_VOLUME_CONFIG}/locator.client"
+      SERVER_LOGGING_LEVEL = "3"
+      DEBUG_LEVEL="3"
+      #SERVER_LOG_DIR = "${OMD_KUBE_VOLUME_SHARED_DISK}/logs" 
+      LICENSE_REPOSITORY_DIR = "/tmp/license_repository_dir"
+      ONE_TICK_LICENSE_FILE = "/tmp/license.dat"
+      LICENSE_TICK_SERVERS = "${OMD_KUBE_LICENSE_SERVER}"
+      GRANT_MODE_LICENSE_KEY="new_key123"
+      #VALIDATE_CONFIGURATION_PARAMETERS=true
+      ACCESS_CONTROL_FILE = "${OMD_KUBE_VOLUME_CONFIG}/access_control.txt" 
+      SERVER_LOG.ADD_THREAD_ID_TO_MSGS=TRUE
+    
+    #TODO only needed for tests. only test pod should contain it
+    access_control.txt: |
+      <roles>
+      <role name="Admin">
+        <user name="root" />
+      </role>
+      </roles>
+      
+      <databases>
+      <db ID="DISTRIBUTED_LOADING_INFO">
+        <allow role="Admin" write_access="true"/>
+      </db>
+      </databases>
+
+      <remote_operations>
+          <op id="CONFIG_CHANGE">
+              <allow role="Admin"/>
+          </op>
+      </remote_operations>
+
+    locator.client: |
+      <VERSION_INFO VERSION="2"/>
+      <DATABASES>
+      <DB ID="TEST" SYMBOLOGY="TICKER_DEMO" TICK_TIMESTAMP_TYPE="NANOS" DAY_BOUNDARY_TZ="GMT"  AUTO_DISCOVER_MOUNTS=TRUE  ALLOW_MULTIPLE_RAW_DATA_FILES_WITH_SAME_TIMESTAMP=true ALLOW_LATEST_TSTAMP_REPEAT_IN_APPEND_MODE=TRUE DISTRIBUTED_LOADING_INFO_DBNAME="DISTRIBUTED_LOADING_INFO"  >
+        <LOCATIONS>
+          <location access_method="file" location="${OMD_KUBE_VOLUME_SHARED_DISK}/data/TEST" start_time="19930101000000" end_time="20300101000000" />
+        </LOCATIONS>
+        <RAW_DATA>
+          <RAW_DB ID="PRIMARY" prefix="TEST.">
+          <LOCATIONS>
+            <location access_method="file" location="${OMD_KUBE_VOLUME_SHARED_DISK}/data/TEST/raw" start_time="19930101000000" end_time="20300101000000" />
+          </LOCATIONS>
+          </RAW_DB>
+        </RAW_DATA>
+        <FEED type=rawdb>
+          <options format=native max_inactivity_interval_sec=3600 heartbeat_generation_method="current_time" />
+        </FEED>
+      </DB>
+
+
+      <DB ID="DISTRIBUTED_LOADING_INFO" SYMBOLOGY="DISTRIBUTED_LOADING_INFO" DAY_BOUNDARY_TZ="GMT" AUTO_DISCOVER_MOUNTS=TRUE ARCHIVE_DIR_IS_SYMLINK=TRUE ALLOW_LATEST_TSTAMP_REPEAT_IN_APPEND_MODE=TRUE  >
+        <LOCATIONS>
+          <location  access_method="file" location="${OMD_KUBE_VOLUME_SHARED_DISK}/data/DISTRIBUTED_LOADING_INFO" start_time="19930101000000" end_time="20300101000000" />
+        </LOCATIONS>
+      </DB>
+
+      </DATABASES>
+
+
+
+    locator.memloader: |
+      <VERSION_INFO VERSION="2"/>
+      <DATABASES>
+      <DB ID="TEST" SYMBOLOGY="TICKER_DEMO" TICK_TIMESTAMP_TYPE="NANOS" MEMORY_DB_DIR="${OMD_KUBE_PERSISTENT_VOLUME_A}/shmem" DAY_BOUNDARY_TZ="GMT" DISTRIBUTED_LOADING_INFO_DBNAME="DISTRIBUTED_LOADING_INFO" AUTO_DISCOVER_MOUNTS=TRUE MEMORY_DB_DIR_SWITCH_INTERVAL_DAYS="3"  ALLOW_MULTIPLE_RAW_DATA_FILES_WITH_SAME_TIMESTAMP=true ALLOW_LATEST_TSTAMP_REPEAT_IN_APPEND_MODE=TRUE   >
+        <LOCATIONS>
+          <location access_method="file" location="${OMD_KUBE_VOLUME_SHARED_DISK}/data/TEST" start_time="19930101000000" end_time="20300101000000" />
+        </LOCATIONS>
+        <RAW_DATA>
+          <RAW_DB ID="PRIMARY" prefix="TEST.">
+          <LOCATIONS>
+            <location access_method="file" location="${OMD_KUBE_VOLUME_SHARED_DISK}/data/TEST/raw" start_time="19930101000000" end_time="20300101000000" />
+          </LOCATIONS>
+          </RAW_DB>
+        </RAW_DATA>
+      </DB>
+
+      
+      <DB ID="DISTRIBUTED_LOADING_INFO" SYMBOLOGY="DISTRIBUTED_LOADING_INFO" DAY_BOUNDARY_TZ="GMT" AUTO_DISCOVER_MOUNTS=TRUE ARCHIVE_DIR_IS_SYMLINK=TRUE ALLOW_LATEST_TSTAMP_REPEAT_IN_APPEND_MODE=TRUE  >
+        <LOCATIONS>
+          <location  access_method="file" location="${OMD_KUBE_VOLUME_SHARED_DISK}/data/DISTRIBUTED_LOADING_INFO" start_time="19930101000000" end_time="20300101000000" />
+        </LOCATIONS>
+      </DB>
+
+      </DATABASES>
+
+    locator.server: |
+      <VERSION_INFO VERSION="2"/>
+      <DATABASES>
+      <DB ID="TEST" SYMBOLOGY="TICKER_DEMO" TICK_TIMESTAMP_TYPE="NANOS" MEMORY_DB_DIR="${OMD_KUBE_PERSISTENT_VOLUME_A}/shmem" DAY_BOUNDARY_TZ="GMT" AUTO_DISCOVER_MOUNTS=TRUE MEMORY_DB_DIR_SWITCH_INTERVAL_DAYS="3"  ALLOW_MULTIPLE_RAW_DATA_FILES_WITH_SAME_TIMESTAMP=true ALLOW_LATEST_TSTAMP_REPEAT_IN_APPEND_MODE=TRUE  >
+        <LOCATIONS>
+        <location access_method="file" location="${OMD_KUBE_VOLUME_SHARED_DISK}/data/TEST" start_time="19930101000000" end_time="20300101000000" />
+        </LOCATIONS>
+        <RAW_DATA>
+          <RAW_DB ID="PRIMARY" prefix="TEST.">
+          <LOCATIONS>
+            <location access_method="file" location="${OMD_KUBE_VOLUME_SHARED_DISK}/data/TEST/raw" start_time="19930101000000" end_time="20300101000000" />
+          </LOCATIONS>
+          </RAW_DB>
+        </RAW_DATA>
+      </DB>
+      </DATABASES>
+#          <location mount="mount1" access_method="socket" location="{{ include "omd.fullname" . }}-dist-0.{{ include "omd.fullname" . }}-dist:40001" start_time="19930101000000" end_time="20300101000000" />
+
+serviceAccount:
+  create: true
+  # The name of the service account to use.
+  # If not set and create is true, a name is generated using the fullname template
+  # name: "ff"
+  # Annotations to add to the service account
+  #annotations: {}
+
+#tests:
+#  deletePodsAfterTests: true #TODO add ,hook-failed hook delteion policy in this case user can not run tests with --logs arg

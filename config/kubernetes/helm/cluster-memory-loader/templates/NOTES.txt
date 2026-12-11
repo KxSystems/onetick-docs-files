@@ -1,0 +1,29 @@
+{{/*
+{{- if contains "NodePort" ( include "omd.serviceType" . ) }}
+Get the application URL by running these commands:
+
+export NODE_PORT=$(kubectl get -n {{ .Release.Namespace }} -o jsonpath="{.spec.ports[0].nodePort}" services {{ include "omd.fullname" . }})
+export NODE_IP=$(kubectl get nodes -n {{ .Release.Namespace }} -o jsonpath="{.items[0].status.addresses[0].address}")
+echo $NODE_IP:$NODE_PORT
+{{- else if contains "LoadBalancer" ( include "omd.serviceType" . ) }}
+Get the application URL by running these commands:
+    NOTE: It may take a few minutes for the LoadBalancer IP to be available.
+          You can watch the status of by running 'kubectl get -n {{ .Release.Namespace }} svc -w {{ include "omd.fullname" . }}'
+export SERVICE_IP=$(kubectl get svc -n {{ .Release.Namespace }} {{ include "omd.fullname" . }} --template "{{"{{ range (index .status.loadBalancer.ingress 0) }}{{.}}{{ end }}"}}")
+echo $SERVICE_IP:{{ include "omd.tickServicePort" .}}
+{{- else if contains "ClusterIP" ( include "omd.serviceType" . ) }}
+Run following commands and use 127.0.0.1:{{ include "omd.containerPort" .}} address to access tick servers:
+
+export POD_NAME=$(kubectl get pods -n {{ .Release.Namespace }} -l "app.kubernetes.io/name={{ include "omd.name" . }},app.kubernetes.io/instance={{ .Release.Name }}" --field-selector status.phase!=Terminating -o jsonpath="{.items[0].metadata.name}")
+kubectl -n {{ .Release.Namespace }} port-forward $POD_NAME {{ include "omd.containerPort" .}}:{{ include "omd.containerPort" .}}
+{{- end }}
+{{/* $ | toYaml | printf */}}
+To Run tests, run:
+helm test {{ .Release.Name }}
+
+Use following DNS name as licenseServers parameter of other helm charts: #TODO in case of load balancer we should give externalIp of LB
+{{ range untilStep 0 ( include "omd.tpl" (dict "val" .Values.replicaCount "vars" $) | int ) 1 -}}
+{{ if ne . 0 }},{{ end }}{{ include "omd.fullname" $ }}-{{ . }}.{{ include "omd.fullname" $ }}:{{ include "omd.containerPort" $}}
+{{- end }}
+
+*/}}

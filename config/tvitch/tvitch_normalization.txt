@@ -1,0 +1,449 @@
+
+date 0 99999999
+
+#*******************************************************************************
+# Declare some temp vars 
+
+temp PRL_cnt       int      = ( if ( value_eq 0 A F NA NF NBA NBF ) ( + ( temp PRL_cnt ) 1 ) nul )
+
+#temp tmp_timezone  string   = ( if ( value_eq 0 NS NBS ) ( global_map update tz_map "TZ" ( const CET ) ) nul )
+#temp tmp_timestamp long     = ( if ( eq ( global_map get tz_map "TZ" ) CET ) ( wombat_time ( get 1 ) Europe/Paris ) ( wombat_time ( get 1 ) EST5EDT ) )
+
+# ******************************************************************************
+# Need to output a warning if we get a negative size in the map
+#type[i] error = ( printif ( cmp lt ( temp old_size ) 0 ) "\nNegative Size encounterd for Order ID " ( temp curr_order_id ) " at " ( msg_timestamp ) )
+
+# ** Submit a Z tick ***********************************************************
+type[i] PRL = ( and ( eq ( temp PRL_cnt ) 1 ) ( value_eq 0 A F )  )
+
+#timestamp = ( temp tmp_timestamp )
+
+field[k] PRICE         double       = ( const 0 )
+field    SIZE          int          = ( const 0 )
+field    BUY_SELL_FLAG int        1 = ( const 0 )
+field    RECORD_TYPE   string[1]  1 = ( const Z )
+field[k] ORDER_ID      long       0 = ( const "" )
+field    MESSAGE_TYPE  string[2]  1 = ( const "" )
+field    DISPLAY_IND   string[1]  1 = ( const "" )
+field[k] MPID          string[4]  1 = ( const "" )
+field    PICOS         int          = ( get 9 )
+
+field TICK_STATUS      int        2 = ( const 0 )
+field DELETED_TIME     msectime   2 = ( const 0 )
+
+# ** Submit a Z tick ***********************************************************
+# "NA|".$SendTime."|".$Symbol."|".$OrderID."|".$BuySell."|".$Size."|".$Price."|||\n";
+# "NF|".$SendTime."|".$Symbol."|".$OrderID."|".$BuySell."|".$Size."|".$Price."|".$Attrib."||\n";
+type[i] PRL = ( and ( eq ( temp PRL_cnt ) 1 ) ( value_eq 0 NA NF )  )
+
+#timestamp = ( temp tmp_timestamp )
+
+field[k] PRICE         double       = ( const 0 )
+field    SIZE          int          = ( const 0 )
+field    BUY_SELL_FLAG int        1 = ( const 0 )
+field    RECORD_TYPE   string[1]  1 = ( const Z )
+field[k] ORDER_ID      long       0 = ( const "" )
+field    MESSAGE_TYPE  string[2]  1 = ( const "" )
+field    MPID          string[4]  1 = ( const "" )
+
+field TICK_STATUS      int        2 = ( const 0 )
+field DELETED_TIME     msectime   2 = ( const 0 )
+
+# ** Submit a Z tick ***********************************************************
+# "NBA|".$SendTime."|".$Symbol."|".$OrderID."|".$BuySell."|".$Size."|".$Price."|||$Picos|\n";
+# "NBF|".$SendTime."|".$Symbol."|".$OrderID."|".$BuySell."|".$Size."|".$Price."|".$Attrib."||$Picos|\n";
+type[i] PRL = ( and ( eq ( temp PRL_cnt ) 1 ) ( value_eq 0 NBA NBF )  )
+
+#timestamp = ( temp tmp_timestamp )
+
+field[k] PRICE         double       = ( const 0 )
+field    SIZE          int          = ( const 0 )
+field    BUY_SELL_FLAG int        1 = ( const 0 )
+field    RECORD_TYPE   string[1]  1 = ( const Z )
+field[k] ORDER_ID      long       0 = ( const "" )
+field    MESSAGE_TYPE  string[2]  1 = ( const "" )
+field    MPID          string[4]  1 = ( const "" )
+#field    PICOS         int          = ( get 9 )
+
+field TICK_STATUS      int        2 = ( const 0 )
+field DELETED_TIME     msectime   2 = ( const 0 )
+
+# ** Submit a Z tick ***********************************************************
+# "NBY|".$SendTime."|||||||||\n";
+type PRL = ( value_eq 0 NBY )  )
+
+#timestamp = ( temp tmp_timestamp )
+
+field[k] PRICE         double       = ( const 0 )
+field    SIZE          int          = ( const 0 )
+field    BUY_SELL_FLAG int        1 = ( const 0 )
+field    RECORD_TYPE   string[1]  1 = ( const Z )
+field[k] ORDER_ID      long       0 = ( const "" )
+field    MESSAGE_TYPE  string[2]  1 = ( const "" )
+#field    DISPLAY_IND   string[1]  1 = ( const "" )
+field    MPID          string[4]  1 = ( const "" )
+#field    PICOS         int          = ( get 9 )
+
+field TICK_STATUS      int        2 = ( const 0 )
+field DELETED_TIME     msectime   2 = ( const 0 )
+
+# ******************************************************************************
+# "NA|".$SendTime."|".$Symbol."|".$OrderID."|".$BuySell."|".$Size."|".$Price."|||\n";
+# "NF|".$SendTime."|".$Symbol."|".$OrderID."|".$BuySell."|".$Size."|".$Price."|".$Attrib."||\n";
+# "NEA|".$SendTime."|".$Symbol."|".$OrderID."|".$BuySell."|".$NewSize."|".$Price."|".$Owner."||\n";
+# "NCA|".$SendTime."|".$Symbol."|".$OrderID."|".$BuySell."|".$NewSize."|".$OldPrice."|".$Owner."|".$Printable."||\n";
+# "NX|".$SendTime."|".$Symbol."|".$OrderID."|".$BuySell."|".$Size."|".$Price."|".$MPID."||\n";
+# "ND|".$SendTime."|".$Symbol."|".$OrderID."|".$BuySell."|0|".$Price."|".$MPID."||\n";
+type PRL = ( value_eq 0 NA NF ND NEA NCA NX )
+
+#timestamp = ( temp tmp_timestamp )
+
+field[k] PRICE         double       = ( get 6 )
+field    SIZE          int          = ( trim ( get 5 ) )
+field    BUY_SELL_FLAG int        1 = ( value_eq 4 S )
+field    RECORD_TYPE   string[1]  1 = ( const R )
+field[k] ORDER_ID      long       0 = ( trim ( get 3 ) )
+field    MESSAGE_TYPE  string[2]  1 = ( substr ( get 0 ) 1 )
+field    MPID          string[4]  1 = ( get 7 )
+
+field TICK_STATUS      int        2 = ( const 0 )
+field DELETED_TIME     msectime   2 = ( const 0 )
+
+# ******************************************************************************
+# "NBA|".$SendTime."|".$Symbol."|".$OrderID."|".$BuySell."|".$Size."|".$Price."|||$Picos|\n";
+# "NBF|".$SendTime."|".$Symbol."|".$OrderID."|".$BuySell."|".$Size."|".$Price."|".$Attrib."||$Picos|\n";
+# "NBUD|".$SendTime."|".$Symbol."|".$OrderID."|".$BuySell."|".0."|".$OldPrice."|".$MPID."|".$OldDisplay."|".$Picos."|\n";
+# "NBUA|".$SendTime."|".$Symbol."|".$NewOrderID."|".$BuySell."|".$Size."|".$Price."|".$MPID."||".$Picos."|\n";
+# "NBEA|".$SendTime."|".$Symbol."|".$OrderID."|".$BuySell."|".$NewSize."|".$Price."|".$Owner."||$Picos|\n";
+# "NBCA|".$SendTime."|".$Symbol."|".$OrderID."|".$BuySell."|".$NewSize."|".$OldPrice."|".$Owner."|".$Printable."|$Picos|\n";
+# "NBX|".$SendTime."|".$Symbol."|".$OrderID."|".$BuySell."|".$Size."|".$Price."|".$MPID."||$Picos|\n";
+# "NBD|".$SendTime."|".$Symbol."|".$OrderID."|".$BuySell."|0|".$Price."|".$MPID."||$Picos|\n";
+type PRL = ( value_eq 0 NBA NBF NBD NBEA NBCA NBX NBUD NBUA )
+
+#timestamp = ( temp tmp_timestamp )
+
+field[k] PRICE         double       = ( get 6 )
+field    SIZE          int          = ( trim ( get 5 ) )
+field    BUY_SELL_FLAG int        1 = ( value_eq 4 S )
+field    RECORD_TYPE   string[1]  1 = ( const R )
+field[k] ORDER_ID      long       0 = ( trim ( get 3 ) )
+field    MESSAGE_TYPE  string[2]  1 = ( substr ( get 0 ) 2 )
+field    MPID          string[4]  1 = ( get 7 )
+#field    PICOS         int          = ( get 9 )
+
+field TICK_STATUS      int        2 = ( const 0 )
+field DELETED_TIME     msectime   2 = ( const 0 )
+
+# ******************************************************************************
+# Submit Begin/End blocks generated in filter for Display and Replace orders
+# OT;$SendTime;$Symbol;"B/E";"32/33";$Picosec
+type PRL = ( value_eq 0 OT )
+
+#timestamp = ( temp tmp_timestamp )
+
+field[k] PRICE         double       = ( const 0 )
+field    SIZE          int          = ( const 0 )
+field    BUY_SELL_FLAG int        1 = ( const 0 )
+field    RECORD_TYPE   string[1]  1 = ( get 3 )
+field[k] ORDER_ID      long       0 = ( const "" )
+field    MESSAGE_TYPE  string[2]  1 = ( const "" )
+field    DISPLAY_IND   string[1]  1 = ( const "" )
+field[k] MPID          string[4]  1 = ( const "" )
+field    PICOS         int          = ( get 5 )
+
+field TICK_STATUS      int        2 = ( get 4 )
+field DELETED_TIME     msectime   2 = ( const 0 )
+
+# ******************************************************************************
+# Submit Begin/End blocks generated in filter for Display and Replace orders
+# NBOT;$SendTime;$Symbol;"B/E";"32/33";$Picosec
+type PRL = ( value_eq 0 NBOT )
+
+#timestamp = ( temp tmp_timestamp )
+
+field[k] PRICE         double       = ( const 0 )
+field    SIZE          int          = ( const 0 )
+field    BUY_SELL_FLAG int        1 = ( const 0 )
+field    RECORD_TYPE   string[1]  1 = ( get 3 )
+field[k] ORDER_ID      long       0 = ( const "" )
+field    MESSAGE_TYPE  string[2]  1 = ( const "" )
+#field    DISPLAY_IND   string[1]  1 = ( const "" )
+field MPID          string[4]  1 = ( const "" )
+#field    PICOS         int          = ( get 5 )
+
+field TICK_STATUS      int        2 = ( get 4 )
+field DELETED_TIME     msectime   2 = ( const 0 )
+
+# ******************************************************************************
+# A;$SendTime;$Symbol;$OrderID;$BuySell;$Size;$Price;"NSDQ";$Display;$Picosec
+# F;$SendTime;$Symbol;$OrderID;$BuySell;$Size;$Price;$Attrib;;$Picosec
+# D;$SendTime;$Symbol;$OrderID;$BuySell;0;$Price;$MPID;$Display;$Picosec
+# UD;$SendTime;$Symbol;$OrderID;$BuySell;0;$OldPrice;$MPID;$OldDisplay;$Picosec
+# VD;$SendTime;$Symbol;$OrderID;$BuySell;0;$Price;$MPID;$Display;$Picosec
+# EA;$SendTime;$Symbol;$NewOrderID;$BuySell;$NewSize;$Price;$MPID;$Display;$Picosec
+# UA;$SendTime;$Symbol;$NewOrderID;$BuySell;$Size;$Price;$MPID;$Display;$Picosec
+# VA;$SendTime;$Symbol;$OrderID;$BuySell;$Size;$Price;$MPID;"Y";$Picosec
+# CA;$SendTime;$Symbol;$OrderID;$BuySell;$NewSize;$OldPrice;$MPID;$Display;$Picosec
+# X;$SendTime;$Symbol;$OrderID;$BuySell;$Size;$Price;$MPID;$Display;$Picosec
+type PRL = ( value_eq 0 A F D UA UD EA CA X VD VA )
+
+#timestamp = ( temp tmp_timestamp )
+
+field[k] PRICE         double       = ( get 6 )
+field    SIZE          int          = ( trim ( get 5 ) )
+field    BUY_SELL_FLAG int        1 = ( value_eq 4 S )
+field    RECORD_TYPE   string[1]  1 = ( const R )
+field[k] ORDER_ID      long       0 = ( trim ( get 3 ) )
+field    MESSAGE_TYPE  string[2]  1 = ( get 0 )
+field    DISPLAY_IND   string[1]  1 = ( get 8 )
+field[k] MPID          string[4]  1 = ( get 7 )
+field    PICOS         int          = ( get 9 )
+
+field TICK_STATUS      int        2 = ( const 0 )
+field DELETED_TIME     msectime   2 = ( const 0 )
+
+#*******************************************************************************
+# P;$SendTime;$Symbol;$OrderID;$BuySell;$Size;$Price;$MatchID;;;;$Picosec
+# Q;$SendTime;$Symbol;;;$Size;$Price;$MatchID;;;$CrossType;$Picosec
+# ET;$SendTime;$Symbol;$OrderID;$BuySell;$ExecSize;$Price;$MatchID;;$Display;;$Picosec
+# CT;$SendTime;$Symbol;$OrderID;$BuySell;$ExecSize;$Price;$MatchID;$Printable;$Display;;$Picosec
+# B|$SendTime|$Symbol|||||$MatchID||||$Picosec
+type TRD = ( value_eq 0 Q CT P ET B )
+
+#timestamp = ( temp tmp_timestamp )
+
+field PRICE         double       = ( get 6 )
+field SIZE          long         = ( trim ( get 5 ) )
+field BUY_SELL_FLAG int        1 = ( value_eq 4 S )
+field ORDER_ID      long       0 = ( trim ( get 3 ) )
+field TRADE_ID      long       0 = ( trim ( get 7 ) )
+field MESSAGE_TYPE  string[2]  1 = ( get 0 )
+field DISPLAY_IND   string[1]  1 = ( get 9 )
+field PRINTABLE     string[1]  1 = ( get 8 )
+field CROSS_TYPE    string[1]  1 = ( get 10 )
+field PICOS         int          = ( get 11 )
+
+field TICK_STATUS   int        2 = ( const 0 )
+field DELETED_TIME  msectime   2 = ( const 0 )
+
+cancel = ( value_eq 0 B )
+matchmethod findseqnum TRADE_ID TRADE_ID
+
+#*******************************************************************************
+# "NP|".$SendTime."|".$Symbol."|".$OrderID."|".$TradeType."|".$Size."|".$Price."|".$MatchID."|".$Buyer."|".$Seller."|||\n";
+# "NQ|".$SendTime."|".$Symbol."|||".$Size."|".$Price."|".$MatchID."|||".$CrossType."|".$NumTrades."|\n";
+# "NB|".$SendTime."|".$Symbol."|||||".$MatchID."|||||\n";
+# "NET|".$SendTime."|".$Symbol."|".$OrderID."|".$BuySell."|".$ExecSize."|".$Price."|".$MatchID."|".$BuyerSeller."||||\n";
+# "NCT|".$SendTime."|".$Symbol."|".$OrderID."|".$BuySell."|".$ExecSize."|".$Price."|".$MatchID."|".$BuyerSeller."|||".$Printable."\n";
+type TRD = ( value_eq 0 NP NQ NB NET NCT )
+
+#timestamp = ( temp tmp_timestamp )
+
+field PRICE         double       = ( get 6 )
+field SIZE          long         = ( trim ( get 5 ) )
+field TRADE_TYPE    string[1]  1 = ( get 4 )
+field ORDER_ID      long       0 = ( get 3 )
+field TRADE_ID      long       0 = ( get 7 )
+field MESSAGE_TYPE  string[2]  1 = ( substr ( get 0 ) 1 )
+field BUYER         string[4]  1 = ( get 8 )
+field SELLER        string[4]  1 = ( get 9 )
+field CROSS_TYPE    string[1]  1 = ( get 10 )
+field NUM_TRADES    int          = ( get 11 )
+field PRINTABLE     string[1]  1 = ( get 12 )
+
+field TICK_STATUS   int        2 = ( const 0 )
+field DELETED_TIME  msectime   2 = ( const 0 )
+
+cancel = ( value_eq 0 NB )
+matchmethod findseqnum TRADE_ID TRADE_ID
+
+#*******************************************************************************
+# "NBP|".$SendTime."|".$Symbol."|".$OrderID."|".$TradeType."|".$Size."|".$Price."|".$MatchID."|".$Buyer."|".$Seller."||||".$Picos."|\n";
+# "NBQ|".$SendTime."|".$Symbol."|||".$Size."|".$Price."|".$MatchID."|||".$CrossType."|".$NumTrades."||".$Picos."|\n";
+# "NBB|".$SendTime."|".$Symbol."|||||".$MatchID."||||||".$Picos."|\n";
+# "NBET|".$SendTime."|".$Symbol."|".$OrderID."|".$BuySell."|".$ExecSize."|".$Price."|".$MatchID."|".$BuyerSeller."||||".$Picos."|\n";
+# "NBCT|".$SendTime."|".$Symbol."|".$OrderID."|".$BuySell."|".$ExecSize."|".$Price."|".$MatchID."|".$BuyerSeller."|||".$Printable."|".$Picos."|\n";
+type TRD = ( value_eq 0 NBP NBQ NBB NBET NBCT )
+
+#timestamp = ( temp tmp_timestamp )
+
+field PRICE         double       = ( get 6 )
+field SIZE          long         = ( trim ( get 5 ) )
+field TRADE_TYPE    string[1]  1 = ( get 4 )
+field ORDER_ID      long       0 = ( get 3 )
+field TRADE_ID      long       0 = ( get 7 )
+field MESSAGE_TYPE  string[2]  1 = ( substr ( get 0 ) 2 )
+field BUYER         string[4]  1 = ( get 8 )
+field SELLER        string[4]  1 = ( get 9 )
+field CROSS_TYPE    string[1]  1 = ( get 10 )
+field NUM_TRADES    int          = ( get 11 )
+field PRINTABLE     string[1]  1 = ( get 12 )
+#field PICOS         int          = ( get 13 )
+
+field TICK_STATUS   int        2 = ( const 0 )
+field DELETED_TIME  msectime   2 = ( const 0 )
+
+cancel = ( value_eq 0 NBB )
+matchmethod findseqnum TRADE_ID TRADE_ID
+
+#*******************************************************************************
+#"NR|".$SendTime."|".$Symbol."|".$ISIN."|".$OrderBook."|".trim($FinProduct)."|".$Currency."|".$MarketID."|".trim($MarketSegment)."|".$NoteCodes."|".trim($RoundLot);
+type SYMBOL_DIR = ( value_eq 0 NR )
+
+#timestamp = ( temp tmp_timestamp )
+
+field MESSAGE_TYPE  string[2]  1 = ( substr ( get 0 ) 1 1 )
+field ISIN          string[12] 1 = ( get 3 )
+field OB_ID         int        2 = ( get 4 )
+field FIN_PRODUCT   int        2 = ( get 5 )
+field CURRENCY      string[3]  1 = ( get 6 )
+field MKT_CODE      string[4]  1 = ( get 7 )
+field MKT_SEGMENT   int        2 = ( get 8 )
+field NOTE_CODES    int        2 = ( get 9 )
+field LOT_SIZE      int        2 = ( get 10 )
+
+#*******************************************************************************
+#"NBR|".$SendTime."|".$Symbol."|".$ISIN."|".$OrderBook."|".$FinProduct."|".$Currency."|".$MarketID."|".$MarketSegment."|".$NoteCodes."|".$RoundLot."|".$Picos."|\n";
+type SYMBOL_DIR = ( value_eq 0 NBR )
+
+#timestamp = ( temp tmp_timestamp )
+
+field MESSAGE_TYPE  string[2]  1 = ( substr ( get 0 ) 2 1 )
+field ISIN          string[12] 1 = ( get 3 )
+field OB_ID         int        2 = ( get 4 )
+field FIN_PRODUCT   int        2 = ( get 5 )
+field CURRENCY      string[3]  1 = ( get 6 )
+field MKT_CODE      string[4]  1 = ( get 7 )
+field MKT_SEGMENT   int        2 = ( get 8 )
+field NOTE_CODES    long       2 = ( ceil ( get 9 ) )
+field LOT_SIZE      int        2 = ( get 10 )
+#field PICOS			int			 = ( get 11 )
+
+#*******************************************************************************
+# "NO|".$SendTime."|SYSTEM||".$EventCode."||".$MarketSegment."|\n";
+# "NS|".$SendTime."|SYSTEM||".$EventCode."|||CET\n";
+# "NH|".$SendTime."|".$Symbol."|".$TradingState."|".$Reserved."|".$Reason."||\n";
+type MKT = ( value_eq 0 NH NS NO )
+
+#timestamp = ( temp tmp_timestamp )
+
+field MESSAGE_TYPE  string[2]  1 = ( substr ( get 0 ) 1 1 )
+field TRD_STATE     string[1]  1 = ( get 3 )
+field EVENT_CODE    string[1]  1 = ( get 4 )
+field REASON        string[4]  1 = ( get 5 )
+field MKT_SEGMENT   int        1 = ( get 6 )
+
+#*******************************************************************************
+# "NBS|".$SendTime."|SYSTEM||".$EventCode."|||".$Picos."|\n";
+# "NBH|".$SendTime."|".$Symbol."|".$TradingState."|".$Reserved."|".$Reason."||".$Picos."|\n";
+type MKT = ( value_eq 0 NBH NBS )
+
+#timestamp = ( temp tmp_timestamp )
+
+field MESSAGE_TYPE  string[2]  1 = ( substr ( get 0 ) 2 1 )
+field TRD_STATE     string[1]  1 = ( get 3 )
+field EVENT_CODE    string[1]  1 = ( get 4 )
+field REASON        string[4]  1 = ( get 5 )
+field MKT_SEGMENT   int        1 = ( get 6 )
+#field PICOS			int			 = ( get 7 )
+
+#*******************************************************************************
+# "NI|".$SendTime."|".$Symbol."|".trim($PairedSize)."|".trim($ImbSize)."|".$ImbDir."|".$OrderBook."|".$EquilibPrice."|".$CrossType."|".$BidPrice."|".trim($BidSize)."|".$AskPrice."|".trim($AskSize)."\n";
+type IMB = ( value_eq 0 NI )
+
+#timestamp = ( temp tmp_timestamp )
+
+field MESSAGE_TYPE  string[2]  1 = ( substr ( get 0 ) 1 1 )
+field PAIRED_SIZE   long         = ( get 3 )
+field IMB_SIZE      long         = ( get 4 )
+field IMB_DIR       string[1]  1 = ( get 5 )
+field EQUILIB_PRICE double       = ( get 7 )
+field CROSS_TYPE    string[1]  1 = ( get 8 )
+field BID_PRICE     double       = ( get 9 )
+field BID_SIZE      int          = ( get 10 )
+field ASK_PRICE     double       = ( get 11 )
+field ASK_SIZE      int          = ( get 12 )
+
+# "NBI|".$SendTime."|".$Symbol."|".$PairedSize."|".$ImbSize."|".$ImbDir."|".$OrderBook."|".$EquilibPrice."|".$CrossType."|".$BidPrice."|".$BidSize."|".$AskPrice."|".$AskSize."|".$Picos."|\n";
+type IMB = ( value_eq 0 NBI )
+
+#timestamp = ( temp tmp_timestamp )
+
+field MESSAGE_TYPE  string[2]  1 = ( substr ( get 0 ) 2 1 )
+field PAIRED_SIZE   long         = ( get 3 )
+field IMB_SIZE      long         = ( get 4 )
+field IMB_DIR       string[1]  1 = ( get 5 )
+field EQUILIB_PRICE double       = ( get 7 )
+field CROSS_TYPE    string[1]  1 = ( get 8 )
+field BID_PRICE     double       = ( get 9 )
+field BID_SIZE      int          = ( get 10 )
+field ASK_PRICE     double       = ( get 11 )
+field ASK_SIZE      int          = ( get 12 )
+#field PICOS			int			 = ( get 13 )
+
+#*******************************************************************************
+# $MsgType;$SendTime;$Symbol;$Market;$FinStatus;$Size;$RoundLot;$Picosec
+type SYMBOL_DIR = ( value_eq 0 R )
+
+#timestamp = ( temp tmp_timestamp )
+
+field MESSAGE_TYPE  string[2]  1 = ( get 0 )
+field MARKET        string[1]  1 = ( get 3 )
+field FIN_STATUS    string[1]  1 = ( get 4 )
+field LOT_SIZE      int          = ( trim ( get 5 ) )
+field ROUND_LOT     string[1]  1 = ( get 6 )
+field PICOS         int          = ( get 7 )
+
+#*******************************************************************************
+# H;$SendTime;$Symbol;$TradingState;$Reserved;$Reason;$Picosec
+# S;$SendTime;SYSTEM;;$EventCode;;$Picosec
+# Y;$SendTime;$Symbol;$TradingState;;;$Picosec
+type MKT = ( value_eq 0 H S Y )
+
+#timestamp = ( temp tmp_timestamp )
+
+field MESSAGE_TYPE  string[2]  1 = ( get 0 )
+field TRD_STATE     string[1]  1 = ( get 3 )
+field REASON        string[4]  1 = ( get 5 )
+field EVENT_CODE    string[1]  1 = ( get 4 )
+field PICOS         int          = ( get 6 )
+
+#*******************************************************************************
+# $MsgType;$SendTime;$Symbol;$MPID;$PrimaryMM;$MMMode;$ParticipantState;$Picosec
+type MPP = ( value_eq 0 L )
+
+#timestamp = ( temp tmp_timestamp )
+
+field MESSAGE_TYPE  string[2]  1 = ( get 0 )
+field MPID          string[4]  1 = ( get 3 )
+field PRIMARY_MM    string[1]  1 = ( get 4 )
+field MM_MODE       string[1]  1 = ( get 5 )
+field MM_STATE      string[1]  1 = ( get 6 )
+field PICOS         int          = ( get 7 )
+
+#*******************************************************************************
+# $MsgType;$SendTime;$Symbol;$PairedSize;$ImbSize;$ImbDir;$FarPrice;$NearPrice;$RefPrice;$CrossType;$PriceInd;$Picosec
+type IMB = ( value_eq 0 I )
+
+#timestamp = ( temp tmp_timestamp )
+
+field MESSAGE_TYPE  string[2]  1 = ( get 0 )
+field PAIRED_SIZE   long         = ( trim ( get 3 ) )
+field IMB_SIZE      long         = ( trim ( get 4 ) )
+field IMB_DIR       string[1]  1 = ( get 5 )
+field FAR_PRICE     double       = ( get 6 )
+field NEAR_PRICE    double       = ( get 7 )
+field REF_PRICE     double       = ( get 8 )
+field CROSS_TYPE    string[1]  1 = ( get 9 )
+field PRICE_IND     string[1]  1 = ( get 10 )
+field PICOS         int          = ( get 11 )
+
+#*******************************************************************************
+# Nothing should get to this point, but if anything is missed or an unknown message type has arrived, then it will be captured here
+type ERR = ( const 1 )
+
+#timestamp = ( temp tmp_timestamp )
+#timestamp = ( wombat_time ( get 1 ) EST5EDT )
+
+field MESSAGE_TYPE  string[2]   = ( get 0 ) 
+field FULL_MESSAGE  string[120]  = ( msgtext )

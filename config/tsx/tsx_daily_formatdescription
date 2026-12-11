@@ -1,0 +1,9 @@
+symbol_index=Symbol
+time_index=Time
+config=tsx_daily_normalization
+field_dictionary=tsx_daily_data_dictionary
+delimiter=|
+ignore_first_line=0
+time_format_spec=%H%M%S%J
+timezone=EST5EDT
+stop_on_new_date=0

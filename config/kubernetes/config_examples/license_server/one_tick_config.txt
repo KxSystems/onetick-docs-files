@@ -1,0 +1,6 @@
+ONE_TICK_CONFIG.ALLOW_ENV_VARS=TRUE
+OMD_ROOT="/home/omd"
+DB_LOCATOR.DEFAULT = "${OMD_ROOT}/client_data/config/locator.default"
+SERVER_LOGGING_LEVEL = "3"
+SERVER_LOG_DIR = "${OMD_ROOT}/client_data/logs"
+LICENSE_REPOSITORY_DIR = "${OMD_ROOT}/client_data/license_repository_dir"

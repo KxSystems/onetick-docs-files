@@ -1,0 +1,42 @@
+
+date 0 99999999
+
+temp t_field_count int = ( field_count )
+
+type IGNORE = ( value_eq 0 TICKER )
+
+type STAT = ( eq 3 ( temp t_field_count ) )
+
+field exch_code int = ( get 1 )
+field sec_type int = ( get 2 )
+
+# This is pre 2007 data
+type SNAP = ( eq 17 ( temp t_field_count ) )
+
+field price double = ( get 2 )
+field trade_volume double = ( get 3 )
+field trade_value double = ( get 4 )
+
+field bid_price1 double = ( get 11 )
+field bid_price2 double = ( get 12 )
+field bid_price3 double = ( get 13 )
+
+field ask_price1 double = ( get 5 )
+field ask_price2 double = ( get 6 )
+field ask_price3 double = ( get 7 )
+
+field ask_size1 double = ( get 8 )
+field ask_size2 double = ( get 9 )
+field ask_size3 double = ( get 10 )
+
+field bid_size1 double = ( get 14 )
+field bid_size2 double = ( get 15 )
+field bid_size3 double = ( get 16 )
+
+
+# This is to catch anything that is not picked up by the above types
+type ERR = ( exists 1 )
+
+field err_price double = ( get 2 )
+field err_size double = ( get 3 )
+field err_value double = ( get 4 )

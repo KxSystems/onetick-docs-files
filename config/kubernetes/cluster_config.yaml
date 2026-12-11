@@ -1,0 +1,23 @@
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+
+metadata:
+    name: onetick-cluster-test #eksctl require to set unique names for each new cluster  
+    region: us-west-1
+
+managedNodeGroups:
+  - name: node-group-workers
+    labels: { role: workers }
+    instanceType: t2.medium
+    desiredCapacity: 3  # initial number of nodes
+    maxSize: 10         # maximum number of nodes
+    volumeSize: 80      # volume size of each node in GBs
+    privateNetworking: true
+  - name: license-node-group #remove if you do not want to run license tick server on kubernetes
+    labels: { role: license-ng }
+    instanceType: t2.medium
+    desiredCapacity: 1 # increase count of nodes if you want backup license server
+    minSize: 1
+    maxSize: 1
+    privateNetworking: true
+

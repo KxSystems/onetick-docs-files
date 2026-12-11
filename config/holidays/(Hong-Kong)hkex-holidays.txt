@@ -1,0 +1,60 @@
+
+#https://www.tradinghours.com/markets/hkex#holidays-2023
+20240101	# New Year's Day
+20240209	# Chinese New Year*
+20240212	# Chinese New Year
+20240213	# Chinese New Year
+20240329	# Good Friday
+20240401	# Easter
+20240404	# Qingming Festival
+20240501	# Labour Day 
+20240515	# Vesak Day
+20240610	# Dragon Boat Festival
+20240701	# Special Administrative Region Establishment Day
+20240918	# Mid-Autumn Festival 
+20241001	# National Day
+20241011	# Double Ninth Festival
+20241224	# Christmas*
+20241225	# Christmas
+20241231	# New Year's Day*
+#*Market open at 9:30am - 12:00pm
+
+
+#https://www.tradinghours.com/markets/hkex#holidays-2023
+20250101	# New Year's Day
+20250129	# Chinese New Year
+20250130	# Chinese New Year
+20250131	# Chinese New Year
+20250404	# Qingming Festival
+20250418	# Good Friday
+20250421	# Easter
+20250501	# Labor Day 
+20250505	# Vesak Day
+20250701	# Special Administrative Region Establishment Day
+20251001	# National Day 
+20251006	# Mid-Autumn Festival
+20251029	# Double Ninth Festival
+#20251224	# Christmas* (observed) 
+20251225	# Christmas
+#20251231	# New Year's Day* (observed)
+#*Market open at 9:30am - 12:00pm
+
+#https://www.tradinghours.com/markets/hkex#holidays-2023
+20260101	# New Year's Day
+#20260216	# Chinese New Year*
+20260217	# Chinese New Year
+20260218	# Chinese New Year
+20260219	# Chinese New Year
+20260403	# Good Friday
+20260406	# Easter
+20260501	# Labor Day
+20260525	# Vesak Day
+20260619	# Dragon Boat Festival
+20260701	# Special Administrative Region Establishment Day
+20260925	# Mid-Autumn Festival
+20261001	# National Day
+20261019	# Double Ninth Festival
+#20261224	# Christmas* (observed)
+20261225	# Christmas
+#20261231	# New Year's Day* (observed)
+#*Market open at 9:30am - 12:00pm

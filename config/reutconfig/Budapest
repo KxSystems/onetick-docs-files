@@ -1,0 +1,61 @@
+#Fid1709=227 (BUD)
+#Budapest Stock Exchange
+#*.BU
+#http://bse.hu
+
+
+date 0 99999999
+#___________ QUOTE ______________________________        
+temp wAskPrice        double      = ( frac 25 )  # F64                
+temp wAskSize         int         = ( get 31 )  # F64   
+temp wBidPrice        double      = ( frac 22 )  # F64
+temp wBidSize         int         = ( get 30 )  # F64
+temp wNBidMmkr	      int	  = ( get 291 )
+temp wNAskMmkr	      int	  = ( get 292 )
+temp t_exch_time long = ( const nul )
+temp wPriceCode int = ( get 118 )
+
+
+ 
+#----------------TRD------------------------
+temp wTradePrice	double     = ( frac 6 )
+
+
+type[i] QTE = ( nonzero 25 31 22 30 )
+
+field BID_PRICE       double     1 = ( temp wBidPrice  )
+field ASK_PRICE       double     2 = ( temp wAskPrice  )
+field BID_SIZE        int        3 = ( temp wBidSize   )
+field ASK_SIZE        int        4 = ( temp wAskSize   )
+field NUM_ASKMMKR	int 	5 = ( temp wNAskMmkr )
+field NUM_BIDMMKR	int 	5 = ( temp wNBidMmkr )
+field exch_time 	msectime      	  = ( offset_time_tz  t_exch_time  ::CET-1CEST::CET ( get 1067 ) )
+field price_code int 5 = ( temp wPriceCode )
+
+include bits/_omdseq
+
+type[i] TRD = ( nonzero 6 178 )
+
+field price double 1 = ( temp wTradePrice )
+field size int = ( get 178 )
+include bits/_omdseq
+include bits/_acc_volume
+include bits/_num_trades
+field act_flag string[1] 2 = ( get 975 )
+field deleted_time msectime 2 = ( const 0 )
+field tick_status int 2 = ( const 0 )
+field exch_time 	msectime      	  = ( offset_time_tz  t_exch_time  ::CET-1CEST::CET ( get 1067 ) )
+field price_code int 5 = ( temp wPriceCode )
+
+#include _prl_nummkr_10_newbookdiff
+
+
+type CLS = ( and ( value_eq 118 94 ) ( nonzero 3372 60 61 ) )
+
+field closing_date int = ( date ( get 1028 ) )
+field closing_price double = ( get 3372 )
+field close_bid 		double	= ( get 60 )
+field close_ask 		double	= ( get 61 )
+field exch_time 	msectime      	  = ( offset_time_tz  t_exch_time  ::CET-1CEST::CET ( get 1067 ) )
+
+include bits/_omdseq

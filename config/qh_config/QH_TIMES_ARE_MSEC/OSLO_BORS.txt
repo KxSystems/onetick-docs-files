@@ -1,0 +1,90 @@
+date 0 20121111
+# ****************************************** Temp
+include _temp_trd
+include _temp_prl
+include _temp_qte
+temp wPeriodName       string = (    get MARKET_LSE_PeriodName )
+#****************************************** Quotes
+include _qte
+
+#****************************************** Trades
+include _trd
+field BUYER           string[5]         4 = ( get Buyer )
+field SELLER          string[5]         4 = ( get Seller )
+field TYPE_INDICATOR  string[5]         4 = ( get MARKET_LSE_TradeTypeIndicator ) 
+field PERIOD_NAME     string[4]         4 = ( temp  wPeriodName )
+#**************************************************************Ind
+include _idx
+#**************************************************************Market status
+type MKT = ( and ( value_eq ReceivedMessageType const 1 ) ( exists MARKET_LSE_PeriodName ) )
+
+field MKT_PeriodName          string[4]  = ( get MARKET_LSE_PeriodName )
+field MKT_PeriodStatus        string[1]  = ( get MARKET_LSE_PeriodStatus )
+field MKT_SuspendedIndicator  string[1]  = ( get MARKET_LSE_SuspendedIndicator )
+field TRADE_STATUS            int        = ( get TradingStatus )
+field OMDSEQ                  int        = ( msecusecs )
+
+#**************************************************************PRL
+include _prl
+
+
+#Oslo Børs Data Feed Migration to MillenniumIT
+date 20121111 99999999
+# ****************************************** Temp
+include _temp_qte
+include _temp_trd
+include _temp_prl
+temp wPeriodName       string = (    get MARKET_LSE_PeriodName )
+#new
+#MARKET_LSE_MIT_TradingStatusDetails
+#MARKET_LSE_MIT_HaltReason
+#MARKET_LSE_MIT_AuctionTypeIndicator
+#TradeConditionsDictionaryKey
+temp  tmp_MARKET_LSE_MIT_TradingStatusDetails string = ( get MARKET_LSE_MIT_TradingStatusDetails )
+temp  tmp_MARKET_LSE_MIT_HaltReason           string = ( get MARKET_LSE_MIT_HaltReason )
+temp  tmp_MARKET_LSE_MIT_AuctionTypeIndicator string = ( get MARKET_LSE_MIT_AuctionTypeIndicator )
+temp  tmp_TradeConditionsDictionaryKey        string = ( get TradeConditionsDictionaryKey )
+temp  tmp_MARKET_LSE_MIT_OffBookReportingTradeTypeIndicator string = ( get  MARKET_LSE_MIT_OffBookReportingTradeTypeIndicator )
+
+
+#****************************************** Quotes
+include _qte
+
+#****************************************** Trades
+include _trd
+field AGGRESSOR_SIDE  string[1]         4 = ( get AggressorSide )
+field BUYER           string[5]         4 = ( get Buyer )
+field SELLER          string[5]         4 = ( get Seller )
+field TYPE_INDICATOR  string[5]         4 = ( get MARKET_LSE_TradeTypeIndicator ) 
+field PERIOD_NAME     string[4]         4 = ( temp  wPeriodName )
+
+#new  
+#MARKET_LSE_MIT_TradingStatusDetails
+#MARKET_LSE_MIT_HaltReason
+#MARKET_LSE_MIT_AuctionTypeIndicator
+#TradeConditionsDictionaryKey
+
+field TRADINGSTATUSDETAILS            string[10]        4 = ( temp tmp_MARKET_LSE_MIT_TradingStatusDetails )
+field HALTREASON                      string[10]        4 = ( temp tmp_MARKET_LSE_MIT_HaltReason )
+field AUCTIONTYPEINDICATOR            string[10]        4 = ( temp tmp_MARKET_LSE_MIT_AuctionTypeIndicator )
+field TRADECONDITIONSDICTIONARYKEY    string[10]        4 = ( temp tmp_TradeConditionsDictionaryKey )
+field MARKET_LSE_MIT_OffBookReportingTradeTypeIndicator string[10] = ( temp tmp_MARKET_LSE_MIT_OffBookReportingTradeTypeIndicator )
+
+
+
+
+
+#**************************************************************Ind
+include _idx
+#**************************************************************Market status
+type MKT = ( and ( value_eq ReceivedMessageType const 1 ) ( exists MARKET_LSE_PeriodName ) )
+
+field MKT_PeriodName          string[4]  = ( get MARKET_LSE_PeriodName )
+field MKT_PeriodStatus        string[1]  = ( get MARKET_LSE_PeriodStatus )
+field MKT_SuspendedIndicator  string[1]  = ( get MARKET_LSE_SuspendedIndicator )
+field TRADE_STATUS            int        = ( get TradingStatus )
+field OMDSEQ                  int        = ( msecusecs )
+
+
+#**************************************************************PRL
+include _prl

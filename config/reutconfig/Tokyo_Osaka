@@ -1,0 +1,268 @@
+# Tokyo Stock Exchange ( Fid 1709=106 )
+# 
+# Bond futures
+#
+
+date 0 20180205
+
+
+#AM or PM open
+#temp wAmOrPm string = ( get 4008 )
+temp wAmcnt long    = ( if ( value_eq 4008 PM ) 0 
+     	    	      	( if ( and ( nonzero 6 178 ) ( value_eq 4008 AM ) ) ( + ( temp wAmcnt ) 1 ) nul )
+		      )
+temp wPmcnt long    = ( if ( value_eq 4008 AM ) 0
+     	    	      	( if ( and ( nonzero 6 178 ) ( value_eq 4008 PM ) ) ( + ( temp wPmcnt ) 1 ) nul )
+		      )
+#seqnum
+temp 0 int = ( incrtemp 0 1 )
+temp wLuldInd int	= ( getone 3132 8936 )
+
+
+
+
+#----------------QTE-------------------------
+#ask, bid, asksize, bidsize, askyield, bidyield
+temp wBidPrice double = ( get 22 )
+temp wAskPrice double = ( get 25 )
+temp wBidSize int = ( get 30 )
+temp wAskSize int = ( get 31 )
+#attn asize, attn bsize
+temp t_attn_asize double = ( get 909 ) 
+temp t_attn_bsize double = ( get 908 )
+
+temp t_ask_time string = ( get 267 )
+temp t_bid_time string = ( get 266 ) 
+
+#-------------------TRD--------------------------------
+#price, size
+temp wPrice double = ( get 6 )
+temp wSize int = ( get 178 )
+temp wHigh double = ( get 12 )
+temp wLow double = ( get 13 )
+
+
+#------------------CLS---------------------------
+#temp wDate string = ( get 1051 )
+temp wTime string = ( get 1704 )
+temp tmp_time long = ( const nul )
+temp wClosing_date string = ( if ( nonzero 1051 ) ( get 1051 ) nul )
+temp wCLS string = ( get 344 )
+
+type LULD =   ( nonzero  2175 2176 75 76 )
+ 
+field UPLIMIT double = ( getone 75 2175 )
+field LOLIMIT double = ( getone 76 2176 )
+
+
+type[i] MKT = ( exists 3852 8927 )
+field period_code  string[4] = ( get 3852 )
+field short_sale_restriction  string[1]    2 = ( get 6577 )
+field instr_phase string[3] = ( get 8927 )
+field ORD_ENT_ST int = ( get  6518 )
+
+type[i] CLS = ( or ( value_eq 344 C ) ( exists 70 ) )
+
+field closing_price double 1 = ( if ( exists 70 ) ( get 70 ) ( temp wPrice ) )
+field trade_tone string[1] = ( temp wCLS )
+field closing_date int = ( if ( nonzero 288 ) ( date ( get 288 ) ) ( date ( temp wClosing_date ) ) )
+field snap_cls_yield double = ( if ( nonzero 1424 )  ( get 1424 ) ( nan )  )
+field exch_time timeoffset = ( if ( exists 1067 1707 768 ) ( timeoffset ( getone 1067  1704  768 ) ) ( timeoffset  ( temp wTime ) ) )
+
+type[i] TRD = ( nonzero 6 178 )
+
+include bits/_omdseq
+field price double 1 = ( temp wPrice )
+field low double 1 = ( temp wLow )
+field high double 1 = ( temp wHigh )
+field size int 2 = ( temp wSize )
+#field exch_time timeoffset = ( timeoffset ( getone 1067  1704 18 ) )
+field trade_tone string[1] = ( get 344 )
+field bad_trade int 2 = ( const 0 )
+#field bad_trade int 2 = ( if ( or ( cmp eq ( temp wAmcnt ) 1 ) ( cmp eq ( temp wPmcnt ) 1 ) ( value_eq 344 C ) ) 1 0 )
+field exch_time msectime  = ( wombat_time ( getone 3854 3853 ) )
+field trade_period int 2 = ( get 8927 )
+field trade_id long = ( getone 3900 5520 6587 )
+
+#type[i] QTE = ( and ( nonzero 30 31 22 25 ) ( printif ( const 1 ) ( symbol ) ) )
+
+type[i] QTE =  ( nonzero 30 31 22 25 )
+field bid_price		double		1 = ( temp wBidPrice )
+field ask_price		double		2 = ( temp wAskPrice )
+field bid_size		int 		4 = ( temp wBidSize )
+field ask_size		int 		3 = ( temp wAskSize )
+field attn_bsize	int 		6 = ( temp t_attn_bsize )
+field attn_asize	int 		5 = ( temp t_attn_asize )
+field bid_time		timeoffset 	  = ( timeoffset ( temp t_bid_time ) )
+field ask_time		timeoffset 	  = ( timeoffset ( temp t_ask_time ) )
+include bits/_omdseq
+field exch_time msectime  = ( wombat_time ( getone 3855 3853 ) )
+
+					
+
+#field exch_time_bid_ns nsectime = (  nsectime ( get 14264 )  "%Y/%m/%d %H:%M:%S%J" EST5EDT  )
+
+
+type[i] PRL = ( exists 3430 )
+field[k] PRICE       double    1 = ( get 3427 )
+field BUY_SELL_FLAG  int       2 = ( value_eq 3428 2 )
+field SIZE           int         = ( get 4356 )
+field NUM_ENTRIES    int       3 = ( get 3430 )
+field MMID           string[90] 0 = ( get 3435 )
+field RECORD_TYPE    string[1] 2 = ( get -12000 )
+field TICK_STATUS    int       2 = ( get -12001 )
+field DELETED_TIME   msectime  2 = ( const 0 )
+field CLOSING_AUC    string[2]  0 = ( get 3886 )
+field trade_period int 2 = ( get 8927 )
+
+date  20180205 99999999
+# DN094181 
+
+# Tokyo Stock Exchange ( Fid 1709=106 )
+# 
+# Bond futures
+#
+temp wAmcnt long    = ( if ( value_eq 4008 PM ) 0 
+     	    	      	( if ( and ( nonzero 6 178 ) ( value_eq 4008 AM ) ) ( + ( temp wAmcnt ) 1 ) nul )
+		      )
+temp wPmcnt long    = ( if ( value_eq 4008 AM ) 0
+     	    	      	( if ( and ( nonzero 6 178 ) ( value_eq 4008 PM ) ) ( + ( temp wPmcnt ) 1 ) nul )
+		      )
+#seqnum
+temp 0 int = ( incrtemp 0 1 )
+temp wLuldInd int	= ( getone 3132 8936 )
+
+
+
+
+#----------------QTE-------------------------
+#ask, bid, asksize, bidsize, askyield, bidyield
+temp wBidPrice double = ( get 22 )
+temp wAskPrice double = ( get 25 )
+temp wBidSize int = ( get 30 )
+temp wAskSize int = ( get 31 )
+#attn asize, attn bsize
+temp t_attn_asize double = ( get 909 ) 
+temp t_attn_bsize double = ( get 908 )
+
+temp wtime_nsec_st string = ( if  ( and  ( exists 14265 ) ( neq ( get 14265 ) "" ) ) ( get 14265 ) nul )
+
+#exch_time_ns nsectime = ( nsectime ( strcat  ( substr ( get 14265 ) 0 12 ) ( substr ( get 14265 ) 13 3 ) ( substr ( get 14265 ) 17 3 ) ) "%&%H:%M:%S:%J" GMT )
+			    
+#-------------------TRD--------------------------------
+#price, size
+temp wPrice double = ( get 6 )
+temp wSize int = ( get 178 )
+temp wHigh double = ( get 12 )
+temp wLow double = ( get 13 )
+
+
+#------------------CLS---------------------------
+#temp wDate string = ( get 1051 )
+temp wTime string = ( get 1704 )
+temp tmp_time long = ( const nul )
+temp wClosing_date string = ( if ( nonzero 1051 ) ( get 1051 ) nul )
+temp wCLS string = ( get 344 )
+
+
+
+#------------------MKT---------------------------
+temp instrPhase string = ( get 8927 )
+temp shortSaleRestriction string = ( get 6577 )
+temp periodCode string = ( get 3852 )
+temp ordEntSt string = ( get  6518 )
+after prevPhase string	= ( temp instrPhase )
+after prevShortSaleRestriction	string	= ( temp shortSaleRestriction )
+after prevPeriodCode string = ( temp periodCode )
+after prevOrdEntSt string = ( temp ordEntSt )
+
+
+
+type LULD =   ( nonzero  2175 2176 75 76 )
+ 
+field UPLIMIT double = ( getone 75 2175 )
+field LOLIMIT double = ( getone 76 2176 )
+
+
+
+
+type[i] MKT = ( or ( neq ( temp instrPhase ) ( temp prevPhase ) )
+                   ( neq ( temp periodCode ) ( temp prevPeriodCode ) )
+				   ( neq ( temp ordEntSt ) ( temp prevOrdEntSt ) )
+                   ( neq ( temp shortSaleRestriction ) ( temp prevShortSaleRestriction ) ) )
+field instr_phase  int       1 = ( temp  instrPhase )
+field period_code  string[4] 2 = ( temp periodCode )
+field SHORT_SALE_RESTRICTION 	string[1]    2 = ( temp shortSaleRestriction )
+field ORD_ENT_ST string[1] 2 = ( temp ordEntSt )
+
+
+
+type[i] CLS = ( or ( value_eq 344 C ) ( exists 70 ) )
+
+field closing_price double 1 = ( if ( exists 70 ) ( get 70 ) ( temp wPrice ) )
+field trade_tone string[1] = ( temp wCLS )
+field closing_date int = ( if ( nonzero 288 ) ( date ( get 288 ) ) ( date ( temp wClosing_date ) ) )
+field snap_cls_yield double = ( if ( nonzero 1424 )  ( get 1424 ) ( nan )  )
+field exch_time timeoffset = ( if ( exists 1067 1707 768 ) ( timeoffset ( getone 1067  1704  768 ) ) ( timeoffset  ( temp wTime ) ) )
+
+type[i] TRD = ( nonzero 6 178 )
+
+include bits/_omdseq
+field price double 1 = ( temp wPrice )
+field low double 1 = ( temp wLow )
+field high double 1 = ( temp wHigh )
+field size int 2 = ( temp wSize )
+#field exch_time timeoffset = ( timeoffset ( getone 1067  1704 18 ) )
+field trade_tone string[1] = ( get 344 )
+field bad_trade int 2 = ( const 0 )
+#field bad_trade int 2 = ( if ( or ( cmp eq ( temp wAmcnt ) 1 ) ( cmp eq ( temp wPmcnt ) 1 ) ( value_eq 344 C ) ) 1 0 )
+#field exch_time_ms msectime  = ( wombat_time ( getone 3854 3853 ) )
+
+field exch_time nsectime = ( if  ( neq ( get 14266 ) "" )
+                       ( longint_plus
+                       ( longint_mult ( offset_time_tz tmp_time "GMT" (  substr ( get 14266 ) 0 8 ) ) 1000000 )
+                       ( longint_plus ( longint_mult ( substr ( get 14266 ) 9 3 ) 1000000 ) ( longint_plus ( longint_mult ( substr ( get 14266 ) 13 3 ) 1000 ) ( substr ( get 14266 ) 17 3 ) ) )                 
+					   ) 
+					    0 )
+field trade_period int 2 = ( get 8927 )
+field trade_id long = ( getone 3900 5520 6587 )
+
+
+#type[i] QTE = ( and ( nonzero 30 31 22 25 ) ( printif ( const 1 ) ( symbol ) ) )
+
+type[i] QTE =  ( nonzero 30 31 22 25 )
+field bid_price		double		1 = ( temp wBidPrice )
+field ask_price		double		2 = ( temp wAskPrice )
+field bid_size		int 		4 = ( temp wBidSize )
+field ask_size		int 		3 = ( temp wAskSize )
+field attn_bsize	int 		6 = ( temp t_attn_bsize )
+field attn_asize	int 		5 = ( temp t_attn_asize )
+#field bid_time		nsectime 	  =  ( temp t_bid_time ) 
+#field ask_time		nsectime 	  =  ( temp t_ask_time ) 
+include bits/_omdseq
+
+                      
+field exch_time nsectime = ( if  ( not ( is_null ( temp wtime_nsec_st ) ) )
+                       ( longint_plus
+                       ( longint_mult ( offset_time_tz tmp_time "GMT" (  substr ( temp wtime_nsec_st ) 0 8 ) ) 1000000 )
+                       ( longint_plus ( longint_mult ( substr ( temp wtime_nsec_st ) 9 3 ) 1000000 ) ( longint_plus ( longint_mult ( substr ( temp wtime_nsec_st ) 13 3 ) 1000 ) ( substr ( temp wtime_nsec_st ) 17 3 ) ) )                 
+					     ) 0 ) 
+					  
+
+					
+
+#field exch_time_bid_ns nsectime = (  nsectime ( get 14264 )  "%Y/%m/%d %H:%M:%S%J" EST5EDT  )
+
+
+type[i] PRL = ( exists 3430 )
+field[k] PRICE       double    1 = ( get 3427 )
+field BUY_SELL_FLAG  int       2 = ( value_eq 3428 2 )
+field SIZE           int         = ( get 4356 )
+field NUM_ENTRIES    int       3 = ( get 3430 )
+field MMID           string[90] 0 = ( get 3435 )
+field RECORD_TYPE    string[1] 2 = ( get -12000 )
+field TICK_STATUS    int       2 = ( get -12001 )
+field DELETED_TIME   msectime  2 = ( const 0 )
+field CLOSING_AUC    string[2]  0 = ( get 3886 )
+field trade_period int 2 = ( get 8927 )
+

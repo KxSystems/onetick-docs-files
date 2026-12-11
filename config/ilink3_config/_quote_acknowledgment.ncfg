@@ -1,0 +1,50 @@
+field SeqNum                int         = ( temp tmp_SeqNum )
+field QuoteReqID            long        = ( temp tmp_QuoteReqID )
+field QuoteAckStatus        string[20]  = ( temp tmp_QuoteAckStatus )
+field ExchangeQuoteReqID    string[24]  = ( temp tmp_ExchangeQuoteReqID )
+field QuoteID               long        = ( temp tmp_QuoteID )
+field QuoteRejectReason     string[32]  = ( temp tmp_QuoteRejectReason )
+field SelfMatchPreventionID string[12]  = ( temp tmp_SelfMatchPreventionID )
+field CancelledSymbol       string[4]   = ( temp tmp_CancelledSymbol )
+field NoProcessedEntries    int         = ( temp tmp_NoProcessedEntries )
+field MMProtectionReset     short       = ( temp tmp_MMProtectionReset )
+field Text                  string[150] = ( temp tmp_Text )
+field ManualOrderIndicator  string[12]  = ( temp tmp_ManualOrderIndicator )
+field CustOrderHandlingInst string[32]  = ( temp tmp_CustOrderHandlingInst ) 
+
+field QuoteSetID            string[4]   = ( temp tmp_QuoteSetID )
+field TotQuoteEntries       int         = ( temp tmp_TotQuoteEntries )
+
+field QuoteEntryID          string[12]  = ( get QuoteEntryID )
+field Symbol                string[12]  = ( get Symbol )
+field SecurityType          string[12]  = ( switch ( get SecurityType ) ( get SecurityType ) 
+    FUT FUTURE
+    OPT OPTION
+ )
+field SecurityID            int         = ( get SecurityID )
+field SecurityName          string[20]  = ( temp tmp_SecurityName )
+field SecurityIDSource      int         = ( get SecurityIDSource )
+field QuoteEntryRejectReason string[64] = ( switch ( get QuoteEntryRejectReason ) ( get QuoteEntryRejectReason ) 
+    1 UNKWON_SYMBOL
+    2 EXHCANGE_CLOSED
+    3 QUOTE_EXCEEDS_LIMIT
+    5 UNKNOWN_QUOTE
+    6 DUPLICATE_QUOTE
+    7 INVALID_BID_ASK_SPREAD
+    8 INVALID_PRICE
+    9 NOT_AUTHORIZED_TO_QUOTE_SECURITY
+    51 UNKNOWN_SYMBOL_AND_CACNEL_RESTING_QUOTE
+    52 EXCHANGE_CLOSED_AND_CANCEL_RESTING_QUOTE
+    53 QUOTE_EXCEEDS_LIMIT_AND_CANCEL_RESTING_QUOTE
+    54 TOO_LATE_TO_ENTER_AND_CANCEL_RESTING_QUOTE
+    55 UNKOWN_QUOTE_AND_CANCEL_RESTING_QUOTE
+    56 DUPLICATE_QUOTE_AND__CANCEL_RESTING_QUOTE
+    57 INVALID_BID_ASK_SPREAD_AND_CANCEL_RESTING_QUOTE
+    58 INVALID_PRICE_AND_CANCEL_RESTING_QUOTE
+    59 NOT_AUTHORIZED_TO_QUOTE_SECURITY_AND_CANCEL_RESTING_QUOTE
+    98 MASS_QUOTE_PROTECTION
+    99 OTHER
+    101 ORDER_QUANTITY_IS_OUTSIDE_THE_ALLOWABLE_RANGE
+    2137 ORDER_PRICE_IS_OUTSIDE_DAILY_LIMIT
+    2179 ORDER_PRICE_IS_OUTSIDE_BANDS
+ )

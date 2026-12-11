@@ -1,0 +1,69 @@
+date 0 99999999
+# ****************************************** Temp
+include _temp_trd
+include _temp_prl
+#include _temp_qte
+
+#for debugging
+#temp tmp_MarketID             string  = ( get MarketIDExtractedFromInstrumentCode )
+#include _img
+
+
+#****************************************** Quotes
+#Quotes disseminated by ICE are having null timestamps. QTE tick type based on EXCH_TIME. We can't do the same for ICE.
+#include _qte
+
+#Quotes for ICE are being generated based on QuotationContentMask plus filtering QH quotes having zero bid and ask prices
+
+
+#****************************************** Quotes
+# Quote message common data.
+
+
+temp is_QH_quote                 int     = ( and ( bit_and ( get QuotationContentMask ) ( const 6 ) ) ( const 1 ) )
+
+temp tmp_ASK_SIZE             long    =  ( get BestAskSize  ) 
+temp tmp_BID_SIZE             long    =  ( get BestBidSize  ) 
+temp tmp_ASK_PRICE            double  =  ( get BestAskPrice ) 
+temp tmp_BID_PRICE            double  =  ( get BestBidPrice ) 
+temp tmp_ASK_ORDER_COUNT      int     = ( get BestAskOrderCount )
+temp tmp_BID_ORDER_COUNT      int     = ( get BestBidOrderCount )
+
+#****************************************************************************************************************
+#* Quote Price Message Handling
+
+type[i] QTE     =  ( and 
+                         ( temp is_QH_quote ) 
+                         ( or ( cmp ne ( temp tmp_ASK_PRICE ) ( const 0 ) ) 
+                              ( cmp ne ( temp tmp_BID_PRICE ) ( const 0 ) )
+                          )
+                    )
+
+
+#Quotes disseminated by ICE are having null timestamps. We are storing ServerTimeL1 as EXCH_TIME
+field  EXCH_TIME            msectime    = ( get ServerTimeL1 )
+
+field  BID_PRICE            double     1 = ( temp tmp_BID_PRICE )
+field  BID_SIZE             long       2 = ( temp tmp_BID_SIZE )
+field  ASK_PRICE            double     3 = ( temp tmp_ASK_PRICE )
+field  ASK_SIZE             long       4 = ( temp tmp_ASK_SIZE )
+
+field BID_ORDER_COUNT       int        2 = ( temp tmp_BID_ORDER_COUNT )
+field ASK_ORDER_COUNT       int        2 = ( temp tmp_ASK_ORDER_COUNT )
+
+field  QUOTE_TYPE           int        2 = ( get QuotationContentMask )
+field OMDSEQ                int                = ( msecusecs )
+
+
+#****************************************** Trades
+include _trd
+
+field      MARKET_ICE_SystemPricedLegType         string[1] = ( get MARKET_ICE_SystemPricedLegType )
+field      MARKET_ICE_BlockTradeType              string[1] = ( get MARKET_ICE_BlockTradeType      )
+field      AggressorSide                          string[1] = ( get AggressorSide                  )
+
+#**************************************************************Index levels
+include _idx
+#**************************************************************PRL
+include _prl
+

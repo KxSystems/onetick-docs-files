@@ -1,0 +1,29 @@
+#https://www.tradinghours.com/markets/vse#holidays-2023
+20240101	# New Year's Day
+20240329	# Good Friday
+20240401	# Easter
+20240501	# National Day
+20241224	# Christmas (observed)
+20241225	# Christmas
+20241226	# St. Stephen's Day 
+20241231	# New Year's Day (observed)
+
+#https://www.tradinghours.com/markets/vse#holidays-2023
+20250101	# New Year's Day
+20250418	# Good Friday
+20250421	# Easter
+20250501	# National Day
+20251224	# Christmas (observed)
+20251225	# Christmas
+20251226	# St. Stephen's Day 
+20251231	# New Year's Day (observed)
+
+#https://www.tradinghours.com/markets/vse#holidays-2023
+20260101	# New Year's Day
+20260403	# Good Friday
+20260406	# Easter
+20260501	# National Day
+20260525	# Pentecost
+20261026	# National Day
+20261225	# Christmas
+20261226	# St. Stephen's Day

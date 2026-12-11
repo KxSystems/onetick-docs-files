@@ -1,0 +1,17 @@
+
+date 0 99999999
+
+#****************************************************************************************
+
+temp t_exch_time long = ( const nul )
+
+temp tmpBidTime         long        = ( activ_get_time 3 11 "Europe/Berlin" )
+temp tmpAskTime         long        = ( activ_get_time 8 11 "Europe/Berlin" )
+temp tmpTrdTime         long        = ( activ_get_time 15 16 "Europe/Berlin" )
+
+temp tmpLrpPriceTime    long        = ( if ( exists 858 ) ( time ( get 858 ) "%H:%M:%S.%q" "Europe/Berlin" ) 0 )
+temp tmpImbalanceTime   long        = ( if ( exists 675 ) ( offset_time_tz  t_exch_time "Europe/Berlin" ( get 675 ) ) nul )
+
+#****************************************************************************************
+
+include _common

@@ -1,0 +1,35 @@
+TRD_OB_JOIN_EXAMPLE.otq converted to TXT
+
+[TRD_OB_JOIN]
+COMMENT = As an input the TRD_OB_JOIN EP takes a time series of ticks of type TRD and a time series of ticks of type OB. First source node name is TRD and the second's OB appropriately.
+CPU_NUMBER = 1
+NODE_1 = PASSTHROUGH
+NODE_1_BIND_SECURITY = FULL_DEMO_OB1::GS 0
+NODE_1_NAME = OB
+NODE_1_TICK_TYPE = OB
+NODE_1_X = 1272
+NODE_1_Y = 516
+NODE_3 = PASSTHROUGH
+NODE_3_BIND_SECURITY = FULL_DEMO_L1::GS 0
+NODE_3_NAME = TRD
+NODE_3_TICK_TYPE = TRD
+NODE_3_X = 968
+NODE_3_Y = 514
+PROCESS_DBS_CONCURENTLY = 0
+QUERY_BATCH_SIZE = 0
+ROOT = TRD_OB_JOIN(ORDER_BOOK_DELAY=5,MAX_LEVELS=5)
+ROOT_SOURCE =  NODE_3 NODE_1
+ROOT_X = 1122
+ROOT_Y = 860
+SHOW_TEMPLATE = 
+TYPE = GRAPH
+
+[_meta]
+app_version = OneTick Display Release: 1.5.0 Build timestamp : Dec-15-2010  11:56:36
+ApplyTimesDaily = 0
+end = 20060601160000000
+file_version = 1.0
+RunningQuery = 0
+start = 20060601093000000
+SYMBOL_DATE = 
+TZ = America/New_York

@@ -1,0 +1,200 @@
+nameOverride: ""
+fullnameOverride: ""
+
+commonAnnotations: {}
+commonLabels:
+  onetick-flag: "1"
+
+licenseServers: "ls-license-server-0.ls-license-server:40001"
+restartPolicy: OnFailure
+image:
+  repository: server
+  #pullPolicy: IfNotPresent
+  # Overrides the image tag whose default is 'latest_stable'
+  release: latest
+  #pullSecrets: []
+
+#cronjobSchedule: 
+
+args: 
+  - "-commands_file $(OMD_KUBE_VOLUME_CONFIG)/command_file.txt  -dbname TEST_DB -datadate 20070423  -cluster_name TEST_CLUSTER"
+#we can set datadate from `date +%Y%m%d` command
+diagnosticMode:
+  enabled: false
+  appendToCommand: false #TODO implement
+  command:
+    - sleep
+  args:
+    - "infinity"
+
+volumes:  
+  - name: config
+    configMap:
+      name: "{{.omd.fullname}}" 
+  - name: data
+    persistentVolumeClaim:
+      claimName: "{{.omd.fullname}}"  
+  - name: onetick-dist
+    hostPath:
+      path: /var/local/onetick_dist/a36ba237/one_market_data
+      type: DirectoryOrCreate
+volumeMounts:
+  - mountPath: /home/omd/client_data/config
+    name: config
+    readOnly: true
+  - mountPath: /home/omd/data
+    name: data
+  - mountPath: /home/omd/one_market_data
+    name: onetick-dist
+
+resources:
+  limits:
+    cpu: 100m
+    memory: 128Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
+
+#podLabels: {}
+#podAnnotations: {}
+
+#nodeSelector: {}
+
+#tolerations: []
+
+#affinity: {}
+
+#podSecurityContext: {}
+  # fsGroup: 2000
+
+#containerSecurityContext: {}
+  # capabilities:
+  #   drop:
+  #   - ALL
+  # readOnlyRootFilesystem: true
+  # runAsNonRoot: true
+  # runAsUser: 1000
+
+env: 
+  - name: USE_GRANT_LICENSE_MODE
+    value: "0"
+  - name: ONE_TICK_CONFIG
+    value: $(OMD_KUBE_VOLUME_CONFIG)/one_tick_config.txt
+
+extraObjects:
+
+- apiVersion: v1
+  kind: PersistentVolumeClaim
+  metadata:
+    name: "{{.omd.fullname}}"
+  spec:
+    storageClassName: local
+    accessModes:
+      - ReadWriteOnce
+    resources:
+      requests:
+        storage: 1Gi
+- apiVersion: v1
+  kind: PersistentVolume
+  metadata:
+    name: "{{.omd.fullname}}"
+  spec:
+    capacity:
+      storage: 1Gi
+    volumeMode: Filesystem
+    accessModes:
+    - ReadWriteOnce
+    persistentVolumeReclaimPolicy: Delete
+    storageClassName: local
+    local:
+      path: /mnt
+    claimRef:
+      name: "{{.omd.fullname}}"
+      namespace: "{{.Release.Namespace}}"
+    nodeAffinity:
+      required:
+        nodeSelectorTerms:
+          - matchExpressions:
+            - key: kubernetes.io/os
+              operator: In
+              values:
+              - linux
+- apiVersion: v1
+  kind: ConfigMap
+  metadata:
+    name: "{{.omd.fullname}}"
+  data:
+    one_tick_config.txt: |
+      ONE_TICK_CONFIG.ALLOW_ENV_VARS=TRUE
+      DB_LOCATOR.DEFAULT = "${OMD_KUBE_VOLUME_CONFIG}/locator.default"
+      SERVER_LOGGING_LEVEL = "3"
+      ONE_TICK_LICENSE_FILE = "/tmp/onetick_license.dat"  
+      LICENSE_TICK_SERVERS = "${OMD_KUBE_LICENSE_SERVER}"
+      DEBUG_LEVEL=3
+      COMPATIBILITY.ALLOW_WRITE_TEXT_BY_DEFAULT=true
+      HIDDEN.PERF.ARCHIVE_SYMBOL_ORDERING_ALGORITHM=1
+      SOCKET.TCP_KEEPALIVE_INTERVAL_SEC = 30
+      SOCKET.TCP_KEEPALIVE_RETRY_COUNT = 100
+      #GRANT_MODE_LICENSE_KEY="new_key123"
+      
+    command_file.txt: |
+      id1|ascii_loader_daily.exe -format $(OMD_KUBE_VOLUME_CONFIG)/format.config -files $(OMD_KUBE_VOLUME_CONFIG)/ascii.txt |10
+
+    locator.default: |
+      <VERSION_INFO VERSION="2"/>
+      <DATABASES>
+        <DB ID="TEST_DB" AUTO_DISCOVER_MOUNTS=true>
+          <LOCATIONS>
+            <location access_method="file" location="${OMD_KUBE_VOLUME_DATA}/TEST_DATA" start_time="19800101000000" end_time="20300101000000" />
+          </LOCATIONS>
+        </DB>
+      </DATABASES>
+      <CLUSTERS>
+        <CLUSTER ID="TEST_CLUSTER" JOB_CLIENT="KUBERNETES_JOB" KUBERNETES_JOB_TEMPLATE_FILE="/var/run/onetick.com/cluster-archive-loader/template.yaml" KUBERNETES_REMOTE_LOGS_DIR="" ></CLUSTER>
+      </CLUSTERS>
+
+    ascii.txt: |
+      Symbol,Time,TRADEDATE,EXCH_TIME,BRKR_NAME,PRICE,SIZE,BUY_SELL_FLAG,DELETED_TIME,TICK_STATUS,RECORD_TYPE,NUM_PARTICIPANTS,ORDER_ID
+      PRL,2007-04-23 11:45:13:441,0,,6NM7,0.0000000,0,0,,0,Z,0
+      PRL,2007-04-23 11:45:13:441,20070423,2007-04-23 21:45:13:000,6NM7,83.5500000,2,0,,0,R,1,11
+      PRL,2007-04-23 11:45:13:441,20070423,2007-04-23 21:45:13:000,6NM7,83.5300000,2,0,,0,R,1,12
+      PRL,2007-04-23 11:45:13:441,20070423,2007-04-23 21:45:13:000,6NM7,83.5000000,5,0,,0,R,1,13
+      PRL,2007-04-23 11:45:13:441,20070423,2007-04-23 21:45:13:000,6NM7,83.6900000,4,1,,0,R,3,14
+
+    format.config: |
+      symbol_index=4
+      time_index=1
+      config=norm_config.txt
+      delimiter=,
+      ignore_first_line=1
+      timeformat=DASHDATE_TIME_MSEC 
+      timezone=GMT
+      stop_on_new_date=0
+      
+    norm_config.txt: |
+      date 0 99999999
+
+      type[s] PRL = ( value_eq 0 PRL )
+
+      field tradedate int             1 = ( get 2 )
+      field exch_time msectime        2 = (  time ( get 3 ) "%Y-%m-%d %H:%M:%S:%q" GMT  )
+      field[k] price double           3 = ( get 5 )
+      field size int                  4 = ( get 6 )
+      field num_participants int      7 = ( get 11 )
+      field buy_sell_flag int         5 = ( get 7 )
+      field deleted_time msectime     6 = ( get 8 )
+      field tick_status int           6 = ( get 9 )
+      field record_type  string[1]    6 = ( get 10 )
+      field[k] ORDER_ID 	     string[16]  = ( get 12 )
+
+
+serviceAccount:
+  create: true
+  # The name of the service account to use.
+  # If not set and create is true, a name is generated using the fullname template
+  # name: "ff"
+  # Annotations to add to the service account
+  #annotations: {}
+
+#tests:
+#  deletePodsAfterTests: true #TODO add ,hook-failed hook delteion policy in this case user can not run tests with --logs arg

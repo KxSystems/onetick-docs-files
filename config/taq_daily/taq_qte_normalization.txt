@@ -1,0 +1,73 @@
+#------- Normalization for specification v2.2a -----------
+date 20161003 20171106
+
+include _file_date
+
+type QTE = ( exists q.Timestamp )
+
+field EXCHANGE string[1] 7 = ( get q.Exchange )
+field BID_PRICE  double = ( get q.Bid_Price )
+field BID_SIZE  long = ( get q.Bid_Size )
+field ASK_PRICE  double = ( get q.Offer_Price )
+field ASK_SIZE long = ( get q.Offer_Size )
+field COND string[1] 5 = ( get q.Quote_Condition )
+# SEQ_NUM has max size 20 numeric chars. It should be compressed as during the day we will have much less unique values
+field SEQ_NUM long = ( get q.Sequence_Number )
+field NBBO_IND  string[1] 5 = ( get q.National_BBO_Ind )
+field FINRA_BBO_IND string[1] 5  = ( get a.FINRA_BBO_Indicator )
+field FINRA_ADF_MPID_IND  string[1] 5 = ( get q.FINRA_ADF_MPID_Indicator )
+#field CORR  string[1] 5 = ( get q.Quote_Cancel_Correction )
+field SOURCE string[1] 5  = ( get q.Source_Of_Quote )
+field RPI string[1] 5  = ( get q.Retail_Interest_Indicator )
+field RESTRICTION_IND string[1] 5  = ( get q.Short_Sale_Restriction_Indicator )
+field LULD_BBO_IND string[1] 5  = ( get q.LULD_BBO_Indicator )
+field SIP_MSG_ID string[1] 5  = ( get q.SIP_Generated_Message_Identifier )
+field NBBO_LULD_IND  string[1] 5 = ( get q.LULD_NBBO_Indicator )
+field PARTICIPANT_TIME nsectime = ( if ( exists q.Participant_Timestamp ) ( nsectime ( strcat ( temp file_date ) ( get q.Participant_Timestamp ) ) "%Y%m%d%H%M%S%J" EST5EDT ) 0 )
+field FINRA_ADF_TIME nsectime = ( if ( exists q.FINRA_ADF_Timestamp ) ( nsectime ( strcat ( temp file_date ) ( get q.FINRA_ADF_Timestamp ) ) %Y%m%d%H%M%S%J EST5EDT ) 0 )
+field FINRA_ADF_IND string[1] 5 = ( get q.FINRA_ADF_Market_Participant_Quote_Indicator )
+
+field DELETED_TIME msectime 4 = ( const 0 )
+field TICK_STATUS       int 4 = ( const 0 )
+cancel = ( value_eq  q.Quote_Cancel_Correction "B" )
+insert = ( value_eq q.Quote_Cancel_Correction "C" )
+matchmethod findseqnum SEQ_NUM SEQ_NUM
+correctmethod copy
+
+
+#------- Normalization for specification v3.0b -----------
+date 20171106 99999999
+
+include _file_date
+
+type QTE = ( exists q.Timestamp )
+
+field EXCHANGE string[1] 7 = ( get q.Exchange )
+field BID_PRICE  double = ( get q.Bid_Price )
+field BID_SIZE  long = ( get q.Bid_Size )
+field ASK_PRICE  double = ( get q.Offer_Price )
+field ASK_SIZE long = ( get q.Offer_Size )
+field COND string[1] 5 = ( get q.Quote_Condition )
+# SEQ_NUM has max size 20 numeric chars. It should be compressed as during the day we will have much less unique values
+field SEQ_NUM long = ( get q.Sequence_Number )
+field NBBO_IND  string[1] 5 = ( get q.National_BBO_Ind )
+field FINRA_BBO_IND string[1] 5  = ( get a.FINRA_BBO_Indicator )
+field FINRA_ADF_MPID_IND  string[1] 5 = ( get q.FINRA_ADF_MPID_Indicator )
+#field CORR  string[1] 5 = ( get q.Quote_Cancel_Correction )
+field SOURCE string[1] 5  = ( get q.Source_Of_Quote )
+field RPI string[1] 5  = ( get q.Retail_Interest_Indicator )
+field RESTRICTION_IND string[1] 5  = ( get q.Short_Sale_Restriction_Indicator )
+field LULD_BBO_IND string[1] 5  = ( get q.LULD_BBO_Indicator )
+field SIP_MSG_ID string[1] 5  = ( get q.SIP_Generated_Message_Identifier )
+field NBBO_LULD_IND  string[1] 5 = ( get q.LULD_NBBO_Indicator )
+field PARTICIPANT_TIME nsectime = ( if ( exists q.Participant_Timestamp ) ( nsectime ( strcat ( temp file_date ) ( get q.Participant_Timestamp ) ) "%Y%m%d%H%M%S%J" EST5EDT ) 0 )
+field FINRA_ADF_TIME nsectime = ( if ( exists q.FINRA_ADF_Timestamp ) ( nsectime ( strcat ( temp file_date ) ( get q.FINRA_ADF_Timestamp ) ) %Y%m%d%H%M%S%J EST5EDT ) 0 )
+field FINRA_ADF_IND string[1] 5 = ( get q.FINRA_ADF_Market_Participant_Quote_Indicator )
+field SECURITY_STATUS_IND string[2] = ( get q.SECURITY_STATUS_IND )
+
+field DELETED_TIME msectime 4 = ( const 0 )
+field TICK_STATUS       int 4 = ( const 0 )
+cancel = ( value_eq  q.Quote_Cancel_Correction "B" )
+insert = ( value_eq q.Quote_Cancel_Correction "C" )
+matchmethod findseqnum SEQ_NUM SEQ_NUM
+correctmethod copy

@@ -1,0 +1,106 @@
+
+#****************************************************************************************
+#type[i] TEST = ( printif ( const 1 ) "\n-------------------- \t" ( symbol ) " fid11:\n" ( get 11 ) )
+
+#****************************************************************************************
+type TRD = ( value_eq 11 2 13 16 19 )
+
+field SIZE              int          = ( getone 90 70 )
+field PRICE             double       = ( / ( getone 91 71 ) ( switch ( getone 92 72 ) 1 -1 10 -2 100 -3 1000 -4 10000 -5 100000 -6 1000000 ) )
+field ACC_VOLUME        long         = ( getone 93 73 )
+field EXCHANGE          string[4]  1 = ( getone 94 74 )
+field BUY_SELL_FLAG     int        1 = ( or ( value_eq 95 SELL ) ( value_eq 75 SELL ) ) # need to check this
+field TRADE_PROPERTY    string[4]  1 = ( regex_extract "^([\\x20-\\x7e]{0,4})" ( getone 96 76 ) \0 )
+field TRADE_ID          long       0 = ( getone 97 77 )
+field TRADE_IS_HIGH     int        1 = ( getone 98 78 )
+field TRADE_IS_LOW      int        1 = ( getone 99 79 )
+field IS_CANCELLED      int        1 = ( getone 100 80 )
+field IS_CORRECTED      int        1 = ( getone 101 81 )
+field IS_PREV_SESS_LAST int        1 = ( getone 102 82 )
+field EXCH_TIME         msectime   0 = ( wombat_time ( get 13 ) EST5EDT )
+field EXCH_TIME_NANO    long       0 = ( get 17 )
+
+field ORIG_TRADE_ID     long       0 = ( get 97 )
+field TICK_STATUS       int        2 = ( const 0 )
+field DELETED_TIME      msectime   2 = ( const 0 )
+field EXCHANGE_ORDER_ID string[8]	= ( getone 87 107 )
+
+# Not sure about the values here, need to check and fix if different
+cancel = ( value_eq 80 1 )
+insert = ( value_eq 81 1 )
+matchmethod multi_field_compare TRADE_ID ORIG_TRADE_ID
+
+#****************************************************************************************
+# This is market imbalance tick type 
+type IMB = ( value_eq 11 3 )
+
+field SIDE              				int        	1 = ( get 110 )
+field PRICE             				double        = ( / ( get 111 ) ( switch ( get 112 ) 1 -1 10 -2 100 -3 1000 -4 10000 -5 100000 -6 1000000 ) )
+field SIZE              				int           = ( get 113 )
+field EXCHANGE          				string[4]   1 = ( get 114 )
+field TOTAL_IMB         				int           = ( get 115 )
+field MARKET_IMB        				int           = ( get 116 )
+field IMB_TYPE                          string[12]	1 = ( get 117 )
+field FEED_SPEC_DATA    				int  		1 = ( get 118 )
+field CLOSING_CLEARING_PRICE_NUMERATOR	int    		  = ( get 320 )
+field PRICE_SCALE_FACTOR 				int 1 		  = ( get 112 )
+field EXCH_TIME         				msectime   	0 = ( wombat_time ( get 13 ) EST5EDT )
+field EXCH_TIME_NANO    				long   	   	0 = ( get 17 )
+
+#****************************************************************************************
+# This is the Option Attributes type 
+type OPT = ( value_eq 11 11 )
+
+field UNDERLYER         string[16] 1 = ( get 120 )
+field OPRA_NAME         string[5]  1 = ( get 121 )
+field SYMBOL_NAME       string[6]  1 = ( get 122 )
+field EXP_DATE          string[8]  1 = ( strcat ( get 124 ) "/" ( get 125 ) "/" ( get 123 ) )  # this will be in "MM/DD/YY" format"
+field PUT_CALL          string[1]  1 = ( get 126 )
+field STRIKE_PRICE      double       = ( strcat ( get 127 ) "." ( get 128 ) )
+field OPEN_INT          int        1 = ( get 129 )
+field EXCHANGE          string[4]  1 = ( get 130 )
+field UNDERLYING_INDEX  int        0 = ( get 131 )
+field SERIES_INDEX      int        0 = ( get 132 )
+
+#****************************************************************************************
+type DAY = ( value_eq 11 6 )
+
+field HIGH_PRICE       		double	=	( / ( get 20 ) ( switch ( get 21 ) 1 -1 10 -2 100 -3 1000 -4 10000 -5 100000 -6 1000000 ) )
+field HIGH_PRICE_INVALID	int		=	( get 220 )
+field LOW_PRICE        		double	=	( / ( get 22 ) ( switch ( get 23 ) 1 -1 10 -2 100 -3 1000 -4 10000 -5 100000 -6 1000000 ) )
+field LOW_PRICE_INVALID		int		=	( get  221 )
+field OPEN_PRICE			double	=	( / ( get 222 ) ( switch ( get 223 ) 1 -1 10 -2 100 -3 1000 -4 10000 -5 100000 -6 1000000 ) )
+field CLOSE_PRICE			double	=	( / ( get 224 ) ( switch ( get 225 ) 1 -1 10 -2 100 -3 1000 -4 10000 -5 100000 -6 1000000 ) )
+field CLOSE_PRICE_YEAR		int		=	( get 226 )
+field CLOSE_PRICE_MONTH		int		=	( get 227 )
+field CLOSE_PRICE_DAY		int		=	( get 228 )
+field LAST_PRICE			double 	=	( / ( get 229 ) ( switch ( get 230 ) 1 -1 10 -2 100 -3 1000 -4 10000 -5 100000 -6 1000000 ) )
+field SYMBOL_TYPE			byte 	=	( get 231 )
+field EXCHANGE_ID			byte 	=	( get 232 )
+
+#****************************************************************************************
+type CLS = ( value_eq 11 5 )
+
+field PREVIOUS_DAY_CLOSING_PRICE	double	=	( get 27 )
+
+#****************************************************************************************
+type LULD = ( value_eq 11 20 )
+
+field EXCH_TIME			msectime	= ( wombat_time ( / ( get 17 ) ( const 1000000000 ) ) EST5EDT )
+field LIMIT_DOWN_PRICE	double		= ( get 251 )
+field LIMIT_UP_PRICE	double		= ( get 252 )
+field EFFECTIVE_TIME	msectime	= ( if ( value_eq 254 0 ) nul ( wombat_time ( / ( get 254 ) ( const 1000000000 ) ) EST5EDT ) )
+
+#****************************************************************************************
+type ERR = ( value_eq 11 15 21 )
+
+field CHANNEL_ID					int			= ( getone 260 265 )
+field NUMBER_OF_SKIPPED_MESSAGES	long		= ( getone 261 266  )
+field CHANNEL_STATUS				int			= ( if ( exists 267 ) ( get 267 ) ( const -1 ) )
+field SOURCE_TIMESTAMP				msectime	= ( wombat_time ( get 13 ) EST5EDT )
+
+#****************************************************************************************
+type ERROR_MESSAGE = ( const 1 )
+
+field MESSAGE_TYPE    int           = ( get 11 )
+field MESSAGE         string[300] 0 = ( msgtext )

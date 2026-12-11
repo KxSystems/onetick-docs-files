@@ -1,0 +1,6 @@
+#_____ALERT High Low
+# * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+#type ALERT_1 = ( exists 388 394 )
+
+#field TRADE_HIGH		    double    = ( get 388 )
+#field TRADE_LOW         	    double    = ( get 394 )

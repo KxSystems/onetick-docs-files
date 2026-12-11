@@ -1,0 +1,58 @@
+
+#insert Z tick on first order add message
+type[i] PRL = ( and ( value_eq Msg_Type 100 ) ( eq ( temp order_index ) 1 ) )
+descriptor_property PRICE_NOT_KEY 1
+field_property PRICE UNINITIALIZED_VALUE -1
+
+field    PRICE                               double            = ( const 0 )
+field    SIZE                                int               = ( const 0 )
+field    BUY_SELL_FLAG                       int        1      = ( const 0 )
+field    RECORD_TYPE                         string[1]  1      = ( const Z )
+field[k] ORDER_ID                            int        0      = ( const "" )
+
+field    TICK_STATUS                         int        2      = ( const 0 )
+field    DELETED_TIME                        msectime   2      = ( const 0 )
+
+field    CHANNEL_SEQUENCENUMBER              int        3      = ( const 0 )
+field    ORDERIDGTCINDICATOR                 int        3      = ( const 0 )
+field    TRADESESSION                        int        3      = ( const 0 )
+field    REASONCODE                          int        3      = ( const 0 )
+
+#Add order message or modify message
+type PRL = ( value_eq Msg_Type 100 101 )
+descriptor_property PRICE_NOT_KEY 1
+field_property PRICE UNINITIALIZED_VALUE -1
+
+field    PRICE                               double            = ( get Price  )
+field    SIZE                                int               = ( get Volume )
+field    BUY_SELL_FLAG                       int         1     = ( switch ( get Side ) 9 B 0 S 1 )
+field    RECORD_TYPE                         string[1]   1     = ( const R )
+field[k] ORDER_ID                            int         0     = ( get OrderID )
+                                                               
+field    TICK_STATUS                         int         2     = ( const 0 )
+field    DELETED_TIME                        msectime    2     = ( const 0 )
+
+field    CHANNEL_SEQUENCENUMBER              int         3           =   ( get SequenceNumber                           ) 
+field    ORDERIDGTCINDICATOR                 int         3           =   ( get OrderIDGTCIndicator                      )
+field    TRADESESSION                        int         3           =   ( get TradeSession                             )
+field    REASONCODE                          int         3           =   ( if ( value_eq Msg_Type 101 ) ( get ReasonCode ) ( const 0 ) )
+
+#Delete order message
+type PRL = ( value_eq Msg_Type 102 )
+descriptor_property PRICE_NOT_KEY 1
+field_property PRICE UNINITIALIZED_VALUE -1
+
+field    PRICE                               double        = ( const -1 )
+field    SIZE                                int           = ( const 0 )
+field    BUY_SELL_FLAG                       int         1 = ( switch ( get ORDER_DELETE_Side ) 9 B 0 S 1 )
+field    RECORD_TYPE                         string[1]   1 = ( const R )
+field[k] ORDER_ID                            int         0 = ( get OrderID )
+                                                         
+field TICK_STATUS                            int         2 = ( const 0 )
+field DELETED_TIME                           msectime    2 = ( const 0 )
+
+field    CHANNEL_SEQUENCENUMBER              int         3 = ( get SequenceNumber                           ) 
+field    ORDERIDGTCINDICATOR                 int         3 = ( get ORDER_DELETE_OrderIDGTCIndicator         )
+field    TRADESESSION                        int         3 = ( const 0                                      )
+field    REASONCODE                          int         3 = ( get ORDER_DELETE_ReasonCode )
+

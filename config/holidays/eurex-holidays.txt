@@ -1,0 +1,66 @@
+#https://www.eurex.com/ex-en/trade/trading-calendar/holiday-regulations
+20260101	# New Year's Day
+20260403	# Good Friday
+20260406	# Easter
+20260501	# Labor Day
+#20261224	# Christmas Eve*
+20261225	# Christmas Day
+20261226	# Boxing Day
+#20261231	# New Year's Eve*
+# *No trading; clearing and settlement are open if the holiday is not on a Saturday or Sunday.
+
+#https://www.tradinghours.com/markets/eurex
+20250101	# New Year's Day
+20250418	# Good Friday
+20250421	# Easter
+20250501	# Labor Day
+#20251224	# Christmas*
+20251225	# Christmas
+20251226	# Boxing Day
+#20251231	# New Year's Day*
+#* Indicates the market is closed in observance of the holiday on a different date than when the holiday officially occurs. This is typically the case when a holiday falls on a non-business day.
+
+#https://www.tradinghours.com/markets/eurex
+20240101
+20240329
+20240401
+20241224
+20241225
+20241226
+20241231
+
+#https://www.tradinghours.com/markets/eurex
+20230407
+20230410
+20231225
+20231226
+
+#https://www.eurex.com/resource/blob/2886140/4d54ac63954666bae267e3415c8bf852/data/tradingcalendar_2022_en.pdf
+20220415
+20220418
+20221226
+
+#https://www.eurex.com/resource/blob/2348622/c94c769beadd9ec4d0f191d918344f00/data/tradingcalendar_2021_en.pdf
+20210101
+20210402
+20210405
+
+#https://www.eurexchange.com/resource/blob/1690338/79a69676b13b520d767b759ef69f0aba/data/tradingcalendar_2020_en.pdf
+20200101
+20200410
+20200413
+20200501
+20201225
+
+#https://www.tradinghours.com/exchanges/eurex/market-holidays/2019
+20190101
+20190419
+20190422
+20190501
+20190610
+20191003
+20191224
+20191225
+20191226
+20191231
+
