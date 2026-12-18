@@ -1,0 +1,24 @@
+VERIFY_DEMO_L1_AA.otq converted to TXT
+
+[Graph_1]
+COMMENT = SQL query on DEMO_L1 AA for SIZE > 1000
+CPU_NUMBER = 1
+NESTED_OTQS_USE_ONLY_SINKS_FOR_OUTPUT = FALSE
+ROOT = SQL(QUERY="select TIMESTAMP,PRICE,SIZE,EXCHANGE from DEMO_L1.TRD where symbol_name='AA' and start_time='2003-12-01 9:30 EST5EDT' and end_time='2003-12-01 16:00 EST5EDT' and SIZE>1000")
+ROOT_EP_PARAMETERS_FLAG = -2
+ROOT_X = 1200
+ROOT_Y = 448
+one_to_many_symbol_mapping = 0
+SECURITY = LOCAL
+SHOW_TEMPLATE =
+TYPE = GRAPH
+
+[_meta]
+ApplyTimesDaily = 0
+end = UT1070280000.0.0
+execute_based_on_query_structure = 1
+file_version = 1.0
+RunningQuery = 0
+start = UT1070222400.0.0
+SYMBOL_DATE = 20031201
+TZ =

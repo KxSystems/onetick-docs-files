@@ -1,0 +1,24 @@
+
+[Graph_1]
+COMMENT = Show tick descriptor for NASDAQ_IDX COMP DAY tick type
+CPU_NUMBER = 1
+NESTED_OTQS_USE_ONLY_SINKS_FOR_OUTPUT = FALSE
+ROOT = SHOW_TICK_DESCRIPTOR
+ROOT_EP_PARAMETERS_FLAG = -2
+ROOT_TICK_TYPE = DAY
+ROOT_X = 1302
+ROOT_Y = 448
+one_to_many_symbol_mapping = 0
+SECURITY = NASDAQ_IDX::COMP 0
+SHOW_TEMPLATE =
+TYPE = GRAPH
+
+[_meta]
+ApplyTimesDaily = 0
+end = 20260505200000000
+execute_based_on_query_structure = 1
+file_version = 1.0
+RunningQuery = 0
+start = 20260428093000000
+SYMBOL_DATE =
+TZ = EST5EDT

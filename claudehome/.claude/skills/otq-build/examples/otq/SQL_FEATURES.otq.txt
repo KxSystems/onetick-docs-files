@@ -1,0 +1,66 @@
+SQL_FEATURES.otq converted to TXT
+
+[ParamVwap]
+COMMENT = SQL with OTQ parameters: $SYM and $BUCKET are substituted into the SQL text before it runs (VWAP and volume per bucket).
+CPU_NUMBER = 1
+NESTED_OTQS_USE_ONLY_SINKS_FOR_OUTPUT = TRUE
+one_to_many_symbol_mapping = 0
+PARAMETER = SYM MSFT
+PARAMETER = BUCKET 1h
+SQL = SELECT vwap(PRICE_FIELD_NAME = PRICE, SIZE_FIELD_NAME = SIZE) VWAP, SUM(SIZE) VOLUME\
+FROM TRAIN_A_PRL_TRD.TRD\
+WHERE start_time = '2018-02-01 09:30 EST5EDT' AND end_time = '2018-02-01 16:00 EST5EDT' AND SYMBOL_NAME = '$SYM'\
+GROUP BY time_bucket($BUCKET)
+TYPE = SQL
+
+[MetaTimes]
+COMMENT = SQL without start_time/end_time: the query start/end times ([_meta] or -s/-e) are used.
+CPU_NUMBER = 1
+NESTED_OTQS_USE_ONLY_SINKS_FOR_OUTPUT = TRUE
+one_to_many_symbol_mapping = 0
+SQL = SELECT COUNT(*) TRADES, first(PRICE) FIRST_PX, last(PRICE) LAST_PX\
+FROM TRAIN_A_PRL_TRD.TRD\
+WHERE SYMBOL_NAME = 'MSFT'
+TYPE = SQL
+
+[LagLead]
+COMMENT = Window functions LAG, LEAD and ROW_NUMBER over the ORCL trades of one minute.
+CPU_NUMBER = 1
+NESTED_OTQS_USE_ONLY_SINKS_FOR_OUTPUT = TRUE
+one_to_many_symbol_mapping = 0
+SQL = SELECT TIMESTAMP, PRICE, LAG(PRICE) OVER (ORDER BY TIMESTAMP) PREV_PX, LEAD(PRICE) OVER (ORDER BY TIMESTAMP) NEXT_PX,\
+ROW_NUMBER() OVER (ORDER BY TIMESTAMP) RN\
+FROM TRAIN_A_PRL_TRD.TRD\
+WHERE start_time = '2018-02-01 10:00 EST5EDT' AND end_time = '2018-02-01 10:01 EST5EDT' AND SYMBOL_NAME = 'ORCL'
+TYPE = SQL
+
+[CaseHaving]
+COMMENT = CASE expression in GROUP BY, plus HAVING: MSFT block trades (SIZE >= 1000) vs normal trades.
+CPU_NUMBER = 1
+NESTED_OTQS_USE_ONLY_SINKS_FOR_OUTPUT = TRUE
+one_to_many_symbol_mapping = 0
+SQL = SELECT CASE WHEN SIZE >= 1000 THEN 'BLOCK' ELSE 'NORMAL' END KIND, COUNT(*) TRADES, SUM(SIZE) VOLUME\
+FROM TRAIN_A_PRL_TRD.TRD\
+WHERE start_time = '2018-02-01 09:30 EST5EDT' AND end_time = '2018-02-01 16:00 EST5EDT' AND SYMBOL_NAME = 'MSFT'\
+GROUP BY CASE WHEN SIZE >= 1000 THEN 'BLOCK' ELSE 'NORMAL' END\
+HAVING COUNT(*) > 10
+TYPE = SQL
+
+[CallOtq]
+COMMENT = SQL selecting from another OTQ (OTQ_FILES view). The outer query time range (here [_meta] 09:30-10:00) is applied to the called query. The name is resolved via OTQ_FILE_PATH; use an absolute path otherwise.
+CPU_NUMBER = 1
+NESTED_OTQS_USE_ONLY_SINKS_FOR_OUTPUT = TRUE
+one_to_many_symbol_mapping = 0
+SQL = SELECT * FROM OTQ_FILES."SQL_TRAIN_5_TOP10_TRADES.otq::SQL_Query" LIMIT 3
+TYPE = SQL
+
+[_meta]
+ApplyTimesDaily = 0
+start = 20180201093000000
+end = 20180201100000000
+execute_based_on_query_structure = 1
+file_version = 1.0
+RunningQuery = 0
+SYMBOL_DATE =
+TZ = EST5EDT
+USER_NAME =

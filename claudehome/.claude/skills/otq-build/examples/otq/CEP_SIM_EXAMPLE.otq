@@ -1,0 +1,61 @@
+
+[Inner]
+COMMENT = Inner query polled by CEP_SIMULATOR: NBBO ticks for the symbol, merged with a TICK_GENERATOR tick every second (field DUMMYHB = current time). MERGE(STABILIZE_SCHEMA=true) keeps one schema for both inputs.
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST = 
+end_expression = 
+NESTED_OTQS_USE_ONLY_SINKS_FOR_OUTPUT = TRUE
+NODE_1 = TICK_GENERATOR(BUCKET_INTERVAL=1,FIELDS="DUMMYHB=Now()")
+NODE_1_EP_PARAMETERS_FLAG = -2
+NODE_1_NESTED_INPUT =  IN_1
+NODE_1_X = 2128
+NODE_1_Y = 224
+NODE_7 = PASSTHROUGH
+NODE_7_EP_PARAMETERS_FLAG = -2
+NODE_7_NESTED_INPUT =  IN
+NODE_7_TICK_TYPE = NBBO
+NODE_7_X = 661
+NODE_7_Y = 327
+one_to_many_symbol_mapping = 0
+ROOT = MERGE(STABILIZE_SCHEMA=true)
+ROOT_EP_PARAMETERS_FLAG = -2
+ROOT_NESTED_OUTPUT =  OUT
+ROOT_SOURCE =  NODE_7 NODE_1
+ROOT_X = 1332
+ROOT_Y = 747
+RunningQuery = 0
+SECURITY = US_COMP_REPLAY::TSM 0
+SHOW_TEMPLATE = 
+start_expression = 
+TYPE = GRAPH
+
+[CEP_SIM]
+COMMENT = Simulated real-time query: CEP_SIMULATOR runs THIS::Inner over the query interval and then again every CEP_SIMULATION_INTERVAL (1 s), passing on only the newly arrived ticks. Run with -running_query true. The unbound symbol of the inner query is replaced by the symbol of this query.
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST = 
+NESTED_OTQS_USE_ONLY_SINKS_FOR_OUTPUT = TRUE
+one_to_many_symbol_mapping = 0
+ROOT = CEP_SIMULATOR(OTQ_FILE_PATH="THIS::Inner",CEP_SIMULATION_INTERVAL=1)
+ROOT_EP_PARAMETERS_FLAG = -2
+ROOT_NESTED_INPUT =  IN
+ROOT_NESTED_OUTPUT =  OUT
+ROOT_X = 901
+ROOT_Y = 453
+SECURITY = US_COMP_REPLAY::TSM 0
+SHOW_TEMPLATE = 
+TYPE = GRAPH
+
+[_meta]
+app_version = QueryDesigner Build timestamp: 20260924120000
+ApplyTimesDaily = 0
+end = 20261023000000000
+end_expression = Now()+1000*60*60
+execute_based_on_query_structure = 1
+file_version = 2.0
+RunningQuery = 1
+start = 20261022000000000
+start_expression = Now()-1000*60*60*6
+SYMBOL_DATE = 
+TZ = GMT
+USER_NAME =
+version_history = RunningQuery 2.0 start_expression 2.0 end_expression 2.0

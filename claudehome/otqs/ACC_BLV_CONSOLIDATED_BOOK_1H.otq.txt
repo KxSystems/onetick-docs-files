@@ -1,0 +1,34 @@
+ACC_BLV_CONSOLIDATED_BOOK_1H.otq converted to TXT
+
+[ACC_BLV_CONSOLIDATED_BOOK_1H]
+COMMENT = Consolidated order-book snapshot for TRAIN_A_PRL_TRD::ACC and TRAIN_A_PRL_TRD::BLV, one snapshot every 1-hour bucket, 2018-02-01 to 2018-02-02.\
+  Built on the same pattern as your OIL_CONSOLIDATED_BOOK_L2.otq: both securities are bound to a single OB_SNAPSHOT node, so their book levels are merged into one consolidated book - same mechanism that merged CL\M26/CL\N26 there. ASSUMPTION: that is also what you want for ACC+BLV. If instead you want two SEPARATE per-symbol snapshots (not merged), tell me and I will split this into two OB_SNAPSHOT branches tagged by symbol and MERGE them, rather than binding both to one node.\
+  PARAMETER BUCKET_INTERVAL is in seconds (3600 = 1 hour). PARAMETER LEVEL is the number of book levels kept (2, same default your OIL_CONSOLIDATED_BOOK_L2.otq used - raise it for a deeper book). ROOT_TICK_TYPE below is PRL (the order-book/depth tick type for ACC/BLV in TRAIN_A_PRL_TRD). SHOW_ONLY_CHANGES is set to false so every hourly bucket carries a full book snapshot rather than only the levels that changed since the previous bucket; set it to true for the changes-only style your template used.
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST =
+NESTED_OTQS_USE_ONLY_SINKS_FOR_OUTPUT = TRUE
+one_to_many_symbol_mapping = 0
+PARAMETER = BUCKET_INTERVAL 3600
+PARAMETER = LEVEL 2
+PARAMETER = DB TRAIN_A_PRL_TRD
+PARAMETER = SN1 ACC
+PARAMETER = SN2 BLV
+ROOT = OB_SNAPSHOT(BUCKET_INTERVAL="$BUCKET_INTERVAL",MAX_LEVELS="$LEVEL",SHOW_ONLY_CHANGES=false)
+ROOT_BIND_SECURITY = $DB::$SN1 0
+ROOT_BIND_SECURITY = $DB::$SN2 0
+ROOT_EP_PARAMETERS_FLAG = -2
+ROOT_TICK_TYPE = PRL
+ROOT_X = 900
+ROOT_Y = 953
+SHOW_TEMPLATE =
+TYPE = GRAPH
+
+[_meta]
+ApplyTimesDaily = 0
+end = 20180202000000000
+execute_based_on_query_structure = 1
+file_version = 1.0
+RunningQuery = 0
+start = 20180201000000000
+SYMBOL_DATE =
+TZ = GMT

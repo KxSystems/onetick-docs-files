@@ -1,0 +1,35 @@
+SQL_UnionAll_secondsymboltimestampissue.otq converted to TXT
+
+[DocExample_DEMO_L1_A_and_AA]
+COMMENT = ISSUE, documentation example. The exact UNION ALL example from docs/sql.html ("UNION ALL can be used to combine outputs of queries against different symbols and with different start/end times"). Expected: A trades 09:30-09:35 + AA trades 09:35-10:00 with their own times (compare 6_DocExample_AA_Alone). Actual: all AA trades are stamped 09:35:00.000 (end of the first branch).
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST = 
+NESTED_OTQS_USE_ONLY_SINKS_FOR_OUTPUT = TRUE
+one_to_many_symbol_mapping = 0
+SHOW_TEMPLATE = 
+SQL = select * from DEMO_L1.TRD where symbol_name = 'A' and start_time = '2003-12-1 9:34 EST5EDT' and end_time = '2003-12-1 9:35 EST5EDT'\
+UNION ALL\
+select * from DEMO_L1.TRD where symbol_name = 'AA' and start_time = '2003-12-1 9:35 EST5EDT' and end_time = '2003-12-1 09:38 EST5EDT'
+TYPE = SQL
+
+[DocExample_AA_Alone]
+COMMENT = Control for 5: second branch of the doc example alone (AA 09:35-10:00).
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST = 
+NESTED_OTQS_USE_ONLY_SINKS_FOR_OUTPUT = TRUE
+one_to_many_symbol_mapping = 0
+SHOW_TEMPLATE = 
+SQL = select * from DEMO_L1.TRD where symbol_name = 'AA' and start_time = '2003-12-1 9:35 EST5EDT' and end_time = '2003-12-1 09:38 EST5EDT'
+TYPE = SQL
+
+[_meta]
+app_version = OneTick Display Build tag: BUILD_rel_20260924_update1 Build timestamp : 20260924120000
+ApplyTimesDaily = 0
+end = 20180201103000000
+execute_based_on_query_structure = 1
+file_version = 1.0
+RunningQuery = 0
+start = 20180201093000000
+SYMBOL_DATE = 
+TZ = EST5EDT
+USER_NAME = 

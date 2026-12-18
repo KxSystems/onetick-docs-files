@@ -1,0 +1,36 @@
+JOIN_A_TRD_AA_QTE.otq converted to TXT
+
+[Query]
+COMMENT = Join DEMO_L1::A TRD with DEMO_L1::AA QTE using asof join
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST = 
+NESTED_OTQS_USE_ONLY_SINKS_FOR_OUTPUT = TRUE
+one_to_many_symbol_mapping = 0
+SHOW_TEMPLATE = 
+SQL = SELECT\
+    TRD.TIMESTAMP,\
+    TRD.PRICE AS TRADE_PRICE,\
+    TRD.SIZE AS TRADE_SIZE,\
+    TRD.EXCHANGE AS TRADE_EXCHANGE,\
+    QTE.BID_PRICE,\
+    QTE.ASK_PRICE\
+FROM\
+    DEMO_L1..TRD AS TRD,\
+    DEMO_L1..QTE AS QTE\
+WHERE\
+    TRD.SYMBOL_NAME = 'A'\
+    AND QTE.SYMBOL_NAME = 'AA'\
+    AND start_time = '2003-12-01 9:30 EST5EDT'\
+    AND end_time = '2003-12-01 16:00 EST5EDT'\
+    AND SAMETIME_AS_EXISTING(TRD.TIMESTAMP, QTE.TIMESTAMP, 0) = TRUE
+TYPE = SQL
+
+[_meta]
+ApplyTimesDaily = 0
+end = 20031201160000000
+execute_based_on_query_structure = 1
+file_version = 1.0
+RunningQuery = 0
+start = 20031201093000000
+SYMBOL_DATE = 
+TZ = EST5EDT

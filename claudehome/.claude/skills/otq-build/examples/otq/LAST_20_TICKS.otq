@@ -1,0 +1,29 @@
+
+[Graph_1]
+COMMENT = 
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST = 
+NESTED_OTQS_USE_ONLY_SINKS_FOR_OUTPUT = TRUE
+one_to_many_symbol_mapping = 0
+ROOT = LAST_TICK(NUM_TICKS=20)
+ROOT_EP_PARAMETERS_FLAG = -2
+ROOT_NESTED_INPUT =  IN
+ROOT_NESTED_OUTPUT =  OUT
+ROOT_TICK_TYPE = QTE
+ROOT_X = 1151
+ROOT_Y = 454
+SECURITY = DEMO_L1::AAPL 0
+SHOW_TEMPLATE = 
+TYPE = GRAPH
+
+[_meta]
+app_version = QueryDesigner Build timestamp: 20260420120000
+ApplyTimesDaily = 0
+end = 20031201160000000
+execute_based_on_query_structure = 1
+file_version = 1.0
+RunningQuery = 0
+start = 20031201093000000
+SYMBOL_DATE = 
+TZ = America/New_York
+USER_NAME = 

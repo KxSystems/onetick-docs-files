@@ -1,0 +1,97 @@
+
+[Graph_1]
+COMMENT = MAG7 (AAPL, NVDA, AMZN, META, MSFT, GOOGL, TSLA) in US_COMP: daily average trade SIZE, a 15-day and 200-day exponential moving average of it (EMA, computed in PER_TICK_SCRIPT), and CROSS_SIGNAL on the day the 15-day EMA crosses the 200-day EMA (1 = crosses above, -1 = crosses below, 0 = none).
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST =
+graph_reuse = 0
+NESTED_OTQS_USE_ONLY_SINKS_FOR_OUTPUT = TRUE
+one_to_many_symbol_mapping = 0
+QUERY_BATCH_SIZE = 0
+TYPE = GRAPH
+SECURITY = US_COMP::AAPL 0
+SECURITY = US_COMP::NVDA 0
+SECURITY = US_COMP::AMZN 0
+SECURITY = US_COMP::META 0
+SECURITY = US_COMP::MSFT 0
+SECURITY = US_COMP::GOOGL 0
+SECURITY = US_COMP::TSLA 0
+SHOW_TEMPLATE =
+
+NODE_1 = PASSTHROUGH
+NODE_1_TICK_TYPE = TRD
+NODE_1_X = 800
+NODE_1_Y = 100
+
+NODE_2 = AVERAGE(BUCKET_INTERVAL=1,BUCKET_INTERVAL_UNITS=DAYS,INPUT_FIELD_NAME=SIZE,OUTPUT_FIELD_NAME=DAILY_AVG_SIZE)
+NODE_2_COMMENT = One tick per calendar day: the average trade SIZE that day (BUCKET_INTERVAL=1, BUCKET_INTERVAL_UNITS=DAYS). Days without trades give a NaN tick, removed by NODE_5.
+NODE_2_SHOW_COMMENT = 1
+NODE_2_SOURCE =  NODE_1
+NODE_2_X = 800
+NODE_2_Y = 300
+
+NODE_5 = WHERE_CLAUSE(WHERE="DAILY_AVG_SIZE != NAN()")
+NODE_5_COMMENT = Drops the empty daily buckets (weekends, holidays): AVERAGE emits a NaN tick for a day with no trades. Without this, NaN days count as window entries and poison the averages.
+NODE_5_SHOW_COMMENT = 1
+NODE_5_SOURCE =  NODE_2
+NODE_5_X = 800
+NODE_5_Y = 380
+
+ROOT = PER_TICK_SCRIPT(SCRIPT="static double LOCAL::EMA15 = 0.0;\
+static double LOCAL::EMA200 = 0.0;\
+static long LOCAL::INITIALIZED = 0;\
+static long LOCAL::PREV_STATE = 0;\
+double ALPHA15 = 2.0 / (15.0 + 1.0);\
+double ALPHA200 = 2.0 / (200.0 + 1.0);\
+long CUR_STATE = 0;\
+long CROSS_SIGNAL = 0;\
+double MA_15 = 0.0;\
+double MA_200 = 0.0;\
+\
+if (LOCAL::INITIALIZED == 0)\
+{\
+    LOCAL::EMA15 = DAILY_AVG_SIZE;\
+    LOCAL::EMA200 = DAILY_AVG_SIZE;\
+    LOCAL::INITIALIZED = 1;\
+}\
+else\
+{\
+    LOCAL::EMA15 = ALPHA15 * DAILY_AVG_SIZE + (1.0 - ALPHA15) * LOCAL::EMA15;\
+    LOCAL::EMA200 = ALPHA200 * DAILY_AVG_SIZE + (1.0 - ALPHA200) * LOCAL::EMA200;\
+}\
+\
+if (LOCAL::EMA15 > LOCAL::EMA200)\
+{\
+    CUR_STATE = 1;\
+}\
+else if (LOCAL::EMA15 < LOCAL::EMA200)\
+{\
+    CUR_STATE = -1;\
+}\
+\
+if (LOCAL::PREV_STATE <= 0 && CUR_STATE == 1)\
+{\
+    CROSS_SIGNAL = 1;\
+}\
+else if (LOCAL::PREV_STATE >= 0 && CUR_STATE == -1)\
+{\
+    CROSS_SIGNAL = -1;\
+}\
+\
+MA_15 = LOCAL::EMA15;\
+MA_200 = LOCAL::EMA200;\
+LOCAL::PREV_STATE = CUR_STATE;")
+ROOT_COMMENT = 15-day and 200-day EMA of DAILY_AVG_SIZE (alpha = 2/(N+1)), seeded with the first daily value. static LOCAL:: variables keep their value from tick to tick and are separate for each symbol, because each unbound SECURITY runs its own copy of the graph. Adds MA_15, MA_200 and CROSS_SIGNAL (1 = MA_15 crosses above MA_200 that day, -1 = crosses below, 0 = none). All declarations come before the first statement.
+ROOT_SHOW_COMMENT = 1
+ROOT_SOURCE =  NODE_5..IF
+ROOT_X = 800
+ROOT_Y = 520
+
+[_meta]
+ApplyTimesDaily = 0
+end = 20260818000000000
+file_version = 1.0
+RunningQuery = 0
+start = 20250101000000000
+SYMBOL_DATE =
+TZ = America/New_York
+USER_NAME =

@@ -1,0 +1,42 @@
+TRD_QTE_EXACT_TIME_JOIN.otq converted to TXT
+
+[Graph_1]
+COMMENT = Joins TRD and QTE by EXACT (nanosecond-identical) timestamp only -- no prevailing/look-back fallback. This is the JOIN_CRITERIA="TRD.TIMESTAMP = QTE.TIMESTAMP" form documented in JOIN.htm's Performance Notes as a recognized, indexed "time restriction" (same optimization class as SAMETIME_AS_EXISTING). Deliberately NOT using SAMETIME_AS_EXISTING(TRD.TIMESTAMP,QTE.TIMESTAMP,0): sametime_as_existing_diag.otq in this same folder documented that SAMETIME_AS_EXISTING can still pick an earlier "as-of" quote instead of a same-nanosecond one under tie-break/merge-order conditions -- plain TIMESTAMP equality has no such ambiguity. Replace <DB_NAME>/<SYMBOL> below with your actual database and symbol.
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST = 
+NESTED_OTQS_USE_ONLY_SINKS_FOR_OUTPUT = TRUE
+NODE_1 = PASSTHROUGH
+NODE_1_EP_PARAMETERS_FLAG = 0
+NODE_1_NAME = TRD
+NODE_1_TICK_TYPE = TRD
+NODE_1_X = 700
+NODE_1_Y = 100
+NODE_2 = PASSTHROUGH
+NODE_2_EP_PARAMETERS_FLAG = 0
+NODE_2_NAME = QTE
+NODE_2_TICK_TYPE = QTE
+NODE_2_X = 1100
+NODE_2_Y = 100
+one_to_many_symbol_mapping = 0
+ROOT = JOIN(JOIN_CRITERIA="TRD.TIMESTAMP = QTE.TIMESTAMP",JOIN_TYPE=INNER,LEFT_SOURCE=TRD)
+ROOT_COMMENT = INNER join: only trades that have a same-nanosecond quote survive (this IS the "exact timestamps" join you asked for). Output fields are prefixed TRD.* / QTE.* per JOIN's default ADD_SOURCE_PREFIX=true, since both node names (TRD, QTE) are required by JOIN.htm ("assigning a node name to each input EP"). LEFT_SOURCE=TRD only affects field ordering (TRD.* fields precede QTE.* fields in the output tick) and which side an OUTER join would preserve unmatched -- it has no effect under JOIN_TYPE=INNER. To instead KEEP every trade and see NaN/0/empty QTE.* fields when no exact-time quote exists (useful for measuring how much of your TRD stream actually has a same-nanosecond quote), change JOIN_TYPE to LEFT_OUTER.
+ROOT_EP_PARAMETERS_FLAG = 0
+ROOT_SHOW_COMMENT = 1
+ROOT_SOURCE =  NODE_1 NODE_2
+ROOT_X = 900
+ROOT_Y = 300
+SECURITY = DEMO_L1::AA 0
+SHOW_TEMPLATE = 
+TYPE = GRAPH
+
+[_meta]
+app_version = OneTick Display Build tag: rel_20260612 Build timestamp : 20260814003331
+ApplyTimesDaily = 0
+end = 20031201170000000
+execute_based_on_query_structure = 1
+file_version = 1.0
+RunningQuery = 0
+start = 20031201000000000
+SYMBOL_DATE = 
+TZ = EST5EDT
+USER_NAME = Mher

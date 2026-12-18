@@ -1,0 +1,68 @@
+TRD_QTE_PREVAILING_PREFER_EXACT.otq converted to TXT
+
+[PREVAILING_QUOTE_PREFER_EXACT]
+COMMENT = For each TRD tick, attach quotes: the QTE ticks with exactly the same timestamp if any exist, otherwise the prevailing quote (latest quote at or before the trade, from TRD_QUOTE_JOIN). The two branches run independently and COALESCE gives priority to the EXACT branch for each timestamp. The MATCH_TYPE field ("EXACT" or "PREVAILING") shows which branch supplied each row. The EXACT branch returns one row per same-timestamp quote, so a trade can appear several times. Base case without fallback: TRD_QTE_EXACT_TIME_JOIN.otq. Change SECURITY below to use another database or symbol.
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST = 
+NESTED_OTQS_USE_ONLY_SINKS_FOR_OUTPUT = TRUE
+NODE_1 = PASSTHROUGH
+NODE_1_EP_PARAMETERS_FLAG = 0
+NODE_1_NAME = TRD
+NODE_1_TICK_TYPE = TRD
+NODE_1_X = 500
+NODE_1_Y = 100
+NODE_2 = PASSTHROUGH
+NODE_2_EP_PARAMETERS_FLAG = 0
+NODE_2_NAME = QTE
+NODE_2_TICK_TYPE = QTE
+NODE_2_X = 900
+NODE_2_Y = 100
+NODE_3 = JOIN(JOIN_CRITERIA="TRD.TIMESTAMP = QTE.TIMESTAMP",JOIN_TYPE=INNER,LEFT_SOURCE=TRD)
+NODE_3_COMMENT = EXACT branch: INNER join on plain timestamp equality (one of the time-restriction forms that JOIN optimizes). Only trades with a same-timestamp quote are kept, one row per matching quote.
+NODE_3_EP_PARAMETERS_FLAG = 0
+NODE_3_SHOW_COMMENT = 1
+NODE_3_SOURCE =  NODE_1 NODE_2
+NODE_3_X = 444
+NODE_3_Y = 304
+NODE_4 = ADD_FIELD(FIELD=MATCH_TYPE,VALUE="\"EXACT\"")
+NODE_4_EP_PARAMETERS_FLAG = 0
+NODE_4_NAME = EXACT
+NODE_4_SOURCE =  NODE_3
+NODE_4_X = 500
+NODE_4_Y = 500
+NODE_5 = TRD_QUOTE_JOIN(GO_BACK_TO_FIRST_QUOTE=3600)
+NODE_5_COMMENT = PREVAILING (fallback) branch: TRD_QUOTE_JOIN appends the prevailing quote to every trade. QUOTE_DELAY is left at its default. GO_BACK_TO_FIRST_QUOTE=3600 (seconds) lets trades near the start of the query range find a quote from up to one hour earlier; widen it if quotes can be sparser than that.
+NODE_5_EP_PARAMETERS_FLAG = 0
+NODE_5_SHOW_COMMENT = 1
+NODE_5_SOURCE =  NODE_1 NODE_2
+NODE_5_X = 1084
+NODE_5_Y = 296
+NODE_6 = ADD_FIELD(FIELD=MATCH_TYPE,VALUE="\"PREVAILING\"")
+NODE_6_EP_PARAMETERS_FLAG = 0
+NODE_6_NAME = PREVAILING
+NODE_6_SOURCE =  NODE_5
+NODE_6_X = 900
+NODE_6_Y = 500
+one_to_many_symbol_mapping = 0
+ROOT = COALESCE(PRIORITY_ORDER="EXACT,PREVAILING")
+ROOT_COMMENT = COALESCE treats ticks that arrive from several sources at the same time as the same tick and passes them only from the highest-priority source. PRIORITY_ORDER="EXACT,PREVAILING" (the node names of the two ADD_FIELD nodes) means: for a trade timestamp that has an EXACT row, the PREVAILING row is dropped; otherwise the PREVAILING row is used.
+ROOT_EP_PARAMETERS_FLAG = 0
+ROOT_SHOW_COMMENT = 1
+ROOT_SOURCE =  NODE_4 NODE_6
+ROOT_X = 700
+ROOT_Y = 700
+SECURITY = DEMO_L1::AAPL 0
+SHOW_TEMPLATE = 
+TYPE = GRAPH
+
+[_meta]
+app_version = OneTick Display Build tag: rel_20260612 Build timestamp : 20260814003331
+ApplyTimesDaily = 0
+end = 20031201100000000
+execute_based_on_query_structure = 1
+file_version = 1.0
+RunningQuery = 0
+start = 20031201093000000
+SYMBOL_DATE = 
+TZ = EST5EDT
+USER_NAME = 

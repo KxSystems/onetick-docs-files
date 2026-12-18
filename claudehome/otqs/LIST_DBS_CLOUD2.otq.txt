@@ -1,0 +1,23 @@
+LIST_DBS_CLOUD2.otq converted to TXT
+
+[Query]
+COMMENT = List all databases in CLOUD2 context
+CPU_NUMBER = 1
+NESTED_OTQS_USE_ONLY_SINKS_FOR_OUTPUT = TRUE
+one_to_many_symbol_mapping = 0
+SHOW_TEMPLATE = 
+SQL = SELECT * FROM OTQ_CHAIN."SHOW_DB_LIST"\
+WHERE symbol_name = 'LOCAL::'\
+AND start_time = '2003-12-01 9:30 EST5EDT'\
+AND end_time = '2003-12-01 16:00 EST5EDT'
+TYPE = SQL
+
+[_meta]
+ApplyTimesDaily = 0
+end = 20031201160000000
+execute_based_on_query_structure = 1
+file_version = 1.0
+RunningQuery = 0
+start = 20031201093000000
+SYMBOL_DATE = 
+TZ = EST5EDT
