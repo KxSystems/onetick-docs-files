@@ -1,0 +1,124 @@
+
+[CancelTradePrice]
+COMMENT = One row per cancelled order (PRL_FULL UPDATE_TYPE='D'): side and cancelled size of the order, its price, when it was created, and the last trade price and best bid / best ask at the moment it was created and at the moment it was cancelled. Orders created before the query start are skipped.
+CPU_NUMBER = 1
+NESTED_OTQS_USE_ONLY_SINKS_FOR_OUTPUT = TRUE
+one_to_many_symbol_mapping = 0
+PARAMETER = SYMBOL NASDAQ::TSM
+PARAMETER = MIN_SIZE 1
+NODE_1 = PASSTHROUGH(FIELDS="PRICE,SIZE")
+NODE_1_COMMENT = Trades.
+NODE_1_TICK_TYPE = TRD
+NODE_1_X = 100
+NODE_1_Y = 60
+NODE_2 = ADD_FIELDS(FIELDS="string[1] UPDATE_TYPE = 'T'")
+NODE_2_COMMENT = Mark trades with UPDATE_TYPE T.
+NODE_2_SOURCE =  NODE_1
+NODE_2_X = 100
+NODE_2_Y = 180
+NODE_3 = WHERE_CLAUSE(WHERE="UPDATE_TYPE = 'A' OR UPDATE_TYPE = 'D' OR UPDATE_TYPE = 'F'")
+NODE_3_COMMENT = Order events: A = created, D = cancelled, F = fully filled.
+NODE_3_TICK_TYPE = PRL_FULL
+NODE_3_X = 600
+NODE_3_Y = 60
+NODE_4 = TABLE(FIELDS="UPDATE_TYPE string[1],ORIGINAL_ORDER_ID string[20],BUY_SELL_FLAG int,PRICE double,SIZE int,OLD_SIZE int,BEST_BID_PRICE double,BEST_ASK_PRICE double")
+NODE_4_COMMENT = Same field list on both inputs so they can be merged.
+NODE_4_SOURCE =  NODE_2
+NODE_4_X = 100
+NODE_4_Y = 300
+NODE_5 = TABLE(FIELDS="UPDATE_TYPE string[1],ORIGINAL_ORDER_ID string[20],BUY_SELL_FLAG int,PRICE double,SIZE int,OLD_SIZE int,BEST_BID_PRICE double,BEST_ASK_PRICE double")
+NODE_5_SOURCE =  NODE_3..IF
+NODE_5_X = 600
+NODE_5_Y = 300
+NODE_10 = OB_SUMMARY(IS_RUNNING_AGGR=true,MAX_LEVELS=1)
+NODE_10_COMMENT = Best bid and best ask after every book update.
+NODE_10_TICK_TYPE = PRL_FULL
+NODE_10_X = 1000
+NODE_10_Y = 60
+NODE_11 = ADD_FIELDS(FIELDS="string[1] UPDATE_TYPE = 'Q'")
+NODE_11_COMMENT = Mark book ticks with UPDATE_TYPE Q.
+NODE_11_SOURCE =  NODE_10
+NODE_11_X = 1000
+NODE_11_Y = 180
+NODE_12 = TABLE(FIELDS="UPDATE_TYPE string[1],ORIGINAL_ORDER_ID string[20],BUY_SELL_FLAG int,PRICE double,SIZE int,OLD_SIZE int,BEST_BID_PRICE double,BEST_ASK_PRICE double")
+NODE_12_SOURCE =  NODE_11
+NODE_12_X = 1000
+NODE_12_Y = 300
+NODE_6 = MERGE
+NODE_6_COMMENT = Trades, best bid/ask and order events in time order.
+NODE_6_SOURCE =  NODE_4 NODE_5 NODE_12
+NODE_6_X = 350
+NODE_6_Y = 420
+NODE_7 = PER_TICK_SCRIPT(SCRIPT="static double LOCAL::LAST_TRADE_PRICE = NAN();\
+static TICK_SET_UNORDERED LOCAL::ORDERS(\"LATEST_TICK\", 500000, \"ORIGINAL_ORDER_ID\");\
+static TICK_SET_TICK LOCAL::O;\
+static double LOCAL::BID = NAN();\
+static double LOCAL::ASK = NAN();\
+double TRADE_PRICE_AT_CREATE = NAN();\
+double TRADE_PRICE_AT_CANCEL = NAN();\
+double BID_AT_CREATE = NAN();\
+double ASK_AT_CREATE = NAN();\
+double BID_AT_CANCEL = NAN();\
+double ASK_AT_CANCEL = NAN();\
+long CREATED_MS = 0;\
+long FOUND = 0;\
+if (UPDATE_TYPE == \"T\") { LOCAL::LAST_TRADE_PRICE = PRICE; }\
+if (UPDATE_TYPE == \"Q\") { LOCAL::BID = BEST_BID_PRICE; LOCAL::ASK = BEST_ASK_PRICE; }\
+if (UPDATE_TYPE == \"A\") {\
+    TRADE_PRICE_AT_CREATE = LOCAL::LAST_TRADE_PRICE;\
+    CREATED_MS = TIMESTAMP;\
+    BID_AT_CREATE = LOCAL::BID;\
+    ASK_AT_CREATE = LOCAL::ASK;\
+    LOCAL::ORDERS.INSERT(LOCAL::OUTPUT_TICK);\
+}\
+if (UPDATE_TYPE == \"F\") { ERASE_FROM_TICK_SET(LOCAL::ORDERS, ORIGINAL_ORDER_ID); }\
+if (UPDATE_TYPE == \"D\") {\
+    if (FIND(LOCAL::ORDERS, LOCAL::O, ORIGINAL_ORDER_ID)) {\
+        FOUND = 1;\
+        TRADE_PRICE_AT_CREATE = LOCAL::O.GET_DOUBLE_VALUE(\"TRADE_PRICE_AT_CREATE\");\
+        CREATED_MS = LOCAL::O.GET_LONG_VALUE(\"CREATED_MS\");\
+        BID_AT_CREATE = LOCAL::O.GET_DOUBLE_VALUE(\"BID_AT_CREATE\");\
+        ASK_AT_CREATE = LOCAL::O.GET_DOUBLE_VALUE(\"ASK_AT_CREATE\");\
+        BID_AT_CANCEL = LOCAL::BID;\
+        ASK_AT_CANCEL = LOCAL::ASK;\
+        TRADE_PRICE_AT_CANCEL = LOCAL::LAST_TRADE_PRICE;\
+        ERASE_FROM_TICK_SET(LOCAL::ORDERS, ORIGINAL_ORDER_ID);\
+    }\
+}")
+NODE_7_COMMENT = Keeps the last trade price. On create: remember the order with that price. On cancel: look the order up and output both prices.
+NODE_7_SOURCE =  NODE_6
+NODE_7_X = 350
+NODE_7_Y = 540
+NODE_8 = WHERE_CLAUSE(WHERE="UPDATE_TYPE = 'D' AND FOUND = 1 AND OLD_SIZE >= $MIN_SIZE")
+NODE_8_COMMENT = Cancels of orders whose creation was seen, size at least MIN_SIZE.
+NODE_8_SOURCE =  NODE_7
+NODE_8_X = 350
+NODE_8_Y = 660
+NODE_9 = PER_TICK_SCRIPT(SCRIPT="string SIDE = \"ASK\";\
+long CANCEL_SIZE = OLD_SIZE;\
+double ORDER_PRICE = PRICE;\
+long LIFE_MS = TIMESTAMP - CREATED_MS;\
+double TRADE_PRICE_CHANGE = TRADE_PRICE_AT_CANCEL - TRADE_PRICE_AT_CREATE;\
+if (BUY_SELL_FLAG == 0) { SIDE = \"BID\"; }")
+NODE_9_COMMENT = BUY_SELL_FLAG 0 = bid, 1 = ask. Cancelled size = OLD_SIZE (SIZE is 0 on a delete).
+NODE_9_SOURCE =  NODE_8..IF
+NODE_9_X = 350
+NODE_9_Y = 780
+ROOT = PASSTHROUGH(FIELDS="SIDE,CANCEL_SIZE,ORDER_PRICE,ORIGINAL_ORDER_ID,LIFE_MS,TRADE_PRICE_AT_CREATE,TRADE_PRICE_AT_CANCEL,TRADE_PRICE_CHANGE,BID_AT_CREATE,ASK_AT_CREATE,BID_AT_CANCEL,ASK_AT_CANCEL")
+ROOT_SOURCE =  NODE_9
+ROOT_X = 350
+ROOT_Y = 900
+SECURITY = $SYMBOL 0
+SHOW_TEMPLATE =
+TYPE = GRAPH
+
+[_meta]
+ApplyTimesDaily = 0
+start = 20261015093000000
+end = 20261015160000000
+execute_based_on_query_structure = 1
+file_version = 1.0
+RunningQuery = 0
+SYMBOL_DATE =
+TZ = America/New_York
+USER_NAME = mher.aghasyan

@@ -1,0 +1,37 @@
+SQL_NVDA_EXAMPLES.otq converted to TXT
+[TradesFirst10]
+COMMENT = OneTick SQL: first 10 NVDA trades of the session (simple SELECT with symbol and time conditions).
+SQL = SELECT TIMESTAMP, PRICE, SIZE, EXCHANGE\
+FROM US_COMP.TRD\
+WHERE symbol_name = 'NVDA'\
+  AND start_time = '2026-10-20 09:30:00 EST5EDT'\
+  AND end_time = '2026-10-20 09:31:00 EST5EDT'\
+LIMIT 10
+TYPE = SQL
+
+[TradeStats]
+COMMENT = OneTick SQL: aggregation over the interval (COUNT, AVG, MIN, MAX, SUM) for NVDA trades.
+SQL = SELECT COUNT(*) AS N_TRADES, AVG(PRICE) AS AVG_PRICE, MIN(PRICE) AS LOW, MAX(PRICE) AS HIGH, SUM(SIZE) AS VOLUME\
+FROM US_COMP.TRD\
+WHERE symbol_name = 'NVDA'\
+  AND start_time = '2026-10-20 09:30:00 EST5EDT'\
+  AND end_time = '2026-10-20 10:00:00 EST5EDT'
+TYPE = SQL
+
+[TradeWithNbbo]
+COMMENT = OneTick SQL: each NVDA trade with the NBBO prevailing at the trade time (as-of join via SAMETIME_AS_EXISTING).
+SQL = SELECT t.TIMESTAMP, t.PRICE, t.SIZE, q.BID_PRICE, q.ASK_PRICE\
+FROM US_COMP.TRD t, US_COMP.NBBO q\
+WHERE t.symbol_name = 'NVDA' AND q.symbol_name = 'NVDA'\
+  AND SAMETIME_AS_EXISTING(t.timestamp, q.timestamp, 0) = TRUE\
+  AND start_time = '2026-10-20 09:30:00 EST5EDT'\
+  AND end_time = '2026-10-20 09:30:05 EST5EDT'\
+LIMIT 10
+TYPE = SQL
+
+[_meta]
+file_version = 1.0
+start = 20261020093000000
+end = 20261020100000000
+TZ = EST5EDT
+USER_NAME = 

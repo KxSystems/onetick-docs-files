@@ -1,0 +1,253 @@
+
+[BesselTradeNorm]
+COMMENT = Per $BUCKET-second snapshot of the top $LEVELS (5) book levels of $SYMBOL (OB_SNAPSHOT_FLAT, one tick per snapshot with ASK_PRICE1..5, ASK_SIZE1..5, BID_PRICE1..5, BID_SIZE1..5): TRADE_PRICE / TRADE_SIZE = average PRICE / SIZE of the trades in the same bucket (T - $BUCKET, T] (JOIN_WITH_AGGREGATED_WINDOW); carried forward when a bucket has no trades X_<side>i = <side>_PRICEi * <side>_SIZEi / (TRADE_PRICE * TRADE_SIZE) ORD_<side>i = rank of X within that side: highest X -> 0, next -> 1, ... lowest -> 4 (ties: the level nearer the top of the book first; empty levels get no rank) J_<side>i = BesselJ_(ORD)(X), Bessel's integral 1/pi * int_0^pi cos(n*t - x*sin t) dt, trapezoid rule with 64 + 2*(n + floor(x)) intervals; 0 for empty levels ASK_J / BID_J = sum of J over the side, ASK_J2 / BID_J2 = sum of J^2 IMB_J2 = (BID_J2 - ASK_J2) / (BID_J2 + ASK_J2), IMB_J = (BID_J - ASK_J) / (BID_J + ASK_J)
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST =
+NESTED_OTQS_USE_ONLY_SINKS_FOR_OUTPUT = TRUE
+one_to_many_symbol_mapping = 0
+PARAMETER = SYMBOL NASDAQ::TSM
+PARAMETER = BUCKET 30
+PARAMETER = LEVELS 5
+NODE_1 = OB_SNAPSHOT_FLAT(BUCKET_INTERVAL="$BUCKET",MAX_LEVELS="$LEVELS")
+NODE_1_COMMENT = One tick per snapshot with all levels of both sides.
+NODE_1_NAME = BK
+NODE_1_TICK_TYPE = PRL_FULL
+NODE_1_X = 600
+NODE_1_Y = 60
+NODE_2 = PASSTHROUGH(FIELDS="PRICE,SIZE")
+NODE_2_COMMENT = Raw trades for the per-bucket averages.
+NODE_2_NAME = TR
+NODE_2_TICK_TYPE = TRD
+NODE_2_X = 250
+NODE_2_Y = 60
+NODE_3 = JOIN_WITH_AGGREGATED_WINDOW(AGGREGATION="AVERAGE(INPUT_FIELD_NAME='PRICE') TP, AVERAGE(INPUT_FIELD_NAME='SIZE') TSZ, NUM_TICKS TN",BUCKET_INTERVAL="$BUCKET",AGGREGATION_SOURCE=TR,PASS_SOURCE=BK,APPEND_OUTPUT_FIELD_NAME=false,BOUNDARY_AGGR_TICK_BEHAVIOR=PREV_WINDOW)
+NODE_3_COMMENT = Average trade price and size of the trades in the snapshot's own bucket (T - BUCKET, T].
+NODE_3_SOURCE =  NODE_2 NODE_1
+NODE_3_X = 450
+NODE_3_Y = 200
+NODE_4 = PER_TICK_SCRIPT(SCRIPT="double X_ASK1 = NAN();\
+long ORD_ASK1 = -1;\
+double J_ASK1 = 0;\
+double X_ASK2 = NAN();\
+long ORD_ASK2 = -1;\
+double J_ASK2 = 0;\
+double X_ASK3 = NAN();\
+long ORD_ASK3 = -1;\
+double J_ASK3 = 0;\
+double X_ASK4 = NAN();\
+long ORD_ASK4 = -1;\
+double J_ASK4 = 0;\
+double X_ASK5 = NAN();\
+long ORD_ASK5 = -1;\
+double J_ASK5 = 0;\
+double X_BID1 = NAN();\
+long ORD_BID1 = -1;\
+double J_BID1 = 0;\
+double X_BID2 = NAN();\
+long ORD_BID2 = -1;\
+double J_BID2 = 0;\
+double X_BID3 = NAN();\
+long ORD_BID3 = -1;\
+double J_BID3 = 0;\
+double X_BID4 = NAN();\
+long ORD_BID4 = -1;\
+double J_BID4 = 0;\
+double X_BID5 = NAN();\
+long ORD_BID5 = -1;\
+double J_BID5 = 0;\
+double ASK_J = 0;\
+double BID_J = 0;\
+double ASK_J2 = 0;\
+double BID_J2 = 0;\
+double IMB_J = NAN();\
+double IMB_J2 = NAN();\
+double MID = NAN();\
+double TRADE_PRICE = NAN();\
+double TRADE_SIZE = NAN();\
+static double LOCAL::LAST_TP = NAN();\
+static double LOCAL::LAST_TS = NAN();\
+double LOCAL::DEN = 0;\
+long LOCAL::M = 64;\
+long LOCAL::K = 0;\
+double LOCAL::T = 0;\
+double LOCAL::W = 0;\
+double LOCAL::ACC = 0;\
+if (TN > 0) { LOCAL::LAST_TP = TP; LOCAL::LAST_TS = TSZ; }\
+TRADE_PRICE = LOCAL::LAST_TP;\
+TRADE_SIZE = LOCAL::LAST_TS;\
+LOCAL::DEN = TRADE_PRICE * TRADE_SIZE;\
+if (ASK_SIZE1 > 0 && BID_SIZE1 > 0) { MID = (ASK_PRICE1 + BID_PRICE1) / 2; }\
+if (LOCAL::DEN > 0 && ASK_SIZE1 > 0) { X_ASK1 = ASK_PRICE1 * ASK_SIZE1 / LOCAL::DEN; }\
+if (LOCAL::DEN > 0 && ASK_SIZE2 > 0) { X_ASK2 = ASK_PRICE2 * ASK_SIZE2 / LOCAL::DEN; }\
+if (LOCAL::DEN > 0 && ASK_SIZE3 > 0) { X_ASK3 = ASK_PRICE3 * ASK_SIZE3 / LOCAL::DEN; }\
+if (LOCAL::DEN > 0 && ASK_SIZE4 > 0) { X_ASK4 = ASK_PRICE4 * ASK_SIZE4 / LOCAL::DEN; }\
+if (LOCAL::DEN > 0 && ASK_SIZE5 > 0) { X_ASK5 = ASK_PRICE5 * ASK_SIZE5 / LOCAL::DEN; }\
+if (LOCAL::DEN > 0 && BID_SIZE1 > 0) { X_BID1 = BID_PRICE1 * BID_SIZE1 / LOCAL::DEN; }\
+if (LOCAL::DEN > 0 && BID_SIZE2 > 0) { X_BID2 = BID_PRICE2 * BID_SIZE2 / LOCAL::DEN; }\
+if (LOCAL::DEN > 0 && BID_SIZE3 > 0) { X_BID3 = BID_PRICE3 * BID_SIZE3 / LOCAL::DEN; }\
+if (LOCAL::DEN > 0 && BID_SIZE4 > 0) { X_BID4 = BID_PRICE4 * BID_SIZE4 / LOCAL::DEN; }\
+if (LOCAL::DEN > 0 && BID_SIZE5 > 0) { X_BID5 = BID_PRICE5 * BID_SIZE5 / LOCAL::DEN; }\
+if (X_ASK1 > 0) { ORD_ASK1 = 0; if (X_ASK2 > 0 && ((X_ASK2 > X_ASK1))) { ORD_ASK1 = ORD_ASK1 + 1; } if (X_ASK3 > 0 && ((X_ASK3 > X_ASK1))) { ORD_ASK1 = ORD_ASK1 + 1; } if (X_ASK4 > 0 && ((X_ASK4 > X_ASK1))) { ORD_ASK1 = ORD_ASK1 + 1; } if (X_ASK5 > 0 && ((X_ASK5 > X_ASK1))) { ORD_ASK1 = ORD_ASK1 + 1; } }\
+if (X_ASK2 > 0) { ORD_ASK2 = 0; if (X_ASK1 > 0 && ((X_ASK1 > X_ASK2) || (X_ASK1 == X_ASK2))) { ORD_ASK2 = ORD_ASK2 + 1; } if (X_ASK3 > 0 && ((X_ASK3 > X_ASK2))) { ORD_ASK2 = ORD_ASK2 + 1; } if (X_ASK4 > 0 && ((X_ASK4 > X_ASK2))) { ORD_ASK2 = ORD_ASK2 + 1; } if (X_ASK5 > 0 && ((X_ASK5 > X_ASK2))) { ORD_ASK2 = ORD_ASK2 + 1; } }\
+if (X_ASK3 > 0) { ORD_ASK3 = 0; if (X_ASK1 > 0 && ((X_ASK1 > X_ASK3) || (X_ASK1 == X_ASK3))) { ORD_ASK3 = ORD_ASK3 + 1; } if (X_ASK2 > 0 && ((X_ASK2 > X_ASK3) || (X_ASK2 == X_ASK3))) { ORD_ASK3 = ORD_ASK3 + 1; } if (X_ASK4 > 0 && ((X_ASK4 > X_ASK3))) { ORD_ASK3 = ORD_ASK3 + 1; } if (X_ASK5 > 0 && ((X_ASK5 > X_ASK3))) { ORD_ASK3 = ORD_ASK3 + 1; } }\
+if (X_ASK4 > 0) { ORD_ASK4 = 0; if (X_ASK1 > 0 && ((X_ASK1 > X_ASK4) || (X_ASK1 == X_ASK4))) { ORD_ASK4 = ORD_ASK4 + 1; } if (X_ASK2 > 0 && ((X_ASK2 > X_ASK4) || (X_ASK2 == X_ASK4))) { ORD_ASK4 = ORD_ASK4 + 1; } if (X_ASK3 > 0 && ((X_ASK3 > X_ASK4) || (X_ASK3 == X_ASK4))) { ORD_ASK4 = ORD_ASK4 + 1; } if (X_ASK5 > 0 && ((X_ASK5 > X_ASK4))) { ORD_ASK4 = ORD_ASK4 + 1; } }\
+if (X_ASK5 > 0) { ORD_ASK5 = 0; if (X_ASK1 > 0 && ((X_ASK1 > X_ASK5) || (X_ASK1 == X_ASK5))) { ORD_ASK5 = ORD_ASK5 + 1; } if (X_ASK2 > 0 && ((X_ASK2 > X_ASK5) || (X_ASK2 == X_ASK5))) { ORD_ASK5 = ORD_ASK5 + 1; } if (X_ASK3 > 0 && ((X_ASK3 > X_ASK5) || (X_ASK3 == X_ASK5))) { ORD_ASK5 = ORD_ASK5 + 1; } if (X_ASK4 > 0 && ((X_ASK4 > X_ASK5) || (X_ASK4 == X_ASK5))) { ORD_ASK5 = ORD_ASK5 + 1; } }\
+if (X_BID1 > 0) { ORD_BID1 = 0; if (X_BID2 > 0 && ((X_BID2 > X_BID1))) { ORD_BID1 = ORD_BID1 + 1; } if (X_BID3 > 0 && ((X_BID3 > X_BID1))) { ORD_BID1 = ORD_BID1 + 1; } if (X_BID4 > 0 && ((X_BID4 > X_BID1))) { ORD_BID1 = ORD_BID1 + 1; } if (X_BID5 > 0 && ((X_BID5 > X_BID1))) { ORD_BID1 = ORD_BID1 + 1; } }\
+if (X_BID2 > 0) { ORD_BID2 = 0; if (X_BID1 > 0 && ((X_BID1 > X_BID2) || (X_BID1 == X_BID2))) { ORD_BID2 = ORD_BID2 + 1; } if (X_BID3 > 0 && ((X_BID3 > X_BID2))) { ORD_BID2 = ORD_BID2 + 1; } if (X_BID4 > 0 && ((X_BID4 > X_BID2))) { ORD_BID2 = ORD_BID2 + 1; } if (X_BID5 > 0 && ((X_BID5 > X_BID2))) { ORD_BID2 = ORD_BID2 + 1; } }\
+if (X_BID3 > 0) { ORD_BID3 = 0; if (X_BID1 > 0 && ((X_BID1 > X_BID3) || (X_BID1 == X_BID3))) { ORD_BID3 = ORD_BID3 + 1; } if (X_BID2 > 0 && ((X_BID2 > X_BID3) || (X_BID2 == X_BID3))) { ORD_BID3 = ORD_BID3 + 1; } if (X_BID4 > 0 && ((X_BID4 > X_BID3))) { ORD_BID3 = ORD_BID3 + 1; } if (X_BID5 > 0 && ((X_BID5 > X_BID3))) { ORD_BID3 = ORD_BID3 + 1; } }\
+if (X_BID4 > 0) { ORD_BID4 = 0; if (X_BID1 > 0 && ((X_BID1 > X_BID4) || (X_BID1 == X_BID4))) { ORD_BID4 = ORD_BID4 + 1; } if (X_BID2 > 0 && ((X_BID2 > X_BID4) || (X_BID2 == X_BID4))) { ORD_BID4 = ORD_BID4 + 1; } if (X_BID3 > 0 && ((X_BID3 > X_BID4) || (X_BID3 == X_BID4))) { ORD_BID4 = ORD_BID4 + 1; } if (X_BID5 > 0 && ((X_BID5 > X_BID4))) { ORD_BID4 = ORD_BID4 + 1; } }\
+if (X_BID5 > 0) { ORD_BID5 = 0; if (X_BID1 > 0 && ((X_BID1 > X_BID5) || (X_BID1 == X_BID5))) { ORD_BID5 = ORD_BID5 + 1; } if (X_BID2 > 0 && ((X_BID2 > X_BID5) || (X_BID2 == X_BID5))) { ORD_BID5 = ORD_BID5 + 1; } if (X_BID3 > 0 && ((X_BID3 > X_BID5) || (X_BID3 == X_BID5))) { ORD_BID5 = ORD_BID5 + 1; } if (X_BID4 > 0 && ((X_BID4 > X_BID5) || (X_BID4 == X_BID5))) { ORD_BID5 = ORD_BID5 + 1; } }\
+if (ORD_ASK1 >= 0) {\
+    LOCAL::M = 64 + 2 * (ORD_ASK1 + FLOOR(X_ASK1));\
+    LOCAL::ACC = 0;\
+    for (LOCAL::K = 0; LOCAL::K <= LOCAL::M; LOCAL::K = LOCAL::K + 1) {\
+        LOCAL::T = LOCAL::K * PI() / LOCAL::M;\
+        LOCAL::W = 1;\
+        if (LOCAL::K == 0 || LOCAL::K == LOCAL::M) { LOCAL::W = 0.5; }\
+        LOCAL::ACC = LOCAL::ACC + LOCAL::W * COS(ORD_ASK1 * LOCAL::T - X_ASK1 * SIN(LOCAL::T));\
+    }\
+    J_ASK1 = LOCAL::ACC / LOCAL::M;\
+    ASK_J = ASK_J + J_ASK1;\
+    ASK_J2 = ASK_J2 + J_ASK1 * J_ASK1;\
+}\
+if (ORD_ASK2 >= 0) {\
+    LOCAL::M = 64 + 2 * (ORD_ASK2 + FLOOR(X_ASK2));\
+    LOCAL::ACC = 0;\
+    for (LOCAL::K = 0; LOCAL::K <= LOCAL::M; LOCAL::K = LOCAL::K + 1) {\
+        LOCAL::T = LOCAL::K * PI() / LOCAL::M;\
+        LOCAL::W = 1;\
+        if (LOCAL::K == 0 || LOCAL::K == LOCAL::M) { LOCAL::W = 0.5; }\
+        LOCAL::ACC = LOCAL::ACC + LOCAL::W * COS(ORD_ASK2 * LOCAL::T - X_ASK2 * SIN(LOCAL::T));\
+    }\
+    J_ASK2 = LOCAL::ACC / LOCAL::M;\
+    ASK_J = ASK_J + J_ASK2;\
+    ASK_J2 = ASK_J2 + J_ASK2 * J_ASK2;\
+}\
+if (ORD_ASK3 >= 0) {\
+    LOCAL::M = 64 + 2 * (ORD_ASK3 + FLOOR(X_ASK3));\
+    LOCAL::ACC = 0;\
+    for (LOCAL::K = 0; LOCAL::K <= LOCAL::M; LOCAL::K = LOCAL::K + 1) {\
+        LOCAL::T = LOCAL::K * PI() / LOCAL::M;\
+        LOCAL::W = 1;\
+        if (LOCAL::K == 0 || LOCAL::K == LOCAL::M) { LOCAL::W = 0.5; }\
+        LOCAL::ACC = LOCAL::ACC + LOCAL::W * COS(ORD_ASK3 * LOCAL::T - X_ASK3 * SIN(LOCAL::T));\
+    }\
+    J_ASK3 = LOCAL::ACC / LOCAL::M;\
+    ASK_J = ASK_J + J_ASK3;\
+    ASK_J2 = ASK_J2 + J_ASK3 * J_ASK3;\
+}\
+if (ORD_ASK4 >= 0) {\
+    LOCAL::M = 64 + 2 * (ORD_ASK4 + FLOOR(X_ASK4));\
+    LOCAL::ACC = 0;\
+    for (LOCAL::K = 0; LOCAL::K <= LOCAL::M; LOCAL::K = LOCAL::K + 1) {\
+        LOCAL::T = LOCAL::K * PI() / LOCAL::M;\
+        LOCAL::W = 1;\
+        if (LOCAL::K == 0 || LOCAL::K == LOCAL::M) { LOCAL::W = 0.5; }\
+        LOCAL::ACC = LOCAL::ACC + LOCAL::W * COS(ORD_ASK4 * LOCAL::T - X_ASK4 * SIN(LOCAL::T));\
+    }\
+    J_ASK4 = LOCAL::ACC / LOCAL::M;\
+    ASK_J = ASK_J + J_ASK4;\
+    ASK_J2 = ASK_J2 + J_ASK4 * J_ASK4;\
+}\
+if (ORD_ASK5 >= 0) {\
+    LOCAL::M = 64 + 2 * (ORD_ASK5 + FLOOR(X_ASK5));\
+    LOCAL::ACC = 0;\
+    for (LOCAL::K = 0; LOCAL::K <= LOCAL::M; LOCAL::K = LOCAL::K + 1) {\
+        LOCAL::T = LOCAL::K * PI() / LOCAL::M;\
+        LOCAL::W = 1;\
+        if (LOCAL::K == 0 || LOCAL::K == LOCAL::M) { LOCAL::W = 0.5; }\
+        LOCAL::ACC = LOCAL::ACC + LOCAL::W * COS(ORD_ASK5 * LOCAL::T - X_ASK5 * SIN(LOCAL::T));\
+    }\
+    J_ASK5 = LOCAL::ACC / LOCAL::M;\
+    ASK_J = ASK_J + J_ASK5;\
+    ASK_J2 = ASK_J2 + J_ASK5 * J_ASK5;\
+}\
+if (ORD_BID1 >= 0) {\
+    LOCAL::M = 64 + 2 * (ORD_BID1 + FLOOR(X_BID1));\
+    LOCAL::ACC = 0;\
+    for (LOCAL::K = 0; LOCAL::K <= LOCAL::M; LOCAL::K = LOCAL::K + 1) {\
+        LOCAL::T = LOCAL::K * PI() / LOCAL::M;\
+        LOCAL::W = 1;\
+        if (LOCAL::K == 0 || LOCAL::K == LOCAL::M) { LOCAL::W = 0.5; }\
+        LOCAL::ACC = LOCAL::ACC + LOCAL::W * COS(ORD_BID1 * LOCAL::T - X_BID1 * SIN(LOCAL::T));\
+    }\
+    J_BID1 = LOCAL::ACC / LOCAL::M;\
+    BID_J = BID_J + J_BID1;\
+    BID_J2 = BID_J2 + J_BID1 * J_BID1;\
+}\
+if (ORD_BID2 >= 0) {\
+    LOCAL::M = 64 + 2 * (ORD_BID2 + FLOOR(X_BID2));\
+    LOCAL::ACC = 0;\
+    for (LOCAL::K = 0; LOCAL::K <= LOCAL::M; LOCAL::K = LOCAL::K + 1) {\
+        LOCAL::T = LOCAL::K * PI() / LOCAL::M;\
+        LOCAL::W = 1;\
+        if (LOCAL::K == 0 || LOCAL::K == LOCAL::M) { LOCAL::W = 0.5; }\
+        LOCAL::ACC = LOCAL::ACC + LOCAL::W * COS(ORD_BID2 * LOCAL::T - X_BID2 * SIN(LOCAL::T));\
+    }\
+    J_BID2 = LOCAL::ACC / LOCAL::M;\
+    BID_J = BID_J + J_BID2;\
+    BID_J2 = BID_J2 + J_BID2 * J_BID2;\
+}\
+if (ORD_BID3 >= 0) {\
+    LOCAL::M = 64 + 2 * (ORD_BID3 + FLOOR(X_BID3));\
+    LOCAL::ACC = 0;\
+    for (LOCAL::K = 0; LOCAL::K <= LOCAL::M; LOCAL::K = LOCAL::K + 1) {\
+        LOCAL::T = LOCAL::K * PI() / LOCAL::M;\
+        LOCAL::W = 1;\
+        if (LOCAL::K == 0 || LOCAL::K == LOCAL::M) { LOCAL::W = 0.5; }\
+        LOCAL::ACC = LOCAL::ACC + LOCAL::W * COS(ORD_BID3 * LOCAL::T - X_BID3 * SIN(LOCAL::T));\
+    }\
+    J_BID3 = LOCAL::ACC / LOCAL::M;\
+    BID_J = BID_J + J_BID3;\
+    BID_J2 = BID_J2 + J_BID3 * J_BID3;\
+}\
+if (ORD_BID4 >= 0) {\
+    LOCAL::M = 64 + 2 * (ORD_BID4 + FLOOR(X_BID4));\
+    LOCAL::ACC = 0;\
+    for (LOCAL::K = 0; LOCAL::K <= LOCAL::M; LOCAL::K = LOCAL::K + 1) {\
+        LOCAL::T = LOCAL::K * PI() / LOCAL::M;\
+        LOCAL::W = 1;\
+        if (LOCAL::K == 0 || LOCAL::K == LOCAL::M) { LOCAL::W = 0.5; }\
+        LOCAL::ACC = LOCAL::ACC + LOCAL::W * COS(ORD_BID4 * LOCAL::T - X_BID4 * SIN(LOCAL::T));\
+    }\
+    J_BID4 = LOCAL::ACC / LOCAL::M;\
+    BID_J = BID_J + J_BID4;\
+    BID_J2 = BID_J2 + J_BID4 * J_BID4;\
+}\
+if (ORD_BID5 >= 0) {\
+    LOCAL::M = 64 + 2 * (ORD_BID5 + FLOOR(X_BID5));\
+    LOCAL::ACC = 0;\
+    for (LOCAL::K = 0; LOCAL::K <= LOCAL::M; LOCAL::K = LOCAL::K + 1) {\
+        LOCAL::T = LOCAL::K * PI() / LOCAL::M;\
+        LOCAL::W = 1;\
+        if (LOCAL::K == 0 || LOCAL::K == LOCAL::M) { LOCAL::W = 0.5; }\
+        LOCAL::ACC = LOCAL::ACC + LOCAL::W * COS(ORD_BID5 * LOCAL::T - X_BID5 * SIN(LOCAL::T));\
+    }\
+    J_BID5 = LOCAL::ACC / LOCAL::M;\
+    BID_J = BID_J + J_BID5;\
+    BID_J2 = BID_J2 + J_BID5 * J_BID5;\
+}\
+if (BID_J + ASK_J != 0) { IMB_J = (BID_J - ASK_J) / (BID_J + ASK_J); }\
+if (BID_J2 + ASK_J2 != 0) { IMB_J2 = (BID_J2 - ASK_J2) / (BID_J2 + ASK_J2); }")
+NODE_4_COMMENT = X per level, rank within side (highest X = J0), Bessel J per level, side sums and imbalances.
+NODE_4_SOURCE =  NODE_3
+NODE_4_X = 450
+NODE_4_Y = 340
+ROOT = PASSTHROUGH(FIELDS="MID,IMB_J2,IMB_J,BID_J2,ASK_J2,BID_J,ASK_J,TRADE_PRICE,TRADE_SIZE,TN,ASK_PRICE1,ASK_SIZE1,ASK_PRICE2,ASK_SIZE2,ASK_PRICE3,ASK_SIZE3,ASK_PRICE4,ASK_SIZE4,ASK_PRICE5,ASK_SIZE5,BID_PRICE1,BID_SIZE1,BID_PRICE2,BID_SIZE2,BID_PRICE3,BID_SIZE3,BID_PRICE4,BID_SIZE4,BID_PRICE5,BID_SIZE5,X_ASK1,ORD_ASK1,J_ASK1,X_ASK2,ORD_ASK2,J_ASK2,X_ASK3,ORD_ASK3,J_ASK3,X_ASK4,ORD_ASK4,J_ASK4,X_ASK5,ORD_ASK5,J_ASK5,X_BID1,ORD_BID1,J_BID1,X_BID2,ORD_BID2,J_BID2,X_BID3,ORD_BID3,J_BID3,X_BID4,ORD_BID4,J_BID4,X_BID5,ORD_BID5,J_BID5")
+ROOT_SOURCE =  NODE_4
+ROOT_X = 450
+ROOT_Y = 480
+SECURITY = $SYMBOL 0
+SHOW_TEMPLATE =
+TYPE = GRAPH
+
+[_meta]
+ApplyTimesDaily = 0
+end = 20261015103000000
+execute_based_on_query_structure = 1
+file_version = 1.0
+RunningQuery = 0
+start = 20261015093000000
+SYMBOL_DATE =
+TZ = EST5EDT
+USER_NAME = mher.aghasyan

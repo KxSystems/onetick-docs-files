@@ -1,0 +1,36 @@
+FILTER_AND_WRITE_TO_DB.otq converted to TXT
+
+[Graph_1]
+COMMENT = Reads DEMO_L1::AA trades, splits them with WHERE_CLAUSE(SIZE>1000) and writes the ELSE branch (trades with SIZE<=1000) to database MYDB as the 2003-12-01 archive. MYDB must exist and be writable in your OneTick configuration.
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST = 
+NESTED_OTQS_USE_ONLY_SINKS_FOR_OUTPUT = TRUE
+NODE_1 = WHERE_CLAUSE(WHERE="SIZE>1000")
+NODE_1_EP_PARAMETERS_FLAG = -2
+NODE_1_SOURCE =  NODE_3
+NODE_1_X = 1260
+NODE_1_Y = 690
+NODE_3 = PASSTHROUGH
+NODE_3_EP_PARAMETERS_FLAG = -2
+NODE_3_TICK_TYPE = TRD
+NODE_3_X = 1302
+NODE_3_Y = 448
+one_to_many_symbol_mapping = 0
+ROOT = WRITE_TO_ONETICK_DB(DATABASE=MYDB,DATE=20031201)
+ROOT_EP_PARAMETERS_FLAG = -2
+ROOT_SOURCE =  NODE_1..ELSE
+ROOT_X = 1452
+ROOT_Y = 944
+SECURITY = DEMO_L1::AA 0
+SHOW_TEMPLATE = 
+TYPE = GRAPH
+
+[_meta]
+ApplyTimesDaily = 0
+end = 20031201160000000
+execute_based_on_query_structure = 1
+file_version = 1.0
+RunningQuery = 0
+start = 20031201000000000
+SYMBOL_DATE = 
+TZ = EST5EDT

@@ -1,0 +1,39 @@
+OHLCV_DEMO_L1_A.otq converted to TXT
+
+[Graph_1]
+COMMENT = Computes Open/High/Low/Close/Volume bars for DEMO_L1::A trades using one COMPUTE node.\
+  BUCKET_INTERVAL=600 (seconds) in NODE_2, so each bar covers 10 minutes.\
+  For 1-minute bars set BUCKET_INTERVAL=60; for one bar over the whole query range set BUCKET_INTERVAL=0.
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST = 
+NESTED_OTQS_USE_ONLY_SINKS_FOR_OUTPUT = TRUE
+NODE_2 = COMPUTE(COMPUTE="FIRST(INPUT_FIELD_NAME='PRICE') OPEN, HIGH(INPUT_FIELD_NAME='PRICE') HIGH, LOW(INPUT_FIELD_NAME='PRICE') LOW, LAST(INPUT_FIELD_NAME='PRICE') CLOSE, SUM(INPUT_FIELD_NAME='SIZE') VOLUME",BUCKET_INTERVAL=600)
+NODE_2_COMMENT = One OHLCV bar per bucket: OPEN=first trade price, HIGH/LOW=max/min trade price, CLOSE=last trade price, VOLUME=summed trade size.
+NODE_2_EP_PARAMETERS_FLAG = 0
+NODE_2_SHOW_COMMENT = 1
+NODE_2_TICK_TYPE = TRD
+NODE_2_X = 1000
+NODE_2_Y = 300
+one_to_many_symbol_mapping = 0
+ROOT = RENAME_FIELDS(RENAME_FIELDS="OPEN.VALUE=OPEN,HIGH.VALUE=HIGH,LOW.VALUE=LOW,CLOSE.VALUE=CLOSE,VOLUME.VALUE=VOLUME")
+ROOT_COMMENT = Flattens the <label>.VALUE output attributes from COMPUTE into plain OPEN/HIGH/LOW/CLOSE/VOLUME columns.
+ROOT_EP_PARAMETERS_FLAG = -2
+ROOT_SHOW_COMMENT = 1
+ROOT_SOURCE =  NODE_2
+ROOT_X = 1018
+ROOT_Y = 550
+SECURITY = DEMO_L1::A 0
+SHOW_TEMPLATE = 
+TYPE = GRAPH
+
+[_meta]
+app_version = OneTick Display Build tag: BUILD_20260902120000 Build timestamp : 20260902205126
+ApplyTimesDaily = 0
+end = 20031201160000000
+execute_based_on_query_structure = 1
+file_version = 1.0
+RunningQuery = 0
+start = 20031201093000000
+SYMBOL_DATE = 
+TZ = EST5EDT
+USER_NAME = 

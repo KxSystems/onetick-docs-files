@@ -1,0 +1,19 @@
+[CorpActionsAdjustedPrice]
+SECURITY = <DB>::<SYMBOL> 0
+TICK_TYPE = TRD
+TYPE = CHAIN
+QUERY = CORP_ACTIONS(ADJUST_RULE=PRICE,FIELDS="PRICE",APPLY_SPLIT=true,APPLY_CASH_DIVIDEND=true,APPLY_STOCK_DIVIDEND=true,APPLY_SPINOFF=false)
+QUERY_ALIAS = CorpActionsAdjustedPrice
+QUERY_ENTRY_FLAG = 1
+
+[_meta]
+app_version = QueryDesigner Build timestamp: 20260420120000
+ApplyTimesDaily = 0
+end = 20260901000000000
+execute_based_on_query_structure = 1
+file_version = 1.0
+RunningQuery = 0
+start = 20260101000000000
+SYMBOL_DATE =
+TZ = America/New_York
+USER_NAME = mher.aghasyan

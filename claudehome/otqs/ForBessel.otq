@@ -1,0 +1,29 @@
+
+[Graph_1]
+COMMENT = 
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST = 
+NESTED_OTQS_USE_ONLY_SINKS_FOR_OUTPUT = TRUE
+one_to_many_symbol_mapping = 0
+ROOT = OB_SNAPSHOT(BUCKET_INTERVAL=3600,MAX_NOTIONAL_VALUE=50000,SHOW_ONLY_CHANGES=true)
+ROOT_EP_PARAMETERS_FLAG = -2
+ROOT_TICK_TYPE = PRL_FULL
+ROOT_X = 1106
+ROOT_Y = 326
+SECURITY = NASDAQ::TSM 0
+SHOW_TEMPLATE = 
+TYPE = GRAPH
+
+[_meta]
+app_version = OneTick Display Build tag: BUILD_rel_20260924_initial Build timestamp : 20260924120000
+ApplyTimesDaily = 0
+end = 20180201235020000
+end_expression = Now()
+execute_based_on_query_structure = 1
+file_version = 1.0
+RunningQuery = 0
+start = 20180201100000000
+start_expression = Now()-1000*60*60*24*2
+SYMBOL_DATE = 
+TZ = EST5EDT
+USER_NAME = mher.aghasyan

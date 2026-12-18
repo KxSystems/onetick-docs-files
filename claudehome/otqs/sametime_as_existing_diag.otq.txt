@@ -1,0 +1,53 @@
+sametime_as_existing_diag.otq converted to TXT
+-- sametime_as_existing_diag.otq
+-- Diagnostic: why sametime_as_existing(t.TIMESTAMP, q.TIMESTAMP, 0) picks an
+-- earlier quote instead of a nanosecond-identical one, even for the same symbol.
+--
+-- This file holds OneTick SQL (the documented interface for sametime_as_existing,
+-- see "As Of (Prevailing)" in the OneTick SQL docs). It is written verbatim so it
+-- can be run via run_otq_file / tickdb_query.exe -otq_file if your box accepts
+-- SQL-bearing .otq files; if your OneTick build instead requires a compiled
+-- EP-graph .otq (DATA_SOURCE / JOIN_EF / WHERE nodes), this SQL is the reference
+-- logic to reproduce in Query Designer or onetick.py, not a drop-in graph file --
+-- I don't have a confirmed spec citation for the raw graph XML schema, so I'm
+-- flagging that inference explicitly rather than guessing at EP/param names.
+
+SELECT
+    t.TIMESTAMP           AS TRD_TIME,
+    t.PRICE               AS TRD_PRICE,
+    t.SIZE                AS TRD_SIZE,
+    t.OMDSEQ              AS TRD_OMDSEQ,
+    q.TIMESTAMP            AS QTE_TIME,
+    q.OMDSEQ               AS QTE_OMDSEQ,
+    q.BID_PRICE            AS BID_PRICE,
+    q.ASK_PRICE            AS ASK_PRICE,
+    DATEDIFF('NANOSECOND', q.TIMESTAMP, t.TIMESTAMP) AS TRD_MINUS_QTE_NSEC,
+    -- flags whether an exact-timestamp quote existed at all, independent of
+    -- which one sametime_as_existing actually picked
+    CASE WHEN q.TIMESTAMP = t.TIMESTAMP THEN 1 ELSE 0 END AS EXACT_TS_MATCH
+FROM
+    <DB_NAME>.TRD t,
+    <DB_NAME>.QTE q
+WHERE
+    t.SYMBOL_NAME = '<SYMBOL>'
+    AND q.SYMBOL_NAME = '<SYMBOL>'
+    AND sametime_as_existing(t.TIMESTAMP, q.TIMESTAMP, 0) = TRUE
+    AND TIMESTAMP >= '<START_TIME>'
+    AND TIMESTAMP < '<END_TIME>'
+ORDER BY t.TIMESTAMP
+LIMIT 500
+
+-- Companion check (run separately): count how often an exact-timestamp quote
+-- existed on the book but was NOT the one sametime_as_existing returned above.
+-- Compare TRD_OMDSEQ / QTE_OMDSEQ ordering on the EXACT_TS_MATCH=0 rows against
+-- what a direct equality join finds for the same trade timestamps -- if the
+-- equality join finds a same-nanosecond quote that this query's QTE_TIME doesn't
+-- show, that's the tie-break/merge-order behavior described earlier, not missing
+-- data.
+--
+-- SELECT t.TIMESTAMP AS TRD_TIME, t.OMDSEQ AS TRD_OMDSEQ,
+--        q.TIMESTAMP AS QTE_TIME_EXACT, q.OMDSEQ AS QTE_OMDSEQ_EXACT
+-- FROM <DB_NAME>.TRD t, <DB_NAME>.QTE q
+-- WHERE t.SYMBOL_NAME = '<SYMBOL>' AND q.SYMBOL_NAME = '<SYMBOL>'
+--   AND q.TIMESTAMP = t.TIMESTAMP
+--   AND TIMESTAMP >= '<START_TIME>' AND TIMESTAMP < '<END_TIME>'

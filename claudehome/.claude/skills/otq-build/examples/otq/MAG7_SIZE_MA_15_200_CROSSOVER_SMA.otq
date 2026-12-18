@@ -1,0 +1,90 @@
+
+[Graph_1]
+COMMENT = MAG7 (AAPL, NVDA, AMZN, META, MSFT, GOOGL, TSLA) in US_COMP: daily average trade SIZE, a trailing 15-day and 200-day simple moving average of it (sliding-window AVERAGE over the last N trading days), and CROSS_SIGNAL on the day the 15-day average crosses the 200-day one (1 = crosses above, -1 = crosses below, 0 = none).
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST =
+graph_reuse = 0
+NESTED_OTQS_USE_ONLY_SINKS_FOR_OUTPUT = TRUE
+one_to_many_symbol_mapping = 0
+QUERY_BATCH_SIZE = 0
+TYPE = GRAPH
+SECURITY = US_COMP::AAPL 0
+SECURITY = US_COMP::NVDA 0
+SECURITY = US_COMP::AMZN 0
+SECURITY = US_COMP::META 0
+SECURITY = US_COMP::MSFT 0
+SECURITY = US_COMP::GOOGL 0
+SECURITY = US_COMP::TSLA 0
+SHOW_TEMPLATE =
+
+NODE_1 = PASSTHROUGH
+NODE_1_TICK_TYPE = TRD
+NODE_1_X = 800
+NODE_1_Y = 100
+
+NODE_2 = AVERAGE(BUCKET_INTERVAL=1,BUCKET_INTERVAL_UNITS=DAYS,INPUT_FIELD_NAME=SIZE,OUTPUT_FIELD_NAME=DAILY_AVG_SIZE)
+NODE_2_COMMENT = One tick per calendar day: the average trade SIZE that day (BUCKET_INTERVAL=1, BUCKET_INTERVAL_UNITS=DAYS, non-running). Days without trades give a NaN tick, removed by NODE_5.
+NODE_2_SHOW_COMMENT = 1
+NODE_2_SOURCE =  NODE_1
+NODE_2_X = 800
+NODE_2_Y = 300
+
+NODE_5 = WHERE_CLAUSE(WHERE="DAILY_AVG_SIZE != NAN()")
+NODE_5_COMMENT = Drops the empty daily buckets (weekends, holidays): AVERAGE emits a NaN tick for a day with no trades. Without this, NaN days count as window entries and poison the averages.
+NODE_5_SHOW_COMMENT = 1
+NODE_5_SOURCE =  NODE_2
+NODE_5_X = 800
+NODE_5_Y = 380
+
+NODE_3 = AVERAGE(BUCKET_INTERVAL=15,BUCKET_INTERVAL_UNITS=TICKS,IS_RUNNING_AGGR=true,ALL_FIELDS_FOR_SLIDING=true,INPUT_FIELD_NAME=DAILY_AVG_SIZE,OUTPUT_FIELD_NAME=MA_15)
+NODE_3_COMMENT = Trailing 15-trading-day simple moving average of DAILY_AVG_SIZE: BUCKET_INTERVAL_UNITS=TICKS + IS_RUNNING_AGGR=true is a sliding window over the last 15 daily ticks. ALL_FIELDS_FOR_SLIDING=true outputs one tick per arriving day with all input fields plus MA_15, so NODE_4 can chain off it. The first 14 days average over fewer than 15 values.
+NODE_3_SHOW_COMMENT = 1
+NODE_3_SOURCE =  NODE_5..IF
+NODE_3_X = 800
+NODE_3_Y = 460
+
+NODE_4 = AVERAGE(BUCKET_INTERVAL=200,BUCKET_INTERVAL_UNITS=TICKS,IS_RUNNING_AGGR=true,ALL_FIELDS_FOR_SLIDING=true,INPUT_FIELD_NAME=DAILY_AVG_SIZE,OUTPUT_FIELD_NAME=MA_200)
+NODE_4_COMMENT = Trailing 200-trading-day simple moving average of DAILY_AVG_SIZE, chained after NODE_3 so each tick carries both MA_15 and MA_200. The first 199 days average over fewer than 200 values.
+NODE_4_SHOW_COMMENT = 1
+NODE_4_SOURCE =  NODE_3
+NODE_4_X = 800
+NODE_4_Y = 620
+
+ROOT = PER_TICK_SCRIPT(SCRIPT="static long LOCAL::PREV_STATE = 0;\
+long CUR_STATE = 0;\
+long CROSS_SIGNAL = 0;\
+\
+if (MA_15 > MA_200)\
+{\
+    CUR_STATE = 1;\
+}\
+else if (MA_15 < MA_200)\
+{\
+    CUR_STATE = -1;\
+}\
+\
+if (LOCAL::PREV_STATE <= 0 && CUR_STATE == 1)\
+{\
+    CROSS_SIGNAL = 1;\
+}\
+else if (LOCAL::PREV_STATE >= 0 && CUR_STATE == -1)\
+{\
+    CROSS_SIGNAL = -1;\
+}\
+\
+LOCAL::PREV_STATE = CUR_STATE;")
+ROOT_COMMENT = Crossover flag. CUR_STATE = 1 when MA_15 > MA_200, -1 when below, 0 when equal. The static LOCAL::PREV_STATE (kept per symbol) turns the level into a transition: CROSS_SIGNAL = 1 or -1 only on the day the state flips.
+ROOT_SHOW_COMMENT = 1
+ROOT_SOURCE =  NODE_4
+ROOT_X = 800
+ROOT_Y = 780
+
+[_meta]
+ApplyTimesDaily = 0
+end = 20260818000000000
+file_version = 1.0
+RunningQuery = 0
+start = 20250101000000000
+SYMBOL_DATE =
+TZ = America/New_York
+USER_NAME =

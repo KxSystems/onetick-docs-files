@@ -1,0 +1,26 @@
+
+[Query]
+COMMENT = Check what NASDAQ_IDX symbols exist with DAY tick type
+CPU_NUMBER = 1
+NESTED_OTQS_USE_ONLY_SINKS_FOR_OUTPUT = FALSE
+one_to_many_symbol_mapping = 0
+SHOW_TEMPLATE = 
+SQL = SELECT TIMESTAMP, OPEN, HIGH, LOW, CLOSE, VOLUME, SYMBOL_NAME\
+FROM NASDAQ_IDX.DAY\
+WHERE symbol_name IN ('COMP', 'NDX', 'NDX100', 'IXIC', 'COMPX', 'QQQ',\
+                      'NDAQ', 'NBI', 'NNM', 'NASX', 'QCHA', 'IXCO',\
+                      'IXBK', 'IXFN', 'IXHC', 'IXTC', 'IXUT', 'NXTQ',\
+                      'QNET', 'INDU')\
+AND start_time = '2026-04-28 9:30 EST5EDT'\
+AND end_time = '2026-05-01 16:30 EST5EDT'
+TYPE = SQL
+
+[_meta]
+ApplyTimesDaily = 0
+end = 20260501163000000
+execute_based_on_query_structure = 1
+file_version = 1.0
+RunningQuery = 0
+start = 20260428093000000
+SYMBOL_DATE = 
+TZ = EST5EDT

@@ -1,0 +1,98 @@
+
+[VWAP_TWAVG_MINUTE_AND_VOLUME_BUCKETS]
+COMMENT = Computes VWAP and TW_AVERAGE (time-weighted average) of PRICE two different ways, then merges both results into one output stream, tagged by BUCKET_TYPE:\
+  Branch 1 (BUCKET_TYPE=PER_MINUTE): standard 60-second (1 minute) time buckets.\
+  Branch 2 (BUCKET_TYPE=VOLUME_4000): flexible buckets that close on the first tick where the SIZE accumulated since the last bucket end reaches 4000 or more. Uses the same PER_TICK_SCRIPT pattern as CONSTANT_VOLUME_BUCKETS.otq (on that tick, emit BEND=1 and reset the accumulator), then BUCKET_INTERVAL_UNITS=FLEXIBLE / BUCKET_END_CRITERIA="BEND=1" / BOUNDARY_TICK_BUCKET=PREVIOUS closes the bucket on that tick.\
+  Edit SECURITY and NODE_1_TICK_TYPE below to point at your own symbol/tick type. Change 4000 (appears twice inside NODE_10's SCRIPT) for a different size threshold, and 60 (in NODE_2) for a different time bucket length.
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST =
+graph_reuse = 0
+NESTED_OTQS_USE_ONLY_SINKS_FOR_OUTPUT = FALSE
+one_to_many_symbol_mapping = 0
+QUERY_BATCH_SIZE = 0
+TYPE = GRAPH
+SECURITY = DEMO_L1::AAPL 0
+SHOW_TEMPLATE =
+
+NODE_1 = PASSTHROUGH
+NODE_1_TICK_TYPE = TRD
+NODE_1_X = 1000
+NODE_1_Y = 100
+
+NODE_2 = COMPUTE(COMPUTE="VWAP,TW_AVERAGE",BUCKET_INTERVAL=60,BUCKET_INTERVAL_UNITS=SECONDS)
+NODE_2_COMMENT = Per-minute (60 second) VWAP and time-weighted average of PRICE.
+NODE_2_SHOW_COMMENT = 1
+NODE_2_SOURCE =  NODE_1
+NODE_2_X = 600
+NODE_2_Y = 300
+
+NODE_3 = RENAME_FIELDS(RENAME_FIELDS="VWAP.VALUE=VWAP,TW_AVERAGE.VALUE=TW_AVERAGE")
+NODE_3_SOURCE =  NODE_2
+NODE_3_X = 600
+NODE_3_Y = 460
+
+NODE_4 = ADD_FIELD(FIELD=BUCKET_TYPE,VALUE="\"PER_MINUTE\"")
+NODE_4_SOURCE =  NODE_3
+NODE_4_X = 600
+NODE_4_Y = 620
+
+NODE_10 = PER_TICK_SCRIPT(SCRIPT="static long LOCAL::CUM_SUM = 0;\
+long LOCAL::PREV_SUM = 0;\
+long BEND = 0;\
+long CROSSING_NUMBER = 0;\
+long CSUM = 0;\
+\
+LOCAL::PREV_SUM = LOCAL::CUM_SUM;\
+LOCAL::CUM_SUM += SIZE;\
+CSUM = LOCAL::CUM_SUM;\
+\
+CROSSING_NUMBER = LOCAL::CUM_SUM / 4000;\
+\
+if (CROSSING_NUMBER > LOCAL::PREV_SUM / 4000)\
+{\
+    BEND = 1;	\
+    LOCAL::CUM_SUM=0;\
+}\
+else\
+{\
+    CROSSING_NUMBER = 0;\
+}")
+NODE_10_COMMENT = Same script as NODE_5 in CONSTANT_VOLUME_BUCKETS.otq, threshold changed from 1000 to 4000. Emits BEND (1 on the tick where the SIZE accumulated since the last reset reaches 4000 or more, 0 otherwise) and resets the LOCAL::CUM_SUM accumulator on that same tick.
+NODE_10_SHOW_COMMENT = 1
+NODE_10_SOURCE =  NODE_1
+NODE_10_X = 1400
+NODE_10_Y = 300
+
+NODE_11 = COMPUTE(COMPUTE="VWAP,TW_AVERAGE",BUCKET_INTERVAL_UNITS=FLEXIBLE,BUCKET_END_CRITERIA="BEND=1",BOUNDARY_TICK_BUCKET=PREVIOUS)
+NODE_11_COMMENT = VWAP and time-weighted average of PRICE for buckets that close on the BEND=1 tick (accumulated SIZE reaches 4000) - same BUCKET_END_CRITERIA/BOUNDARY_TICK_BUCKET settings as the SUM node in CONSTANT_VOLUME_BUCKETS.otq.
+NODE_11_SHOW_COMMENT = 1
+NODE_11_SOURCE =  NODE_10
+NODE_11_X = 1400
+NODE_11_Y = 460
+
+NODE_12 = RENAME_FIELDS(RENAME_FIELDS="VWAP.VALUE=VWAP,TW_AVERAGE.VALUE=TW_AVERAGE")
+NODE_12_SOURCE =  NODE_11
+NODE_12_X = 1400
+NODE_12_Y = 620
+
+NODE_13 = ADD_FIELD(FIELD=BUCKET_TYPE,VALUE="\"VOLUME_4000\"")
+NODE_13_SOURCE =  NODE_12
+NODE_13_X = 1400
+NODE_13_Y = 780
+
+ROOT = MERGE(STABILIZE_SCHEMA=true)
+ROOT_COMMENT = Merges the per-minute branch and the volume-threshold (accumulated SIZE reaches 4000) branch into a single timestamp-ordered output stream. Use BUCKET_TYPE to tell the two apart.
+ROOT_SHOW_COMMENT = 1
+ROOT_SOURCE =  NODE_4 NODE_13
+ROOT_X = 1000
+ROOT_Y = 960
+
+[_meta]
+ApplyTimesDaily = 0
+end = 20031201160000000
+file_version = 1.0
+RunningQuery = 0
+start = 20031201093000000
+SYMBOL_DATE =
+TZ = America/New_York
+USER_NAME =

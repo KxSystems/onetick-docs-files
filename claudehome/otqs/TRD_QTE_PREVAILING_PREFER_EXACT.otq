@@ -1,0 +1,68 @@
+
+[PREVAILING_QUOTE_PREFER_EXACT]
+COMMENT = For each TRD tick, attach a quote: an exact-timestamp (same-nanosecond) QTE tick if one exists, otherwise the normal OMDSEQ-ordered "prevailing" quote (latest quote at or before the trade). Two branches computed independently and combined with COALESCE giving priority to the exact-match branch, so the OMDSEQ tie-break that TRD_QUOTE_JOIN/SAMETIME_AS_EXISTING normally applies to same-timestamp ticks never gets a chance to exclude a genuinely same-timestamp quote. See MATCH_TYPE output field ("EXACT" or "PREVAILING") to see which branch supplied each row. Companion/base case: TRD_QTE_EXACT_TIME_JOIN.otq (exact-match only, no fallback) and this repo's OTQ_FORMAT_NOTES.md Section 4.1, which documents the same OMDSEQ/SAMETIME_AS_EXISTING ambiguity this file is built to route around. Replace SECURITY below with your actual database/symbol.
+CPU_NUMBER = 1
+DB_HINT_FOR_PROCESSING_HOST = 
+NESTED_OTQS_USE_ONLY_SINKS_FOR_OUTPUT = TRUE
+NODE_1 = PASSTHROUGH(FIELDS=OMDSEQ)
+NODE_1_EP_PARAMETERS_FLAG = 0
+NODE_1_NAME = TRD
+NODE_1_TICK_TYPE = TRD
+NODE_1_X = 500
+NODE_1_Y = 100
+NODE_2 = PASSTHROUGH(FIELDS=OMDSEQ)
+NODE_2_EP_PARAMETERS_FLAG = 0
+NODE_2_NAME = QTE
+NODE_2_TICK_TYPE = QTE
+NODE_2_X = 900
+NODE_2_Y = 100
+NODE_3 = JOIN(JOIN_CRITERIA="TRD.TIMESTAMP = QTE.TIMESTAMP",JOIN_TYPE=INNER,LEFT_SOURCE=TRD)
+NODE_3_COMMENT = EXACT branch: only trades with a same-nanosecond quote survive (INNER join on plain TIMESTAMP equality -- one of JOIN.htm's documented "time restriction" forms, alongside SAMETIME_AS_EXISTING). This is a direct equality test, not a merged-stream tie-break, so it is unaffected by OMDSEQ ordering.
+NODE_3_EP_PARAMETERS_FLAG = 0
+NODE_3_SHOW_COMMENT = 1
+NODE_3_SOURCE =  NODE_1 NODE_2
+NODE_3_X = 444
+NODE_3_Y = 304
+NODE_4 = ADD_FIELD(FIELD=MATCH_TYPE,VALUE="\"EXACT\"")
+NODE_4_EP_PARAMETERS_FLAG = 0
+NODE_4_NAME = EXACT
+NODE_4_SOURCE =  NODE_3
+NODE_4_X = 500
+NODE_4_Y = 500
+NODE_5 = TRD_QUOTE_JOIN(GO_BACK_TO_FIRST_QUOTE=3600)
+NODE_5_COMMENT = PREVAILING (fallback) branch: standard "latest quote at or before the trade" join. QUOTE_DELAY=0 allows a same-or-earlier-timestamp quote to qualify; among candidate quotes this still resolves via the normal <TIMESTAMP, OMDSEQ> ordering rule (datamodeling.html), which is exactly the ambiguity the EXACT branch above is built to bypass for trades that do have a genuine same-timestamp quote. GO_BACK_TO_FIRST_QUOTE=3600 (seconds) is a safety margin for trades at/near the start of the query range; widen if your quote history can be sparser than that.
+NODE_5_EP_PARAMETERS_FLAG = 0
+NODE_5_SHOW_COMMENT = 1
+NODE_5_SOURCE =  NODE_1 NODE_2
+NODE_5_X = 1084
+NODE_5_Y = 296
+NODE_6 = ADD_FIELD(FIELD=MATCH_TYPE,VALUE="\"PREVAILING\"")
+NODE_6_EP_PARAMETERS_FLAG = 0
+NODE_6_NAME = PREVAILING
+NODE_6_SOURCE =  NODE_5
+NODE_6_X = 900
+NODE_6_Y = 500
+one_to_many_symbol_mapping = 0
+ROOT = COALESCE(PRIORITY_ORDER="EXACT,PREVAILING")
+ROOT_COMMENT = Per trade timestamp, take the EXACT branch's row when one exists there; otherwise fall back to the PREVAILING branch's row for that same timestamp (COALESCE.htm: "When the same tick arrives from several sources, it is only propagated from the source that has the highest priority"). MAX_SOURCE_DELAY=0 requires the two branches' rows to share the identical trade timestamp to be considered "the same" -- true here since both branches emit one row per original TRD tick, stamped with that trade's own TIMESTAMP.
+ROOT_EP_PARAMETERS_FLAG = 0
+ROOT_SHOW_COMMENT = 1
+ROOT_SOURCE =  NODE_4 NODE_6
+ROOT_X = 700
+ROOT_Y = 700
+SECURITY = DEMO_L1::AAPL 0 No
+SECURITY = BPIPE_HIST_TICKS::1808937 0
+SHOW_TEMPLATE = 
+TYPE = GRAPH
+
+[_meta]
+app_version = OneTick Display Build tag: rel_20260612 Build timestamp : 20260814003331
+ApplyTimesDaily = 0
+end = 20260429081500000
+execute_based_on_query_structure = 1
+file_version = 1.0
+RunningQuery = 0
+start = 20260429080100000
+SYMBOL_DATE = 
+TZ = EST5EDT
+USER_NAME = Claude

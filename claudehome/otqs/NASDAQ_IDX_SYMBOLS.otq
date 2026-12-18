@@ -1,0 +1,22 @@
+
+[Query]
+COMMENT = List symbols in NASDAQ_IDX
+CPU_NUMBER = 1
+NESTED_OTQS_USE_ONLY_SINKS_FOR_OUTPUT = FALSE
+one_to_many_symbol_mapping = 0
+SHOW_TEMPLATE = 
+SQL = SELECT SYMBOL_NAME FROM OTQ_CHAIN."SHOW_SYMBOLS"\
+WHERE symbol_name = 'NASDAQ_IDX::'\
+AND start_time = '2026-05-01 9:30 EST5EDT'\
+AND end_time = '2026-05-01 16:00 EST5EDT'
+TYPE = SQL
+
+[_meta]
+ApplyTimesDaily = 0
+end = 20260501160000000
+execute_based_on_query_structure = 1
+file_version = 1.0
+RunningQuery = 0
+start = 20260501093000000
+SYMBOL_DATE = 
+TZ = EST5EDT

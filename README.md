@@ -18,6 +18,15 @@ plus two redactions, listed in [Credentials in config](#credentials-and-addresse
 | [`otqs/`](otqs/) | 96 OneTick query files (`.otq`) that the Event Processor reference pages link to as worked examples, each with a `.otq.txt` copy | `docs/otqs/`. For example, the [ADD_FIELD](https://docs.cloud.onetick.com/omd_docs/resources/docs_latest/docs/ep_guide/EP/ADD_FIELD.htm) page links to `TRANSFORMER_EXAMPLES.otq` |
 | [`examples/`](examples/) | API examples in C++, C#, Java, Python, Perl, and the Web API, plus the sample queries they run | `examples/` |
 | [`config/`](config/) | Sample configuration: feed handlers, locators, ACLs, holiday calendars, Kubernetes and Helm deployment files, and the config and locator variable reference XML | Not published on the documentation site |
+| [`claudehome/`](claudehome/) | A Claude Code workspace for writing and running OneTick queries: a `CLAUDE.md` entry point, skills (`.claude/skills/`), setup scripts, working queries (`otqs/`, `examples/otq/`), and reference notes under `kb/` and `docs/`. See [claudehome](#claudehome) | Not published on the documentation site. The `kb/ep/` reference copies the EP pages from the documentation site |
+
+## claudehome
+
+`claudehome/` is a working folder, not documentation. Its `CLAUDE.md` is the entry point
+for Claude Code: it points to `docs/INDEX.md`, the skills, and the shared reference in `kb/`.
+Before use, run `setup/FIRST_RUN.md` (or `setup/configure.ps1` on Windows) to replace the
+`<OT_INSTALL_DIR>`, `<OMD_ROOT>`, and `<WORK_DIR>` placeholders with local paths. The
+`.otq` files there have `.otq.txt` copies, as in `otqs/`.
 
 ## File conventions
 

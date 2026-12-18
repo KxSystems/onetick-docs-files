@@ -1,0 +1,37 @@
+-- ============================================================
+-- MAG7 : 15-day vs 200-day Simple Moving Average Crossover
+-- ------------------------------------------------------------
+-- Golden Cross  : MA_15 moves from <= MA_200 to > MA_200
+-- Death  Cross  : MA_15 moves from >= MA_200 to < MA_200
+--
+-- NOTE: <YOUR_DATABASE> and <PRICE_FIELD> are placeholders.
+-- get_schema()/list_databases() could not be reached from this
+-- session (see chat) -- fill these in from OneTick Query Designer
+-- or MarketDB Explorer, then re-run.
+-- ============================================================
+
+WITH MA AS (
+    SELECT
+        TIMESTAMP,
+        <PRICE_FIELD>                                                        AS PRICE,
+        AVG(<PRICE_FIELD>) OVER (ORDER BY TIMESTAMP
+                                  ROWS BETWEEN 14  PRECEDING AND CURRENT ROW) AS MA_15,
+        AVG(<PRICE_FIELD>) OVER (ORDER BY TIMESTAMP
+                                  ROWS BETWEEN 199 PRECEDING AND CURRENT ROW) AS MA_200
+    FROM <YOUR_DATABASE>.MAG7
+    WHERE SYMBOL_NAME = 'MAG7'
+)
+SELECT
+    TIMESTAMP,
+    PRICE,
+    MA_15,
+    MA_200,
+    CASE
+        WHEN LAG(MA_15)  OVER (ORDER BY TIMESTAMP) <= LAG(MA_200) OVER (ORDER BY TIMESTAMP)
+             AND MA_15 > MA_200                                   THEN 'GOLDEN_CROSS'
+        WHEN LAG(MA_15)  OVER (ORDER BY TIMESTAMP) >= LAG(MA_200) OVER (ORDER BY TIMESTAMP)
+             AND MA_15 < MA_200                                   THEN 'DEATH_CROSS'
+        ELSE NULL
+    END AS CROSS_SIGNAL
+FROM MA
+ORDER BY TIMESTAMP;

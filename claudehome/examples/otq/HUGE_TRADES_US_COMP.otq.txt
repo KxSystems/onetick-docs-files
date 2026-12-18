@@ -1,0 +1,82 @@
+HUGE_TRADES_US_COMP.otq converted to TXT
+[HugeTrades]
+COMMENT = Every trade whose SIZE is at least $MULT (default 100) times that symbol's average trade size over the query interval, for TSM, QCOM, MU, NVDA, PLTR, ASML, AMZN in US_COMP. Run one trading day at a time (the average is taken over the whole interval). Auction and official open/close prints are excluded via $EXCLUDE_COND (default OQ6M59: O opening print, Q official open, 6 closing print, M official close, 5 reopening print, 9 corrected close); set EXCLUDE_COND=~ to keep everything.
+CPU_NUMBER = 1
+NESTED_OTQS_USE_ONLY_SINKS_FOR_OUTPUT = TRUE
+NODE_1 = WHERE_CLAUSE(WHERE="SIZE > 0 AND NOT REGEX_MATCH(COND, '.*[$EXCLUDE_COND].*')")
+NODE_1_COMMENT = Trades to test (PASS input), without auction / official open-close prints: any COND character in [$EXCLUDE_COND] drops the trade.
+NODE_1_NAME = TRD
+NODE_1_TICK_TYPE = TRD
+NODE_2 = WHERE_CLAUSE(WHERE="SIZE > 0 AND NOT REGEX_MATCH(COND, '.*[$EXCLUDE_COND].*')")
+NODE_2_COMMENT = Trades that feed the day average (AGGREGATION input), same filter, so AVG_SIZE and DAY_VOLUME are continuous-trading only.
+NODE_2_NAME = DAY
+NODE_2_TICK_TYPE = TRD
+NODE_3 = JOIN_WITH_AGGREGATED_WINDOW(AGGREGATION="AVERAGE(INPUT_FIELD_NAME='SIZE') AVG_SIZE,SUM(INPUT_FIELD_NAME='SIZE') DAY_VOLUME,NUM_TICKS() N_TRADES",BUCKET_INTERVAL=0,AGGREGATION_SOURCE=DAY,PASS_SOURCE=TRD,PASS_SOURCE_DELAY_MSEC=-86400000,APPEND_OUTPUT_FIELD_NAME=false)
+NODE_3_COMMENT = Joins every trade with the average trade size of the WHOLE query interval: BUCKET_INTERVAL=0 aggregates from query start, and PASS_SOURCE_DELAY_MSEC=-86400000 lets each trade see all trades up to 24h later. Run one trading day per query so the average is the daily average.
+NODE_3_SOURCE =  NODE_1..IF NODE_2..IF
+NODE_4 = ADD_FIELDS(FIELDS="double SIZE_X_AVG=1.0*SIZE/AVG_SIZE,double NOTIONAL=PRICE*SIZE")
+NODE_4_COMMENT = SIZE_X_AVG = how many times larger than the day average this trade is.
+NODE_4_SOURCE =  NODE_3
+NODE_5 = WHERE_CLAUSE(WHERE="SIZE >= $MULT * AVG_SIZE")
+NODE_5_COMMENT = Keep trades at least $MULT times the day average size.
+NODE_5_SOURCE =  NODE_4
+ROOT = PASSTHROUGH(FIELDS="PRICE,SIZE,NOTIONAL,AVG_SIZE,SIZE_X_AVG,EXCHANGE,COND,N_TRADES,DAY_VOLUME")
+ROOT_SOURCE =  NODE_5..IF
+PARAMETER = MULT 100
+PARAMETER = EXCLUDE_COND OQ6M59
+SECURITY = US_COMP::TSM 0
+SECURITY = US_COMP::QCOM 0
+SECURITY = US_COMP::MU 0
+SECURITY = US_COMP::NVDA 0
+SECURITY = US_COMP::PLTR 0
+SECURITY = US_COMP::ASML 0
+SECURITY = US_COMP::AMZN 0
+TYPE = GRAPH
+
+[HugeTradesSummary]
+COMMENT = One row per symbol: how many trades were at least $MULT times the average size, their total size and notional, their share of the day's volume, and the largest one. Compare the rows to see which ticker gets the most huge trades.
+CPU_NUMBER = 1
+NESTED_OTQS_USE_ONLY_SINKS_FOR_OUTPUT = TRUE
+NODE_1 = WHERE_CLAUSE(WHERE="SIZE > 0 AND NOT REGEX_MATCH(COND, '.*[$EXCLUDE_COND].*')")
+NODE_1_COMMENT = Trades to test (PASS input), without auction / official open-close prints: any COND character in [$EXCLUDE_COND] drops the trade.
+NODE_1_NAME = TRD
+NODE_1_TICK_TYPE = TRD
+NODE_2 = WHERE_CLAUSE(WHERE="SIZE > 0 AND NOT REGEX_MATCH(COND, '.*[$EXCLUDE_COND].*')")
+NODE_2_COMMENT = Trades that feed the day average (AGGREGATION input), same filter, so AVG_SIZE and DAY_VOLUME are continuous-trading only.
+NODE_2_NAME = DAY
+NODE_2_TICK_TYPE = TRD
+NODE_3 = JOIN_WITH_AGGREGATED_WINDOW(AGGREGATION="AVERAGE(INPUT_FIELD_NAME='SIZE') AVG_SIZE,SUM(INPUT_FIELD_NAME='SIZE') DAY_VOLUME,NUM_TICKS() N_TRADES",BUCKET_INTERVAL=0,AGGREGATION_SOURCE=DAY,PASS_SOURCE=TRD,PASS_SOURCE_DELAY_MSEC=-86400000,APPEND_OUTPUT_FIELD_NAME=false)
+NODE_3_COMMENT = Joins every trade with the average trade size of the WHOLE query interval: BUCKET_INTERVAL=0 aggregates from query start, and PASS_SOURCE_DELAY_MSEC=-86400000 lets each trade see all trades up to 24h later. Run one trading day per query so the average is the daily average.
+NODE_3_SOURCE =  NODE_1..IF NODE_2..IF
+NODE_4 = ADD_FIELDS(FIELDS="double SIZE_X_AVG=1.0*SIZE/AVG_SIZE,double NOTIONAL=PRICE*SIZE")
+NODE_4_COMMENT = SIZE_X_AVG = how many times larger than the day average this trade is.
+NODE_4_SOURCE =  NODE_3
+NODE_5 = WHERE_CLAUSE(WHERE="SIZE >= $MULT * AVG_SIZE")
+NODE_5_COMMENT = Keep trades at least $MULT times the day average size.
+NODE_5_SOURCE =  NODE_4
+NODE_6 = COMPUTE(COMPUTE="NUM_TICKS() N_HUGE,SUM(INPUT_FIELD_NAME=SIZE) HUGE_VOLUME,SUM(INPUT_FIELD_NAME=NOTIONAL) HUGE_NOTIONAL,HIGH(INPUT_FIELD_NAME=SIZE_X_AVG) MAX_X_AVG,HIGH(INPUT_FIELD_NAME=SIZE) MAX_SIZE,LAST(INPUT_FIELD_NAME=AVG_SIZE) AVG_SIZE,LAST(INPUT_FIELD_NAME=N_TRADES) N_TRADES,LAST(INPUT_FIELD_NAME=DAY_VOLUME) DAY_VOLUME",BUCKET_INTERVAL=0,APPEND_OUTPUT_FIELD_NAME=false)
+NODE_6_COMMENT = Totals over the interval for the huge trades.
+NODE_6_SOURCE =  NODE_5..IF
+ROOT = ADD_FIELDS(FIELDS="double HUGE_PCT_OF_VOLUME=CASE(DAY_VOLUME > 0, true, 100.0*HUGE_VOLUME/DAY_VOLUME, NAN())")
+ROOT_SOURCE =  NODE_6
+PARAMETER = MULT 100
+PARAMETER = EXCLUDE_COND OQ6M59
+SECURITY = US_COMP::TSM 0
+SECURITY = US_COMP::QCOM 0
+SECURITY = US_COMP::MU 0
+SECURITY = US_COMP::NVDA 0
+SECURITY = US_COMP::PLTR 0
+SECURITY = US_COMP::ASML 0
+SECURITY = US_COMP::AMZN 0
+TYPE = GRAPH
+
+[_meta]
+ApplyTimesDaily = 0
+start = 20261020093000000
+end = 20261020160000000
+execute_based_on_query_structure = 1
+file_version = 1.0
+RunningQuery = 0
+SYMBOL_DATE = 
+TZ = EST5EDT
+USER_NAME =

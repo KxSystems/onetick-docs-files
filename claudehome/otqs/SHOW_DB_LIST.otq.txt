@@ -1,0 +1,21 @@
+SHOW_DB_LIST.otq converted to TXT
+version=2
+
+[show_db_list_query]
+COMPRESSION_TYPE=NATIVE_PLUS_GZIP
+SAVED_QUERY_TYPE=REGULAR
+EVENT_PROCESSORS=1
+PINNED_NODE_IDS=
+
+[show_db_list_query.event_processors.0]
+EP_NAME=SHOW_DB_LIST
+EP_ID=0
+PATTERN=.*
+
+[show_db_list_query.connections]
+
+[show_db_list_query.pinned_eps]
+0=OUT
+
+[show_db_list_query.symbols]
+LOCAL::

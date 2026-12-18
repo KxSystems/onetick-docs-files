@@ -1,0 +1,45 @@
+[Daily]
+COMMENT = Huge-trade impact per day, read from huge_impact/daily_plot.csv (written by tools/pool_huge_impact.py) with CSV_FILE_LISTING, for plotting. One tick per trading day (stamped at the 16:00 New York close) per symbol, SYMBOL = TSM, QCOM, MU, NVDA, PLTR, ASML, AMZN or ALL (pooled). Per horizon h = 1M, 5M, 30M, 60M, CLOSE: N_h events, AVG_h average move in the huge trade's direction (bps), T_h within-day t-stat, CUM_h running sum of AVG_h (a steady upward slope = a persistent effect). Parameter SYM picks one symbol; SYM=* returns all. Run on the local server: -context DEFAULT (the file is on this machine).
+CPU_NUMBER = 1
+NESTED_OTQS_USE_ONLY_SINKS_FOR_OUTPUT = TRUE
+NODE_1 = CSV_FILE_LISTING(TIME_ASSIGNMENT=TS,DISCARD_TIMESTAMP_COLUMN=true)
+NODE_1_COMMENT = Each CSV row becomes a tick; TS (YYYYMMDDhhmmss GMT) becomes the tick time. The column types come from the # title line.
+NODE_1_TICK_TYPE = ANY
+NODE_2 = WHERE_CLAUSE(WHERE="'$SYM' = '*' OR SYMBOL = '$SYM'")
+NODE_2_COMMENT = Keep one symbol ($SYM), or all with SYM=*.
+NODE_2_SOURCE =  NODE_1
+ROOT = PASSTHROUGH
+ROOT_SOURCE =  NODE_2..IF
+PARAMETER = SYM TSM
+PARAMETER = CSV D:/MCPclaude/otqsfromclaude/huge_impact/daily_plot.csv
+SECURITY = LOCAL::$CSV 0
+SHOW_TEMPLATE = 
+TYPE = GRAPH
+
+[Summary]
+COMMENT = The 3-month result per symbol and horizon from huge_impact/daily_tstats_by_symbol.csv: T_DAYS = daily t-stat, MEAN_DAILY_SIGNED_BPS, DAYS_POSITIVE_PCT, HIT_RATE, BUY_MINUS_SELL_BPS, T_WELCH. All rows get the query end time, so plot them as a bar chart by SYMBOL. Parameter HORIZON picks one horizon (1M, 5M, 30M, 60M, CLOSE) or * for all.
+CPU_NUMBER = 1
+NESTED_OTQS_USE_ONLY_SINKS_FOR_OUTPUT = TRUE
+NODE_1 = CSV_FILE_LISTING(FIRST_LINE_IS_TITLE=true,FIELDS="string[8] SYMBOL,string[8] HORIZON,int EVENTS,int DAYS,double MEAN_DAILY_SIGNED_BPS,double T_DAYS,double DAYS_POSITIVE_PCT,double HIT_RATE,double BUY_MINUS_SELL_BPS,double T_WELCH")
+NODE_1_COMMENT = The file's own header line is used as the title; FIELDS gives the column types.
+NODE_1_TICK_TYPE = ANY
+NODE_2 = WHERE_CLAUSE(WHERE="'$HORIZON' = '*' OR HORIZON = '$HORIZON'")
+NODE_2_SOURCE =  NODE_1
+ROOT = PASSTHROUGH
+ROOT_SOURCE =  NODE_2..IF
+PARAMETER = HORIZON 1M
+PARAMETER = CSV D:/MCPclaude/otqsfromclaude/huge_impact/daily_tstats_by_symbol.csv
+SECURITY = LOCAL::$CSV 0
+SHOW_TEMPLATE = 
+TYPE = GRAPH
+
+[_meta]
+ApplyTimesDaily = 0
+start = 20260727000000000
+end = 20261022000000000
+execute_based_on_query_structure = 1
+file_version = 1.0
+RunningQuery = 0
+SYMBOL_DATE = 
+TZ = GMT
+USER_NAME = Claude

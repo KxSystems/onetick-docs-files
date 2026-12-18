@@ -1,0 +1,25 @@
+VERIFY_MYDB.otq converted to TXT
+
+[Graph_1]
+COMMENT = 
+CPU_NUMBER = 1
+NESTED_OTQS_USE_ONLY_SINKS_FOR_OUTPUT = FALSE
+ROOT = PASSTHROUGH
+ROOT_EP_PARAMETERS_FLAG = -2
+ROOT_TICK_TYPE = TRD
+ROOT_X = 1302
+ROOT_Y = 448
+one_to_many_symbol_mapping = 0
+SECURITY = MYDB::AA 0
+SHOW_TEMPLATE = 
+TYPE = GRAPH
+
+[_meta]
+ApplyTimesDaily = 0
+end = UT1070308800.0.0
+execute_based_on_query_structure = 1
+file_version = 1.0
+RunningQuery = 0
+start = UT1070208000.0.0
+SYMBOL_DATE = 20031201
+TZ = 

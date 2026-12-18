@@ -1,0 +1,10 @@
+{
+  "date": "20260105",
+  "tz": "GMT",
+  "tables": [
+    {"db": "TEST_DB", "tick_type": "ORD", "csv": "ord.csv",
+     "fields": "string SYM,string TS,string[16] ORDER_ID,string[16] CLIENT,int SIDE,double LIMIT_PRICE,long QTY,int STATUS,string[32] TRADER,string[32] ACCOUNT,string[128] NOTE"},
+    {"db": "TEST_DB", "tick_type": "TRD", "csv": "trd.csv",
+     "fields": "string SYM,string TS,string[16] ORDER_ID,string[16] TRADE_ID,double PRICE,long SIZE,string[8] VENUE,string[32] COUNTERPARTY,string[128] NOTE"}
+  ]
+}

@@ -1,0 +1,26 @@
+SQL_NASDAQ_COMP_MONTHLY_AVG_CLOSE.otq converted to TXT
+
+[Query]
+COMMENT = Nasdaq Composite (NASDAQ_IDX::COMP) monthly average of daily CLOSE, last 10 years (SQL)
+CPU_NUMBER = 1
+NESTED_OTQS_USE_ONLY_SINKS_FOR_OUTPUT = FALSE
+one_to_many_symbol_mapping = 0
+SHOW_TEMPLATE = 
+SQL = SELECT YEAR(TIMESTAMP, 'America/New_York') AS YR, MONTH(TIMESTAMP, 'America/New_York') AS MON,\
+       AVG(CLOSE) AS AVG_CLOSE, MIN(CLOSE) AS MIN_CLOSE, MAX(CLOSE) AS MAX_CLOSE, COUNT(*) AS N_DAYS\
+FROM NASDAQ_IDX.DAY\
+WHERE symbol_name = 'COMP'\
+AND start_time = '2016-11-01 00:00:00 America/New_York'\
+AND end_time = '2026-11-05 23:59:59 America/New_York'\
+GROUP BY YEAR(TIMESTAMP, 'America/New_York'), MONTH(TIMESTAMP, 'America/New_York')
+TYPE = SQL
+
+[_meta]
+ApplyTimesDaily = 0
+end = 20261105235959000
+execute_based_on_query_structure = 1
+file_version = 1.0
+RunningQuery = 0
+start = 20161101000000000
+SYMBOL_DATE = 
+TZ = America/New_York
